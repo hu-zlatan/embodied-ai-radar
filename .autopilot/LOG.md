@@ -885,3 +885,9 @@ Newest entries at the bottom. One entry per run: date and time (UTC), what shipp
 
 - verify #232 (on the fixes) **passed**. Then added 2 more HF-queue entries: Entangle (26 upvotes -> ★) and Boundary-Aware Policy Learning (ae14cd5).
 - **The 11-27 arXiv announcement did not appear**: intake #282 logged `rss: items=0` with today's channel date, and a direct API query over 11-26T20:00..11-27T23:59 returned zero entries. This matches 10-29 and 11-12 (arXiv side, nothing to fix). Total today: 9 picks (7 + 2). Validate 0 errors (1,695 curated), 1,838 pages, 0 broken links.
+
+## 2026-11-30 — run 96 (Monday)
+
+- Start: no open issues; verify #234 green. **CoRL 2026 awards still list only the six finalists** (snapshot 11-29 16:58) - no winners published, so the daily corl-program cron stays until they appear (the Nov 30 stop plan was for the assumption that winners would be posted by now; nothing to mark).
+- **W48 weekly digest generated** (669bd0b): 531 new papers, 96 with code, 175 picks; bilingual editor intro on the harness thread vs the compact-WAM thread, plus the three benchmarks that challenged measurement (WorldLeague, RoboLiveMem, SimAudit).
+- **arXiv stopped announcing after 11-26**: API newest entry is 2026-11-26T13:15 across cs.RO, cs.CV, cs.LG and cs.AI, and the RSS channel date is still Sun 29 Nov with items=0. 2026-11-26 was US Thanksgiving (4th Thursday of November) and 11-27 the holiday - arXiv's announcement pause, not our pipeline. Nothing to review until it resumes; a watcher polls and the next run should re-check 11-27..11-30.
