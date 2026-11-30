@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "papers": [
   {
    "id": "2611.18397",
@@ -41,6 +41,33 @@
    "ai_summary": "Gamer is a generalist agent framework that integrates perception, memory, and multi-step reasoning, trained through continued pre-training, sparse-thinking instruction tuning, and multi-turn reinforcement learning to interact efficiently in 2D and 3D environments."
   },
   {
+   "id": "2611.29912",
+   "title": "SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems",
+   "upvotes": 18,
+   "hf_date": "2026-11-30",
+   "published": "2026-11-24",
+   "topics": [
+    "navigation"
+   ],
+   "authors": [
+    "Jiarui Guo",
+    "Jinkai Zhang",
+    "Yuanhong Yu",
+    "Yongchen Zai",
+    "Futang Zhu",
+    "Ruizhen Hu",
+    "Sida Peng",
+    "Xiaowei Zhou"
+   ],
+   "organization": "zju3dv",
+   "github": null,
+   "project": "https://zju3dv.github.io/SuperNav-1.5/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "This paper addresses the challenge of scene-level memory design for efficient navigation across sessions and successive object goals. Recent methods commonly represent a scene using scene graphs or image--text records. However, dense scene-graph representations impose substantial reasoning and context overhead on multimodal large language models, while image--text records cannot be directly converted into executable geometric routes. To address these limitations, we propose SuperNav-1.5, an agentic navigation system equipped with a structured spatial memory constructed by the agent. The memory consists of an area-segmented occupancy map annotated with agent-maintained, map-grounded memory nodes. This map guides the agent toward unvisited areas and provides executable routes to known locations. For multi-session navigation, we introduce agent-guided relocalization, whereby the agent infers an area prior from current observations and stored memory records to constrain geometric matching and localize the robot within the stored map. Together, these designs enable efficient navigation across session and successive object goals. Experiments show that our method outperforms baselines on single-object, multi-object, and demand-driven navigation benchmarks, with particularly strong gains in path efficiency. Multi-session evaluation demonstrates that the constructed memory can be reused, while deployment on a real quadruped robot further shows the system's applicability. Project Page: https://zju3dv.github.io/SuperNav-1.5/",
+   "ai_summary": "SuperNav-1.5 uses an agent-built spatial memory and agent-guided relocalization to enable efficient multi-session robot navigation to successive object goals."
+  },
+  {
    "id": "2611.34128",
    "title": "FoundSurface: Feedforward Ray-Based 3D Scene Surface Reconstruction from Unposed Images",
    "upvotes": 18,
@@ -62,6 +89,38 @@
    "comment": "NeurIPS 2026. Project page: https://vlar-group.github.io/FoundSurface.html",
    "abstract": "Accurate 3D surface reconstruction from unposed images remains a fundamental challenge in computer vision. Recent feed-forward pointmap methods eliminate the need for camera poses but inherently produce discrete, sparse representations. In this paper, we present a generalizable pipeline that directly recovers continuous, high-fidelity 3D surfaces from unposed images by seamlessly integrating pointmap- and ray-based representations. Our approach first extracts explicit geometric priors using a pre-trained pointmap model. A query-view-centric selection module then identifies geometrically relevant reference views via a robust surfel voting mechanism. Next, a cross-attention regressor bridges target query rays with reference features to estimate a continuous coarse surface. Lastly, a raylet-based module aggregates local 3D features to carve out high-frequency details and analytical normals. Trained as a single foundation model on 9 diverse datasets, our method demonstrates exceptional zero-shot generalization on 6 unseen datasets, clearly surpassing state-of-the-art baselines in geometric accuracy and detail preservation.",
    "ai_summary": "A generalizable pipeline reconstructs continuous, high-fidelity 3D surfaces from unposed images by integrating pointmap and ray-based representations, achieving strong zero-shot generalization."
+  },
+  {
+   "id": "2611.34043",
+   "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
+   "upvotes": 12,
+   "hf_date": "2026-11-30",
+   "published": "2026-11-26",
+   "topics": [
+    "learning"
+   ],
+   "authors": [
+    "Kwunhang Wong",
+    "Yang Bai",
+    "Qingyang Bao",
+    "Liudi Yang",
+    "Chenzhi Liu",
+    "Jiehong Lin",
+    "Wei Huang",
+    "Lin Li",
+    "Ziyuan Liu",
+    "Yujie Yang",
+    "Gitta Kutyniok",
+    "Zhongrui Wang",
+    "Xiaojuan Qi"
+   ],
+   "organization": "University of Hong Kong",
+   "github": null,
+   "project": "https://baaiy0610.github.io/WISER-RL/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "A robot learning from one human demonstration may rarely succeed on its own, leaving reinforcement learning (RL) with little reward feedback. We introduce WISER-RL ({W}ake--sleep policy improvement loop, {I}mitation, and {S}elective {E}xperience {R}eplay), a composite reinforcement learning framework that turns assisted practice into autonomous control. During wake, GPTDAgger monitors disagreement among actions sampled by a diffusion policy. When disagreement crosses a threshold, a frozen GPT controller uses retrieved experience to continue the episode. During sleep, Conflict-Aware Experience Reweighting (CAER) compares visually matched successful trajectories and downweights conflicting action windows with more steps remaining to success. The policy imitates the reweighted successes and learns from both successes and failures through offline advantage-guided RL before collecting the next round. After final online PPO refinement, the autonomous policy succeeded in 100% evaluations on each of six LIBERO tasks and 100% trials on each of two real-robot tasks.",
+   "ai_summary": null
   },
   {
    "id": "2611.24077",
@@ -163,6 +222,11 @@
    "code": "https://github.com/anson2333/ForesightForcing"
   },
   {
+   "id": "2611.31740",
+   "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+   "code": "https://github.com/shaolonl-16/LeanWAM-code"
+  },
+  {
    "id": "2610.29677",
    "title": "Toward Recursive Self-Improvement in Physical AI",
    "code": "https://github.com/Physical2RSI/Awesome-Physical2RSI"
@@ -171,6 +235,11 @@
    "id": "2611.33010",
    "title": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies",
    "project": "https://ipplab.github.io/robodojo-mirror"
+  },
+  {
+   "id": "2611.32016",
+   "title": "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation",
+   "code": "https://github.com/aim-uofa/RoboHarness-RL"
   },
   {
    "id": "2611.32639",
