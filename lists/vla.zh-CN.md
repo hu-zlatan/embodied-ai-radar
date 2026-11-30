@@ -2,7 +2,7 @@
 
 _视觉-语言-动作模型与通用机器人策略。_
 
-共 326 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/vla.yaml`](../data/curated/vla.yaml) 生成，请勿直接编辑。
+共 328 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/vla.yaml`](../data/curated/vla.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/vla.html) · [English](vla.md)
 
@@ -198,6 +198,7 @@ _视觉-语言-动作模型与通用机器人策略。_
 - **[Playful Agentic Robot Learning](https://arxiv.org/abs/2606.19419)** (2026) — CoRL 2026 Spotlight。具身编程智能体团队 RATs 在下游任务到来之前，自行提出探索任务，并通过自主玩耍学习技能。 · [代码](https://github.com/Playful-RATs/rats) · [项目页](https://playful-rats.github.io/)
 - **[PoLAR: Factorizing Extent and Mode in Latent Actions for Robot Policy Learning](https://arxiv.org/abs/2606.21139)** (2026) — 在双曲空间中构造极坐标结构的潜动作：半径表示变化多大，方向表示变化类型。报告优于其他潜动作方法和预训练 VLA。 · [代码](https://github.com/joon-stack/PoLAR) · [项目页](https://joon-stack.github.io/PoLAR)
 - **[Post-hoc Epistemic Uncertainty for Vision-Language-Action Policies](https://arxiv.org/abs/2610.29730)** (2026) — 在训练完成后为单个 VLA 策略加上轻量的核方差头（基于训练示教嵌入的高斯过程方差）来估计认知不确定性，无需训练和运行策略集成，让机器人知道何时该求助或补充示教。 · [代码](https://github.com/post-hoc-vla-uncertainty/post-hoc-vla-uncertainty)
+- **[Predicting Body-Part Engagement for Humanoid Loco-Manipulation](https://arxiv.org/abs/2611.37025)** (2026) — 在生成全身动作之前显式预测各身体部位在动作时域上的参与程度（躯干、手臂、手腕、手与底座各自何时、以多大力投入），而不是让动作头隐式推断，报告人形移动操作的学习效果提升。 · [项目页](https://impel-humanoid.github.io/)
 - **[Pri4R: Learning World Dynamics for Vision-Language-Action Models with Privileged 4D Representation](https://arxiv.org/abs/2603.01549)** (2026) — 训练时为 VLA 加一个预测 3D 点轨迹的轻量头，让模型学到场景动力学，推理时去掉、零额外开销。报告 LIBERO-Long 提升 10%，RoboCasa 提升 40%。 · [项目页](https://jiiiisoo.github.io/Pri4R/)
 - **[Profiling a Frontier Agent with EBench: From Direct Control to Harness with Policy](https://arxiv.org/abs/2610.35832)** (2026) — 评测报告：在 EBench 上让 GPT-6-Astra 直接输出路径点控制机器人，或通过执行框架调用 VLA/WAM 策略。直接控制在短时任务上领先，但在长时程与接触密集任务上落后；调用策略可显著减少 token 开销。
 - **[PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World](https://arxiv.org/abs/2611.06768)** (2026) — 让编码智能体把真机交互经验存为记忆和可复用的代码技能，并在实物试验中持续改进；报告八个真实任务成功率 91.1%，RoboDojo 的 42 个任务成功率 84.4%。 · [代码](https://github.com/DAGroup-PKU/PyRUA-Lean) · [项目页](https://dagroup-pku.github.io/PyRUA-Lean/real/)
@@ -220,6 +221,7 @@ _视觉-语言-动作模型与通用机器人策略。_
 - **[Robot-Aligned 3D Gaussian Splatting for Precise Reaching with Wrist-Camera VLA Policies](https://arxiv.org/abs/2610.35626)** (2026) — 用真实工作台的 3D 高斯泼溅重建渲染腕部相机训练视角，微调 π0.5 以完成电子垃圾拆解中的精确抵达；报告成功率 80%，而 150 条遥操作示教为 58.7%，人工采集不到 10 分钟。 · [代码](https://github.com/001-Wang/PrecisionReach-GS) · [项目页](https://001-wang.github.io/PrecisionReach-GS/)
 - **[RynnBrain: Open Embodied Foundation Models](https://arxiv.org/abs/2602.14979)** (2026) — 开源时空具身基础模型（2B、8B 与 30B-A3B MoE），覆盖第一视角理解、时空定位、物理落地推理与规划，并提供导航、规划、VLA、CoP 等后训练版本。 · [代码](https://github.com/alibaba-damo-academy/RynnBrain) · [项目页](https://alibaba-damo-academy.github.io/RynnBrain.github.io)
 - **[RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions](https://arxiv.org/abs/2610.34356)** (2026) — 从 3 万小时人类、机器人与仿真视频中学习带 3D 约束的连续潜在动作（RynnLAM），用于预训练 4B 参数 VLA，再适配到具体机器人动作空间。报告 LIBERO 98.8%、RoboTwin 2.0 平均 88.6%。 · [代码](https://github.com/alibaba-damo-academy/RynnVLA-Latent) · [项目页](https://alibaba-damo-academy.github.io/RynnVLA-Latent.github.io/)
+- **[SAGE-3D: Semantic-Aware 3D Representations for Generalizable Vision-Language-Action Models](https://arxiv.org/abs/2611.36815)** (2026) — 把几何结构与任务语义对齐：不把 3D 当作孤立模态注入，而是围绕任务相关的物体、关系与可供性组织几何信息，以缓解 2D 视觉骨干在深度、空间关系与接触丰富动作上的推理弱点。 · [项目页](https://sage3d-vla.github.io/)
 - **[SALA: Semantically Aligned Latent Actions Enable Dual-Axis Scaling of Embodied Foundation Models](https://arxiv.org/abs/2611.17110)** (2026) — 用无配对人类/机器人视频的语言描述估计语义相似度，监督跨本体潜动作的软邻域对齐，同时以机器人动作重建为控制提供根基。报告预训练人类视频越多、下游动作误差越低，任务专用视频越多、真机成功率越高。 · [项目页](https://sala-vla.github.io/)
 - **[SHAPE: Discrete Supervision and Parallel Continuous Streams for Learning Dexterous Manipulation from Egocentric Human Data](https://arxiv.org/abs/2611.24585)** (2026) — 骨架把端到端动作块的离散 token 作为辅助任务预测，共享流匹配专家同时输出末端与关节两条可执行流。双臂 22 自由度灵巧手上：用机器人示教时关节直接读出在六个任务上得 0.80（π0.5 为 0.63），用人类数据时 IK 末端读出更利于迁移；仅靠人类演示即可学会新任务。 · [项目页](https://li-yaping.github.io/SHAPE/)
 - **[SLA: Scaling Spatial-Language-Action Model via Continual Pre-training](https://arxiv.org/abs/2611.08373)** (2026) — 在多个机器人数据集上对 π0.5 做持续预训练，把中间视觉特征与冻结的 3D 感知模型对齐。附加组件只在训练时使用，推理结构和权重与 π0.5 保持兼容。 · [代码](https://github.com/OpenHelix-Team/Spatial-Forcing/tree/master/SLA) · [项目页](https://embodiedsla.github.io/)

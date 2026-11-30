@@ -2,7 +2,7 @@
 
 _物理仿真器、GPU 并行训练与向真实机器人迁移。_
 
-共 72 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/sim.yaml`](../data/curated/sim.yaml) 生成，请勿直接编辑。
+共 73 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/sim.yaml`](../data/curated/sim.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/sim.html) · [English](sim.md)
 
@@ -56,6 +56,7 @@ _物理仿真器、GPU 并行训练与向真实机器人迁移。_
 - **[SIMPLE: Simulation-Based Policy Learning and Evaluation for Humanoid Loco-manipulation](https://arxiv.org/abs/2606.08278)** (2026) — 人形移动操作仿真平台，结合 MuJoCo 物理与 Isaac Sim 渲染：16 个全身任务、50 个室内场景、1000 多个物体资产，提供运动规划与 VR 数据管线，并评测模仿、VLA 与世界动作模型策略。
 - **[Scaling Sim-to-Real VLA Reinforcement Learning with Generative 3D Worlds](https://arxiv.org/abs/2603.18532)** (2026) — 用 3D 世界生成模型构建 100 个多样的可交互场景，对 VLA 做强化学习微调。报告仿真成功率从 9.7% 提升到 79.8%，真机从 21.7% 提升到 75%。 · [项目页](https://horizonrobotics.github.io/gail/scale-vla-rl)
 - **[SceneBloom: Agentic Indoor Environment Generation with Realistic and Diverse Layouts for Embodied Learning](https://arxiv.org/abs/2610.32978)** (2026) — 先用扩散先验在功能分区内采样家具布局，再“编译”为无碰撞、可直接仿真的 3D 场景；论文报告在其场景中训练的物体导航策略，在留出的真实扫描场景上优于用等量真实扫描训练的策略。 · [代码](https://github.com/Tinaliu0123/scenebloom)
+- **[SciGenesis: Building Executable Scientific Worlds for Embodied Intelligence](https://arxiv.org/abs/2611.36784)** (2026) — 提供五个学科（通用实验、化学、生物、医学检验、物理）共 500 个高质量科学仪器资产，逐个部件建模、行为贴近真实，让具身智能体可在仿真中训练湿实验操作，而不必冒险直接在真实仪器上练。 · [项目页](https://rui-li023.github.io/scigenesis-site)
 - **[Sim-to-Real Transfer for Muscle-Actuated Robots via Generalized Actuator Networks](https://arxiv.org/abs/2604.09487)** (2026) — 仅用关节位置轨迹学习神经执行器模型，结合刚体仿真，把强化学习策略迁移到气动人工肌肉机械臂上。声称首次实现 4 自由度肌肉驱动机械臂的仿真到真机迁移。 · [代码](https://github.com/intelligent-soft-robots/genan) · [项目页](https://webdav.tuebingen.mpg.de/genan/)
 - **[SimFoundry: Modular and Automated Scene Generation for Policy Learning and Evaluation](https://arxiv.org/abs/2606.28276)** (2026) — 从一段视频自动构建可仿真的数字孪生，并编辑出保持可供性的“数字表亲”场景。仿真评测与真机结果高度相关（平均 Pearson 0.911）；任务表亲让仿真训练策略的真机成功率提升 40%。 · [代码](https://github.com/NVlabs/SimFoundry) · [项目页](https://research.nvidia.com/labs/gear/simfoundry/)
 - **[Successive Convexification in Learned World Models for Safe Offline Planning](https://arxiv.org/abs/2611.19466)** (2026) — 把学习世界模型潜空间中的安全规划写为逐步凸规划：视界内每一步都施加学习到的离散时间控制屏障函数，网络用平滑 MaxMin 与谱归一化保证 Lipschitz。报告在 Safety-Gymnasium 上违规少于采样量高 128 倍的 MPPI/CEM，且逐步报告可行性状态。

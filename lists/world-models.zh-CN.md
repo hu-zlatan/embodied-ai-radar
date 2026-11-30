@@ -2,7 +2,7 @@
 
 _学习的动力学模型、视频世界模型、世界动作模型（WAM）与基于模型的强化学习。_
 
-共 182 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/world-models.yaml`](../data/curated/world-models.yaml) 生成，请勿直接编辑。
+共 183 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/world-models.yaml`](../data/curated/world-models.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/world-models.html) · [English](world-models.md)
 
@@ -62,6 +62,7 @@ _学习的动力学模型、视频世界模型、世界动作模型（WAM）与�
 - **[Elastic-WAM: Adaptive Spatiotemporal Imagination for Efficient Robot Control](https://arxiv.org/abs/2611.14257)** (2026) — 世界动作模型不再使用固定的去噪预算：学习到的时空“细化需求场”决定何时停止对未来的想象、每步推进多远以及刷新哪些区域。报告在仿真和真实长时程操作中以更低延迟取得更高成功率。 · [项目页](https://lihaitian.com/Elastic-WAM/)
 - **[FACT: Failure-Aware Causal Training for World-Action Models](https://arxiv.org/abs/2608.10232)** (2026) — 以实际执行动作为条件的世界动作模型，把失败轨迹也作为监督，预测未来视频与任务进度；进度分可在推理时为候选动作排序。 · [代码](https://github.com/Bariona/FACT) · [项目页](https://fact-wam.github.io/)
 - **[FAWAM: Force-Aware World Action Models for Closed-Loop Contact-Rich Manipulation](https://arxiv.org/abs/2606.08555)** (2026) — FAWAM 在感知、预测与闭环执行三层使用六维力/力矩：联合预测未来动作与末端力旋量，并以预测的力轨迹为参考在线修正动作。真机任务上比纯视觉基线成功率高 36.25 个百分点。
+- **[FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch](https://arxiv.org/abs/2611.37297)** (2026) — 让四足机器人通过“玩捡球”采集野外动力学数据：先观察用户抛出的球轨迹，再跑去捡回并送回，形成自然、可重复的具身交互式采集流程，绕开对基础设施与操作人员的依赖。 · [项目页](https://fido-robot.github.io/site)
 - **[Fast-JEPA: Advancing the Success-Latency Frontier for Latent World Models](https://arxiv.org/abs/2611.25927)** (2026) — 用目标导向计划引导搜索，直接预测完整候选序列的结果而非递归 rollout，推进“成功率-延迟”帕累托前沿。报告平均成功率 96.50%、规划比 INTACT 快 2.41 倍；并发布 DynaGoal 基准，评测分布漂移、执行期限与响应延迟下的世界模型规划（73.83%/87.67%）。
 - **[FlexWAM: Learning Flexible Visual Routing for World Action Models](https://arxiv.org/abs/2611.30024)** (2026) — 在视角内与跨视角注意力间交替，并用观测条件路由器为动作预测优先分配相关视角；路由器由“反事实视角信用”（抑制某视角贡献后的动作损失敏感度）训练。报告两个视频骨干、两种真机平台五个任务上比最强基线平均高 16.4/23.0 个百分点。 · [项目页](https://flexwam.github.io/)
 - **[Foresight Forcing: Learning Spatial Foresight for Robotic Manipulation](https://arxiv.org/abs/2611.30963)** (2026) — 用冻结 3D 基础模型提取对齐的当前-未来帧的块级特征差，蒸馏为“空间转移查询”，与当前视觉特征一起生成动作；部署时无需未来观测或 3D 教师。报告 RoboTwin 2.0 Full 平均 95.01%，六个真机任务平均分 85.8%。 · [项目页](https://anson2333.github.io/foresight-forcing)

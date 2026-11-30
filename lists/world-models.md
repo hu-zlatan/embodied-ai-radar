@@ -2,7 +2,7 @@
 
 _Learned dynamics, video world models, world action models (WAM) and model-based RL for embodied agents._
 
-182 entries. ⭐⭐⭐ must-read (one per topic) · ⭐⭐ highly recommended · ⭐ recommended. Generated from [`data/curated/world-models.yaml`](../data/curated/world-models.yaml); edit the YAML, not this file.
+183 entries. ⭐⭐⭐ must-read (one per topic) · ⭐⭐ highly recommended · ⭐ recommended. Generated from [`data/curated/world-models.yaml`](../data/curated/world-models.yaml); edit the YAML, not this file.
 
 [Back to the README](../README.md) · [Browse on the website](https://embodied-ai-radar.com/topics/world-models.html) · [中文](world-models.zh-CN.md)
 
@@ -62,6 +62,7 @@ _Learned dynamics, video world models, world action models (WAM) and model-based
 - **[Elastic-WAM: Adaptive Spatiotemporal Imagination for Efficient Robot Control](https://arxiv.org/abs/2611.14257)** (2026) — Instead of a fixed denoising budget, a learned spatiotemporal 'refinement demand field' decides when to stop imagining the future and which regions to refresh. Reports higher success at lower latency, sim and real. · [project](https://lihaitian.com/Elastic-WAM/)
 - **[FACT: Failure-Aware Causal Training for World-Action Models](https://arxiv.org/abs/2608.10232)** (2026) — Action-conditioned world-action model that also learns from failed rollouts, predicting future video and task progress for the action actually taken; progress scores can rank sampled actions. · [code](https://github.com/Bariona/FACT) · [project](https://fact-wam.github.io/)
 - **[FAWAM: Force-Aware World Action Models for Closed-Loop Contact-Rich Manipulation](https://arxiv.org/abs/2606.08555)** (2026) — FAWAM uses 6-axis force/torque in perception, jointly predicts future actions and wrenches, and corrects actions online against the predicted wrench. Reports +36.25 pts over vision-only baselines on real tasks.
+- **[FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch](https://arxiv.org/abs/2611.37297)** (2026) — FIDO, a quadruped that collects in-the-wild dynamics data by playing fetch: it watches a thrown ball, retrieves and returns it. Natural embodied interaction rather than infrastructure-heavy collection. · [project](https://fido-robot.github.io/site)
 - **[Fast-JEPA: Advancing the Success-Latency Frontier for Latent World Models](https://arxiv.org/abs/2611.25927)** (2026) — Ppredicts whole candidate outcomes instead of recursive rollout, with goal-directed guidance. 96.50% average success at 2.41x faster planning than INTACT, plus the DynaGoal benchmark for OOD/delay planning.
 - **[FlexWAM: Learning Flexible Visual Routing for World Action Models](https://arxiv.org/abs/2611.30024)** (2026) — Alternates within/cross-view attention and routes action attention by an observation-conditioned router trained with counterfactual view credit. +16.4/+23.0 points over the strongest baseline on five real tasks. · [project](https://flexwam.github.io/)
 - **[Foresight Forcing: Learning Spatial Foresight for Robotic Manipulation](https://arxiv.org/abs/2611.30963)** (2026) — Distills patch-wise 3D feature changes into spatial transition queries refined from observation, instruction and proprioception; deployment predicts queries without future frames. 95.01% RoboTwin 2.0 Full; 85.8% real. · [project](https://anson2333.github.io/foresight-forcing)

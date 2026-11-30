@@ -2,7 +2,7 @@
 
 _面向机器人的强化学习、模仿学习与策略后训练方法，不限机器人形态。_
 
-共 179 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/learning.yaml`](../data/curated/learning.yaml) 生成，请勿直接编辑。
+共 180 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/learning.yaml`](../data/curated/learning.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/learning.html) · [English](learning.md)
 
@@ -69,6 +69,7 @@ _面向机器人的强化学习、模仿学习与策略后训练方法，不限�
 - **[Freeform Preference Learning for Robotic Manipulation](https://arxiv.org/abs/2606.32027)** (2026) — 让标注者用自然语言自定义偏好维度（速度、安全、细致等）并逐维比较轨迹，训练语言条件奖励模型和可引导的策略。报告比稀疏奖励与二元偏好方法高 38 个百分点。 · [项目页](https://freeform-pl.github.io/fpl.website/)
 - **[GSBR: Geometric Support Behavior Regularization for Online RL](https://arxiv.org/abs/2611.05295)** (2026) — 在预训练策略之上做在线强化学习，按动作到其支撑集的距离施加惩罚：集内不罚，集外平滑增长；报告 19 个基准任务的平均成功率从 33% 升至 95%。 · [代码](https://github.com/charlesxu0124/gsbr) · [项目页](https://charlesxu0124.github.io/gsbr/)
 - **[GUILD: Guided Iterative Data Collection for Imitation Learning](https://arxiv.org/abs/2611.05368)** (2026) — GUILD 主动决定下一步采集什么数据：由 VLM 提出环境、物体布置与目标，采集后评估数据对策略的价值，再进入下一轮，而非事后筛选数据集。
+- **[Gated Recursive Self-Improvement for Robot Policies: From Self-Practice to Program Adaptation](https://arxiv.org/abs/2611.36868)** (2026) — 门控式递归自我改进：用语言模型根据过往各轮记录改写训练程序，并设门控只在候选策略更优时保留它，从而解决“单纯反复练习会退化”的问题，让策略在仿真成功反馈下持续进步而无需新示范。 · [项目页](https://gated-rsi.pages.dev)
 - **[GenPA: Image Generators as Efficient Robot Policies](https://arxiv.org/abs/2611.27446)** (2026) — 给图像生成骨干加 19M 参数的动作回归适配头，保留其原生生成目标做感知联合训练；部署时只需一次骨干前向，无需生成图像或迭代去噪。报告 LIBERO 99.10%、LIBERO-Plus 83.79%，每动作块 20.9 ms，比强 VLA/WAM 基快 1.7–3.4 倍。 · [项目页](https://deng-zian.github.io/GenPA-website/)
 - **[Generative Flow on Symbolic Abstractions for Embodiment Capability Discovery](https://arxiv.org/abs/2610.17174)** (2026) — 自动发现某台机器人“学得会”的任务：用 GFlowNet 生成符号化任务骨架，以仿真中底层策略的学习效果作为奖励，再把发现的任务蒸馏进一个语言条件策略。 · [项目页](https://www.youwei-yu.com/fosa)
 - **[Grana: Compositional Reward Modeling for Long-Horizon Robot Manipulation](https://arxiv.org/abs/2611.24926)** (2026) — 开放词汇奖励模型：识别未完成子任务并用自然语言子任务描述估计其连续进度，再把所选子任务的进度与已完成子任务的分值组合成整任务进度。在 200 个短时域任务上预训练后，可零样本预测未见任务的奖励，并适配五个长达数分钟的长程任务，改进下游策略表现。 · [项目页](https://research.nvidia.com/labs/gear/grana/)
