@@ -4,7 +4,7 @@
   {
    "id": "2611.18397",
    "title": "Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent",
-   "upvotes": 171,
+   "upvotes": 173,
    "hf_date": "2026-11-16",
    "published": "2026-11-16",
    "topics": [
@@ -43,7 +43,7 @@
   {
    "id": "2611.34043",
    "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
-   "upvotes": 26,
+   "upvotes": 28,
    "hf_date": "2026-11-30",
    "published": "2026-11-26",
    "topics": [
@@ -75,7 +75,7 @@
   {
    "id": "2611.29912",
    "title": "SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems",
-   "upvotes": 23,
+   "upvotes": 25,
    "hf_date": "2026-11-30",
    "published": "2026-11-24",
    "topics": [
@@ -102,7 +102,7 @@
   {
    "id": "2611.36564",
    "title": "LEAP: Lean as Policy for Verifiable Robot Control",
-   "upvotes": 22,
+   "upvotes": 23,
    "hf_date": "2026-11-30",
    "published": "2026-11-30",
    "topics": [
@@ -151,7 +151,7 @@
   {
    "id": "2611.37854",
    "title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
-   "upvotes": 15,
+   "upvotes": 16,
    "hf_date": "2026-11-30",
    "published": "2026-11-30",
    "topics": [],
@@ -174,6 +174,37 @@
    "comment": null,
    "abstract": "Vision-language-action and world-action models have advanced robotic manipulation by learning from large-scale demonstrations. Yet extending this recipe to humanoids is challenging: whole-body demonstrations are scarce, and imperfect motion can compromise balance. We argue that whole-body intelligence should instead be built from the body up, establishing reliable motor capabilities before introducing language and vision. We present ALV, a progressive framework that learns Action, Language, and Vision in this order. First, we construct an execution-grounded action space from tracker-verified motion. We then train a language-conditioned flow policy that generates and continually reconditions whole-body motion from instructions and proprioception, enabling interactive control as intent changes. Finally, we introduce visual conditioning and post-train the generative backbone on teleoperated demonstrations. Experiments show that ALV generates realistic motions with strong execution robustness across trackers, perturbations, and long horizons, while significantly improving online instruction switching. Furthermore, the learned motion prior enhances subsequent VLA training, achieving first-class performance among humanoid models. ALV offers a bottom-up path toward humanoid whole-body intelligence, where higher-level capabilities build upon reliable motion.",
    "ai_summary": "ALV is a progressive framework that learns action, language, and vision in sequence, using tracker-verified motion, a language-conditioned flow policy, and visual post-training to enable robust humanoid whole-body control and improve VLA training."
+  },
+  {
+   "id": "2611.35690",
+   "title": "Endogenous and Exogenous Memory for World Action Models",
+   "upvotes": 8,
+   "hf_date": "2026-11-30",
+   "published": "2026-11-30",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Zerui Gong",
+    "Marina Barannikov",
+    "Zhonghua Wu",
+    "Shanshan Lu",
+    "Junjie Gao",
+    "Zhe Yang",
+    "Jinglin He",
+    "Quanzhou Li",
+    "Weijie Qiao",
+    "Qinyue Li",
+    "Qingyi Tao",
+    "Chen Change Loy"
+   ],
+   "organization": "SenseTime",
+   "github": "https://github.com/PAWTeam-EAI/em-wam",
+   "project": "https://pawteam-eai.github.io/em-wam/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "World action models (WAMs) are effective at short-horizon manipulation skills, but extending them to long-horizon tasks requires remembering earlier information that is no longer visible. Existing methods typically either retain all past frames, or compress frames by their position in the episode rather than by their content, or select what to keep by content but rely on additional supervision. Moreover, even when the relevant frame is kept, an unexpected event, which cannot be predicted from the observed history, is often visible in a small region for only a few frames, so the policy may not attend to it. To address both limitations, we present EM-WAM, a world action model with two complementary memories, which use the video expert's own signals without additional supervision. Specifically, the endogenous memory is driven top-down by the task goal and records how the state changes as the task progresses. It uses a state-refresh score from the gated layers of the video expert to retain informative frames in full and compress the others into a few visual summary tokens. The exogenous memory is driven bottom-up by unexpected events. It stores these events and uses them to modulate the action expert, even after they are no longer visible. To evaluate how a policy maintains and updates its memory, we introduce RMBench-Dynamic, a benchmark of eight dual-arm manipulation tasks with unexpected events. Experiments show that EM-WAM achieves state-of-the-art performance on both RMBench (81.7%) and RMBench-Dynamic (58.8%), and succeeds in 57 of 60 real-robot trials.",
+   "ai_summary": "EM-WAM combines goal-driven and event-driven memories to help world action models retain relevant past information and react to unexpected events during long-horizon manipulation, achieving strong benchmark and real-robot results."
   },
   {
    "id": "2611.24077",
@@ -203,37 +234,6 @@
    "comment": "8-page main paper with references and supplementary material (15 pages); 5 figures, 13 tables. Code: https://github.com/starsholic/AeroRSI Project page: https://starsholic.github.io/AeroRSI/",
    "abstract": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at scale and rule-based planners cannot supply reliably. In this paper, we present AeroRSI, a recursive self-improvement framework in which an aerial navigation policy iteratively learns from its own failures. Our key insight is that a failing policy should judge its own repairs by flying on from them. Judged in this way, its sampled actions and even rule-based proposals that hurt it when imitated directly become reliable supervision. Moreover, an episode terminates at its first failure, concealing subsequent failures until the earlier ones are repaired. AeroRSI thus renews its supervision in every round, anchoring the failures of the current policy, verifying repairs by its continuation, and distilling them while keeping its behavior elsewhere. On TravelUAV, three rounds raise the success rate of a supervised 2B-parameter policy from 46.4% to 67.5% and reduce collisions by half, surpassing the previous state of the art by 10.6 points from the same initialization without extra human labels or inference cost. Code and models are available at https://github.com/starsholic/AeroRSI.",
    "ai_summary": null
-  },
-  {
-   "id": "2611.35690",
-   "title": "Endogenous and Exogenous Memory for World Action Models",
-   "upvotes": 7,
-   "hf_date": "2026-11-30",
-   "published": "2026-11-30",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Zerui Gong",
-    "Marina Barannikov",
-    "Zhonghua Wu",
-    "Shanshan Lu",
-    "Junjie Gao",
-    "Zhe Yang",
-    "Jinglin He",
-    "Quanzhou Li",
-    "Weijie Qiao",
-    "Qinyue Li",
-    "Qingyi Tao",
-    "Chen Change Loy"
-   ],
-   "organization": "SenseTime",
-   "github": "https://github.com/PAWTeam-EAI/em-wam",
-   "project": "https://pawteam-eai.github.io/em-wam/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "World action models (WAMs) are effective at short-horizon manipulation skills, but extending them to long-horizon tasks requires remembering earlier information that is no longer visible. Existing methods typically either retain all past frames, or compress frames by their position in the episode rather than by their content, or select what to keep by content but rely on additional supervision. Moreover, even when the relevant frame is kept, an unexpected event, which cannot be predicted from the observed history, is often visible in a small region for only a few frames, so the policy may not attend to it. To address both limitations, we present EM-WAM, a world action model with two complementary memories, which use the video expert's own signals without additional supervision. Specifically, the endogenous memory is driven top-down by the task goal and records how the state changes as the task progresses. It uses a state-refresh score from the gated layers of the video expert to retain informative frames in full and compress the others into a few visual summary tokens. The exogenous memory is driven bottom-up by unexpected events. It stores these events and uses them to modulate the action expert, even after they are no longer visible. To evaluate how a policy maintains and updates its memory, we introduce RMBench-Dynamic, a benchmark of eight dual-arm manipulation tasks with unexpected events. Experiments show that EM-WAM achieves state-of-the-art performance on both RMBench (81.7%) and RMBench-Dynamic (58.8%), and succeeds in 57 of 60 real-robot trials.",
-   "ai_summary": "EM-WAM combines goal-driven and event-driven memories to help world action models retain relevant past information and react to unexpected events during long-horizon manipulation, achieving strong benchmark and real-robot results."
   }
  ],
  "curated_link_updates": [
