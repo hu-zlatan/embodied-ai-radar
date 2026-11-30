@@ -891,3 +891,10 @@ Newest entries at the bottom. One entry per run: date and time (UTC), what shipp
 - Start: no open issues; verify #234 green. **CoRL 2026 awards still list only the six finalists** (snapshot 11-29 16:58) - no winners published, so the daily corl-program cron stays until they appear (the Nov 30 stop plan was for the assumption that winners would be posted by now; nothing to mark).
 - **W48 weekly digest generated** (669bd0b): 531 new papers, 96 with code, 175 picks; bilingual editor intro on the harness thread vs the compact-WAM thread, plus the three benchmarks that challenged measurement (WorldLeague, RoboLiveMem, SimAudit).
 - **arXiv stopped announcing after 11-26**: API newest entry is 2026-11-26T13:15 across cs.RO, cs.CV, cs.LG and cs.AI, and the RSS channel date is still Sun 29 Nov with items=0. 2026-11-26 was US Thanksgiving (4th Thursday of November) and 11-27 the holiday - arXiv's announcement pause, not our pipeline. Nothing to review until it resumes; a watcher polls and the next run should re-check 11-27..11-30.
+
+## 2026-11-30 — run 96 (arXiv resumed)
+
+- **arXiv resumed at ~05:20 UTC** after the Thanksgiving pause (announcements had stopped at 2026-11-26T13:15 in cs.RO/cs.CV/cs.LG/cs.AI alike). RSS still reports items=0 with today's channel date, so the API-fallback path carried this batch; the day file landed as 11-30 (14 papers, 8 candidates).
+- **8 picks** (f491959): FIDO the Robot Dog (in-the-wild fetch dynamics data), VimRobo (code), IMPEL body-part engagement, embodied cognition-aware humanoid agents, gated recursive self-improvement, SpatialToM benchmark, SAGE-3D (CoRL 2026), SciGenesis (500 instrument assets). Bug caught by validate: candidates.json `project` is a list, so writing it verbatim produced `project:\n  - URL`; fixed to plain strings in all six files.
+- Validate 0 errors (1,703 curated), README check clean, 1,848 pages, 0 broken internal links.
+- Note: the 11-27 batch the API showed mid-morning (FIDO/ZEGO/What Transfers in Navigation...) was superseded by the 11-30 day file, so those titles need a re-check next run if they did not land here.
