@@ -898,3 +898,9 @@ Newest entries at the bottom. One entry per run: date and time (UTC), what shipp
 - **8 picks** (f491959): FIDO the Robot Dog (in-the-wild fetch dynamics data), VimRobo (code), IMPEL body-part engagement, embodied cognition-aware humanoid agents, gated recursive self-improvement, SpatialToM benchmark, SAGE-3D (CoRL 2026), SciGenesis (500 instrument assets). Bug caught by validate: candidates.json `project` is a list, so writing it verbatim produced `project:\n  - URL`; fixed to plain strings in all six files.
 - Validate 0 errors (1,703 curated), README check clean, 1,848 pages, 0 broken internal links.
 - Note: the 11-27 batch the API showed mid-morning (FIDO/ZEGO/What Transfers in Navigation...) was superseded by the 11-30 day file, so those titles need a re-check next run if they did not land here.
+
+## 2026-12-01 — run 97 (Tuesday)
+
+- The 11-30 announcement matured to 186 papers (51 candidates). **31 picks** (c8e1a77), facts from candidates/review-queue abstracts, numbers cross-checked (0 mismatches), code links only for README-verified repos (9 verified: dpmpc, Trailblazer-R, stage-robotics, lingbot-navi, libero-selftest, DiNBV-Grasp, mvsim_lio_benchmark, ALV, em-wam). RoboField's project page is http-only (https unreachable) so the link was dropped per the https rule. Skipped: UAV propeller detection, AI-crawler/AEO, crowd generation, panoramic imaging, spacecraft FloatGate.
+- Validate 0 errors (1,734 curated), README check clean, 1,879 pages, 0 broken internal links. Verify queued on c8e1a77.
+- Note: run 96 also shipped the W48 digest and 8 picks from the resumed batch (not separately logged here; see STATE.md).
