@@ -41,91 +41,6 @@
    "ai_summary": "Gamer is a generalist agent framework that integrates perception, memory, and multi-step reasoning, trained through continued pre-training, sparse-thinking instruction tuning, and multi-turn reinforcement learning to interact efficiently in 2D and 3D environments."
   },
   {
-   "id": "2611.34043",
-   "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
-   "upvotes": 29,
-   "hf_date": "2026-11-30",
-   "published": "2026-11-26",
-   "topics": [
-    "learning"
-   ],
-   "authors": [
-    "Kwunhang Wong",
-    "Yang Bai",
-    "Qingyang Bao",
-    "Liudi Yang",
-    "Chenzhi Liu",
-    "Jiehong Lin",
-    "Wei Huang",
-    "Lin Li",
-    "Ziyuan Liu",
-    "Yujie Yang",
-    "Gitta Kutyniok",
-    "Zhongrui Wang",
-    "Xiaojuan Qi"
-   ],
-   "organization": "University of Hong Kong",
-   "github": null,
-   "project": "https://baaiy0610.github.io/WISER-RL/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "A robot learning from one human demonstration may rarely succeed on its own, leaving reinforcement learning (RL) with little reward feedback. We introduce WISER-RL ({W}ake--sleep policy improvement loop, {I}mitation, and {S}elective {E}xperience {R}eplay), a composite reinforcement learning framework that turns assisted practice into autonomous control. During wake, GPTDAgger monitors disagreement among actions sampled by a diffusion policy. When disagreement crosses a threshold, a frozen GPT controller uses retrieved experience to continue the episode. During sleep, Conflict-Aware Experience Reweighting (CAER) compares visually matched successful trajectories and downweights conflicting action windows with more steps remaining to success. The policy imitates the reweighted successes and learns from both successes and failures through offline advantage-guided RL before collecting the next round. After final online PPO refinement, the autonomous policy succeeded in 100% evaluations on each of six LIBERO tasks and 100% trials on each of two real-robot tasks.",
-   "ai_summary": null
-  },
-  {
-   "id": "2611.36564",
-   "title": "LEAP: Lean as Policy for Verifiable Robot Control",
-   "upvotes": 25,
-   "hf_date": "2026-11-30",
-   "published": "2026-11-30",
-   "topics": [
-    "manipulation"
-   ],
-   "authors": [
-    "Weichen Fan",
-    "Kairui Hu",
-    "Haiwen Diao",
-    "Siyuan Hu",
-    "Ziyi Wang",
-    "Ziqi Huang",
-    "Ziwei Liu"
-   ],
-   "organization": "MMLab@NTU",
-   "github": "https://github.com/WeichenFan/LEAP",
-   "project": "https://lean-as-policy.github.io/",
-   "arxiv_code": [],
-   "comment": "Webpage: https://lean-as-policy.github.io/",
-   "abstract": "A manipulation task such as picking up a mug admits many valid actions: the mug can be grasped by its handle or its rim and lifted along countless paths. Yet vision-language-action models, Code-as-Policies and human teleoperation each generate a single action whose validity is found only by running it on the robot. We argue for the opposite order: first define all valid actions, then choose one. We introduce LEAP (Lean-as-Policy), in which a language-model agent writes the feasible set of a task as a Lean 4 action family over a shared library of physical laws, separating goal, physics and embodiment constraints from user preferences. An objective selects one member of the set, which is checked against the same specification before the robot moves, using exact interval arithmetic and, optionally, the Lean kernel; the check covers only what the family states. Lean thus serves as a unified representation of actions. We instantiate it in LEAP-Harness, which writes feasible actions in Lean from observations and an instruction, then samples verified joint commands. We validate its effectiveness on RoboDojo, RoboCasa365, and LIBERO-Pro.",
-   "ai_summary": "A language-model agent writes feasible action sets in Lean 4, enabling selection and verification of robot actions before execution, validated on manipulation benchmarks."
-  },
-  {
-   "id": "2611.29912",
-   "title": "SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems",
-   "upvotes": 25,
-   "hf_date": "2026-11-30",
-   "published": "2026-11-24",
-   "topics": [
-    "navigation"
-   ],
-   "authors": [
-    "Jiarui Guo",
-    "Jinkai Zhang",
-    "Yuanhong Yu",
-    "Yongchen Zai",
-    "Futang Zhu",
-    "Ruizhen Hu",
-    "Sida Peng",
-    "Xiaowei Zhou"
-   ],
-   "organization": "zju3dv",
-   "github": null,
-   "project": "https://zju3dv.github.io/SuperNav-1.5/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "This paper addresses the challenge of scene-level memory design for efficient navigation across sessions and successive object goals. Recent methods commonly represent a scene using scene graphs or image--text records. However, dense scene-graph representations impose substantial reasoning and context overhead on multimodal large language models, while image--text records cannot be directly converted into executable geometric routes. To address these limitations, we propose SuperNav-1.5, an agentic navigation system equipped with a structured spatial memory constructed by the agent. The memory consists of an area-segmented occupancy map annotated with agent-maintained, map-grounded memory nodes. This map guides the agent toward unvisited areas and provides executable routes to known locations. For multi-session navigation, we introduce agent-guided relocalization, whereby the agent infers an area prior from current observations and stored memory records to constrain geometric matching and localize the robot within the stored map. Together, these designs enable efficient navigation across session and successive object goals. Experiments show that our method outperforms baselines on single-object, multi-object, and demand-driven navigation benchmarks, with particularly strong gains in path efficiency. Multi-session evaluation demonstrates that the constructed memory can be reused, while deployment on a real quadruped robot further shows the system's applicability. Project Page: https://zju3dv.github.io/SuperNav-1.5/",
-   "ai_summary": "SuperNav-1.5 uses an agent-built spatial memory and agent-guided relocalization to enable efficient multi-session robot navigation to successive object goals."
-  },
-  {
    "id": "2611.34128",
    "title": "FoundSurface: Feedforward Ray-Based 3D Scene Surface Reconstruction from Unposed Images",
    "upvotes": 18,
@@ -149,62 +64,31 @@
    "ai_summary": "A generalizable pipeline reconstructs continuous, high-fidelity 3D surfaces from unposed images by integrating pointmap and ray-based representations, achieving strong zero-shot generalization."
   },
   {
-   "id": "2611.37854",
-   "title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
-   "upvotes": 16,
-   "hf_date": "2026-11-30",
-   "published": "2026-11-30",
-   "topics": [],
-   "authors": [
-    "Cao Zhuo",
-    "Zhang Yingsheng",
-    "Qi Zekun",
-    "Chen Xuchuan",
-    "Li Zekai",
-    "Liu Dairu",
-    "Yu Ruixi",
-    "Niu Luyang",
-    "Wang He",
-    "Yi Li"
-   ],
-   "organization": "galbot",
-   "github": "https://github.com/GalaxyGeneralRobotics/ALV",
-   "project": "https://galaxygeneralrobotics.github.io/alv/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Vision-language-action and world-action models have advanced robotic manipulation by learning from large-scale demonstrations. Yet extending this recipe to humanoids is challenging: whole-body demonstrations are scarce, and imperfect motion can compromise balance. We argue that whole-body intelligence should instead be built from the body up, establishing reliable motor capabilities before introducing language and vision. We present ALV, a progressive framework that learns Action, Language, and Vision in this order. First, we construct an execution-grounded action space from tracker-verified motion. We then train a language-conditioned flow policy that generates and continually reconditions whole-body motion from instructions and proprioception, enabling interactive control as intent changes. Finally, we introduce visual conditioning and post-train the generative backbone on teleoperated demonstrations. Experiments show that ALV generates realistic motions with strong execution robustness across trackers, perturbations, and long horizons, while significantly improving online instruction switching. Furthermore, the learned motion prior enhances subsequent VLA training, achieving first-class performance among humanoid models. ALV offers a bottom-up path toward humanoid whole-body intelligence, where higher-level capabilities build upon reliable motion.",
-   "ai_summary": "ALV is a progressive framework that learns action, language, and vision in sequence, using tracker-verified motion, a language-conditioned flow policy, and visual post-training to enable robust humanoid whole-body control and improve VLA training."
-  },
-  {
-   "id": "2611.35690",
-   "title": "Endogenous and Exogenous Memory for World Action Models",
-   "upvotes": 8,
-   "hf_date": "2026-11-30",
-   "published": "2026-11-30",
+   "id": "2611.32622",
+   "title": "RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization",
+   "upvotes": 11,
+   "hf_date": "2026-12-01",
+   "published": "2026-11-25",
    "topics": [
-    "world-models"
+    "learning"
    ],
    "authors": [
-    "Zerui Gong",
-    "Marina Barannikov",
-    "Zhonghua Wu",
-    "Shanshan Lu",
-    "Junjie Gao",
-    "Zhe Yang",
-    "Jinglin He",
-    "Quanzhou Li",
-    "Weijie Qiao",
-    "Qinyue Li",
-    "Qingyi Tao",
-    "Chen Change Loy"
+    "Yushi Long",
+    "Juzhan Xu",
+    "Haibin Huang",
+    "Chi Zhang",
+    "Yin Chen",
+    "Sida Peng",
+    "Ruizhen Hu",
+    "Xiaowei Zhou"
    ],
-   "organization": "SenseTime",
-   "github": "https://github.com/PAWTeam-EAI/em-wam",
-   "project": "https://pawteam-eai.github.io/em-wam/",
+   "organization": "zju3dv",
+   "github": "https://github.com/zju3dv/RoboRecast",
+   "project": "https://zju3dv.github.io/RoboRecast/",
    "arxiv_code": [],
-   "comment": null,
-   "abstract": "World action models (WAMs) are effective at short-horizon manipulation skills, but extending them to long-horizon tasks requires remembering earlier information that is no longer visible. Existing methods typically either retain all past frames, or compress frames by their position in the episode rather than by their content, or select what to keep by content but rely on additional supervision. Moreover, even when the relevant frame is kept, an unexpected event, which cannot be predicted from the observed history, is often visible in a small region for only a few frames, so the policy may not attend to it. To address both limitations, we present EM-WAM, a world action model with two complementary memories, which use the video expert's own signals without additional supervision. Specifically, the endogenous memory is driven top-down by the task goal and records how the state changes as the task progresses. It uses a state-refresh score from the gated layers of the video expert to retain informative frames in full and compress the others into a few visual summary tokens. The exogenous memory is driven bottom-up by unexpected events. It stores these events and uses them to modulate the action expert, even after they are no longer visible. To evaluate how a policy maintains and updates its memory, we introduce RMBench-Dynamic, a benchmark of eight dual-arm manipulation tasks with unexpected events. Experiments show that EM-WAM achieves state-of-the-art performance on both RMBench (81.7%) and RMBench-Dynamic (58.8%), and succeeds in 57 of 60 real-robot trials.",
-   "ai_summary": "EM-WAM combines goal-driven and event-driven memories to help world action models retain relevant past information and react to unexpected events during long-horizon manipulation, achieving strong benchmark and real-robot results."
+   "comment": "18 pages, including supplementary material. Corresponding author: Ruizhen Hu",
+   "abstract": "Collecting diverse real-world manipulation demonstrations is costly, motivating the use of simulation to augment existing demonstrations for robot policy learning. When objects, layouts, or robots change, transferring motions from a source demonstration can produce behavior that is semantically implausible or physically infeasible in the new setting. We introduce RoboRecast, an agentic optimization framework that preserves the interactions required by the source task while jointly optimizing the simulated scene and robot motion to make those interactions executable in the target setting. When an interaction fails, the agent uses simulation feedback to diagnose the cause, revise the relevant scene or motion parameters, and test whether the revision resolves the failure. This flexibility allows RoboRecast to generate synthetic data from both human and robot demonstrations and to adapt them to new layouts, objects, and robot embodiments. When target demonstrations are available, adding RoboRecast data improves policy success on both real-world single-arm and simulated bimanual tasks. Even without demonstrations in the target configuration, RoboRecast adapts source demonstrations to support policy learning with new objects or robot embodiments.",
+   "ai_summary": null
   },
   {
    "id": "2611.24077",
@@ -288,6 +172,11 @@
    "id": "2611.33915",
    "title": "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation",
    "code": "https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation"
+  },
+  {
+   "id": "2611.36564",
+   "title": "LEAP: Lean as Policy for Verifiable Robot Control",
+   "code": "https://github.com/WeichenFan/LEAP"
   },
   {
    "id": "2611.24789",
