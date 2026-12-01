@@ -963,3 +963,36 @@
   tags: [vln, mllm, memory, streaming, rl]
   takeaway_en: 'Encodes each frame once at constant cost per step: Gated DeltaNet carries a recurrent state, attention keeps a window plus keyframes picked by state change. 4B: 71.9%/73.6% R2R-CE/RxR-CE val-unseen at 104 ms per step.'
   takeaway_zh: 每帧只编码一次、每步开销恒定：Gated DeltaNet 用循环状态贯穿整个回合，注意力层保留短窗口与按“状态变化量”挑选的关键帧库；配套反事实回溯强化学习。报告 4B 模型在 R2R-CE/RxR-CE 未见验证集 71.9%/73.6%，每步 104 ms，比无外部数据的单 RGB 方法高 9.1 分。
+
+- title: Scene-aware Navigation with Spatial Memory
+  type: paper
+  arxiv: '2611.35914'
+  year: 2026
+  code: https://github.com/Robbyant/lingbot-navi
+  added: 2026-12-01
+  topics: [navigation]
+  tags: [navigation, memory, slam, edge, real]
+  takeaway_en: 'Encodes a scene as a point cloud of 3D visual tokens and runs two regimes: occupancy-guided exploration, then rapid memory retrieval and route planning. Beats a GPT-6 Astra agent; 511 scenes.'
+  takeaway_zh: 把场景编码为 3D 视觉 token 点云，分两模式：无记忆时由占据栅格引导探索，记忆形成后由“空间记忆 Transformer”快速检索定位与规划路线，检索失败回退到目标导向探索。采集 511 场景、逾 10.3 万平方米，留出 36 站点评测；报告超过由 GPT-6 Astra 驱动的导航智能体。
+
+- title: 'RoboField: Unstructured Scene Generation and Task-Adaptive Simulation'
+  type: paper
+  arxiv: '2611.36161'
+  year: 2026
+  added: 2026-12-01
+  topics: [navigation, sim]
+  tags: [scene-generation, simulation, rl, real]
+  takeaway_en: 'Builds interactive unstructured scenes and runs task-adaptive simulation: multimodal scene planning, on-demand asset generation, per-task adaptive physics. Replay agrees with reality 98.44%.'
+  takeaway_zh: 生成可交互非结构化场景并做任务自适应仿真：多模态模型引导场景规划、按需生成缺失资产、程序化合成，经共享表示接到任务自适应物理。挖掘运行时间降 22.8%（斗容差 0.79%）、蠕虫运动降 44.0%（质心 RMSE 0.338 mm）、真实轨迹回放降 15.0% 且与真实一致率 98.44%。
+
+- title: 'SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems'
+  type: paper
+  arxiv: '2611.29912'
+  year: 2026
+  org: zju3dv
+  project: https://zju3dv.github.io/SuperNav-1.5/
+  added: 2026-12-01
+  topics: [navigation]
+  tags: [navigation, memory, agents, spatial]
+  takeaway_en: Replaces dense scene graphs (heavy for MLLMs) and image-text records (not executable) with a structured spatial memory that converts into executable geometric routes across sessions and goals.
+  takeaway_zh: 针对跨会话、连续物体目标的场景级记忆设计：指出稠密场景图会给多模态大模型带来沉重的推理与上下文开销，而图文记录又无法直接转成可执行的几何路线；因而提出结构化的空间记忆，可直接转换为可执行的几何路线，用于智能体式导航系统。

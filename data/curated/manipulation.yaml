@@ -2309,3 +2309,80 @@
   tags: [agentic, handoff, policy-learning, boundary]
   takeaway_en: Names the policy's handoff boundary - the start states where it is reliable - and shapes then expands it with boundary-explicit training on diverse start poses, communicated to the agent by a simple protocol.
   takeaway_zh: 提出策略的“交接边界”（智能体可安全调用该策略的起始状态集合）：先用多样起始位姿的接触段做边界显式训练，得到宽而清晰的边界并通过简单交接协议告诉智能体，再扩大该边界，从而减少智能体编排操作在交接瞬间的失败。
+
+- title: 'COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields'
+  type: paper
+  arxiv: '2611.37941'
+  year: 2026
+  project: https://compass-field.github.io
+  added: 2026-12-01
+  topics: [manipulation]
+  tags: [agentic, dexterous, steering, real]
+  takeaway_en: Compiles the agent's reasoning into a stateful potential field over the policy's action space before execution; at run time the field scores each chunk - no agent queries in the loop. 6.7% to 76.7%.
+  takeaway_zh: 把智能体的推理在执行前编译成策略动作空间上的有状态势场：运行时不查询智能体，势场直接为冻结视觉运动策略提出的每个动作块打分，保留有进展的、纠正偏离智能体决策的，而在目标附近让策略保持完全控制，兼顾实时性与接触中的鲁棒。报告四个真实双臂任务平均成功率 6.7%→76.7%。
+
+- title: 'CoDex: Coordinated Decentralized Diffusion Policies with Semantic-Kinematic Affordances for Bimanual Manipulation'
+  type: paper
+  arxiv: '2611.37396'
+  year: 2026
+  project: https://ningzesun.github.io/codex/
+  added: 2026-12-01
+  topics: [manipulation, learning]
+  tags: [bimanual, diffusion-policy, decentralized, robustness]
+  takeaway_en: 'Decentralized bimanual diffusion policy: two arms are separate policies coupled by a communication channel, with semantic-kinematic affordance encoding. Robust when one arm is corrupted or delayed.'
+  takeaway_zh: 集中训练、分散执行的双臂扩散策略：两只手臂各是独立策略、仅通过通信通道在执行时耦合，从而可以单独受扰或延迟。两个模块让这种分解成立——语义-运动学可供性编码器预测每只手臂及其伙伴应在何处动作，基于阶段的 3D 轨迹引导空间运动。报告在 RoboTwin 2.0 上可与微调的单体 VLA 基线竞争，且在单臂感知受损或运动延迟时更稳健。
+
+- title: 'LEAP: Lean as Policy for Verifiable Robot Control'
+  type: paper
+  arxiv: '2611.36564'
+  year: 2026
+  project: https://lean-as-policy.github.io/
+  added: 2026-12-01
+  topics: [manipulation]
+  tags: [code-as-policy, verification, llm, formal]
+  takeaway_en: 'Inverts the order: write all valid actions as a Lean 4 action family over physical laws, pick one by objective, then verify it against the same spec before the robot moves.'
+  takeaway_zh: 把顺序倒过来：先由语言模型智能体把任务的可行动作集合写成基于共享物理定律库的 Lean 4 动作族，把目标、物理与本体约束和用户偏好分离；再由目标函数选出其中一个，并在机器人移动前用精确区间算术与（可选）Lean 内核按同一规格核验，核验范围只覆盖该动作族声明的部分。在 RoboDojo、RoboCasa365、LIBERO-Pro 上验证。
+
+- title: 'DexGO: Dexterous Grasp Transition with Object Relocation'
+  type: paper
+  arxiv: '2611.36195'
+  year: 2026
+  project: https://egoista0326.github.io/dexgo/
+  added: 2026-12-01
+  topics: [manipulation]
+  tags: [dexterous, grasp-transition, rl, in-hand]
+  takeaway_en: 'Grasp transition with object relocation: one RL policy moves from the current to a target grasp while relocating the object, trained by progressive task composition over a prerequisite graph.'
+  takeaway_zh: 研究“换手抓取并搬移”问题：给定目标抓取与物体目标世界位姿，手要从当前抓取过渡到目标抓取、同时把物体搬到指定位姿，且无需中间过程指导。用前置能力图组织四项基本能力及其递进组合，由简单任务为复杂任务提供中间引导，配合按任务退火的核奖励与空间观测非线性编码实现跨大范围距离的精确到达；单一策略即可覆盖从微小手内调整到抓取类型变换加长距搬移。
+
+- title: 'AngularFM: Flow Matching on Joint Circles for Robot Manipulation'
+  type: paper
+  arxiv: '2611.35721'
+  year: 2026
+  project: https://ttuhamg.github.io/AngularFM/
+  added: 2026-12-01
+  topics: [manipulation]
+  tags: [flow-matching, joint-space, geometry, real]
+  takeaway_en: Represents each revolute joint angle as a phase on the circle S1 and learns an angular velocity field, so flow matching stays on-manifold by construction. Strong on LIBERO, RoboTwin 2.0, six real tasks.
+  takeaway_zh: 把每个旋转关节角表示为圆周 S1 上的相位并学习角速度场，使流匹配按构造保持在流形上——避免原始标量表示把圆剪开造成的跳变与角度距离畸变，也避免正余弦表示下无约束欧氏流匹配生成流外预测、解码出错位关节角。从当前关节角附近的噪声出发，每个相位沿自己的圆演化。报告在旋转敏感任务上提升，LIBERO 与 RoboTwin 2.0 成功率高，并在 Franka 与 AgileX 六个真机任务上优于基线。
+
+- title: 'DiNBV-Grasp: Real-Time, Distance-Aware Two-Stage Next-Best-View Planning for Robotic Grasping'
+  type: paper
+  arxiv: '2611.36201'
+  year: 2026
+  code: https://github.com/XieZilongAI/DiNBV-Grasp
+  added: 2026-12-01
+  topics: [manipulation]
+  tags: [grasping, next-best-view, vlm, real-time]
+  takeaway_en: 'Distance-aware two-stage next-best-view grasping: a distilled VLM planner explores globally, then a local module models how grasp success depends on viewing distance and picks the best intermediate view.'
+  takeaway_zh: 距离感知的两阶段最佳视角抓取规划：第一阶段把大型 VLM 蒸馏成轻量规划器做全局语义探索以解遮挡并给出初始抓取假设；第二阶段显式建模“观察距离与抓取成功率”的关系，在机械臂接近过程中由轻量打分网络评估中间观测、选出最有信息量的那一次用于最终抓取预测。报告在多样物体上（尤其小型与遮挡目标）提升抓取成功率且保持实时。
+
+- title: Boundary Fragility in Chunked Robot Manipulation and Post-Training
+  type: paper
+  arxiv: '2611.35684'
+  year: 2026
+  code: https://github.com/ershiyidian/libero-selftest
+  added: 2026-12-01
+  topics: [manipulation]
+  tags: [chunking, contact, analysis, post-training]
+  takeaway_en: Chunked manipulation fails at contact and decision-branching boundaries, not uniform drift; bounding delayed gain before touch lifts async completion 41.4% to 90.6% and cuts peak force 452.9 N to 183.6 N.
+  takeaway_zh: 指出分块执行的操作失败集中在“物理接触边界”与“决策分岔边界”，而非平滑运动段的均匀漂移（后者局部可收缩）：在接触前限制延迟增益、并用闭合回撤探测压缩后位移，使异步完成率从 41.4% 提到 90.6%、峰值反作用力从 452.9 N 降到 183.6 N；在反馈边界截断监督并做接触重规划，把流匹配卡死恢复率从 35.0% 提到 88.3%，而不分岔任务不受影响。

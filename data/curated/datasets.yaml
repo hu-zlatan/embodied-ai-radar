@@ -1504,3 +1504,36 @@
   tags: [benchmark, theory-of-mind, multi-agent, spatial]
   takeaway_en: 'SpatialToM benchmarks embodied spatial theory of mind: 14 task types in three tiers (perception, cognition, action) requiring agents to reconstruct others'' beliefs from viewpoints and observation histories.'
   takeaway_zh: 具身空间“心智理论”基准：14 种任务分三层——L0 感知（视角与可见性推理）、L1 认知（归因并整合他人的知识与信念）、L2 行动（用这些推断做引导与多智能体协作），在 VirtualHome 中构建。
+
+- title: 'DexHLM: An Egocentric Dexterous Human Loco-Manipulation Dataset for Humanoids with Tactile Prediction'
+  type: paper
+  arxiv: '2611.35954'
+  year: 2026
+  venue: NeurIPS 2026
+  added: 2026-12-01
+  topics: [datasets, manipulation, tactile]
+  tags: [dataset, egocentric, humanoid, tactile, loco-manipulation]
+  takeaway_en: Egocentric dexterous human loco-manipulation dataset with synchronized tactile, RGB-D, body motion, object and hand motion, plus tactile-guided refinement correcting hand-object interaction.
+  takeaway_zh: 面向人形的第一视角灵巧人体移动操作基准数据集：同步触觉、第一视角 RGB-D、身体运动、物体轨迹与手部运动，覆盖多样空间布局与长程活动；并用测得的压力做触觉引导精修，在保持整体运动保真度的同时纠正手-物交互，另提出从第一视角做触觉引导重建的恢复方法与之配套的触觉预测模型（NeurIPS 2026）。
+
+- title: 'RoboTrack: Point Tracking for Real-World Robotic Manipulation'
+  type: paper
+  arxiv: '2611.35306'
+  year: 2026
+  project: https://robotrack.allen.ai
+  added: 2026-12-01
+  topics: [manipulation, datasets]
+  tags: [benchmark, point-tracking, manipulation, dataset]
+  takeaway_en: 'RoboTrack: shows off-the-shelf point trackers that win on established benchmarks struggle with real manipulation interactions and viewpoints, and supplies a benchmark plus training suite with 307 real-world sequences.'
+  takeaway_zh: 指出在既有基准上表现优异的现成点跟踪器，面对真实操作的多样交互与视角时会明显退化；为此提供 RoboTrack 基准与训练套件，含 307 段真实操作序列，专门评测并改进操作场景下的点跟踪。
+
+- title: 'CarryQ: Temporal Error Compensation for Robot Action Tokenization'
+  type: paper
+  arxiv: '2611.35389'
+  year: 2026
+  project: https://nebulis-lab.com/CarryQ
+  added: 2026-12-01
+  topics: [manipulation, learning]
+  tags: [tokenization, quantization, temporal, real]
+  takeaway_en: 'Action tokenization should care about temporal error: a residual-feedback encoder lets later tokens compensate earlier rounding. Insertion 15.42% to 43.33% at 8 bits; real charger 6% to 36% at 4 bits.'
+  takeaway_zh: 指出逐点重建准确并不保证序列命令的运动被保留：精细操作中量化误差沿动作累积。CarryQ 用残差反馈编码器让后续 token 补偿先前舍入误差，不改码本、解码器或预算，使跨时间抵消增强并降低累积误差。等预算回放成功率提高 8.84–30.67 个百分点；8 比特下 USB-C 插入仿真 15.42%→43.33%，真机 4 比特 6%→36%。

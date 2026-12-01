@@ -3392,3 +3392,91 @@
   tags: [vla, 3d, semantics, generalization]
   takeaway_en: 'Aligns geometry with task semantics: geometry organized around task-relevant objects, relations and affordances instead of injected as an isolated modality, fixing 2D backbones'' weak depth and contact reasoning.'
   takeaway_zh: 把几何结构与任务语义对齐：不把 3D 当作孤立模态注入，而是围绕任务相关的物体、关系与可供性组织几何信息，以缓解 2D 视觉骨干在深度、空间关系与接触丰富动作上的推理弱点。
+
+- title: 'Metric-VLA: Closing the Loop Between 3D Object Pose and Action'
+  type: paper
+  arxiv: '2611.37830'
+  year: 2026
+  project: https://colin-de.github.io/Metric-VLA/
+  added: 2026-12-01
+  topics: [vla, perception]
+  tags: [vla, 3d, metric, pose, real]
+  takeaway_en: 'Closes the loop between 3D object pose and action for metric instructions: a goal reasoner turns text into a 3D goal pose, two pose tokens give pose and residual, a CAD-free tracker updates each chunk. 17.4% to 71.3%.'
+  takeaway_zh: 让 VLA 真正听懂“向右移动 10 厘米”这类度量指令：目标推理器把指令转为 3D 目标位姿，两个连续位姿 token 把待操作物体的当前位姿与剩余残差交给动作专家，每个动作块后由无 CAD 的跟踪器更新位姿与残差，让“行动后果”成为下一步计划的条件。报告 LIBERO-Pose 成功率 17.4%→71.3%、真机 ROP 24.0%→72.7%。
+
+- title: 'MotionMEM: Self-Supervised Motion Tokens as Memory for Vision-Language-Action Policies'
+  type: paper
+  arxiv: '2611.36715'
+  year: 2026
+  project: https://hongzefu.github.io/motionmem
+  added: 2026-12-01
+  topics: [vla]
+  tags: [memory, motion, vla, long-horizon]
+  takeaway_en: 'Adds self-supervised motion tokens to frame memory: an encoder on a frozen video VAE summarizes each window into one token capturing what changed, not appearance. 54% where adding frames plateaus at 45%.'
+  takeaway_zh: 在帧记忆中补上自监督运动 token：基于冻结视频 VAE 的运动编码器把每个已完成窗口压成单个 token，训练目标是仅凭首帧重建窗口其余部分，因此编码的是“变化”而非外观。报告在四个运动中心任务上加帧对 π0.5 到 45% 就失效（即使记忆量增 8 倍），而 MotionMEM 用约 1/6 的 token 达到 54%。
+
+- title: 'Mem-TTT: Plug-in Memory for Pretrained VLAs via Recall-Supervised Test-Time Training'
+  type: paper
+  arxiv: '2611.35793'
+  year: 2026
+  project: https://mem-ttt.github.io/
+  added: 2026-12-01
+  topics: [vla]
+  tags: [memory, test-time-training, plug-in, real]
+  takeaway_en: 'Plug-in memory bank for frozen VLAs: bounded fast-weight encoders in a hierarchical merge tree, recall-supervised so memory learning decouples from control. GR00T N1.7 23.4% to 79.9% on RMBench.'
+  takeaway_zh: 可插拔的预训练 VLA 记忆库：视觉与动作两条并行流把冻结 VLM token 与已执行动作块写入有界快权重编码器，再递归折叠成对数深度的层级合并树；以带时间戳的回忆目标（重建过去特征与动作）监督，使记忆学习与控制解耦，并支持精确离线因果缓存、策略优化步快 7.1 倍。报告 GR00T N1.7 在 RMBench 上 23.4%→79.9%，真机双臂灵巧操作 33.5%→77.8%。
+
+- title: 'Perceptive SONIC: Terrain-Aware Residual Adaptation of a Frozen Behavior Foundation Model'
+  type: paper
+  arxiv: '2611.35752'
+  year: 2026
+  project: https://perceptive-sonic.github.io/
+  added: 2026-12-01
+  topics: [vla, locomotion]
+  tags: [humanoid, terrain, residual, foundation-model, real]
+  takeaway_en: 'Perceptive residual on a frozen SONIC foundation model: foot-queried terrain features, contact annotations and swept-clearance reward, distilled to a depth student. 58.1% to 91.6%; real G1 117/120.'
+  takeaway_zh: 在冻结的 SONIC 行为基础模型上叠加感知残差，避免重建配对的地形自适应数据或额外训练跟踪先验：特权教师用独立足部查询与门控交叉注意力取地形特征，参考接触标注监督支撑并惩罚错时/不足/重复接触，扫掠净空奖励鼓励抬脚，最后在线蒸馏到深度学生。报告仿真成功率 58.1%→91.6%、分布外 43.2%→85.8%，真机 G1 完成 120 次中的 117 次。
+
+- title: 'VIRGO: A Visuomotor Generalist for Whole-Body Humanoid Interaction'
+  type: paper
+  arxiv: '2611.35328'
+  year: 2026
+  project: https://virgo-humanoid.github.io/
+  added: 2026-12-01
+  topics: [vla, locomotion]
+  tags: [humanoid, whole-body, sim2real, zero-shot, real]
+  takeaway_en: 'VIRGO learns whole-body humanoid interaction from human demos with no teleoperated data: state-based RL experts on retargeted MoCap distilled into one visuomotor diffusion policy. 0.828 completion; zero-shot G1.'
+  takeaway_zh: 用人类示范而非遥操作机器人数据学习多样全身人形交互：先在重定向动捕轨迹上训练基于状态的 RL 专家，再经混合行为克隆与在线 DAgger 蒸馏成单一参考条件的视觉运动扩散策略，用第一视角视觉反馈闭环维持交互。报告持出物体交互参考平均完成率 0.828（优于可部署基线），并零样本迁移到真实 Unitree G1。
+
+- title: 'Stage by Stage: Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation'
+  type: paper
+  arxiv: '2611.35981'
+  year: 2026
+  code: https://github.com/embodied-manipulation/stage-robotics
+  added: 2026-12-01
+  topics: [vla, manipulation]
+  tags: [vla, code-as-policy, long-horizon, hierarchical]
+  takeaway_en: STAGE coordinates a VLA with code-as-policy programs under a VLM planner using fixed stages with completion criteria; VLA context survives handoffs within a stage and resets at boundaries. Beats agentic baselines.
+  takeaway_zh: 用 VLM 规划器把 VLA 策略与“代码即策略”程序协同起来：按观测到的任务进度定义带固定指令与完成判据的阶段，决定继续当前阶段、推进新阶段还是进入恢复阶段，阶段内按共享的动作步观测间隔交织执行；阶段内交接保留 VLA 上下文、阶段切换时按当前观测重置。报告在 RoboCasa365 与 LIBERO-PRO 上优于单独执行器与强 agentic 基线。
+
+- title: 'TrailBlazer-R: Speculative Decoding for Autoregressive Vision-Language-Action Models in Robotics'
+  type: paper
+  arxiv: '2611.36064'
+  year: 2026
+  code: https://github.com/DanileHaibo/Trailblazer-R
+  added: 2026-12-01
+  topics: [vla]
+  tags: [speculative-decoding, latency, vla, edge]
+  takeaway_en: 'Speculative decoding for autoregressive VLAs: lightweight drafters chart translation, rotation and grasp timing separately, then one causal pass verifies. 1.42-1.44x speedup within 0.2 points.'
+  takeaway_zh: 面向自回归 VLA 的近似投机解码：把七维动作预测拆成平移连续性、旋转连续性与抓取时机三项行为任务，由轻量的非自回归草稿器先行预测，再在一次因果前向中联合验证；接受判据用物理单位的运动容差并要求夹爪状态一致，可解释。报告 WorldVLA 与 RynnVLA-002 上提速 1.42–1.44 倍、成功率平均只差 0.2 个百分点；Jetson AGX Orin 上 1.42–1.52 倍。
+
+- title: 'CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation'
+  type: paper
+  arxiv: '2611.37948'
+  year: 2026
+  added: 2026-12-01
+  topics: [vla]
+  tags: [vla, pretraining, bimanual, dexterous, real]
+  project: https://microsoft.github.io/CogACT2
+  takeaway_en: 'A deliberately simple 2.4B VLA shows a general architecture goes far with better supervision: unified camera-space actions plus ImageAct turning stills into motion targets. Beats larger models on benchmarks.'
+  takeaway_zh: 刻意简单的 2.4B VLA（VLM + 动作 Transformer）证明通用架构配上有效监督就能走很远：异构示教经稳健标定统一到相机空间动作，并用 ImageAct 把静态图像转成机器人运动目标以扩充监督。报告在多个仿真基准上超过更复杂的模型，并在三台真机上完成双臂与灵巧手任务。

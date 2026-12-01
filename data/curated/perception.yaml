@@ -685,3 +685,36 @@
   tags: [memory, in-context, scene-graph, long-horizon]
   takeaway_en: VimRobo reconstructs task-relevant scene relations online and in context from visual and motion memory, with multi-perspective memory retrieval, instead of building explicit scene graphs offline.
   takeaway_zh: 在模型上下文内在线重建与任务相关的场景关系：从具身经验构建视觉记忆与运动记忆，经多视角记忆检索定位证据，避免离线重建场景或构建显式场景图带来的灵活性限制。
+
+- title: Tool Pose Estimation and Tracking Needs a Helping Hand
+  type: paper
+  arxiv: '2611.36594'
+  year: 2026
+  project: https://tool-pose-tracking.github.io/
+  added: 2026-12-01
+  topics: [perception]
+  tags: [pose, hand, tracking, rgb-d]
+  takeaway_en: 'Turns the occluding hand into information: iterative render-and-compare refines a tool''s 6-DoF pose with hand and object masks, keeping the silhouette inside both regions. Better temporal consistency.'
+  takeaway_zh: 把遮挡工具的手从干扰变成信息来源：给定 RGB-D 序列，用迭代“渲染-比较”结合手与物体掩码精修手持工具的 6 自由度位姿，并以“投影轮廓须落在手与物体区域内”的损失做监督。报告在既有位姿基准与新采集的工具使用动捕数据集上多项指标一致优于现有方法，在困难序列上具备稳健的时间一致性。
+
+- title: A Simulated LiDAR-Inertial Odometry Benchmark with Exact Trajectory and Map Ground Truth
+  type: paper
+  arxiv: '2611.35334'
+  year: 2026
+  code: https://github.com/MOLAorg/mvsim_lio_benchmark
+  added: 2026-12-01
+  topics: [perception, datasets]
+  tags: [benchmark, slam, lidar, ground-truth]
+  takeaway_en: 'A simulated LIO benchmark with exact ground truth: 15 worlds, 30 trajectories (20.1 km), five carriers incl. a quadruped, ray-traced spinning LiDAR and a motion-consistent 200 Hz IMU.'
+  takeaway_zh: 真值按构造精确的仿真 LiDAR-惯性里程计基准：15 个世界（街道、隧道、森林、多层建筑）、30 条六自由度轨迹共 20.1 公里、5 种载体（含四足与手持装置），渲染带逐点时间戳与语义标签的射线追踪旋转 LiDAR 与运动一致的 200 Hz IMU，并提供共享运动与随机抽样的配对变体（全局/滚动快门、三种 LiDAR 模型、三档噪声、含真实误差模型）。评测八种 LiDAR-only 与 LIO 配置。
+
+- title: 'Argus: Toward Low-Drift Human Motion Tracking with Visual-Inertial Odometry Modules'
+  type: paper
+  arxiv: '2611.35124'
+  year: 2026
+  project: https://argus-wearable.github.io
+  added: 2026-12-01
+  topics: [perception]
+  tags: [wearable, vio, motion-capture, open-hardware]
+  takeaway_en: Open-source wearable modules running local VIO for human motion tracking with OpenSim joint angles at 50 Hz and camera-based drift correction. 0.88 deg RMSE, 0.19 deg/min drift.
+  takeaway_zh: 开源可穿戴模块（树莓派 + 相机 + IMU）本地运行视觉惯性里程计做人体动作追踪，用 OpenSim 逆运动学以 50 Hz 换算生物关节角，并以基于相机的间歇特征匹配纠正漂移。以光学动捕验证：机械臂单模块追踪平均角 RMSE 0.88 度、漂移率 0.19 度/分钟；十一项上肢活动度测试中有四项因视觉信息能从糟糕朝向估计中恢复而误差显著下降。

@@ -1861,3 +1861,39 @@
   tags: [self-improvement, llm, self-practice, gating]
   takeaway_en: 'Gated recursive self-improvement: a language model adapts the training program from past rounds'' records, and a gate retains a candidate policy only when it is better - so practice keeps improving instead of degrading.'
   takeaway_zh: 门控式递归自我改进：用语言模型根据过往各轮记录改写训练程序，并设门控只在候选策略更优时保留它，从而解决“单纯反复练习会退化”的问题，让策略在仿真成功反馈下持续进步而无需新示范。
+
+- title: 'WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration'
+  type: paper
+  arxiv: '2611.34043'
+  year: 2026
+  org: University of Hong Kong
+  project: https://baaiy0610.github.io/WISER-RL/
+  added: 2026-12-01
+  topics: [learning]
+  tags: [rl, imitation, one-demo, replay]
+  takeaway_en: 'Turns assisted practice into autonomous control: a GPT controller intervenes when diffusion action disagreement crosses a threshold; sleep does imitation plus selective replay. Learns from one demo.'
+  takeaway_zh: 把“有人辅助的练习”变成自主控制：唤醒阶段由 GPTDAgger 监测扩散策略采样动作的分歧，超过阈值时用冻结 GPT 控制器借助检索到的经验继续回合；睡眠阶段做模仿学习与选择性经验回放。目标是让仅从一条人类示范出发的机器人也能获得足够的奖励反馈完成强化学习。
+
+- title: Learning Maximal Lyapunov Functions for Deep Reinforcement Learning-based Controllers on Matrix Lie Groups
+  type: paper
+  arxiv: '2611.37732'
+  year: 2026
+  project: https://gradslab.github.io/maxlyap_lie_rl
+  added: 2026-12-01
+  topics: [control, learning]
+  tags: [rl, lyapunov, stability, lie-groups]
+  takeaway_en: Estimates a deep RL controller's region of attraction as a sublevel set of a learned maximal Lyapunov function, verified by interval arithmetic and adversarial search on Lie groups; beats 55 baselines.
+  takeaway_zh: 把深度 RL 控制器的吸引域估计为“最大 Lyapunov 函数”（到目标平方距离的无折扣和）的水平集，该函数由神经网络从其单步方程学出；在 SO(2) 上用区间算术验证、在 SO(3)、SE(2)、SE(3) 上用采样与对抗搜索核查。报告在 39 个策略上匹配或超过平方范数与线性化方法；存在执行器误差时，在 55 个闭环上超过两者、49 个上超过神经验证基线；MuJoCo 立方星与水下航行器仿真中，从估计域内出发的轨迹无一离开。
+
+- title: 'ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision'
+  type: paper
+  arxiv: '2611.37854'
+  year: 2026
+  org: Galbot
+  code: https://github.com/GalaxyGeneralRobotics/ALV
+  project: https://galaxygeneralrobotics.github.io/alv/
+  added: 2026-12-01
+  topics: [learning, vla]
+  tags: [whole-body, humanoid, pretraining-order, real]
+  takeaway_en: Builds humanoid whole-body intelligence from the body up - Action first, then Language, then Vision - rather than borrowing the arm-centric VLA recipe, since whole-body demos are scarce.
+  takeaway_zh: 主张人形全身智能应“从身体向上”构建：先建立可靠的动作能力（以执行落地为根基的运动技能），再引入语言，最后视觉——而不是照搬以机械臂为中心的 VLA 配方，因为全身示教稀缺，不完美的动作会破坏平衡。

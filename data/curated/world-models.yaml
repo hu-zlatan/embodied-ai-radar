@@ -1949,3 +1949,49 @@
   tags: [quadruped, dynamics, in-the-wild, data-collection, real]
   takeaway_en: 'FIDO, a quadruped that collects in-the-wild dynamics data by playing fetch: it watches a thrown ball, retrieves and returns it. Natural embodied interaction rather than infrastructure-heavy collection.'
   takeaway_zh: 让四足机器人通过“玩捡球”采集野外动力学数据：先观察用户抛出的球轨迹，再跑去捡回并送回，形成自然、可重复的具身交互式采集流程，绕开对基础设施与操作人员的依赖。
+
+- title: 'M-WAM: Motion-Centric World Action Model'
+  type: paper
+  arxiv: '2611.37674'
+  year: 2026
+  project: https://whuzhaodingyi.github.io/M-WAM/
+  added: 2026-12-01
+  topics: [world-models]
+  tags: [world-model, motion, 3d, supervision, real]
+  takeaway_en: 'Predicts dense 3D scene motion instead of appearance: pixel-aligned 3D point trajectories in motion maps, reconstructed on demand. +10.9 points over last-frame RGB; twice LingBot-VA''s real success.'
+  takeaway_zh: 把稠密 3D 场景运动而非外观作为预测目标：模型输出像素对齐的 3D 点轨迹（组织成类图像的运动图），由预训练图像生成骨干建模，运动与动作目标共同优化策略所用的场景特征；训练时按需从逐帧仿真几何重建稠密轨迹，把导出与存储从平方降到线性。报告 RoboTwin 上比“预测末帧 RGB”高 10.9 个百分点、比 2D 运动高 6.9，三个真机任务成功率是 LingBot-VA 的两倍。
+
+- title: Speculative Action Generation for World Action Models
+  type: paper
+  arxiv: '2611.36009'
+  year: 2026
+  project: https://sag-wam.github.io/
+  added: 2026-12-01
+  topics: [world-models]
+  tags: [speculative, latency, wam, training-free]
+  takeaway_en: 'Plug-and-play speculative sampling: one action DiT call yields several denoising steps via a residual criterion (SAG-Residual) or SDE-based acceptance (SAG-Coupling). 1.7-3.3x faster; 2.9x on π0.5.'
+  takeaway_zh: 面向 WAM 的即插即用投机采样：单次动作 DiT 调用即可完成多个去噪步，无需额外训练或辅助模型。给出两种算法——SAG-Residual 用局部残差判据接受、Euler 更新纠正（适配确定性去噪）；SAG-Coupling 把去噪重写为随机微分方程以实现概率接受并用耦合纠正。报告加速 1.7–3.3 倍且性能相当，在流式 π0.5 上可达 2.9 倍。
+
+- title: Peeled Depth as a Unified Action Interface for Dexterous World Models
+  type: paper
+  arxiv: '2611.36535'
+  year: 2026
+  project: https://alaradirik.github.io/hoiworld/
+  added: 2026-12-01
+  topics: [world-models, manipulation]
+  tags: [world-model, dexterous, depth, hoi, real]
+  takeaway_en: A dexterous world model driven by hand trajectories, object trajectories or both; a compiler renders actions as 'peeled depth' keeping occluded surfaces. 89% lower object pose error; 4D sim-to-real.
+  takeaway_zh: 可被双手轨迹、6 自由度物体轨迹或二者共同驱动的灵巧世界模型，对动作未指定之处自行想象：核心是几何动作编译器，把场景、相机与动作渲染为“混合控制视频”，受控的手或物体以“剥离深度”出现、保留被遮挡的自指与抓握表面，并驱动动作偏置注意力。仅在 HOT3D 上训练即在 HOT3D 与零样本 EgoDex、OakInk2 上超过专用基线；手控模式下相机旋转误差降 67%，物控模式下物体位姿误差降 89%。
+
+- title: Endogenous and Exogenous Memory for World Action Models
+  type: paper
+  arxiv: '2611.35690'
+  year: 2026
+  org: SenseTime
+  code: https://github.com/PAWTeam-EAI/em-wam
+  project: https://pawteam-eai.github.io/em-wam/
+  added: 2026-12-01
+  topics: [world-models]
+  tags: [memory, wam, long-horizon, events]
+  takeaway_en: 'Endogenous and exogenous memory for WAMs: keeps what changed (content-selected) and flags unexpected events visible only in a small region, rather than storing all frames or compressing by position.'
+  takeaway_zh: 为世界动作模型同时引入内源与外源记忆：既按内容而非回合位置挑选值得保留的信息（而非保留全部历史帧或按时间位置压缩），又能捕捉仅在小区域内可见、无法从观测历史预测的突发事件，以支撑长程任务。
