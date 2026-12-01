@@ -43,7 +43,7 @@
   {
    "id": "2611.36464",
    "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
-   "upvotes": 76,
+   "upvotes": 80,
    "hf_date": "2026-12-01",
    "published": "2026-11-30",
    "topics": [],
@@ -75,6 +75,45 @@
    "comment": null,
    "abstract": "Multimodal large language models (MLLMs) increasingly serve as embodied brains that plan tasks and invoke tools over extended interactions. Evaluating this role calls for diverse tasks that connect exploration, information acquisition, and subsequent decisions through a common execution interface. We introduce EmbodiedExploreGym, a configurable 3D interactive environment built on UnrealZoo for constructing and evaluating embodied tasks. The Gym provides first-person observations and a unified tool interface that handles spatial computation and path execution, so evaluation can focus on task planning. Within this environment, we construct EmbodiedExploreBench, comprising 307 validated tasks covering 12 task types in 11 indoor and outdoor scenes. Evaluation of 12 MLLMs on this benchmark measures sustained task execution, with the strongest model, Gemini-4-Argon, completing 67.43% of tasks. Long-term memory distinguishes model performance, and the rankings by subtask completion and overall task success reveal the importance of coordinating execution across task stages. These findings identify priorities for developing embodied agents powered by MLLMs that can reliably plan and complete these tasks.",
    "ai_summary": "A configurable 3D benchmark evaluates multimodal large language models as embodied planners across 307 exploration and decision tasks, showing that long-term memory and cross-stage coordination drive success."
+  },
+  {
+   "id": "2611.38268",
+   "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
+   "upvotes": 31,
+   "hf_date": "2026-12-01",
+   "published": "2026-12-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "PAN Team",
+    "Jiuhai Chen",
+    "Mingkai Deng",
+    "Zeyu Feng",
+    "Yi Gu",
+    "Matt Gwilliam",
+    "Guangyi Liu",
+    "Hongyi Xu",
+    "Zhiyang Xu",
+    "Ben Caffee",
+    "Xin Gao",
+    "Yingqing Guo",
+    "Ligong Han",
+    "Guowei He",
+    "Yiyan Hu",
+    "Mingjia Huo",
+    "Jeff Lai",
+    "Xuezhi Liang",
+    "Tingting Liao",
+    "William Lin"
+   ],
+   "organization": "Institute of Foundation Models",
+   "github": "https://github.com/ifm-ai/PAN2",
+   "project": "https://ifm.ai/pan/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Physical intelligence, the understanding of the physical world necessary for acting within it, requires a model grounded in an \"Aristotelian\" world of observable consequences, rather than only a \"Platonic\" world of abstract representations. Such a world model must simulate how actions change the world by reasoning about conceptual (e.g., what happens) and perceptual information (e.g., what it looks like) to produce predictions that can be checked against observations, letting an agent reason about the outcomes of its choices before acting. We build PAN 2, an open-source world model for these requirements, by combining a pretrained large language model (LLM), which predicts the next conceptual state as a structured, time-grounded description, with a latent diffusion model (LDM) we pretrain from scratch on large-scale visual data to predict the corresponding perceptual state, within a generative latent prediction (GLP) architecture. We examine six dimensions of physical intelligence (6D-PI) that faithful simulation requires, from physical consistency to viewpoint invariance, and the simulation of multi-step plans, checking every step. PAN 2 scores 84.5% on 6D-PI, exceeding or competitive with leading open-weight and proprietary baselines, and achieves the highest full-plan completion (34.0%, with 75.1% step completion). Full-plan completion follows a compounding curve that predicts rapid growth as per-step reliability improves. Both LLM-based conceptual and LDM-based perceptual reasoning prove essential: without either, full-plan completion drops to 0% and step completion collapses. PAN 2 also simulates conditions absent from its training data, enabling counterfactual reasoning, and supports agents that learn from simulated interaction. These findings point towards general-purpose world simulators that learn faithful, actionable physical reasoning from observed data and interaction.",
+   "ai_summary": "PAN 2 integrates a pretrained large language model for conceptual state prediction and a latent diffusion model for perceptual state prediction within a generative latent prediction architecture to simulate physical outcomes, achieving high 6D-PI and full-plan completion."
   },
   {
    "id": "2611.36517",
@@ -140,45 +179,6 @@
    "ai_summary": "EmbodiedBrain is a 3D visual harness that equips vision-language models with a memory bank, joint action space, and pluggable interfaces to support diverse embodied tasks and real-world long-horizon planning without task-specific policy fine-tuning."
   },
   {
-   "id": "2611.38268",
-   "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
-   "upvotes": 21,
-   "hf_date": "2026-12-01",
-   "published": "2026-12-01",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "PAN Team",
-    "Jiuhai Chen",
-    "Mingkai Deng",
-    "Zeyu Feng",
-    "Yi Gu",
-    "Matt Gwilliam",
-    "Guangyi Liu",
-    "Hongyi Xu",
-    "Zhiyang Xu",
-    "Ben Caffee",
-    "Xin Gao",
-    "Yingqing Guo",
-    "Ligong Han",
-    "Guowei He",
-    "Yiyan Hu",
-    "Mingjia Huo",
-    "Jeff Lai",
-    "Xuezhi Liang",
-    "Tingting Liao",
-    "William Lin"
-   ],
-   "organization": "Institute of Foundation Models",
-   "github": "https://github.com/ifm-ai/PAN2",
-   "project": "https://ifm.ai/pan/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Physical intelligence, the understanding of the physical world necessary for acting within it, requires a model grounded in an \"Aristotelian\" world of observable consequences, rather than only a \"Platonic\" world of abstract representations. Such a world model must simulate how actions change the world by reasoning about conceptual (e.g., what happens) and perceptual information (e.g., what it looks like) to produce predictions that can be checked against observations, letting an agent reason about the outcomes of its choices before acting. We build PAN 2, an open-source world model for these requirements, by combining a pretrained large language model (LLM), which predicts the next conceptual state as a structured, time-grounded description, with a latent diffusion model (LDM) we pretrain from scratch on large-scale visual data to predict the corresponding perceptual state, within a generative latent prediction (GLP) architecture. We examine six dimensions of physical intelligence (6D-PI) that faithful simulation requires, from physical consistency to viewpoint invariance, and the simulation of multi-step plans, checking every step. PAN 2 scores 84.5% on 6D-PI, exceeding or competitive with leading open-weight and proprietary baselines, and achieves the highest full-plan completion (34.0%, with 75.1% step completion). Full-plan completion follows a compounding curve that predicts rapid growth as per-step reliability improves. Both LLM-based conceptual and LDM-based perceptual reasoning prove essential: without either, full-plan completion drops to 0% and step completion collapses. PAN 2 also simulates conditions absent from its training data, enabling counterfactual reasoning, and supports agents that learn from simulated interaction. These findings point towards general-purpose world simulators that learn faithful, actionable physical reasoning from observed data and interaction.",
-   "ai_summary": "PAN 2 integrates a pretrained large language model for conceptual state prediction and a latent diffusion model for perceptual state prediction within a generative latent prediction architecture to simulate physical outcomes, achieving high 6D-PI and full-plan completion."
-  },
-  {
    "id": "2611.34128",
    "title": "FoundSurface: Feedforward Ray-Based 3D Scene Surface Reconstruction from Unposed Images",
    "upvotes": 18,
@@ -231,7 +231,7 @@
   {
    "id": "2611.31098",
    "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
-   "upvotes": 14,
+   "upvotes": 15,
    "hf_date": "2026-12-01",
    "published": "2026-11-24",
    "topics": [
