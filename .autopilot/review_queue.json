@@ -118,7 +118,7 @@
   {
    "id": "2611.36517",
    "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
-   "upvotes": 30,
+   "upvotes": 31,
    "hf_date": "2026-12-01",
    "published": "2026-11-30",
    "topics": [],
@@ -175,6 +175,33 @@
    "comment": null,
    "abstract": "Scaling robot manipulation learning remains challenging due to the high cost of collecting real-world interaction data. Real-to-Sim-to-Real (Real2Sim2Real) offers a promising route by enabling policy learning in simulation grounded in real-world observations, yet scaling this paradigm across diverse tasks and physical interactions remains difficult. We introduce Real2Worlds2Real, a self-improving agentic framework that integrates scalable simulation-world construction with policy development. Given limited visual observations and task descriptions, its tool-orchestration harness constructs faithful digital twins and expands them into diverse, physically executable digital cousins. The agent adaptively selects tools and revisits construction decisions, using visual and execution feedback to refine geometry and physical behavior. Building on these worlds, the agent orchestrates policy development by coordinating data generation, policy learning, and refinement based on task requirements and simulation rollout feedback. Across both stages, the agent distills validated procedures into reusable skills that guide subsequent tasks. Experiments demonstrate improved world fidelity and successful real-world policy transfer, with performance gains from increasing world diversity and interaction-data volume. Skill reuse further improves world-building efficiency and long-horizon task success.",
    "ai_summary": "Real2Worlds2Real is a self-improving agentic framework that constructs scalable simulation worlds and develops robot policies to improve real-world manipulation transfer."
+  },
+  {
+   "id": "2612.02077",
+   "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+   "upvotes": 23,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-02",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Ruonan Yu",
+    "Junyi Hu",
+    "Zigeng Chen",
+    "Zhenxiong Tan",
+    "Heshuai Li",
+    "Weihao Yu",
+    "Songhua Liu",
+    "Xinchao Wang"
+   ],
+   "organization": "National University of Singapore",
+   "github": "https://github.com/Lexie-YU/LeanWAM",
+   "project": "https://lexie-yu.github.io/LeanWAM_project_page/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "World action models (WAMs) typically leverage pretrained video generation backbones to couple robot action prediction with future visual dynamics modeling, enabling policies to anticipate how the environment may evolve. Although WAMs differ in how predicted futures are used at inference, future visual prediction remains a common training objective that encourages the model to learn how the scene may evolve from the current observation. We argue that, since scene evolution is inferred from the current observation and the observation stream is already updated throughout the video backbone to support action prediction, future tokens can leverage its progressively refined representations through attention to predict future frames without being updated at every layer. However, existing WAMs largely inherit full-depth future-token processing from pretrained video generators, incurring substantial training cost. Building on this insight, we introduce LeanWAM, an efficient imagination framework that employs boundary-anchored sparse depth routing to enable asymmetric computation within a shared backbone. LeanWAM preserves the original video prediction objective and supervision while substantially reducing training cost. Experiments across three action-future coupling schemes, including joint prediction, inverse-dynamics modeling, and representation-only designs, on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks show that LeanWAM can reduce the computational cost of training by up to 2.04times while improving task success.",
+   "ai_summary": null
   },
   {
    "id": "2611.39655",
@@ -322,6 +349,37 @@
    "ai_summary": "Harness$^2$ uses a coding agent to train task-specific visuomotor skills and visual localizers for vision-language-model robot agents, improving fine-grained manipulation in simulation and on a real dual-arm robot without real-robot demonstrations."
   },
   {
+   "id": "2611.41757",
+   "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+   "upvotes": 11,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Chengzhi Wang",
+    "Yuke Zhao",
+    "Zanyang Huang",
+    "Zeyu Zhang",
+    "Shiyuan Zhang",
+    "Weijie Wang",
+    "Akide Liu",
+    "Jiasheng Tang",
+    "Yinghao Yu",
+    "Bohan Zhuang"
+   ],
+   "organization": "ZIP Lab",
+   "github": "https://github.com/alibaba-damo-academy/WorldOlympiad",
+   "project": "https://alibaba-damo-academy.github.io/WorldOlympiad/#v2",
+   "arxiv_code": [
+    "https://github.com/alibaba-damo-academy/WorldOlympiad"
+   ],
+   "comment": "37 pages. Project page: https://alibaba-damo-academy.github.io/WorldOlympiad/#v2 ; Code: https://github.com/alibaba-damo-academy/WorldOlympiad ; Dataset: https://huggingface.co/datasets/Chengzhiwww/Wo",
+   "abstract": "Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task sets or passive-video judges, which cannot generate new physics-verified tasks or reliably adapt them across incompatible model interfaces--where subtle setup or conversion errors can bias evaluation scores. Meanwhile, prior motion metrics discretize rollouts: action-chunk metrics require explicit action heads and matched control rates, whereas frame judges and 2D tracks cannot recover continuous action trajectories or separate path errors from timing errors. We present WorldOlympiad 2.0, pairing a self-evolving evaluation harness with Continuous Action Evaluation (CAE) on WorldOlympiad's three-track framework. Unlike policy agents that optimize task execution, our harness runs and safeguards the evaluation itself: it synthesizes physics-checked canonical references, adapts them to native rollout interfaces, scores the resulting rollouts, and evolves by turning diagnosed failures into regression-tested updates to its tools, skills, and persistent records under frozen scoring rules. CAE recovers continuous action trajectories directly from RGB videos without action heads or aligned frame rates to score speed-invariant path fidelity and time-aligned velocity-vector fidelity. We evaluate five models on 500 cases each from a pool of 1,100, for 2,500 rollouts in total. LingBot-VA leads the shared dual-arm set, whereas GR00T's simulator-executed rollouts score highly overall yet lowest on CAE--showing that visual ratings can mask severe trajectory errors. Newly collected real-robot demonstrations and rollout videos are included in the supplementary material.",
+   "ai_summary": "WorldOlympiad 2.0 combines a self-evolving evaluation harness with Continuous Action Evaluation to assess embodied world models across simulators and embodiments, revealing that visual ratings can obscure trajectory errors."
+  },
+  {
    "id": "2611.39434",
    "title": "SE-JEPA: Self-Evolving Latent World Models",
    "upvotes": 11,
@@ -351,35 +409,30 @@
    "ai_summary": null
   },
   {
-   "id": "2611.41757",
-   "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+   "id": "2612.02012",
+   "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
    "upvotes": 10,
    "hf_date": "2026-12-02",
-   "published": "2026-12-01",
-   "topics": [
-    "world-models"
-   ],
+   "published": "2026-12-02",
+   "topics": [],
    "authors": [
-    "Chengzhi Wang",
-    "Yuke Zhao",
-    "Zanyang Huang",
-    "Zeyu Zhang",
-    "Shiyuan Zhang",
-    "Weijie Wang",
-    "Akide Liu",
-    "Jiasheng Tang",
-    "Yinghao Yu",
-    "Bohan Zhuang"
+    "Kaining Ying",
+    "Lihong Lin",
+    "Haonan Han",
+    "Zhiquan Wu",
+    "Junyan He",
+    "Chen Xin",
+    "Guanglu Wan",
+    "Jie Hu",
+    "Henghui Ding"
    ],
-   "organization": "ZIP Lab",
-   "github": "https://github.com/alibaba-damo-academy/WorldOlympiad",
-   "project": "https://alibaba-damo-academy.github.io/WorldOlympiad/#v2",
-   "arxiv_code": [
-    "https://github.com/alibaba-damo-academy/WorldOlympiad"
-   ],
-   "comment": "37 pages. Project page: https://alibaba-damo-academy.github.io/WorldOlympiad/#v2 ; Code: https://github.com/alibaba-damo-academy/WorldOlympiad ; Dataset: https://huggingface.co/datasets/Chengzhiwww/Wo",
-   "abstract": "Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task sets or passive-video judges, which cannot generate new physics-verified tasks or reliably adapt them across incompatible model interfaces--where subtle setup or conversion errors can bias evaluation scores. Meanwhile, prior motion metrics discretize rollouts: action-chunk metrics require explicit action heads and matched control rates, whereas frame judges and 2D tracks cannot recover continuous action trajectories or separate path errors from timing errors. We present WorldOlympiad 2.0, pairing a self-evolving evaluation harness with Continuous Action Evaluation (CAE) on WorldOlympiad's three-track framework. Unlike policy agents that optimize task execution, our harness runs and safeguards the evaluation itself: it synthesizes physics-checked canonical references, adapts them to native rollout interfaces, scores the resulting rollouts, and evolves by turning diagnosed failures into regression-tested updates to its tools, skills, and persistent records under frozen scoring rules. CAE recovers continuous action trajectories directly from RGB videos without action heads or aligned frame rates to score speed-invariant path fidelity and time-aligned velocity-vector fidelity. We evaluate five models on 500 cases each from a pool of 1,100, for 2,500 rollouts in total. LingBot-VA leads the shared dual-arm set, whereas GR00T's simulator-executed rollouts score highly overall yet lowest on CAE--showing that visual ratings can mask severe trajectory errors. Newly collected real-robot demonstrations and rollout videos are included in the supplementary material.",
-   "ai_summary": "WorldOlympiad 2.0 combines a self-evolving evaluation harness with Continuous Action Evaluation to assess embodied world models across simulators and embodiments, revealing that visual ratings can obscure trajectory errors."
+   "organization": "FudanCVL",
+   "github": "https://github.com/FudanCVL/RoboEscape",
+   "project": "https://fudancvl.github.io/robotics/roboescape/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Evaluating robot-use agents on long-horizon tasks requires diverse physical environments with verifiable solutions and outcomes. We introduce RoboEscape, a framework for generating verifiable escape rooms for robot-use agents. To escape, an agent must explore rooms, discover and combine clues, operate physical mechanisms, and avoid irreversible mistakes. RoboEscape generates candidate levels by composing reusable mechanisms and validates them through symbolic planning and physical execution in Isaac Sim. The symbolic representation also enables automatic progress measurement and failure analysis. We evaluate 11 models over 560 scored attempts, with all models tested on 20 single-room levels and four on the full set of 100 levels across five difficulty tiers. The best observed escape rates are 60% on single-room levels and 18.8% on multi-room levels, revealing substantial challenges in long-horizon reasoning and physical interaction.",
+   "ai_summary": null
   },
   {
    "id": "2611.39431",
@@ -501,6 +554,30 @@
    "comment": "8-page main paper with references and supplementary material (15 pages); 5 figures, 13 tables. Code: https://github.com/starsholic/AeroRSI Project page: https://starsholic.github.io/AeroRSI/",
    "abstract": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at scale and rule-based planners cannot supply reliably. In this paper, we present AeroRSI, a recursive self-improvement framework in which an aerial navigation policy iteratively learns from its own failures. Our key insight is that a failing policy should judge its own repairs by flying on from them. Judged in this way, its sampled actions and even rule-based proposals that hurt it when imitated directly become reliable supervision. Moreover, an episode terminates at its first failure, concealing subsequent failures until the earlier ones are repaired. AeroRSI thus renews its supervision in every round, anchoring the failures of the current policy, verifying repairs by its continuation, and distilling them while keeping its behavior elsewhere. On TravelUAV, three rounds raise the success rate of a supervised 2B-parameter policy from 46.4% to 67.5% and reduce collisions by half, surpassing the previous state of the art by 10.6 points from the same initialization without extra human labels or inference cost. Code and models are available at https://github.com/starsholic/AeroRSI.",
    "ai_summary": null
+  },
+  {
+   "id": "2612.02438",
+   "title": "SniffQA: Smelling and Reasoning about Hidden Sources in Odor Mixtures",
+   "upvotes": 6,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-02",
+   "topics": [
+    "datasets"
+   ],
+   "authors": [
+    "Like Liu",
+    "Shriram Damodaran",
+    "Soumyaratna Debnath",
+    "Jiayi Sun",
+    "Lin Wang"
+   ],
+   "organization": "Nanyang Technological University",
+   "github": "https://github.com/EmPACTLab/SniffQA",
+   "project": "https://empactlab.github.io/SniffQA/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Smell often reveals what sight misses, such as fruit sealed in a bag, and electronic noses (e-noses) now let machines record odors. However, olfactory reasoning lacks benchmarks: existing olfaction datasets focus on odor classification or retrieval, and multimodal benchmarks omit olfaction. To this end, we introduce SniffQA, to our knowledge the first benchmark for vision-olfaction-language (VOL) question answering, with 30K questions across 16 tasks on 4,596 images, each assigned real e-nose recordings of 111 food-odor mixtures. We fix the smell of each image before writing its questions, which controls which sources are hidden and makes both vision and olfaction necessary. We further provide challenging evaluation settings, including held-out mixtures and a corruption set (e.g., darkness, haze, and occlusion), with human review and refinement. Based on SniffQA, we propose a novel bio-inspired approach, SniffTrace, for the perception bottleneck: existing e-nose encoders identify the exact odorants of fewer than 7% of sniffs from unseen mixtures. It builds on a key observation: the odorants of an ambiguous sniff can be inferred from the other sniffs of its food batch. Odor Belief Field (OBF) first pools unlabeled sniffs that share an odorant set with a hierarchical Dirichlet model and identifies each group from its images; a familiarity gate separates known from new batches, and an associative context captures cross-batch relations. Cortical Olfactory Reasoning (COR) then answers from the odor belief, its uncertainty, and the image. Extensive experiments show that SniffTrace achieves 86.3% accuracy with Qwen3.5-4B, 12.1 points above the best per-question model, and 76.0% on unseen mixtures, 15.2 points above the strongest baseline. Project page: https://empactlab.github.io/SniffQA/",
+   "ai_summary": "A new benchmark and bio-inspired method enable vision-olfaction-language question answering by inferring odor mixtures from e-nose recordings and images, improving accuracy on seen and unseen mixtures."
   }
  ],
  "curated_link_updates": [
