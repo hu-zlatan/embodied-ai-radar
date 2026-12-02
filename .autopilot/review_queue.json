@@ -142,6 +142,33 @@
    "ai_summary": null
   },
   {
+   "id": "2612.02077",
+   "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+   "upvotes": 27,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-02",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Ruonan Yu",
+    "Junyi Hu",
+    "Zigeng Chen",
+    "Zhenxiong Tan",
+    "Heshuai Li",
+    "Weihao Yu",
+    "Songhua Liu",
+    "Xinchao Wang"
+   ],
+   "organization": "National University of Singapore",
+   "github": "https://github.com/Lexie-YU/LeanWAM",
+   "project": "https://lexie-yu.github.io/LeanWAM_project_page/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "World action models (WAMs) typically leverage pretrained video generation backbones to couple robot action prediction with future visual dynamics modeling, enabling policies to anticipate how the environment may evolve. Although WAMs differ in how predicted futures are used at inference, future visual prediction remains a common training objective that encourages the model to learn how the scene may evolve from the current observation. We argue that, since scene evolution is inferred from the current observation and the observation stream is already updated throughout the video backbone to support action prediction, future tokens can leverage its progressively refined representations through attention to predict future frames without being updated at every layer. However, existing WAMs largely inherit full-depth future-token processing from pretrained video generators, incurring substantial training cost. Building on this insight, we introduce LeanWAM, an efficient imagination framework that employs boundary-anchored sparse depth routing to enable asymmetric computation within a shared backbone. LeanWAM preserves the original video prediction objective and supervision while substantially reducing training cost. Experiments across three action-future coupling schemes, including joint prediction, inverse-dynamics modeling, and representation-only designs, on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks show that LeanWAM can reduce the computational cost of training by up to 2.04times while improving task success.",
+   "ai_summary": null
+  },
+  {
    "id": "2611.31098",
    "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
    "upvotes": 26,
@@ -177,36 +204,9 @@
    "ai_summary": "Real2Worlds2Real is a self-improving agentic framework that constructs scalable simulation worlds and develops robot policies to improve real-world manipulation transfer."
   },
   {
-   "id": "2612.02077",
-   "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
-   "upvotes": 23,
-   "hf_date": "2026-12-02",
-   "published": "2026-12-02",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Ruonan Yu",
-    "Junyi Hu",
-    "Zigeng Chen",
-    "Zhenxiong Tan",
-    "Heshuai Li",
-    "Weihao Yu",
-    "Songhua Liu",
-    "Xinchao Wang"
-   ],
-   "organization": "National University of Singapore",
-   "github": "https://github.com/Lexie-YU/LeanWAM",
-   "project": "https://lexie-yu.github.io/LeanWAM_project_page/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "World action models (WAMs) typically leverage pretrained video generation backbones to couple robot action prediction with future visual dynamics modeling, enabling policies to anticipate how the environment may evolve. Although WAMs differ in how predicted futures are used at inference, future visual prediction remains a common training objective that encourages the model to learn how the scene may evolve from the current observation. We argue that, since scene evolution is inferred from the current observation and the observation stream is already updated throughout the video backbone to support action prediction, future tokens can leverage its progressively refined representations through attention to predict future frames without being updated at every layer. However, existing WAMs largely inherit full-depth future-token processing from pretrained video generators, incurring substantial training cost. Building on this insight, we introduce LeanWAM, an efficient imagination framework that employs boundary-anchored sparse depth routing to enable asymmetric computation within a shared backbone. LeanWAM preserves the original video prediction objective and supervision while substantially reducing training cost. Experiments across three action-future coupling schemes, including joint prediction, inverse-dynamics modeling, and representation-only designs, on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks show that LeanWAM can reduce the computational cost of training by up to 2.04times while improving task success.",
-   "ai_summary": null
-  },
-  {
    "id": "2611.39655",
    "title": "EmbodiedBrain: 3D Visual Harness for Embodied Agents",
-   "upvotes": 23,
+   "upvotes": 24,
    "hf_date": "2026-12-01",
    "published": "2026-12-01",
    "topics": [
@@ -243,7 +243,7 @@
   {
    "id": "2611.35688",
    "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
-   "upvotes": 21,
+   "upvotes": 22,
    "hf_date": "2026-12-02",
    "published": "2026-11-30",
    "topics": [],
@@ -349,6 +349,32 @@
    "ai_summary": "Harness$^2$ uses a coding agent to train task-specific visuomotor skills and visual localizers for vision-language-model robot agents, improving fine-grained manipulation in simulation and on a real dual-arm robot without real-robot demonstrations."
   },
   {
+   "id": "2612.02012",
+   "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
+   "upvotes": 11,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-02",
+   "topics": [],
+   "authors": [
+    "Kaining Ying",
+    "Lihong Lin",
+    "Haonan Han",
+    "Zhiquan Wu",
+    "Junyan He",
+    "Chen Xin",
+    "Guanglu Wan",
+    "Jie Hu",
+    "Henghui Ding"
+   ],
+   "organization": "FudanCVL",
+   "github": "https://github.com/FudanCVL/RoboEscape",
+   "project": "https://fudancvl.github.io/robotics/roboescape/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Evaluating robot-use agents on long-horizon tasks requires diverse physical environments with verifiable solutions and outcomes. We introduce RoboEscape, a framework for generating verifiable escape rooms for robot-use agents. To escape, an agent must explore rooms, discover and combine clues, operate physical mechanisms, and avoid irreversible mistakes. RoboEscape generates candidate levels by composing reusable mechanisms and validates them through symbolic planning and physical execution in Isaac Sim. The symbolic representation also enables automatic progress measurement and failure analysis. We evaluate 11 models over 560 scored attempts, with all models tested on 20 single-room levels and four on the full set of 100 levels across five difficulty tiers. The best observed escape rates are 60% on single-room levels and 18.8% on multi-room levels, revealing substantial challenges in long-horizon reasoning and physical interaction.",
+   "ai_summary": null
+  },
+  {
    "id": "2611.41757",
    "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
    "upvotes": 11,
@@ -406,32 +432,6 @@
    ],
    "comment": "Code: https://github.com/Celveen/SE-JEPA",
    "abstract": "We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observed interaction trajectories rather than directly inheriting episode-specific weight updates. SE-JEPA automatically groups predictively compatible trajectories into predictive domains and trains a separate slow predictor for each domain in a fixed representation space. Prediction errors guide experience selection and predictor validation, while current interactions determine which predictor to use for planning. The framework requires neither predefined domain labels nor domain-switch signals and supports both gradient-based and sampling-based planners. Experiments show that SE-JEPA improves test success over AdaJEPA by 15.4-17.1 percentage points on unseen PushObj shapes during pretraining and 15.9-18.7 points on PushT visual shifts. In a repeated-goal stream spanning 14 shape and visual conditions, online success increases from 65.3% to 75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a predictor trained through a single consolidation pass reduces Chamfer distance by 47% on rope instances excluded from learning, without within-episode adaptation. These results demonstrate that SE-JEPA not only corrects current predictions but also enables world models to continually improve subsequent planning. Project Website: https://celveen.github.io/SE-JEPA-Page.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.02012",
-   "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
-   "upvotes": 10,
-   "hf_date": "2026-12-02",
-   "published": "2026-12-02",
-   "topics": [],
-   "authors": [
-    "Kaining Ying",
-    "Lihong Lin",
-    "Haonan Han",
-    "Zhiquan Wu",
-    "Junyan He",
-    "Chen Xin",
-    "Guanglu Wan",
-    "Jie Hu",
-    "Henghui Ding"
-   ],
-   "organization": "FudanCVL",
-   "github": "https://github.com/FudanCVL/RoboEscape",
-   "project": "https://fudancvl.github.io/robotics/roboescape/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Evaluating robot-use agents on long-horizon tasks requires diverse physical environments with verifiable solutions and outcomes. We introduce RoboEscape, a framework for generating verifiable escape rooms for robot-use agents. To escape, an agent must explore rooms, discover and combine clues, operate physical mechanisms, and avoid irreversible mistakes. RoboEscape generates candidate levels by composing reusable mechanisms and validates them through symbolic planning and physical execution in Isaac Sim. The symbolic representation also enables automatic progress measurement and failure analysis. We evaluate 11 models over 560 scored attempts, with all models tested on 20 single-room levels and four on the full set of 100 levels across five difficulty tiers. The best observed escape rates are 60% on single-room levels and 18.8% on multi-room levels, revealing substantial challenges in long-horizon reasoning and physical interaction.",
    "ai_summary": null
   },
   {
@@ -527,6 +527,32 @@
    "ai_summary": "A shared action editor trained on many source tasks can improve frozen robot policies on unseen held-out tasks, with gains depending on source breadth and correction softness, and can be trained efficiently by an asynchronous system."
   },
   {
+   "id": "2612.01696",
+   "title": "PoolBot: A Humanoid Robot for Playing Complete Racks of Pool",
+   "upvotes": 8,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-02",
+   "topics": [
+    "locomotion",
+    "learning"
+   ],
+   "authors": [
+    "Haotian Meng",
+    "Ting Huang",
+    "Mingju Gao",
+    "Hao Tang"
+   ],
+   "organization": "Peking University",
+   "github": "https://github.com/Alice-in-oven/PoolBot",
+   "project": "https://alice-in-oven.github.io/PoolBot/",
+   "arxiv_code": [
+    "https://github.com/Alice-in-oven/PoolBot"
+   ],
+   "comment": null,
+   "abstract": "Humanoid robots have made rapid progress in locomotion and whole-body control, but still struggle with tasks that combine moving around a scene with precise tool use. Pool is one such task: a small error in the cue ball's launch direction makes the object ball miss the pocket, and before each shot the robot must walk to a spot from which it can strike without the cue touching the table or other balls. To address these challenges, we present PoolBot, a hierarchical framework that integrates an execution-aware shot planner with reinforcement learning (RL) policies for walking and striking. The planner determines the next shot, specified by the launch direction and speed of the cue ball, together with the base pose from which the robot plays it. It keeps only shots that pass a kinematic feasibility check and ranks them by Monte Carlo simulation under launch errors larger than those of the striking policy. A goal-conditioned walking policy moves the robot to the planned base pose, and a striking policy, trained as an RL residual on a scripted stroke, executes the commanded launch with a forearm-mounted cue. On a simulated Unitree G1, the striking policy achieves median launch errors of 0.10 degrees in direction and 5 mm/s in speed, and the full system clears all eight object balls in 79.1% of 512 held-out random layouts. To our knowledge, this is the first system in which a humanoid robot plays complete games of pool, walking between shots. Code: https://github.com/Alice-in-oven/PoolBot",
+   "ai_summary": "A hierarchical system combines a shot planner with reinforcement learning policies for walking and striking, enabling a simulated humanoid robot to play complete pool games by moving between shots and executing precise cue-ball launches."
+  },
+  {
    "id": "2611.24077",
    "title": "AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation",
    "upvotes": 8,
@@ -553,6 +579,31 @@
    ],
    "comment": "8-page main paper with references and supplementary material (15 pages); 5 figures, 13 tables. Code: https://github.com/starsholic/AeroRSI Project page: https://starsholic.github.io/AeroRSI/",
    "abstract": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at scale and rule-based planners cannot supply reliably. In this paper, we present AeroRSI, a recursive self-improvement framework in which an aerial navigation policy iteratively learns from its own failures. Our key insight is that a failing policy should judge its own repairs by flying on from them. Judged in this way, its sampled actions and even rule-based proposals that hurt it when imitated directly become reliable supervision. Moreover, an episode terminates at its first failure, concealing subsequent failures until the earlier ones are repaired. AeroRSI thus renews its supervision in every round, anchoring the failures of the current policy, verifying repairs by its continuation, and distilling them while keeping its behavior elsewhere. On TravelUAV, three rounds raise the success rate of a supervised 2B-parameter policy from 46.4% to 67.5% and reduce collisions by half, surpassing the previous state of the art by 10.6 points from the same initialization without extra human labels or inference cost. Code and models are available at https://github.com/starsholic/AeroRSI.",
+   "ai_summary": null
+  },
+  {
+   "id": "2611.40699",
+   "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
+   "upvotes": 6,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-01",
+   "topics": [
+    "datasets"
+   ],
+   "authors": [
+    "Guanzhou Lan",
+    "Xukun Qin",
+    "Pingrui Zhang",
+    "Yuqi Yang",
+    "Zhigang Wang",
+    "Bin Zhao"
+   ],
+   "organization": "IPEC at Shanghai AI Laboratory",
+   "github": "https://github.com/SHAILAB-IPEC/EZCAM",
+   "project": "https://openfly.art/",
+   "arxiv_code": [],
+   "comment": "40 pages, 13 figures",
+   "abstract": "Photography represents one of the largest consumer markets worldwide. However, capturing compelling photographs has long relied on human judgment to actively adjust 3D viewpoints and framing, giving rise to professional photographers. We introduce Embodied Photography, which delegates this decision-making processtoAI:anagentobservesego-centricRGBviewsandexecutescontinuous6-DoFactionsin3Dspacetoseek stronger compositions. Lacking interactive testbeds and aligned trajectory data, prior work relies on 2D edits, open-loop generation, or per-scene search rather than generalizable 3D policies. We build EZCAM: (1) Data: Automated curation and graph search across Internet videos, game engines, and 3D Gaussian Splatting (3DGS) yield 443,811 score-ascending records (347,111 Internet clips, 61,000 game, and 35,700 3DGS trajectories) pairing RGB streams with 6-DoF motions. (2) Benchmark: A 49-scene 3DGS interactive benchmark enables free 6-DoF capture under continuous-path 3D collision checking and unified step budgets. (3) Policy and Insights: We train EZCAM-Policy, a flow-matching Diffusion Transformer with an aesthetic-pretrained encoder and score conditioning that predicts 32-step 6-DoF action chunks for closed-loop control with dynamic onboard top-K shutter selection. Its design reflects two insights: (i) intermediate transitions have locally non-monotonic aesthetics, making long-horizon chunk prediction essential; and (ii) aesthetic pretraining and score features supply compositional priors absent in navigation backbones. EZCAM-Policy outperforms baselines across unseen aesthetic scorers on our benchmark, wins 93.8% of 1,590 blinded human preferences (N= 106) over per-scene best baselines, and transfers zero-shot to live game engines and a DJI Matrice 30T drone with NVIDIA Orin NX.",
    "ai_summary": null
   },
   {
