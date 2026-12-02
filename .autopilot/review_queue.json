@@ -79,7 +79,7 @@
   {
    "id": "2611.38268",
    "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
-   "upvotes": 38,
+   "upvotes": 39,
    "hf_date": "2026-12-01",
    "published": "2026-12-01",
    "topics": [
@@ -144,7 +144,7 @@
   {
    "id": "2611.31098",
    "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
-   "upvotes": 25,
+   "upvotes": 26,
    "hf_date": "2026-12-01",
    "published": "2026-11-24",
    "topics": [
@@ -214,6 +214,27 @@
    "ai_summary": "EmbodiedBrain is a 3D visual harness that equips vision-language models with a memory bank, joint action space, and pluggable interfaces to support diverse embodied tasks and real-world long-horizon planning without task-specific policy fine-tuning."
   },
   {
+   "id": "2611.35688",
+   "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
+   "upvotes": 21,
+   "hf_date": "2026-12-02",
+   "published": "2026-11-30",
+   "topics": [],
+   "authors": [
+    "Jangho Park",
+    "Beomsu Kim",
+    "Gihyun Kwon",
+    "Jong Chul Ye"
+   ],
+   "organization": "KAIST AI",
+   "github": "https://github.com/jhq1234/MemJev",
+   "project": "https://memjev.github.io/",
+   "arxiv_code": [],
+   "comment": "Project page: https://memjev.github.io/",
+   "abstract": "History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixed recent-window and candidate budgets, history storage and history-dependent computation per decision remain bounded independently of episode length. We train the model on decision questions and memory questions derived from RoboMME demonstrations. Across all 16 RoboMME tasks with a frozen low-level policy, MemJev achieves 57.3% mean success over three seeds, compared with 33.8% for Qwen-VL subgoals and 42.5% for MemER under the same policy and test episodes, while taking a median of 158 ms per decision, against more than 1 s for both methods, and keeping the history in a fixed-size memory as the episode grows longer.",
+   "ai_summary": null
+  },
+  {
    "id": "2611.34128",
    "title": "FoundSurface: Feedforward Ray-Based 3D Scene Surface Reconstruction from Unposed Images",
    "upvotes": 18,
@@ -235,27 +256,6 @@
    "comment": "NeurIPS 2026. Project page: https://vlar-group.github.io/FoundSurface.html",
    "abstract": "Accurate 3D surface reconstruction from unposed images remains a fundamental challenge in computer vision. Recent feed-forward pointmap methods eliminate the need for camera poses but inherently produce discrete, sparse representations. In this paper, we present a generalizable pipeline that directly recovers continuous, high-fidelity 3D surfaces from unposed images by seamlessly integrating pointmap- and ray-based representations. Our approach first extracts explicit geometric priors using a pre-trained pointmap model. A query-view-centric selection module then identifies geometrically relevant reference views via a robust surfel voting mechanism. Next, a cross-attention regressor bridges target query rays with reference features to estimate a continuous coarse surface. Lastly, a raylet-based module aggregates local 3D features to carve out high-frequency details and analytical normals. Trained as a single foundation model on 9 diverse datasets, our method demonstrates exceptional zero-shot generalization on 6 unseen datasets, clearly surpassing state-of-the-art baselines in geometric accuracy and detail preservation.",
    "ai_summary": "A generalizable pipeline reconstructs continuous, high-fidelity 3D surfaces from unposed images by integrating pointmap and ray-based representations, achieving strong zero-shot generalization."
-  },
-  {
-   "id": "2611.35688",
-   "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
-   "upvotes": 17,
-   "hf_date": "2026-12-02",
-   "published": "2026-11-30",
-   "topics": [],
-   "authors": [
-    "Jangho Park",
-    "Beomsu Kim",
-    "Gihyun Kwon",
-    "Jong Chul Ye"
-   ],
-   "organization": "KAIST AI",
-   "github": "https://github.com/jhq1234/MemJev",
-   "project": "https://memjev.github.io/",
-   "arxiv_code": [],
-   "comment": "Project page: https://memjev.github.io/",
-   "abstract": "History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixed recent-window and candidate budgets, history storage and history-dependent computation per decision remain bounded independently of episode length. We train the model on decision questions and memory questions derived from RoboMME demonstrations. Across all 16 RoboMME tasks with a frozen low-level policy, MemJev achieves 57.3% mean success over three seeds, compared with 33.8% for Qwen-VL subgoals and 42.5% for MemER under the same policy and test episodes, while taking a median of 158 ms per decision, against more than 1 s for both methods, and keeping the history in a fixed-size memory as the episode grows longer.",
-   "ai_summary": null
   },
   {
    "id": "2611.32622",
@@ -322,6 +322,66 @@
    "ai_summary": "Harness$^2$ uses a coding agent to train task-specific visuomotor skills and visual localizers for vision-language-model robot agents, improving fine-grained manipulation in simulation and on a real dual-arm robot without real-robot demonstrations."
   },
   {
+   "id": "2611.39434",
+   "title": "SE-JEPA: Self-Evolving Latent World Models",
+   "upvotes": 11,
+   "hf_date": "2026-12-01",
+   "published": "2026-12-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Chen Lin",
+    "Tu Yiyang",
+    "Jiacheng Zhou",
+    "Haotian Pu",
+    "Bin Li",
+    "Longtai Zhang",
+    "Shuangkang Fang",
+    "Hongwei Wang"
+   ],
+   "organization": null,
+   "github": "https://github.com/Celveen/SE-JEPA",
+   "project": "https://celveen.github.io/SE-JEPA-Page/",
+   "arxiv_code": [
+    "https://github.com/Celveen/SE-JEPA"
+   ],
+   "comment": "Code: https://github.com/Celveen/SE-JEPA",
+   "abstract": "We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observed interaction trajectories rather than directly inheriting episode-specific weight updates. SE-JEPA automatically groups predictively compatible trajectories into predictive domains and trains a separate slow predictor for each domain in a fixed representation space. Prediction errors guide experience selection and predictor validation, while current interactions determine which predictor to use for planning. The framework requires neither predefined domain labels nor domain-switch signals and supports both gradient-based and sampling-based planners. Experiments show that SE-JEPA improves test success over AdaJEPA by 15.4-17.1 percentage points on unseen PushObj shapes during pretraining and 15.9-18.7 points on PushT visual shifts. In a repeated-goal stream spanning 14 shape and visual conditions, online success increases from 65.3% to 75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a predictor trained through a single consolidation pass reduces Chamfer distance by 47% on rope instances excluded from learning, without within-episode adaptation. These results demonstrate that SE-JEPA not only corrects current predictions but also enables world models to continually improve subsequent planning. Project Website: https://celveen.github.io/SE-JEPA-Page.",
+   "ai_summary": null
+  },
+  {
+   "id": "2611.41757",
+   "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+   "upvotes": 10,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Chengzhi Wang",
+    "Yuke Zhao",
+    "Zanyang Huang",
+    "Zeyu Zhang",
+    "Shiyuan Zhang",
+    "Weijie Wang",
+    "Akide Liu",
+    "Jiasheng Tang",
+    "Yinghao Yu",
+    "Bohan Zhuang"
+   ],
+   "organization": "ZIP Lab",
+   "github": "https://github.com/alibaba-damo-academy/WorldOlympiad",
+   "project": "https://alibaba-damo-academy.github.io/WorldOlympiad/#v2",
+   "arxiv_code": [
+    "https://github.com/alibaba-damo-academy/WorldOlympiad"
+   ],
+   "comment": "37 pages. Project page: https://alibaba-damo-academy.github.io/WorldOlympiad/#v2 ; Code: https://github.com/alibaba-damo-academy/WorldOlympiad ; Dataset: https://huggingface.co/datasets/Chengzhiwww/Wo",
+   "abstract": "Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task sets or passive-video judges, which cannot generate new physics-verified tasks or reliably adapt them across incompatible model interfaces--where subtle setup or conversion errors can bias evaluation scores. Meanwhile, prior motion metrics discretize rollouts: action-chunk metrics require explicit action heads and matched control rates, whereas frame judges and 2D tracks cannot recover continuous action trajectories or separate path errors from timing errors. We present WorldOlympiad 2.0, pairing a self-evolving evaluation harness with Continuous Action Evaluation (CAE) on WorldOlympiad's three-track framework. Unlike policy agents that optimize task execution, our harness runs and safeguards the evaluation itself: it synthesizes physics-checked canonical references, adapts them to native rollout interfaces, scores the resulting rollouts, and evolves by turning diagnosed failures into regression-tested updates to its tools, skills, and persistent records under frozen scoring rules. CAE recovers continuous action trajectories directly from RGB videos without action heads or aligned frame rates to score speed-invariant path fidelity and time-aligned velocity-vector fidelity. We evaluate five models on 500 cases each from a pool of 1,100, for 2,500 rollouts in total. LingBot-VA leads the shared dual-arm set, whereas GR00T's simulator-executed rollouts score highly overall yet lowest on CAE--showing that visual ratings can mask severe trajectory errors. Newly collected real-robot demonstrations and rollout videos are included in the supplementary material.",
+   "ai_summary": "WorldOlympiad 2.0 combines a self-evolving evaluation harness with Continuous Action Evaluation to assess embodied world models across simulators and embodiments, revealing that visual ratings can obscure trajectory errors."
+  },
+  {
    "id": "2611.39431",
    "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
    "upvotes": 10,
@@ -359,32 +419,28 @@
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
   },
   {
-   "id": "2611.39434",
-   "title": "SE-JEPA: Self-Evolving Latent World Models",
-   "upvotes": 10,
-   "hf_date": "2026-12-01",
+   "id": "2611.41797",
+   "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+   "upvotes": 9,
+   "hf_date": "2026-12-02",
    "published": "2026-12-01",
    "topics": [
-    "world-models"
+    "world-models",
+    "learning"
    ],
    "authors": [
-    "Chen Lin",
-    "Tu Yiyang",
-    "Jiacheng Zhou",
-    "Haotian Pu",
-    "Bin Li",
-    "Longtai Zhang",
-    "Shuangkang Fang",
-    "Hongwei Wang"
+    "Siyuan Hu",
+    "Haiwen Diao",
+    "Kairui Hu",
+    "Weichen Fan",
+    "Ziwei Liu"
    ],
-   "organization": null,
-   "github": "https://github.com/Celveen/SE-JEPA",
-   "project": "https://celveen.github.io/SE-JEPA-Page/",
-   "arxiv_code": [
-    "https://github.com/Celveen/SE-JEPA"
-   ],
-   "comment": "Code: https://github.com/Celveen/SE-JEPA",
-   "abstract": "We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observed interaction trajectories rather than directly inheriting episode-specific weight updates. SE-JEPA automatically groups predictively compatible trajectories into predictive domains and trains a separate slow predictor for each domain in a fixed representation space. Prediction errors guide experience selection and predictor validation, while current interactions determine which predictor to use for planning. The framework requires neither predefined domain labels nor domain-switch signals and supports both gradient-based and sampling-based planners. Experiments show that SE-JEPA improves test success over AdaJEPA by 15.4-17.1 percentage points on unseen PushObj shapes during pretraining and 15.9-18.7 points on PushT visual shifts. In a repeated-goal stream spanning 14 shape and visual conditions, online success increases from 65.3% to 75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a predictor trained through a single consolidation pass reduces Chamfer distance by 47% on rope instances excluded from learning, without within-episode adaptation. These results demonstrate that SE-JEPA not only corrects current predictions but also enables world models to continually improve subsequent planning. Project Website: https://celveen.github.io/SE-JEPA-Page.",
+   "organization": "MMLab@NTU",
+   "github": "https://github.com/vlm-as-policy/RoMA",
+   "project": "https://vlm-as-policy.github.io/RoMA/",
+   "arxiv_code": [],
+   "comment": "26 pages. Project page: https://vlm-as-policy.github.io/RoMA",
+   "abstract": "Everyday world knowledge, coding, 2D grounding, and mathematics already give vision-language models (VLMs) the capabilities to model 3D physical scenes in code and infer 3D geometry from RGB images. We introduce RoMA, showing that VLMs can turn these native capabilities into both an agentic world model and an end-to-end robot policy. (i) VLM as agentic world model: a VLM coding agent synthesizes 5,000 executable simulation environments, each with an automatically verified success check, enabling RoMA-27B to train with zero external robot data or human demonstrations. (ii) VLM as robot policy: post-training Qwen3.8-27B inside these environments activates closed-loop physical reasoning, combining native 2D grounding, calibrated math over numerical camera and robot inputs, and iterative feedback to plan primitive actions without external perception tools while preserving multimodal and mathematical reasoning on seven benchmarks. (iii) Zero-shot transfer: RoMA-27B transfers directly to unseen simulators, hardware setups, and the real world. Scaling the pool from 100 to 5,000 environments lifts LIBERO-Pro success from 11.07% to 56.07%, with Spatial reaching 70.8% and surpassing policies trained directly with RL on LIBERO. On RoboLab-120, RoMA-27B achieves the highest overall success at 39.3% and a 53.0 Score, outperforming both DROID-trained policies and Isaac Sim RL models. In the real world, it achieves 76.7% success across 30 trials on high-precision tasks including tight-clearance insertion, upright stacking, and multi-stage manipulation. These results show that VLMs can both model physical worlds and act zero-shot via environment scaling, offering a direct path toward universal robot policies.",
    "ai_summary": null
   },
   {
@@ -416,62 +472,6 @@
    "comment": "60 pages, 20 figures, 80 tables. Video replays are provided as ancillary files. Project page: https://huang2202.github.io/sharing-corrections/",
    "abstract": "Action-editing methods refine frozen robot policies via online reinforcement learning, typically one task at a time. We test whether a single shared editor transfers to editor-held-out tasks, on which the base policy was fine-tuned but no editor was trained. On LIBERO-130, editors trained on 112 source tasks under three recipes raise mean held-out success from 23.3% to 50.0-57.6% with no update on those tasks. Each base-editor episode pair is rescued, kept, harmed, or still failed, and the gain is rescue minus harm. Rescue grows and harm falls with source breadth, while the source-task ranking of six 16-task recipes does not carry over to held-out tasks. Gains concentrate on tasks the base rarely solves, and harm on tasks it solves at least half the time. Harm follows correction size: soft-penalty recipes harm 4.9-6.2% of held-out episodes, against 10.2% with output bounds, and halving the correction at inference lowers harm. A fixed source-mean correction nearly matches the bounded editor but falls 12.0-18.1 points below the soft-penalty editors, which depend on live context. In single-task adaptation, pretraining halves critic loss under every recipe; offline source replay more than doubles retained source success under the additive soft penalty without lowering target success, while the bounded recipe stays below the base. With a different base and simulator (RoboTwin), a four-task editor repeats the narrow-source pattern of two-task LIBERO editors: it raises source-task success from 74.6% to 84.1% and lowers it on 12 others. ReSOP, our asynchronous system, trains the 112-task bounded editor in 167 GPU-hours.",
    "ai_summary": "A shared action editor trained on many source tasks can improve frozen robot policies on unseen held-out tasks, with gains depending on source breadth and correction softness, and can be trained efficiently by an asynchronous system."
-  },
-  {
-   "id": "2611.41797",
-   "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
-   "upvotes": 8,
-   "hf_date": "2026-12-02",
-   "published": "2026-12-01",
-   "topics": [
-    "world-models",
-    "learning"
-   ],
-   "authors": [
-    "Siyuan Hu",
-    "Haiwen Diao",
-    "Kairui Hu",
-    "Weichen Fan",
-    "Ziwei Liu"
-   ],
-   "organization": "MMLab@NTU",
-   "github": "https://github.com/vlm-as-policy/RoMA",
-   "project": "https://vlm-as-policy.github.io/RoMA/",
-   "arxiv_code": [],
-   "comment": "26 pages. Project page: https://vlm-as-policy.github.io/RoMA",
-   "abstract": "Everyday world knowledge, coding, 2D grounding, and mathematics already give vision-language models (VLMs) the capabilities to model 3D physical scenes in code and infer 3D geometry from RGB images. We introduce RoMA, showing that VLMs can turn these native capabilities into both an agentic world model and an end-to-end robot policy. (i) VLM as agentic world model: a VLM coding agent synthesizes 5,000 executable simulation environments, each with an automatically verified success check, enabling RoMA-27B to train with zero external robot data or human demonstrations. (ii) VLM as robot policy: post-training Qwen3.8-27B inside these environments activates closed-loop physical reasoning, combining native 2D grounding, calibrated math over numerical camera and robot inputs, and iterative feedback to plan primitive actions without external perception tools while preserving multimodal and mathematical reasoning on seven benchmarks. (iii) Zero-shot transfer: RoMA-27B transfers directly to unseen simulators, hardware setups, and the real world. Scaling the pool from 100 to 5,000 environments lifts LIBERO-Pro success from 11.07% to 56.07%, with Spatial reaching 70.8% and surpassing policies trained directly with RL on LIBERO. On RoboLab-120, RoMA-27B achieves the highest overall success at 39.3% and a 53.0 Score, outperforming both DROID-trained policies and Isaac Sim RL models. In the real world, it achieves 76.7% success across 30 trials on high-precision tasks including tight-clearance insertion, upright stacking, and multi-stage manipulation. These results show that VLMs can both model physical worlds and act zero-shot via environment scaling, offering a direct path toward universal robot policies.",
-   "ai_summary": null
-  },
-  {
-   "id": "2611.41757",
-   "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
-   "upvotes": 8,
-   "hf_date": "2026-12-02",
-   "published": "2026-12-01",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Chengzhi Wang",
-    "Yuke Zhao",
-    "Zanyang Huang",
-    "Zeyu Zhang",
-    "Shiyuan Zhang",
-    "Weijie Wang",
-    "Akide Liu",
-    "Jiasheng Tang",
-    "Yinghao Yu",
-    "Bohan Zhuang"
-   ],
-   "organization": "ZIP Lab",
-   "github": "https://github.com/alibaba-damo-academy/WorldOlympiad",
-   "project": "https://alibaba-damo-academy.github.io/WorldOlympiad/#v2",
-   "arxiv_code": [
-    "https://github.com/alibaba-damo-academy/WorldOlympiad"
-   ],
-   "comment": "37 pages. Project page: https://alibaba-damo-academy.github.io/WorldOlympiad/#v2 ; Code: https://github.com/alibaba-damo-academy/WorldOlympiad ; Dataset: https://huggingface.co/datasets/Chengzhiwww/Wo",
-   "abstract": "Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task sets or passive-video judges, which cannot generate new physics-verified tasks or reliably adapt them across incompatible model interfaces--where subtle setup or conversion errors can bias evaluation scores. Meanwhile, prior motion metrics discretize rollouts: action-chunk metrics require explicit action heads and matched control rates, whereas frame judges and 2D tracks cannot recover continuous action trajectories or separate path errors from timing errors. We present WorldOlympiad 2.0, pairing a self-evolving evaluation harness with Continuous Action Evaluation (CAE) on WorldOlympiad's three-track framework. Unlike policy agents that optimize task execution, our harness runs and safeguards the evaluation itself: it synthesizes physics-checked canonical references, adapts them to native rollout interfaces, scores the resulting rollouts, and evolves by turning diagnosed failures into regression-tested updates to its tools, skills, and persistent records under frozen scoring rules. CAE recovers continuous action trajectories directly from RGB videos without action heads or aligned frame rates to score speed-invariant path fidelity and time-aligned velocity-vector fidelity. We evaluate five models on 500 cases each from a pool of 1,100, for 2,500 rollouts in total. LingBot-VA leads the shared dual-arm set, whereas GR00T's simulator-executed rollouts score highly overall yet lowest on CAE--showing that visual ratings can mask severe trajectory errors. Newly collected real-robot demonstrations and rollout videos are included in the supplementary material.",
-   "ai_summary": "WorldOlympiad 2.0 combines a self-evolving evaluation harness with Continuous Action Evaluation to assess embodied world models across simulators and embodiments, revealing that visual ratings can obscure trajectory errors."
   },
   {
    "id": "2611.24077",
