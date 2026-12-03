@@ -2,6 +2,137 @@
  "updated": "2026-12-03",
  "papers": [
   {
+   "id": "2612.04361",
+   "title": "EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying",
+   "published": "2026-12-03",
+   "topics": [],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://chloeqxq.github.io/egoco/"
+   ],
+   "comment": "Preprint; 17 pages, 11 figures, 9 tables (including supplementary material). Project page: https://chloeqxq.github.io/egoco/",
+   "authors": [
+    "Qixin Xiao",
+    "Zhengjie Xu",
+    "Ye Li",
+    "Haochen Liu",
+    "Stella X. Yu"
+   ],
+   "abstract": "Two humanoids carrying a long object through unfamiliar rooms must navigate narrow passages, coordinate their motions, and maintain stable support. Existing methods typically rely on external tracking or prescribed motion guidance. We propose EgoCo, a hierarchical framework that organizes navigation and coordination around the shared object using onboard LiDAR, proprioception, and inter-robot communication. A situation-centric planner selects object waypoints from egocentric perception through privileged imitation and reinforcement learning, without requiring a prior map or route. For coordination, Kinematic-Consensus RL combines object-motion proposals and uses rigid-body kinematics to derive compatible robot commands, with learned corrections for slippage and tracking errors. A low-level controller trained for carrying executes these commands while maintaining balance and steady load support. Experiments on 2,000 simulated routes across ten multi-room layouts, together with real-world deployment on two Unitree G1 humanoids, demonstrate the effectiveness of EgoCo without external tracking.",
+   "fetched": "2026-12-03"
+  },
+  {
+   "id": "2612.04360",
+   "title": "AnyH: One Action-Chunking Policy for Any Execution Horizon",
+   "published": "2026-12-03",
+   "topics": [],
+   "venue": null,
+   "code": [
+    "https://github.com/Enderfga/AnyH"
+   ],
+   "project": [
+    "https://enderfga.cn/AnyH"
+   ],
+   "comment": "12 pages, 5 figures, 10 tables. Project page: https://enderfga.cn/AnyH. Code: https://github.com/Enderfga/AnyH",
+   "authors": [
+    "Guian Fang",
+    "Hai Ci",
+    "Mike Zheng Shou"
+   ],
+   "abstract": "Modern robot manipulation policies predict action chunks and execute a prefix before replanning. The execution horizon governs a fundamental deployment trade-off: short horizons exhaust their action queue when inference is delayed, whereas long horizons commit to outdated observations as the scene evolves. Existing chunking policies nevertheless fix the execution horizon during training, leaving one model unable to adapt as latency and scene speed change online. We present AnyH, a horizon-conditioned policy that turns the execution horizon into an explicit runtime command across the integer range $[2, H_{\\max}]$, including off-menu lengths never seen during training. We combine horizon-conditioned prefix learning across a sparse training menu with single-pass flow-map generation that preserves one-step inference at every requested length, and formulate a feasible-horizon deployment interface that separates horizon execution from external horizon selection. Evaluated across three policy backbones (A2A, Consistency Policy, and $π_{0.5}$) in simulation and on a physical Franka arm, our method matches or exceeds separately trained per-horizon specialists across all trained horizons while interpolating smoothly to untrained integer requests. Its single-pass generator runs 11-12x faster than ten-step flow sampling, eliminates zero-success regimes across varying conveyor speeds and latencies, and completes 59 of 60 physical trials under injected inference delays.",
+   "fetched": "2026-12-03"
+  },
+  {
+   "id": "2612.04358",
+   "title": "SomaWAM: Learning How the Body Meets the World",
+   "published": "2026-12-03",
+   "topics": [
+    "world-models"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://wang-yinxi.github.io/SomaWAM/"
+   ],
+   "comment": "33 pages including supplementary material. Project page: https://wang-yinxi.github.io/SomaWAM/",
+   "authors": [
+    "Yinxi Wang",
+    "Yiming Zhang",
+    "Jiaming Liu",
+    "Hao Chen",
+    "Zeping Xi",
+    "Zean Xi",
+    "Yankai Shu",
+    "Peiyuan Zhi",
+    "Zihan Yang",
+    "Chenyang Gu",
+    "Sixiang Chen",
+    "Huajie Tan",
+    "Shanghang Zhang"
+   ],
+   "abstract": "Humanoid loco-manipulation requires understanding whole-body motion and physical interactions with the environment. Recent World Action Models (WAMs) have shown promise in this domain by jointly predicting future video and action, yet their egocentric representations only partially capture whole-body dynamics and leave body-environment relationships implicit. We introduce SomaWAM, a body-grounded WAM that extends joint video-action prediction with awareness of the robot's own actuation, enabling it to explicitly model its physical interactions with the environment to guide action generation. Specifically, we first augment video prediction with multi-view 2D skeletal maps that capture whole-body motion and encode joint torques through color. These compact, video-compatible representations expose body dynamics and contact-related actuation cues that are otherwise obscured from the egocentric view. Building on these representations, a coding expert abstracts body-part dynamics into structured, interpretable relation code. This code specifies the interacting body parts and environmental entities, their interaction types, and how these interactions evolve over time. We integrate these video, body representations, relation code, and actions within a unified Mixture-of-Transformers architecture to support coordinated whole-body loco-manipulation. SomaWAM achieves a 96.7% average success rate on SIMPLE benchmark, surpassing the strongest learned baseline and GPT-6 Astra with access to demonstrations by 21.5 and 12.1 percentage points, respectively. Across six real-world tasks on a Unitree G1 humanoid robot, SomaWAM outperforms the strongest baseline by 21.3 points in average progress score, demonstrating robust control. On the Carry Box task, it further demonstrates generalization across background and objects variations.",
+   "fetched": "2026-12-03"
+  },
+  {
+   "id": "2612.04330",
+   "title": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+   "published": "2026-12-03",
+   "topics": [
+    "manipulation"
+   ],
+   "venue": null,
+   "code": [
+    "https://github.com/yy-yi/StageCraft"
+   ],
+   "project": [],
+   "comment": null,
+   "authors": [
+    "Yang Yi",
+    "Heqing Yang",
+    "Haojun Xu",
+    "Linjiang Huang",
+    "Si Liu"
+   ],
+   "abstract": "Robot manipulation requires reasoning about the geometry and articulation of a scene, yet the spatial assumptions behind candidate motions are often implicit. We present StageCraft, a training-free agentic framework that makes these assumptions inspectable by rehearsing motions before robot execution. StageCraft iteratively reconstructs a task-relevant articulated 3D scene from RGB views, estimated depth, object masks, camera calibration, and robot state, and uses it as a resettable sandbox. After a failed rehearsal, the agent inspects the failure and revises the action or scene before replanning. Before sending a trajectory to the robot, StageCraft reviews it against task-specific criteria, verifies that the source observation is current, and checks velocity limits. Observations from guarded execution inform the next scene update. Rehearsal and execution evidence guides the retention and refinement of reusable scene assets, articulated models, and skills for recurring tasks. Using depth estimated from RGB by Depth Anything 3, StageCraft succeeds on 21 of 46 benchmark instances (45.65%) across 34 task families and achieves an instance-averaged native terminal score of 54.02/100. Rehearsal accounts for 61.6% of all recorded control steps. Compared with Agent-as-Policy on shared successes, StageCraft uses 55.7% fewer arm-movement commands and 12.0% fewer native steps on memory tasks. Code is available at https://github.com/yy-yi/StageCraft",
+   "fetched": "2026-12-03"
+  },
+  {
+   "id": "2612.04318",
+   "title": "A Pilot of Robots' Last Exam",
+   "published": "2026-12-03",
+   "topics": [],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://robots-last-exam.com/"
+   ],
+   "comment": "Project website: https://robots-last-exam.com/",
+   "authors": [
+    "Yutao Ouyang",
+    "Jiajun Liu",
+    "Zonglin Di",
+    "Jiahao Zhao",
+    "Qineng Wang",
+    "Haozhe Lou",
+    "Zi Wang",
+    "Zhen Wu",
+    "Jiatong Xia",
+    "Chang Dong",
+    "Lingqiao Liu",
+    "Yuxin Zuo",
+    "Jiankun Zhong",
+    "Yinhe Wang",
+    "Yiming Li",
+    "Yiyou Sun",
+    "Wenbo Zhang",
+    "Mengdi Xu",
+    "Xiaoyu Huang"
+   ],
+   "abstract": "Can a robot determine what a job requires, carry it out, and recognize when it is complete? We introduce Robots' Last Exam (RLE), a simulation-based benchmark that tests whether frontier models can apply their knowledge of the physical world to complete workflows in realistic work environments. Even a simple task like making milk tea leaves much of the work implicit. A worker uses the recipe to determine how much tea and syrup to dispense and checks the drink before sealing it for pickup. A robot given the same order must use what it sees in the cup to decide when to move on. RLE connects the physical dynamics of materials, tools, and devices with the logic of each workflow. Each subtask has physical prerequisites and a required outcome. The evolving workspace state therefore serves two purposes. It provides the signals a model needs to choose its next action, and it gives the benchmark a basis for verifying whether the job is complete. We evaluate nine models across eight of the ten pilot workplaces. The best model completes 5 of 16 workflows and 46 of 80 independently initialized subtasks in agent mode, while no model completes a workflow in embodied mode. We invite the community to extend the pilot into Robots' World, a shared benchmark where developers can compare frontier models across a growing range of physical jobs and identify which workflows still pose difficulties before deployment on physical robots. The project website and leaderboard are available at https://robots-last-exam.com/.",
+   "fetched": "2026-12-03"
+  },
+  {
    "id": "2612.04225",
    "title": "DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?",
    "published": "2026-12-03",
