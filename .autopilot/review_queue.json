@@ -41,6 +41,45 @@
    "ai_summary": "Gamer is a generalist agent framework that integrates perception, memory, and multi-step reasoning, trained through continued pre-training, sparse-thinking instruction tuning, and multi-turn reinforcement learning to interact efficiently in 2D and 3D environments."
   },
   {
+   "id": "2612.04362",
+   "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+   "upvotes": 108,
+   "hf_date": "2026-12-03",
+   "published": "2026-12-03",
+   "topics": [
+    "datasets"
+   ],
+   "authors": [
+    "Chengyang Li",
+    "Bai Xu",
+    "Chi Su",
+    "Anqi Li",
+    "Haowen Sun",
+    "Kui Wu",
+    "Li Lin",
+    "Yiming Shi",
+    "Jinshan Ren",
+    "Fengrui Tian",
+    "Chenhao Li",
+    "Maximilian Schmitz",
+    "Zhiyang Dou",
+    "Zhen Wu",
+    "Zihan Wang",
+    "Shuangyu Xie",
+    "Kaiyuan Chen",
+    "Yuxin Chen",
+    "Thomas Tian",
+    "Boris Ivanovic"
+   ],
+   "organization": "MirroS",
+   "github": "https://github.com/MirroS-Lab/EmbodiVerse",
+   "project": "https://embodiverse.github.io",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios. It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline. Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults. Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies. Yet translating this understanding into reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization. By open-sourcing EmbodiVerse, we provide a shared platform for advancing physical AI in the open world.",
+   "ai_summary": null
+  },
+  {
    "id": "2611.36464",
    "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
    "upvotes": 88,
@@ -77,42 +116,38 @@
    "ai_summary": "A configurable 3D benchmark evaluates multimodal large language models as embodied planners across 307 exploration and decision tasks, showing that long-term memory and cross-stage coordination drive success."
   },
   {
-   "id": "2612.04362",
-   "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
-   "upvotes": 60,
+   "id": "2612.02557",
+   "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+   "upvotes": 41,
    "hf_date": "2026-12-03",
    "published": "2026-12-03",
    "topics": [
-    "datasets"
+    "learning"
    ],
    "authors": [
-    "Chengyang Li",
-    "Bai Xu",
-    "Chi Su",
-    "Anqi Li",
-    "Haowen Sun",
-    "Kui Wu",
-    "Li Lin",
-    "Yiming Shi",
-    "Jinshan Ren",
-    "Fengrui Tian",
-    "Chenhao Li",
-    "Maximilian Schmitz",
-    "Zhiyang Dou",
-    "Zhen Wu",
-    "Zihan Wang",
-    "Shuangyu Xie",
-    "Kaiyuan Chen",
-    "Yuxin Chen",
-    "Thomas Tian",
-    "Boris Ivanovic"
+    "Kehan Li",
+    "Kun Xiang",
+    "Zesen Cheng",
+    "Pengchong Qiao",
+    "Minghao Zhu",
+    "Bohan Hou",
+    "Xin Li",
+    "Minghua Zeng",
+    "Siteng Huang",
+    "Yaxi Zhao",
+    "Xu Wang",
+    "Siheng Li",
+    "Chengju Liu",
+    "Jianfei Yang",
+    "Deli Zhao",
+    "Mingxiu Chen"
    ],
-   "organization": "MirroS",
-   "github": "https://github.com/MirroS-Lab/EmbodiVerse",
-   "project": "https://embodiverse.github.io",
+   "organization": "MolinX",
+   "github": "https://github.com/molinx-ai/Neso",
+   "project": "https://molinx.com/research/neso/",
    "arxiv_code": [],
-   "comment": null,
-   "abstract": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios. It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline. Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults. Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies. Yet translating this understanding into reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization. By open-sourcing EmbodiVerse, we provide a shared platform for advancing physical AI in the open world.",
+   "comment": "Technical Report",
+   "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks, without expert demonstrations or external action policies. To facilitate efficient reinforcement learning (RL) for Neso-27B, we devise Neso-RL that uses a tree-structured curriculum to accelerate exploration on full tasks, verifiable task progress to address sparse rewards, and staged context annealing to reduce the cost of long rollouts. We further distill the successful RL rollouts of Neso-27B into Neso-4B and refine it with RL to enable local deployment of RUA. On LIBERO-Spatial, post-training raises the success rate of Neso-27B from 0.2% to 70.6%, and the 4B model even reaches 71.6%. In addition, Neso-27B shows strong robustness to various task perturbations, obtaining 67.8% and 68.2% success rates on the Spatial subsets of LIBERO-Plus and LIBERO-PRO, respectively. More surprisingly, although trained only on a single-arm Franka in simulation, it achieves 60.0% zero-shot success rate on the general-pickup task of RoboDojo (dual-arm ARX-X5 in simulation) and succeeds in 12 of 40 trials on four unseen real-robot tasks (OpenARM). This study provides an efficient approach for robot-use agent training, showing promising potential for scaling and generalizing to demanding real-world tasks",
    "ai_summary": null
   },
   {
@@ -155,41 +190,6 @@
    "ai_summary": "PAN 2 integrates a pretrained large language model for conceptual state prediction and a latent diffusion model for perceptual state prediction within a generative latent prediction architecture to simulate physical outcomes, achieving high 6D-PI and full-plan completion."
   },
   {
-   "id": "2612.02557",
-   "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
-   "upvotes": 39,
-   "hf_date": "2026-12-03",
-   "published": "2026-12-03",
-   "topics": [
-    "learning"
-   ],
-   "authors": [
-    "Kehan Li",
-    "Kun Xiang",
-    "Zesen Cheng",
-    "Pengchong Qiao",
-    "Minghao Zhu",
-    "Bohan Hou",
-    "Xin Li",
-    "Minghua Zeng",
-    "Siteng Huang",
-    "Yaxi Zhao",
-    "Xu Wang",
-    "Siheng Li",
-    "Chengju Liu",
-    "Jianfei Yang",
-    "Deli Zhao",
-    "Mingxiu Chen"
-   ],
-   "organization": "MolinX",
-   "github": "https://github.com/molinx-ai/Neso",
-   "project": "https://molinx.com/research/neso/",
-   "arxiv_code": [],
-   "comment": "Technical Report",
-   "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks, without expert demonstrations or external action policies. To facilitate efficient reinforcement learning (RL) for Neso-27B, we devise Neso-RL that uses a tree-structured curriculum to accelerate exploration on full tasks, verifiable task progress to address sparse rewards, and staged context annealing to reduce the cost of long rollouts. We further distill the successful RL rollouts of Neso-27B into Neso-4B and refine it with RL to enable local deployment of RUA. On LIBERO-Spatial, post-training raises the success rate of Neso-27B from 0.2% to 70.6%, and the 4B model even reaches 71.6%. In addition, Neso-27B shows strong robustness to various task perturbations, obtaining 67.8% and 68.2% success rates on the Spatial subsets of LIBERO-Plus and LIBERO-PRO, respectively. More surprisingly, although trained only on a single-arm Franka in simulation, it achieves 60.0% zero-shot success rate on the general-pickup task of RoboDojo (dual-arm ARX-X5 in simulation) and succeeds in 12 of 40 trials on four unseen real-robot tasks (OpenARM). This study provides an efficient approach for robot-use agent training, showing promising potential for scaling and generalizing to demanding real-world tasks",
-   "ai_summary": null
-  },
-  {
    "id": "2611.40699",
    "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
    "upvotes": 33,
@@ -217,7 +217,7 @@
   {
    "id": "2611.36517",
    "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
-   "upvotes": 31,
+   "upvotes": 32,
    "hf_date": "2026-12-01",
    "published": "2026-11-30",
    "topics": [],
@@ -365,7 +365,7 @@
   {
    "id": "2611.34115",
    "title": "A Simple Yet Effective Agent for Open-World Aerial Object Search",
-   "upvotes": 21,
+   "upvotes": 22,
    "hf_date": "2026-12-02",
    "published": "2026-11-26",
    "topics": [],
@@ -532,38 +532,9 @@
    "ai_summary": "WorldOlympiad 2.0 combines a self-evolving evaluation harness with Continuous Action Evaluation to assess embodied world models across simulators and embodiments, revealing that visual ratings can obscure trajectory errors."
   },
   {
-   "id": "2611.39434",
-   "title": "SE-JEPA: Self-Evolving Latent World Models",
-   "upvotes": 11,
-   "hf_date": "2026-12-01",
-   "published": "2026-12-01",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Chen Lin",
-    "Tu Yiyang",
-    "Jiacheng Zhou",
-    "Haotian Pu",
-    "Bin Li",
-    "Longtai Zhang",
-    "Shuangkang Fang",
-    "Hongwei Wang"
-   ],
-   "organization": null,
-   "github": "https://github.com/Celveen/SE-JEPA",
-   "project": "https://celveen.github.io/SE-JEPA-Page/",
-   "arxiv_code": [
-    "https://github.com/Celveen/SE-JEPA"
-   ],
-   "comment": "Code: https://github.com/Celveen/SE-JEPA",
-   "abstract": "We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observed interaction trajectories rather than directly inheriting episode-specific weight updates. SE-JEPA automatically groups predictively compatible trajectories into predictive domains and trains a separate slow predictor for each domain in a fixed representation space. Prediction errors guide experience selection and predictor validation, while current interactions determine which predictor to use for planning. The framework requires neither predefined domain labels nor domain-switch signals and supports both gradient-based and sampling-based planners. Experiments show that SE-JEPA improves test success over AdaJEPA by 15.4-17.1 percentage points on unseen PushObj shapes during pretraining and 15.9-18.7 points on PushT visual shifts. In a repeated-goal stream spanning 14 shape and visual conditions, online success increases from 65.3% to 75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a predictor trained through a single consolidation pass reduces Chamfer distance by 47% on rope instances excluded from learning, without within-episode adaptation. These results demonstrate that SE-JEPA not only corrects current predictions but also enables world models to continually improve subsequent planning. Project Website: https://celveen.github.io/SE-JEPA-Page.",
-   "ai_summary": null
-  },
-  {
    "id": "2611.39431",
    "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
-   "upvotes": 10,
+   "upvotes": 11,
    "hf_date": "2026-12-01",
    "published": "2026-12-01",
    "topics": [],
@@ -596,6 +567,35 @@
    "comment": "78 pages, 19 figures, 20 tables. Submitted to a journal for review. J. Guo, J. Bai, W. Li, and Y. Zang contributed equally as co-first authors. Co-corresponding authors: Jianfei Yang and Shuicheng Yan",
    "abstract": "Foundation models are extending the scope of robotic intelligence beyond task execution to the development and improvement of robot code and capabilities. This emerging paradigm, termed agentic robotics, where coding agents write and refine code for robots, calls for a unified account of what agents decide and how their decisions affect robot performance. We introduce a taxonomy organized around three complementary roles: Agent as Actor, which directs robot behavior; Agent as Infrastructure, which constructs resources and directs development workflows; and Agent as Evolver, which revises and retains system changes through feedback. We synthesize the design trade-offs across these roles by examining observation access, action authority, and what execution can reuse. Moving model computation into development changes the balance between online adaptation and preparation cost, while the value of retained programs, memories, and components depends on how they affect later runs. We introduce RoboAgentLab, an open research platform that records robot execution, memory reuse, and feedback-informed software revision. We identify future directions in efficient agentic decision-making, reliable evaluation of retained improvements, and training agents to continue robotics research.",
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
+  },
+  {
+   "id": "2611.39434",
+   "title": "SE-JEPA: Self-Evolving Latent World Models",
+   "upvotes": 11,
+   "hf_date": "2026-12-01",
+   "published": "2026-12-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Chen Lin",
+    "Tu Yiyang",
+    "Jiacheng Zhou",
+    "Haotian Pu",
+    "Bin Li",
+    "Longtai Zhang",
+    "Shuangkang Fang",
+    "Hongwei Wang"
+   ],
+   "organization": null,
+   "github": "https://github.com/Celveen/SE-JEPA",
+   "project": "https://celveen.github.io/SE-JEPA-Page/",
+   "arxiv_code": [
+    "https://github.com/Celveen/SE-JEPA"
+   ],
+   "comment": "Code: https://github.com/Celveen/SE-JEPA",
+   "abstract": "We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observed interaction trajectories rather than directly inheriting episode-specific weight updates. SE-JEPA automatically groups predictively compatible trajectories into predictive domains and trains a separate slow predictor for each domain in a fixed representation space. Prediction errors guide experience selection and predictor validation, while current interactions determine which predictor to use for planning. The framework requires neither predefined domain labels nor domain-switch signals and supports both gradient-based and sampling-based planners. Experiments show that SE-JEPA improves test success over AdaJEPA by 15.4-17.1 percentage points on unseen PushObj shapes during pretraining and 15.9-18.7 points on PushT visual shifts. In a repeated-goal stream spanning 14 shape and visual conditions, online success increases from 65.3% to 75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a predictor trained through a single consolidation pass reduces Chamfer distance by 47% on rope instances excluded from learning, without within-episode adaptation. These results demonstrate that SE-JEPA not only corrects current predictions but also enables world models to continually improve subsequent planning. Project Website: https://celveen.github.io/SE-JEPA-Page.",
+   "ai_summary": null
   },
   {
    "id": "2612.01696",
@@ -649,34 +649,28 @@
    "ai_summary": null
   },
   {
-   "id": "2611.38517",
-   "title": "Sharing Corrections across Tasks: A Study of Generalizable Action Editing for Pretrained Robot Policies",
-   "upvotes": 9,
-   "hf_date": "2026-12-01",
-   "published": "2026-12-01",
+   "id": "2612.02438",
+   "title": "SniffQA: Smelling and Reasoning about Hidden Sources in Odor Mixtures",
+   "upvotes": 8,
+   "hf_date": "2026-12-02",
+   "published": "2026-12-02",
    "topics": [
-    "learning"
+    "datasets"
    ],
    "authors": [
-    "Guangyu Huang",
-    "Ye Lin",
-    "Mingyu Liu",
-    "Yue Hu",
-    "Haokai Zhang",
-    "Jinze Lu",
-    "Hengyu Zhao",
-    "Liyang Li",
-    "Jing Liu",
-    "Hao Chen",
-    "Chunhua Shen"
+    "Like Liu",
+    "Shriram Damodaran",
+    "Soumyaratna Debnath",
+    "Jiayi Sun",
+    "Lin Wang"
    ],
-   "organization": "Zhejiang University",
-   "github": null,
-   "project": "https://huang2202.github.io/sharing-corrections/",
+   "organization": "Nanyang Technological University",
+   "github": "https://github.com/EmPACTLab/SniffQA",
+   "project": "https://empactlab.github.io/SniffQA/",
    "arxiv_code": [],
-   "comment": "60 pages, 20 figures, 80 tables. Video replays are provided as ancillary files. Project page: https://huang2202.github.io/sharing-corrections/",
-   "abstract": "Action-editing methods refine frozen robot policies via online reinforcement learning, typically one task at a time. We test whether a single shared editor transfers to editor-held-out tasks, on which the base policy was fine-tuned but no editor was trained. On LIBERO-130, editors trained on 112 source tasks under three recipes raise mean held-out success from 23.3% to 50.0-57.6% with no update on those tasks. Each base-editor episode pair is rescued, kept, harmed, or still failed, and the gain is rescue minus harm. Rescue grows and harm falls with source breadth, while the source-task ranking of six 16-task recipes does not carry over to held-out tasks. Gains concentrate on tasks the base rarely solves, and harm on tasks it solves at least half the time. Harm follows correction size: soft-penalty recipes harm 4.9-6.2% of held-out episodes, against 10.2% with output bounds, and halving the correction at inference lowers harm. A fixed source-mean correction nearly matches the bounded editor but falls 12.0-18.1 points below the soft-penalty editors, which depend on live context. In single-task adaptation, pretraining halves critic loss under every recipe; offline source replay more than doubles retained source success under the additive soft penalty without lowering target success, while the bounded recipe stays below the base. With a different base and simulator (RoboTwin), a four-task editor repeats the narrow-source pattern of two-task LIBERO editors: it raises source-task success from 74.6% to 84.1% and lowers it on 12 others. ReSOP, our asynchronous system, trains the 112-task bounded editor in 167 GPU-hours.",
-   "ai_summary": "A shared action editor trained on many source tasks can improve frozen robot policies on unseen held-out tasks, with gains depending on source breadth and correction softness, and can be trained efficiently by an asynchronous system."
+   "comment": "10 pages, 8 figures, 5 tables. Project page: https://empactlab.github.io/SniffQA/",
+   "abstract": "Smell often reveals what sight misses, such as fruit sealed in a bag, and electronic noses (e-noses) now let machines record odors. However, olfactory reasoning lacks benchmarks: existing olfaction datasets focus on odor classification or retrieval, and multimodal benchmarks omit olfaction. To this end, we introduce SniffQA, to our knowledge the first benchmark for vision-olfaction-language (VOL) question answering, with 30K questions across 16 tasks on 4,596 images, each assigned real e-nose recordings of 111 food-odor mixtures. We fix the smell of each image before writing its questions, which controls which sources are hidden and makes both vision and olfaction necessary. We further provide challenging evaluation settings, including held-out mixtures and a corruption set (e.g., darkness, haze, and occlusion), with human review and refinement. Based on SniffQA, we propose a novel bio-inspired approach, SniffTrace, for the perception bottleneck: existing e-nose encoders identify the exact odorants of fewer than 7% of sniffs from unseen mixtures. It builds on a key observation: the odorants of an ambiguous sniff can be inferred from the other sniffs of its food batch. Odor Belief Field (OBF) first pools unlabeled sniffs that share an odorant set with a hierarchical Dirichlet model and identifies each group from its images; a familiarity gate separates known from new batches, and an associative context captures cross-batch relations. Cortical Olfactory Reasoning (COR) then answers from the odor belief, its uncertainty, and the image. Extensive experiments show that SniffTrace achieves 86.3% accuracy with Qwen3.5-4B, 12.1 points above the best per-question model, and 76.0% on unseen mixtures, 15.2 points above the strongest baseline. Project page: https://empactlab.github.io/SniffQA/",
+   "ai_summary": "A new benchmark and bio-inspired method enable vision-olfaction-language question answering by inferring odor mixtures from e-nose recordings and images, improving accuracy on seen and unseen mixtures."
   },
   {
    "id": "2611.24077",
@@ -708,33 +702,9 @@
    "ai_summary": null
   },
   {
-   "id": "2612.02438",
-   "title": "SniffQA: Smelling and Reasoning about Hidden Sources in Odor Mixtures",
-   "upvotes": 7,
-   "hf_date": "2026-12-02",
-   "published": "2026-12-02",
-   "topics": [
-    "datasets"
-   ],
-   "authors": [
-    "Like Liu",
-    "Shriram Damodaran",
-    "Soumyaratna Debnath",
-    "Jiayi Sun",
-    "Lin Wang"
-   ],
-   "organization": "Nanyang Technological University",
-   "github": "https://github.com/EmPACTLab/SniffQA",
-   "project": "https://empactlab.github.io/SniffQA/",
-   "arxiv_code": [],
-   "comment": "10 pages, 8 figures, 5 tables. Project page: https://empactlab.github.io/SniffQA/",
-   "abstract": "Smell often reveals what sight misses, such as fruit sealed in a bag, and electronic noses (e-noses) now let machines record odors. However, olfactory reasoning lacks benchmarks: existing olfaction datasets focus on odor classification or retrieval, and multimodal benchmarks omit olfaction. To this end, we introduce SniffQA, to our knowledge the first benchmark for vision-olfaction-language (VOL) question answering, with 30K questions across 16 tasks on 4,596 images, each assigned real e-nose recordings of 111 food-odor mixtures. We fix the smell of each image before writing its questions, which controls which sources are hidden and makes both vision and olfaction necessary. We further provide challenging evaluation settings, including held-out mixtures and a corruption set (e.g., darkness, haze, and occlusion), with human review and refinement. Based on SniffQA, we propose a novel bio-inspired approach, SniffTrace, for the perception bottleneck: existing e-nose encoders identify the exact odorants of fewer than 7% of sniffs from unseen mixtures. It builds on a key observation: the odorants of an ambiguous sniff can be inferred from the other sniffs of its food batch. Odor Belief Field (OBF) first pools unlabeled sniffs that share an odorant set with a hierarchical Dirichlet model and identifies each group from its images; a familiarity gate separates known from new batches, and an associative context captures cross-batch relations. Cortical Olfactory Reasoning (COR) then answers from the odor belief, its uncertainty, and the image. Extensive experiments show that SniffTrace achieves 86.3% accuracy with Qwen3.5-4B, 12.1 points above the best per-question model, and 76.0% on unseen mixtures, 15.2 points above the strongest baseline. Project page: https://empactlab.github.io/SniffQA/",
-   "ai_summary": "A new benchmark and bio-inspired method enable vision-olfaction-language question answering by inferring odor mixtures from e-nose recordings and images, improving accuracy on seen and unseen mixtures."
-  },
-  {
    "id": "2612.00917",
    "title": "Can VLMs Reason When to Stop for Human Safety?",
-   "upvotes": 6,
+   "upvotes": 7,
    "hf_date": "2026-12-02",
    "published": "2026-12-02",
    "topics": [],
