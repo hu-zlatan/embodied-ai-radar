@@ -43,7 +43,7 @@
   {
    "id": "2612.04362",
    "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
-   "upvotes": 108,
+   "upvotes": 150,
    "hf_date": "2026-12-03",
    "published": "2026-12-03",
    "topics": [
@@ -118,7 +118,7 @@
   {
    "id": "2612.02557",
    "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
-   "upvotes": 41,
+   "upvotes": 44,
    "hf_date": "2026-12-03",
    "published": "2026-12-03",
    "topics": [
@@ -217,7 +217,7 @@
   {
    "id": "2611.36517",
    "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
-   "upvotes": 32,
+   "upvotes": 33,
    "hf_date": "2026-12-01",
    "published": "2026-11-30",
    "topics": [],
@@ -243,7 +243,7 @@
   {
    "id": "2612.02077",
    "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
-   "upvotes": 29,
+   "upvotes": 30,
    "hf_date": "2026-12-02",
    "published": "2026-12-02",
    "topics": [
@@ -267,6 +267,27 @@
    ],
    "comment": "Work in progress, code is available at https://github.com/Lexie-YU/LeanWAM",
    "abstract": "World action models (WAMs) typically leverage pretrained video generation backbones to couple robot action prediction with future visual dynamics modeling, enabling policies to anticipate how the environment may evolve. Although WAMs differ in how predicted futures are used at inference, future visual prediction remains a common training objective that encourages the model to learn how the scene may evolve from the current observation. We argue that, since scene evolution is inferred from the current observation and the observation stream is already updated throughout the video backbone to support action prediction, future tokens can leverage its progressively refined representations through attention to predict future frames without being updated at every layer. However, existing WAMs largely inherit full-depth future-token processing from pretrained video generators, incurring substantial training cost. Building on this insight, we introduce LeanWAM, an efficient imagination framework that employs boundary-anchored sparse depth routing to enable asymmetric computation within a shared backbone. LeanWAM preserves the original video prediction objective and supervision while substantially reducing training cost. Experiments across three action-future coupling schemes, including joint prediction, inverse-dynamics modeling, and representation-only designs, on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks show that LeanWAM can reduce the computational cost of training by up to 2.04times while improving task success.",
+   "ai_summary": null
+  },
+  {
+   "id": "2611.35688",
+   "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
+   "upvotes": 28,
+   "hf_date": "2026-12-02",
+   "published": "2026-11-30",
+   "topics": [],
+   "authors": [
+    "Jangho Park",
+    "Beomsu Kim",
+    "Gihyun Kwon",
+    "Jong Chul Ye"
+   ],
+   "organization": "KAIST AI",
+   "github": "https://github.com/jhq1234/MemJev",
+   "project": "https://memjev.github.io/",
+   "arxiv_code": [],
+   "comment": "Project page: https://memjev.github.io/",
+   "abstract": "History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixed recent-window and candidate budgets, history storage and history-dependent computation per decision remain bounded independently of episode length. We train the model on decision questions and memory questions derived from RoboMME demonstrations. Across all 16 RoboMME tasks with a frozen low-level policy, MemJev achieves 57.3% mean success over three seeds, compared with 33.8% for Qwen-VL subgoals and 42.5% for MemER under the same policy and test episodes, while taking a median of 158 ms per decision, against more than 1 s for both methods, and keeping the history in a fixed-size memory as the episode grows longer.",
    "ai_summary": null
   },
   {
@@ -303,27 +324,6 @@
    "comment": null,
    "abstract": "Scaling robot manipulation learning remains challenging due to the high cost of collecting real-world interaction data. Real-to-Sim-to-Real (Real2Sim2Real) offers a promising route by enabling policy learning in simulation grounded in real-world observations, yet scaling this paradigm across diverse tasks and physical interactions remains difficult. We introduce Real2Worlds2Real, a self-improving agentic framework that integrates scalable simulation-world construction with policy development. Given limited visual observations and task descriptions, its tool-orchestration harness constructs faithful digital twins and expands them into diverse, physically executable digital cousins. The agent adaptively selects tools and revisits construction decisions, using visual and execution feedback to refine geometry and physical behavior. Building on these worlds, the agent orchestrates policy development by coordinating data generation, policy learning, and refinement based on task requirements and simulation rollout feedback. Across both stages, the agent distills validated procedures into reusable skills that guide subsequent tasks. Experiments demonstrate improved world fidelity and successful real-world policy transfer, with performance gains from increasing world diversity and interaction-data volume. Skill reuse further improves world-building efficiency and long-horizon task success.",
    "ai_summary": "Real2Worlds2Real is a self-improving agentic framework that constructs scalable simulation worlds and develops robot policies to improve real-world manipulation transfer."
-  },
-  {
-   "id": "2611.35688",
-   "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
-   "upvotes": 26,
-   "hf_date": "2026-12-02",
-   "published": "2026-11-30",
-   "topics": [],
-   "authors": [
-    "Jangho Park",
-    "Beomsu Kim",
-    "Gihyun Kwon",
-    "Jong Chul Ye"
-   ],
-   "organization": "KAIST AI",
-   "github": "https://github.com/jhq1234/MemJev",
-   "project": "https://memjev.github.io/",
-   "arxiv_code": [],
-   "comment": "Project page: https://memjev.github.io/",
-   "abstract": "History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixed recent-window and candidate budgets, history storage and history-dependent computation per decision remain bounded independently of episode length. We train the model on decision questions and memory questions derived from RoboMME demonstrations. Across all 16 RoboMME tasks with a frozen low-level policy, MemJev achieves 57.3% mean success over three seeds, compared with 33.8% for Qwen-VL subgoals and 42.5% for MemER under the same policy and test episodes, while taking a median of 158 ms per decision, against more than 1 s for both methods, and keeping the history in a fixed-size memory as the episode grows longer.",
-   "ai_summary": null
   },
   {
    "id": "2611.39655",
@@ -532,6 +532,35 @@
    "ai_summary": "WorldOlympiad 2.0 combines a self-evolving evaluation harness with Continuous Action Evaluation to assess embodied world models across simulators and embodiments, revealing that visual ratings can obscure trajectory errors."
   },
   {
+   "id": "2611.39434",
+   "title": "SE-JEPA: Self-Evolving Latent World Models",
+   "upvotes": 12,
+   "hf_date": "2026-12-01",
+   "published": "2026-12-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Chen Lin",
+    "Tu Yiyang",
+    "Jiacheng Zhou",
+    "Haotian Pu",
+    "Bin Li",
+    "Longtai Zhang",
+    "Shuangkang Fang",
+    "Hongwei Wang"
+   ],
+   "organization": null,
+   "github": "https://github.com/Celveen/SE-JEPA",
+   "project": "https://celveen.github.io/SE-JEPA-Page/",
+   "arxiv_code": [
+    "https://github.com/Celveen/SE-JEPA"
+   ],
+   "comment": "Code: https://github.com/Celveen/SE-JEPA",
+   "abstract": "We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observed interaction trajectories rather than directly inheriting episode-specific weight updates. SE-JEPA automatically groups predictively compatible trajectories into predictive domains and trains a separate slow predictor for each domain in a fixed representation space. Prediction errors guide experience selection and predictor validation, while current interactions determine which predictor to use for planning. The framework requires neither predefined domain labels nor domain-switch signals and supports both gradient-based and sampling-based planners. Experiments show that SE-JEPA improves test success over AdaJEPA by 15.4-17.1 percentage points on unseen PushObj shapes during pretraining and 15.9-18.7 points on PushT visual shifts. In a repeated-goal stream spanning 14 shape and visual conditions, online success increases from 65.3% to 75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a predictor trained through a single consolidation pass reduces Chamfer distance by 47% on rope instances excluded from learning, without within-episode adaptation. These results demonstrate that SE-JEPA not only corrects current predictions but also enables world models to continually improve subsequent planning. Project Website: https://celveen.github.io/SE-JEPA-Page.",
+   "ai_summary": null
+  },
+  {
    "id": "2611.39431",
    "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
    "upvotes": 11,
@@ -567,35 +596,6 @@
    "comment": "78 pages, 19 figures, 20 tables. Submitted to a journal for review. J. Guo, J. Bai, W. Li, and Y. Zang contributed equally as co-first authors. Co-corresponding authors: Jianfei Yang and Shuicheng Yan",
    "abstract": "Foundation models are extending the scope of robotic intelligence beyond task execution to the development and improvement of robot code and capabilities. This emerging paradigm, termed agentic robotics, where coding agents write and refine code for robots, calls for a unified account of what agents decide and how their decisions affect robot performance. We introduce a taxonomy organized around three complementary roles: Agent as Actor, which directs robot behavior; Agent as Infrastructure, which constructs resources and directs development workflows; and Agent as Evolver, which revises and retains system changes through feedback. We synthesize the design trade-offs across these roles by examining observation access, action authority, and what execution can reuse. Moving model computation into development changes the balance between online adaptation and preparation cost, while the value of retained programs, memories, and components depends on how they affect later runs. We introduce RoboAgentLab, an open research platform that records robot execution, memory reuse, and feedback-informed software revision. We identify future directions in efficient agentic decision-making, reliable evaluation of retained improvements, and training agents to continue robotics research.",
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
-  },
-  {
-   "id": "2611.39434",
-   "title": "SE-JEPA: Self-Evolving Latent World Models",
-   "upvotes": 11,
-   "hf_date": "2026-12-01",
-   "published": "2026-12-01",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Chen Lin",
-    "Tu Yiyang",
-    "Jiacheng Zhou",
-    "Haotian Pu",
-    "Bin Li",
-    "Longtai Zhang",
-    "Shuangkang Fang",
-    "Hongwei Wang"
-   ],
-   "organization": null,
-   "github": "https://github.com/Celveen/SE-JEPA",
-   "project": "https://celveen.github.io/SE-JEPA-Page/",
-   "arxiv_code": [
-    "https://github.com/Celveen/SE-JEPA"
-   ],
-   "comment": "Code: https://github.com/Celveen/SE-JEPA",
-   "abstract": "We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observed interaction trajectories rather than directly inheriting episode-specific weight updates. SE-JEPA automatically groups predictively compatible trajectories into predictive domains and trains a separate slow predictor for each domain in a fixed representation space. Prediction errors guide experience selection and predictor validation, while current interactions determine which predictor to use for planning. The framework requires neither predefined domain labels nor domain-switch signals and supports both gradient-based and sampling-based planners. Experiments show that SE-JEPA improves test success over AdaJEPA by 15.4-17.1 percentage points on unseen PushObj shapes during pretraining and 15.9-18.7 points on PushT visual shifts. In a repeated-goal stream spanning 14 shape and visual conditions, online success increases from 65.3% to 75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a predictor trained through a single consolidation pass reduces Chamfer distance by 47% on rope instances excluded from learning, without within-episode adaptation. These results demonstrate that SE-JEPA not only corrects current predictions but also enables world models to continually improve subsequent planning. Project Website: https://celveen.github.io/SE-JEPA-Page.",
-   "ai_summary": null
   },
   {
    "id": "2612.01696",
