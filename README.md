@@ -63,7 +63,7 @@ _Vision-language-action models and generalist robot policies._ [Browse with the 
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight. Studies why VLA models struggle in contact-rich manipulation and separates two failure modes: precision failures, where policies struggle to produce small corrective actions, and force failures.
 - ⭐ **[EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference](https://arxiv.org/abs/2607.12659)** (2026) — EagleVLA: asynchronous VLA inference for low-power onboard chips such as Jetson Orin, tackling perception-execution misalignment and slow reaction; a CoRL 2026 Spotlight, formerly titled Jetson-PI. · [code](https://github.com/PKU-SEC-Lab/EagleVLA)
 
-**[All 359 entries →](lists/vla.md)**
+**[All 362 entries →](lists/vla.md)**
 
 <a id="manipulation"></a>
 ### Manipulation & Dexterous Hands
@@ -83,7 +83,7 @@ _Imitation learning, diffusion policies, grasping, bimanual and dexterous manipu
 - ⭐ **[Play2Perfect: What Matters in Dexterous Play Pretraining for Precise Assembly?](https://arxiv.org/abs/2606.26428)** (2026) — CoRL 2026 Oral. Asks what dexterous play pretraining actually needs before precise assembly, a contact-rich, sparse-reward task that is hard for both imitation and direct RL. · [code](https://github.com/kushal2000/play2perfect) · [project](https://play2perfect.github.io)
 - ⭐ **[World In-Context Learning for Agentic Robot Manipulation](https://arxiv.org/abs/2611.12885)** (2026) — RoboScript: a frozen model rehearses a task in sim from one demo and writes feedback into a task memory, not weights. 83.4% on all 50 RoboTwin 2.0 tasks, 20+ points over the best trained policy; real dual-arm too. · [code](https://github.com/ArcheOne-AI/RoboScript) · [project](https://archeone-ai.github.io/RoboScript/)
 
-**[All 253 entries →](lists/manipulation.md)**
+**[All 254 entries →](lists/manipulation.md)**
 
 <a id="tactile"></a>
 ### Tactile & Visuotactile Sensing
@@ -93,17 +93,17 @@ _Tactile sensors, touch representations and contact-rich control._ [Browse with 
 - ⭐⭐⭐ **[DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation](https://arxiv.org/abs/2005.14679)** (2020) — An inexpensive, compact GelSight-style fingertip sensor that made vision-based touch widely accessible. · [code](https://github.com/facebookresearch/digit-interface)
 - ⭐ **[Learning Heterogeneous Tactile Representation for General Dexterous Manipulation](https://arxiv.org/abs/2611.12806)** (2026) — LingBot-Touch learns one representation across piezoresistive, magnetic and visuotactile sensors. Its tactile tokens plug into diffusion policies and VLAs (π0.5, LingBot-VLA); gains in sim and on real robots. · [code](https://github.com/Robbyant/lingbot-touch) · [project](https://technology.robbyant.com/lingbot-touch)
 - ⭐ **[Visible Touch: Rendering Contact for Visuomotor Policies](https://arxiv.org/abs/2609.14156)** (2026) — CoRL 2026 Spotlight. Brings contact into image-conditioned policies by rendering it, targeting the gap left by approaches that need tactile hardware, separate tactile encoders or non-image backbones. · [code](https://github.com/qaz1678249/visibletouch) · [project](https://visibletouch.github.io/)
+- **[Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632)** (2026) — Code-as-policy agent grounded by one human RGB-D demo and tactile supervisors: local programs read contact patterns and switch stages without further model calls. Beats baselines on 6 real and 20 simulated tasks. · [project](https://iairplane.github.io/tactile_agent_page/)
 - **[Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086)** (2026) — 10.5B world action model predicts appearance, 3D geometry, semantics and touch with actions, plus a tactile expert in a mixture of transformers. 90.3% UniVTAC; real USB/Ethernet insertion 90%/80% vs 23%/13% (pi0.5). · [project](https://roboforce-ai.github.io/contact-wam/)
 - **[HapTwin: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction](https://arxiv.org/abs/2611.41593)** (2026) — One hand interaction with RGB-D and fingertip force yields a force-grounded articulated twin: its joint resistance law covers friction, latches and springs. Contact-force RMSE ~66% lower on four real objects. · [project](https://tt-232.github.io/HapTwin/)
+- **[RT$^2$C: Closing the Tactile Feedback Loop in Real-Time Chunking for Dexterous Manipulation](https://arxiv.org/abs/2611.38170)** (2026) — A lightweight Reflexive Tactile Module on a frozen VLA re-noises each plan and denoises a sliding window on fresh touch; Feedback Replay carries corrections into new chunks. Ten real bimanual dexterous tasks. · [project](https://jxyjxyw.github.io/RT2C)
 - **[Distilling Touch into Vision-Only Policies for Contact-Rich Manipulation](https://arxiv.org/abs/2611.28697)** (2026) — Distills tactile-guided behavior straight into a vision-only policy - act as if you could feel, without reconstructing touch. +16.0% sim / +22.5% real, within 2.0/3.75% of the tactile teacher. · [project](https://pier-lab.github.io/tacittouch/)
 - **[TacInno: Teaching Vision-Language-Action Models the Contact Dynamics Beyond Vision and Action](https://arxiv.org/abs/2611.26405)** (2026) — Trains only on 'tactile innovation' - contact dynamics vision and actions cannot explain; the policy predicts a discrete code, no module at deployment. 87.5% sim / 70.5% real, +10.7/+9.0 over the best baseline. · [project](https://tacinno.github.io)
 - **[LuxTac: A Flexible, Scalable, and Open-Source Optical Taxel Array with Distributed Three-Axis Force Sensing for Tactile Robot Learning](https://arxiv.org/abs/2611.23575)** (2026) — Open-source 3.5 mm optical taxel array with per-taxel three-axis force: gel cartridges encode shear in light color, no cameras or magnets. Normal sensing is linear to 5.8 N; its pressure improves ACT peg-in-hole. · [project](https://luxtac.github.io)
 - **[TaF-Foundation: Wrench-Grounded Cross-Sensor Tactile Representations](https://arxiv.org/abs/2611.20718)** (2026) — Grounds tactile representations in 6-D wrenches, giving sensors a physical reference; a shared encoder trains on 100M+ tactile-wrench observations. Reports 17.1% lower force RMSE and +13.11 pts cross-sensor R@1. · [project](https://mrjiangjm.github.io/TaF-Foundation/)
 - **[WiTac: Wrist-Informed Tactile Representations for Contact-Rich Manipulation](https://arxiv.org/abs/2611.21057)** (2026) — Pretrained encoder fusing tactile signals with hand motion and wrist views, trained on about 300 hours of SharpaDex. Conditioning GR00T N1.7 and π0.5 raises success by +28.8%/+15.0% over vision-only policies. · [project](https://wrist-informed-tactile-representations.github.io/)
-- **[PCTac: Mechanochromic Photonic-Crystal Tactile Sensor for Dexterous Manipulation](https://arxiv.org/abs/2611.12383)** (2026) — Open-source fingertip whose photonic-crystal skin changes colour under load, so hue reads stress directly. As Diffusion Policy input: 75.6% success over 90 real rollouts vs 63.3% (Wedge RGB) and 32.2% (vision only). · [project](https://bey0ndt1me.github.io/PCTac-page/)
-- **[MDF++: Visuo-Tactile World Action Model with End-to-end Representation Learning](https://arxiv.org/abs/2611.09293)** (2026) — Learns visuo-tactile latents end-to-end inside a diffusion world-action model not frozen encoders; multi-task cross-modal losses avoid feature collapse. Reports up to 50% gains on real bolt screwing and nut mating. · [project](https://jointmdf.github.io/)
 
-**[All 87 entries →](lists/tactile.md)**
+**[All 89 entries →](lists/tactile.md)**
 
 <a id="locomotion"></a>
 ### Locomotion & Humanoids
@@ -123,7 +123,7 @@ _Legged locomotion, humanoid whole-body control and parkour._ [Browse with the l
 - ⭐ **[ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills](https://arxiv.org/abs/2502.01143)** (2025) — Learns a residual "delta action" model from real rollouts to fix sim physics, enabling agile athletic humanoid motions. · [code](https://github.com/LeCAR-Lab/ASAP)
 - ⭐ **[KungfuBot: Physics-Based Humanoid Whole-Body Control for Learning Highly-Dynamic Skills](https://arxiv.org/abs/2506.12851)** (2025) — Learns highly dynamic skills such as kung fu and dancing, through multi-step motion processing and adaptive motion tracking. · [code](https://github.com/TeleHuman/PBHC) · [project](https://kungfubot.github.io)
 
-**[All 218 entries →](lists/locomotion.md)**
+**[All 219 entries →](lists/locomotion.md)**
 
 <a id="world-models"></a>
 ### World Models
@@ -143,7 +143,7 @@ _Learned dynamics, video world models, world action models (WAM) and model-based
 - ⭐ **[Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts](https://arxiv.org/abs/2611.28732)** (2026) — In-context WAM mapping one human video plus observations to future states and actions; video-to-video generation turns robot videos into matched human contexts, with anti-shortcut losses. · [project](https://entangle-robotics.github.io/)
 - ⭐ **[Fast-WAM: Do World Action Models Need Test-time Future Imagination?](https://arxiv.org/abs/2603.16666)** (2026) — Asks whether WAMs need future imagination at test time: keeps video co-training during training but skips video generation at inference, separating the two effects in a controlled comparison. · [code](https://github.com/yuantianyuan01/FastWAM) · [project](https://yuantianyuan01.github.io/FastWAM/)
 
-**[All 204 entries →](lists/world-models.md)**
+**[All 207 entries →](lists/world-models.md)**
 
 <a id="navigation"></a>
 ### Navigation & Embodied Agents
@@ -183,7 +183,7 @@ _Visual / LiDAR SLAM and odometry, 3D reconstruction, object pose, depth and ope
 - ⭐ **[BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects](https://arxiv.org/abs/2303.14158)** (2023) — Tracks the 6-DoF pose of a never-seen object in RGB-D video while building its neural 3D model online, with no CAD model needed; useful for manipulating novel objects. · [code](https://github.com/NVlabs/BundleSDF)
 - ⭐ **[CoTracker: It is Better to Track Together](https://arxiv.org/abs/2307.07635)** (2023) — Transformer that tracks many video points jointly rather than one at a time, staying robust through occlusions; widely used to extract motion tracks from human or robot videos for policy learning. · [code](https://github.com/facebookresearch/co-tracker)
 
-**[All 70 entries →](lists/perception.md)**
+**[All 71 entries →](lists/perception.md)**
 
 <a id="control"></a>
 ### Planning, Control & Safety
@@ -203,7 +203,7 @@ _Motion planning, trajectory optimization, MPC, safety filters and safe learning
 - ⭐ **[MoveIt 2](https://moveit.ai/)** (2019) — The ROS 2 manipulation framework - motion planning, inverse kinematics, collision checking and real-time servoing for robot arms. · [code](https://github.com/moveit/moveit2)
 - ⭐ **[Pinocchio](https://github.com/stack-of-tasks/pinocchio)** (2019) — Fast C++/Python rigid-body dynamics library with analytical derivatives; a common backbone for kinematics, optimal control (e.g. Crocoddyl) and legged/humanoid control stacks.
 
-**[All 68 entries →](lists/control.md)**
+**[All 69 entries →](lists/control.md)**
 
 <a id="learning"></a>
 ### Robot Learning: RL & Imitation
@@ -223,7 +223,7 @@ _Reinforcement learning, imitation learning and policy post-training methods for
 - ⭐ **[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation](https://arxiv.org/abs/2108.03298)** (2021) — robomimic — a controlled study of imitation and offline RL on human-collected manipulation demos (demo quality, observation choices, history-aware BC), released with the framework and datasets. · [code](https://github.com/ARISE-Initiative/robomimic)
 - ⭐ **[Addressing Function Approximation Error in Actor-Critic Methods](https://arxiv.org/abs/1802.09477)** (2018) — TD3 — fixes DDPG's value overestimation with twin critics, delayed policy updates and target smoothing; still a standard continuous-control baseline. · [code](https://github.com/sfujim/TD3)
 
-**[All 196 entries →](lists/learning.md)**
+**[All 197 entries →](lists/learning.md)**
 
 <a id="sim"></a>
 ### Sim-to-Real & Simulators
@@ -263,7 +263,7 @@ _Large robot datasets, egocentric data and evaluation suites._ [Browse with the 
 - ⭐ **[RoboVerse: Towards a Unified Platform, Dataset and Benchmark for Scalable and Generalizable Robot Learning](https://arxiv.org/abs/2504.18904)** (2025) — MetaSim puts many simulators (Isaac Sim/Gym, MuJoCo, Genesis, SAPIEN…) behind one interface; adds a large synthetic dataset migrated from public benchmarks and unified IL/RL benchmarks. · [code](https://github.com/RoboVerseOrg/RoboVerse) · [project](https://roboverseorg.github.io/)
 - ⭐ **[Evaluating Real-World Robot Manipulation Policies in Simulation](https://arxiv.org/abs/2405.05941)** (2024) — SimplerEnv — real-to-sim environments whose scores correlate with real-robot results for RT-1/Octo-style policies. · [code](https://github.com/simpler-env/SimplerEnv)
 
-**[All 159 entries →](lists/datasets.md)**
+**[All 162 entries →](lists/datasets.md)**
 
 <a id="hardware"></a>
 ### Hardware & Open-Source Robots
@@ -279,11 +279,11 @@ _Low-cost arms, hands, grippers and data-collection rigs you can build._ [Browse
 - ⭐ **[SO-ARM100 / SO-101](https://github.com/TheRobotStudio/SO-ARM100)** (2024) — An open 3D-printed 6-DoF arm (leader + follower) costing roughly $100–200 per arm; the default LeRobot starter kit.
 - ⭐ **[An Open Torque-Controlled Modular Robot Architecture for Legged Locomotion Research](https://arxiv.org/abs/1910.00093)** (2019) — The open-source Solo quadruped and its modular torque-controlled actuators, built from off-the-shelf and 3D-printed parts so labs can reproduce a dynamic legged robot. · [code](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware)
 - **[A Water-Hydraulic, Electronics-Free Robotic Hand for Remote Manipulation with Adjustable Transmission-path Compliance](https://arxiv.org/abs/2611.39716)** (2026) — Human-scale two-finger water-hydraulic hand driven through 50 m of thin tubes without hand-side electronics; upstream air pockets tune compliance. Reports 144 N fingertip force at 7.5 MPa plus bolt and egg demos.
+- **[Brick But Agile: A Compact, Modular Anthropomorphic LEGO Dexterous Hand for Education and Research](https://arxiv.org/abs/2611.39594)** (2026) — First LEGO dexterous hand: 8 inputs drive 18 joint axes, with passive distal coupling for contact. Reproduces all 33 GRASP types, scores 10/10 on Kapandji, reaches 3.30 N fingertip force and 2.35 kg payload. · [project](https://bba.renjun.one/)
 - **[WARM-T: A Whole Arm Teleoperation Framework for Dexterous Manipulation and Robot Learning](https://arxiv.org/abs/2612.03667)** (2026) — Open-source whole-arm teleoperation via virtual model control: one algorithm maps human arm motion onto redundant robot arms where null-space control matters. Collected data trains autonomous manipulation policies. · [project](https://cam-cambridge.github.io/warm-t-website)
 - **[Self-Sensing Compliant Anthropomorphic Hand for Speed-Dictated Shared Force Control in Teleoperation](https://arxiv.org/abs/2611.32937)** (2026) — The elastic tendon transmission itself senses: springs read by potentiometers estimate joint states and finger forces, no external sensors. Contact-aware shared control raises success on fragile and heavy objects. · [project](https://huijiang-wang.github.io/selfsensing-hand/)
-- **[QDD-MM: A Simple and Compact Open-Source Muscle Module with Quasi-Direct-Drive Motor for Tendon-driven Robots](https://arxiv.org/abs/2611.24279)** (2026) — Open-source quasi-direct-drive muscle module for tendon-driven robots: compact, backdrivable, no force sensor, flexible wire routing. Built one-joint robots and a musculoskeletal humanoid; design files open. · [project](https://haraduka.github.io/qddmm/)
 
-**[All 58 entries →](lists/hardware.md)**
+**[All 59 entries →](lists/hardware.md)**
 
 <!-- radar:end -->
 

@@ -2,7 +2,7 @@
 
 _运动规划、轨迹优化、模型预测控制、安全滤波器与安全的学习型控制。_
 
-共 68 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/control.yaml`](../data/curated/control.yaml) 生成，请勿直接编辑。
+共 69 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/control.yaml`](../data/curated/control.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/control.html) · [English](control.md)
 
@@ -34,6 +34,7 @@ _运动规划、轨迹优化、模型预测控制、安全滤波器与安全的�
 - **[Estimation-Aware Reachability](https://arxiv.org/abs/2611.23830)** (2026) — 把 Hamilton-Jacobi 可达性推广到机器人信念空间：将意外测量视为有界对手，不可安全集随当前不确定性扩张，保证认证状态以指定概率安全。仿真中其安全滤波器几乎消除了等价确定型 HJ 的碰撞，且比同样安全的加不确定垫片基线更少保守。 · [代码](https://github.com/HimanshuPaudel/Estimation-Aware-Reachability)
 - **[Exploring the Intrinsic Geometry of Diffusion Models with Constrained Inverse Kinematics](https://arxiv.org/abs/2606.26408)** (2026) — 以解流形可精确知道的约束逆运动学为试验场，检验扩散模型学到的几何结构。在 UR5 和 Franka 上，从得分函数估计的内在维度与解析自由度一致。 · [代码](https://github.com/utiasSTARS/ConstraintIK) · [项目页](https://papers.starslab.ca/diffusion-ik-geometry/)
 - **[FAME-QP: A GPU-Accelerated Quadratic-Programming Solver for Real-Time Model Predictive Control](https://arxiv.org/abs/2611.13766)** (2026) — FAME-QP 是面向线性 MPC 稠密二次规划的 GPU 求解器：融合核函数经 CUDA Graph 重放、按设备自动标定执行配置并缓存算子。在人形与四旋翼仿真控制中报告延迟低于其他 GPU 求解器，且精度和控制性能不降。 · [代码](https://github.com/santoshrajkumar/fame-qp) · [项目页](https://santoshrajkumar.github.io/proj/fame_qp/)
+- **[FLINT: Finite-Time Heat-Flow Integration for Nonconvex Trajectory Optimization](https://arxiv.org/abs/2612.00757)** (2026) — 基于仿射几何热流的轨迹优化器：采用自适应步长数值积分与增广拉格朗日方法处理约束，并给出到达稳定容差所需的步数界；报告在 7 关节机械臂、点云场景移动机械臂和 22 关节人形上以数十毫秒求出约束轨迹，比其他优化器快 1 到 4 个数量级。 · [项目页](https://roahmlab.github.io/FLINT/)
 - **[FOCI: Trajectory Optimization on Gaussian Splats for Gaussian Robots](https://arxiv.org/abs/2611.33380)** (2026) — 把机器人与环境都表示为高斯泼溅，用高斯间重叠积分给出可解释的碰撞表述，直接在 Gaussians 上做轨迹优化；支持固定/移动基座、四足与无人机，兼容静态与动态高斯环境。相比保守包围盒能进行朝向感知规划、穿越极窄空间；报告在数十万高斯的环境中数秒内为腿足、空中与操作机器人算出无碰撞轨迹。 · [代码](https://github.com/leggedrobotics/foci)
 - **[Frontier Voltage Boost Laplacian Path Planning](https://arxiv.org/abs/2611.27308)** (2026) — 对谐波势场路径规划做改进：前沿电压提升保留无局部极小值与路径平滑等优点，分段式方法比早期谐波势场方法更快地求解更大地图与窄通道。代码公开。 · [代码](https://github.com/vpritamani/FrontierVoltageBoostLaplacianPathPlanning)
 - **[Generalized Inverse Kinematics via Conditional Flow](https://arxiv.org/abs/2611.15565)** (2026) — GenGenIK 用条件流模型生成逆运动学解的分布，在同一接口中支持移动底座、多末端执行器与多目标、场景感知以及对机器人行为的偏好（如避碰、稳定）。报告在双臂抬举等任务上求解率和速度均优于现有方法。 · [项目页](https://icra-2027-gengenik.github.io/)

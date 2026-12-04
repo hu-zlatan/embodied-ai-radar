@@ -2,7 +2,7 @@
 
 _触觉传感器、触觉表征与接触丰富的控制。_
 
-共 87 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/tactile.yaml`](../data/curated/tactile.yaml) 生成，请勿直接编辑。
+共 89 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/tactile.yaml`](../data/curated/tactile.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/tactile.html) · [English](tactile.md)
 
@@ -14,6 +14,7 @@ _触觉传感器、触觉表征与接触丰富的控制。_
 - **[$TF^2$-Steering: Action Refinement with Tactile Forecasts and Feedback via Velocity-Field Steering](https://arxiv.org/abs/2611.01483)** (2026) — 保留视觉流匹配策略，用触觉预测与实时反馈学习对其速度场的残差引导，让触觉能修正动作。报告在六个仿真和六个真实任务上优于基线。 · [项目页](https://yiming-cc.github.io/tf2-steering/)
 - **[ACTS: Learning Visuo-Tactile World Models from Human Physical Interaction](https://arxiv.org/abs/2610.24285)** (2026) — 只用人手持 GelSight 传感器的交互数据（4.9 小时 React 数据集）训练视触觉世界模型。报告在机器人回放中接触动态比视觉外观更容易迁移，部分任务的相机视角预测甚至不如直接复制帧。 · [项目页](https://acts-anon.github.io/)
 - **[Blind Dexterous Grasping via Real2Sim2Real Tactile Policy Learning](https://arxiv.org/abs/2606.11767)** (2026) — 在 LEAP 手上实现只凭触觉的盲抓：先构建能复现真实触觉信号的校准数字孪生，再自监督预训练感知传感器布局的触觉编码器，最后把各物体的强化学习专家蒸馏为扩散策略。
+- **[Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632)** (2026) — 以单条人类 RGB-D 示范与触觉监督为代码即策略智能体提供物理落地：先从示范恢复操作阶段与关键接触关系，再以触觉模式为先验合成阶段监督器并编译成本地程序；执行时把触觉编码为接触模式，监测接触、有界调整并触发阶段切换，无需再调用基础模型。报告在 6 个真机与 20 个仿真任务上平均成功率超过所有基线。 · [项目页](https://iairplane.github.io/tactile_agent_page/)
 - **[Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086)** (2026) — 10.5B 的世界动作模型同时预测未来外观、3D 几何、语义特征、触觉与动作：触觉专家经混合 Transformer 接入且触觉为可选输入，ODE 解码器单次前向生成动作块。报告 UniVTAC 90.3%、OpenViTac 77.1%；真机 USB 与网线插入成功率 90%/80%，π0.5 仅 23%/13%，去掉触觉降到 30%/27%。 · [项目页](https://roboforce-ai.github.io/contact-wam/)
 - **[DeTac: Dual-branch Decoupling of Texture and Force Signals in Vision-Based Tactile Sensors](https://arxiv.org/abs/2610.16463)** (2026) — CoRL 2026 Spotlight。双分支生成框架，可从单帧带标记点的触觉图像同时分离出干净的明暗图与标记图，避免串行掩码修复。
 - **[Distilling Touch into Vision-Only Policies for Contact-Rich Manipulation](https://arxiv.org/abs/2611.28697)** (2026) — TacitTouch 把触觉引导行为直接蒸馏进纯视觉策略——“学得好像摸得到”，不重建触觉观测：冻结的视觉-触觉教师在相同噪声动作与流时间上监督学生的去噪预测与中间动作表征。报告四个仿真任务 +16.0%、四个真机任务 +22.5%，与使用实测触觉的教师差距仅 2.0/3.75%。 · [项目页](https://pier-lab.github.io/tacittouch/)
@@ -41,6 +42,7 @@ _触觉传感器、触觉表征与接触丰富的控制。_
 - **[PCTac: Mechanochromic Photonic-Crystal Tactile Sensor for Dexterous Manipulation](https://arxiv.org/abs/2611.12383)** (2026) — 开源的机械致变色光子晶体指尖：受力时微结构改变，颜色（色相）直接反映局部应力，不必再从形变间接推算力。作为 Diffusion Policy 的触觉输入，90 次真机测试报告成功率 75.6%，Wedge RGB 触觉为 63.3%，纯视觉为 32.2%。 · [项目页](https://bey0ndt1me.github.io/PCTac-page/)
 - **[PTLD: Sim-to-real Privileged Tactile Latent Distillation for Dexterous Manipulation](https://arxiv.org/abs/2603.04531)** (2026) — 无需触觉仿真即可学习触觉灵巧操作：在真实环境中借助特权传感器采集数据，蒸馏出基于触觉的状态估计器，用于仿真训练的策略。报告手内旋转任务提升 182%。 · [项目页](https://akashsharma02.github.io/ptld-website/)
 - **[PanoTac: A Dense Three-Axis Tactile Sensor for Robust Touch-Centric Manipulation](https://arxiv.org/abs/2611.03520)** (2026) — 每个成本低于 50 美元的柔顺指尖，以 60 Hz 输出 12×32 的法向与剪切稠密响应。在舀取、倾倒和试管任务上，视触觉策略平均比纯视觉基线高 46.7 个百分点。 · [项目页](https://panotac.github.io)
+- **[RT$^2$C: Closing the Tactile Feedback Loop in Real-Time Chunking for Dexterous Manipulation](https://arxiv.org/abs/2611.38170)** (2026) — 冻结 VLA 外挂轻量反射触觉模块：每个控制步以最新触觉与本体感受为条件，对计划重新加噪并去噪滑动窗口动作；Feedback Replay 让新到达的动作块继承此前修正。在 10 个真机双臂灵巧任务上验证。 · [项目页](https://jxyjxyw.github.io/RT2C)
 - **[ReflexArc: Bottom-Up Integration of Instantaneous Tactile Reflexes into Whole-Body Humanoid Control](https://arxiv.org/abs/2611.04424)** (2026) — 在学习型全身策略之下加入全身触觉反射，10 毫秒内直达电机；在 G1 上，与延迟 20 毫秒的相同反射相比，首次力峰值降低 34.1%。 · [项目页](https://minusmodulo.github.io/reflexarc-website/)
 - **[RevoSim: Scalable Multimodal Tactile Simulation for Dexterous Manipulation](https://arxiv.org/abs/2611.08939)** (2026) — 为 BrainCo Revo3 灵巧手构建的触觉仿真器，同时模拟 285 个压阻触点和五个视触觉指尖（压力、深度、RGB、标记点位移）；单张 RTX 5090 最多 4096 个并行环境。 · [代码](https://github.com/BrainCoTech/RevoSim) · [项目页](https://braincotech.github.io/RevoSim-web/)
 - **[SlipSense: Multimodal Tactile Learning for Low-Latency and Generalized Slip Detection](https://arxiv.org/abs/2609.15910)** (2026) — SlipSense 融合 240 Hz 压力阵列与 8 kHz 加速度计进行滑移检测：宏 F1 达 96.7%，76% 的滑移在 23.1 毫秒内被检测到；仅用 UMI 数据训练即可零样本迁移到灵巧手。

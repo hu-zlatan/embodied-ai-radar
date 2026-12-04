@@ -729,3 +729,14 @@
   tags: [3d, robustness, point-cloud, slam]
   takeaway_en: 'Streaming 3D model plus visual-inertial estimation: feature-free initialization, prediction factors in one graph, per-frame depth scale. 13% lower ATE on Oxford Spires, 10 cm F1 from 0.16 to 0.45, best on UMA-VI.'
   takeaway_zh: 把流式 3D 重建模型与视觉惯性估计紧耦合：无特征初始化、将模型预测作为因子加入统一图优化，并逐帧自适应深度尺度。Oxford Spires 上 ATE 降低 13%，10 cm 处重建 F1 从 0.16 升到 0.45，UMA-VI 退化条件下最稳健。
+
+- title: 'PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes'
+  type: paper
+  arxiv: '2612.01495'
+  year: 2026
+  code: https://github.com/Lab-of-AI-and-Robotics/PhysMap
+  added: 2026-12-04
+  topics: [perception, sim]
+  tags: [gaussian-splatting, real-to-sim, 3d, efficiency]
+  takeaway_en: Gaussian-splatting SLAM estimates per-object density, Young's modulus and Poisson's ratio from DINOv3 features, refining with measured interactions. More than halves density error; under 2 s per scene.
+  takeaway_zh: 在线高斯泼溅 SLAM：从同时服务开放词汇查询的 DINOv3 特征估计每个物体的密度、杨氏模量与泊松比，外观估计带标准差并与类别先验融合；交互测得的数值作为地图观测，经高斯过程传播到相似物体并挑选下一个测量对象。报告在 Replica 与 ScanNet 上密度误差降低一半以上、刚度误差至少降 20%，每场景不到 2 秒。

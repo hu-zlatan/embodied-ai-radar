@@ -2186,3 +2186,36 @@
   tags: [world-model, llm, video-generation, open-source, evaluation]
   takeaway_en: 'Open world model: an LLM predicts time-grounded conceptual states and a latent diffusion model predicts appearance, so plans are checked step by step. Reports 84.5% on its 6D-PI suite and 34.0% full-plan completion.'
   takeaway_zh: 开源世界模型 PAN 2：LLM 预测时间锚定的概念状态，潜扩散模型预测对应视觉外观，使仿真计划可逐步核验。报告六维物理智能基准 6D-PI 得分 84.5%，完整计划完成率 34.0%、单步完成率 75.1%，去掉任一部分完成率降为 0%。
+
+- title: 'Training-Time Partial Visual Evidence in World-Action Models: An Empirical Study'
+  type: paper
+  arxiv: '2611.41666'
+  year: 2026
+  project: https://mrdinghr.github.io/see-less-act-better/
+  added: 2026-12-04
+  topics: [world-models, manipulation]
+  tags: [world-action-model, robustness, data-augmentation, robotwin, robocasa, real]
+  takeaway_en: 'Visual-corruption study for world-action models: structured occlusion with shared-color replacement lifts RoboTwin background-OOD success 7.6% to 58.1% and real-robot success 15.3% to 68.0% over 1,500 trials.'
+  takeaway_zh: 在世界动作模型训练中系统研究视觉遮挡式增广，覆盖 RoboTwin 50 个与 RoboCasa 18 个任务。全视角、共享颜色替换的结构化遮挡把 RoboTwin 背景分布外成功率从 7.6% 提到 58.1%，并在 1500 次真机试验中把四类视觉扰动的平均成功率从 15.3% 提到 68.0%。
+
+- title: Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models
+  type: paper
+  arxiv: '2611.41351'
+  year: 2026
+  added: 2026-12-04
+  topics: [world-models, vla, learning]
+  tags: [world-action-model, latent-actions, pretraining, libero, robotwin, real, scaling]
+  takeaway_en: End-to-end latent learning for world action models, diagnosing and fixing a slow-feature shortcut that erodes temporal dynamics. The 1.6B E2EWAM reports 84.46% on LIBERO-Plus and 56.78% on RoboTwin 2.0.
+  takeaway_zh: 研究世界动作模型的端到端潜空间表示学习：发现现有防坍缩手段不足，慢特征捷径会侵蚀时序动态、损害下游操作，并给出针对性补救。把结论蒸馏为 E2EWAM，用约 6,400 小时机器人与第一视角人类数据扩展到 1.6B 参数，报告 LIBERO-Plus 84.46%、RoboTwin 2.0 56.78%，并有真机操作表现。
+
+- title: 'LeanWAM: Lean Imagination for Efficient World Action Model Training'
+  type: paper
+  arxiv: '2612.02077'
+  year: 2026
+  org: National University of Singapore
+  project: https://lexie-yu.github.io/LeanWAM_project_page/
+  added: 2026-12-04
+  topics: [world-models, learning, sim]
+  tags: [world-action-model, efficiency, sim, real, video-generation, pretraining]
+  takeaway_en: World action models run future tokens at full depth; LeanWAM routes them sparsely with boundary anchoring, keeping video prediction. 2.04x cheaper training, higher success on LIBERO, RoboTwin 2.0 and real tasks.
+  takeaway_zh: 世界动作模型通常让未来 token 走与动作相同的全深度计算；LeanWAM 用边界锚定的稀疏路由，在共享主干内实现非对称计算并保留视频预测目标，报告训练计算成本最多降到约二分之一（2.04×），同时在 LIBERO、RoboTwin 2.0 与真机任务上提高成功率。

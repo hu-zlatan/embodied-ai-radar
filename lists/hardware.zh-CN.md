@@ -2,7 +2,7 @@
 
 _可自行搭建的低成本机械臂、灵巧手、夹爪与数据采集设备。_
 
-共 58 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/hardware.yaml`](../data/curated/hardware.yaml) 生成，请勿直接编辑。
+共 59 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/hardware.yaml`](../data/curated/hardware.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/hardware.html) · [English](hardware.md)
 
@@ -19,6 +19,7 @@ _可自行搭建的低成本机械臂、灵巧手、夹爪与数据采集设备�
 - **[A Water-Hydraulic, Electronics-Free Robotic Hand for Remote Manipulation with Adjustable Transmission-path Compliance](https://arxiv.org/abs/2611.39716)** (2026) — 人尺度双指水液压手：远程压力经 50 米细水管驱动手部，手端无电子元件，通过注水上游的气腔调节传动路径柔顺性。报告 7.5 MPa 下指尖力 144 N；在 50 米管上演示螺栓抓取与工具握持，并以柔顺模式夹持被外力移动的鸡蛋。
 - **[ARTS: An Open-Source, Reproducible Three-Arm Platform for Autonomy Research in Minimally Invasive Surgery](https://arxiv.org/abs/2611.15135)** (2026) — 完全由可采购部件搭建的微创手术自主研究平台（约 13.7 万美元）：两台 UR5e 夹持达芬奇器械、一台 UR5 持立体内窥镜，配医生控制台与独立硬件急停，ROS 2 软件锁定全部依赖。重复定位精度与 dVRK Classic 臂相当。 · [代码](https://github.com/MRE-Lab-UMD/arts)
 - **[Belt-Finger: An Affordable Soft Belt-Driven Gripper for Dexterous In-Hand Manipulation](https://arxiv.org/abs/2606.20193)** (2026) — 低成本的平行夹爪升级手指模组：双软皮带结构保留常规开合，并增加手内平移、俯仰与翻滚三个自由度；配合 MPC、轻量的 10 自由度遥操作接口和学习策略使用。
+- **[Brick But Agile: A Compact, Modular Anthropomorphic LEGO Dexterous Hand for Education and Research](https://arxiv.org/abs/2611.39594)** (2026) — 首个乐高积木五指灵巧手：8 个主动输入驱动 18 个关节轴，非拇指手指用被动远端耦合与弹性回位适应接触；配 MuJoCo 模型和手动/序列/视觉遥操作/示教采集界面。报告复现全部 33 种 GRASP 抓取、Kapandji 10/10、指尖力 3.30 N、静态负载 2.35 kg。 · [项目页](https://bba.renjun.one/)
 - **[DexPort: A Hand-Held Skill Interface for Dexterous Hand Data Collection](https://arxiv.org/abs/2610.32969)** (2026) — 便携手持式数据采集装置，面向高自由度机器人灵巧手；采集与部署使用同一只机械手，无需从人手动作重定向，也无需搭建完整机器人系统。 · [代码](https://github.com/amazon-far/dexport) · [项目页](https://amberxie88.github.io/dexport/)
 - **[EgoThumb: A Vision-Driven Supernumerary Robotic Thumb for Autonomous Grasp and Holding Assistance](https://arxiv.org/abs/2610.37582)** (2026) — 开源的可穿戴“第六指”：紧凑的双腱驱动手指，电机移到前臂以减轻末端重量；模仿学习策略直接把掌心相机图像映射为关节位置，从视觉中推断使用者意图，无需显式手势触发，软硬件全部开源。 · [代码](https://github.com/JayeFu/ego_thumb_firmware) · [项目页](https://ego-thumb.github.io)
 - **[Hardware-as-Regularization: Enhancing Data Consistency in Imitation Learning via an Adjustable Passive Compliant Leader Arm](https://arxiv.org/abs/2610.22977)** (2026) — 为被动主臂的每个关节加装低成本离合器和 3D 打印螺旋弹簧，使冗余关节回到中立姿态，让示教数据更一致；堆积木成功率 73.3%，未加时为 36.7%。
