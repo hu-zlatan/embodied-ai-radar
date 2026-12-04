@@ -2,7 +2,7 @@
 
 _触觉传感器、触觉表征与接触丰富的控制。_
 
-共 85 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/tactile.yaml`](../data/curated/tactile.yaml) 生成，请勿直接编辑。
+共 87 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/tactile.yaml`](../data/curated/tactile.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/tactile.html) · [English](tactile.md)
 
@@ -14,6 +14,7 @@ _触觉传感器、触觉表征与接触丰富的控制。_
 - **[$TF^2$-Steering: Action Refinement with Tactile Forecasts and Feedback via Velocity-Field Steering](https://arxiv.org/abs/2611.01483)** (2026) — 保留视觉流匹配策略，用触觉预测与实时反馈学习对其速度场的残差引导，让触觉能修正动作。报告在六个仿真和六个真实任务上优于基线。 · [项目页](https://yiming-cc.github.io/tf2-steering/)
 - **[ACTS: Learning Visuo-Tactile World Models from Human Physical Interaction](https://arxiv.org/abs/2610.24285)** (2026) — 只用人手持 GelSight 传感器的交互数据（4.9 小时 React 数据集）训练视触觉世界模型。报告在机器人回放中接触动态比视觉外观更容易迁移，部分任务的相机视角预测甚至不如直接复制帧。 · [项目页](https://acts-anon.github.io/)
 - **[Blind Dexterous Grasping via Real2Sim2Real Tactile Policy Learning](https://arxiv.org/abs/2606.11767)** (2026) — 在 LEAP 手上实现只凭触觉的盲抓：先构建能复现真实触觉信号的校准数字孪生，再自监督预训练感知传感器布局的触觉编码器，最后把各物体的强化学习专家蒸馏为扩散策略。
+- **[Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086)** (2026) — 10.5B 的世界动作模型同时预测未来外观、3D 几何、语义特征、触觉与动作：触觉专家经混合 Transformer 接入且触觉为可选输入，ODE 解码器单次前向生成动作块。报告 UniVTAC 90.3%、OpenViTac 77.1%；真机 USB 与网线插入成功率 90%/80%，π0.5 仅 23%/13%，去掉触觉降到 30%/27%。 · [项目页](https://roboforce-ai.github.io/contact-wam/)
 - **[DeTac: Dual-branch Decoupling of Texture and Force Signals in Vision-Based Tactile Sensors](https://arxiv.org/abs/2610.16463)** (2026) — CoRL 2026 Spotlight。双分支生成框架，可从单帧带标记点的触觉图像同时分离出干净的明暗图与标记图，避免串行掩码修复。
 - **[Distilling Touch into Vision-Only Policies for Contact-Rich Manipulation](https://arxiv.org/abs/2611.28697)** (2026) — TacitTouch 把触觉引导行为直接蒸馏进纯视觉策略——“学得好像摸得到”，不重建触觉观测：冻结的视觉-触觉教师在相同噪声动作与流时间上监督学生的去噪预测与中间动作表征。报告四个仿真任务 +16.0%、四个真机任务 +22.5%，与使用实测触觉的教师差距仅 2.0/3.75%。 · [项目页](https://pier-lab.github.io/tacittouch/)
 - **[Equivariant Visual-Tactile Diffusion Policy for Contact-Rich Manipulation](https://arxiv.org/abs/2610.03333)** (2026) — VISTA：等变视触觉扩散策略，把触觉融合进球面视觉 token 并随末端姿态旋转，提升富接触模仿学习的数据效率。 · [代码](https://github.com/Kenn3o3/Vista) · [项目页](https://vista-paper.github.io/)
@@ -24,6 +25,7 @@ _触觉传感器、触觉表征与接触丰富的控制。_
 - **[FingerEye: Learning Dexterous Manipulation with Continuous Vision-Tactile Sensing](https://arxiv.org/abs/2604.20689)** (2026) — CoRL 2026 Spotlight。指尖传感将双目 RGB 相机与柔顺接触面结合，从接触前接近到接触后控制全程提供反馈。 · [代码](https://github.com/ariszxxu/FingerEye) · [项目页](https://nus-lins-lab.github.io/FingerEyeWeb/)
 - **[ForceBand: Learning Forceful Manipulation with sEMG](https://arxiv.org/abs/2606.26093)** (2026) — 低成本腕戴式肌电（sEMG）设备，经短暂校准即可预测每根手指的力，把视频演示变成带力标注的演示。报告力预测误差比视觉方法低 50% 以上，力敏感任务成功率 87%。 · [代码](https://github.com/Bottle101/ForceBand) · [项目页](https://forceband-emg.github.io)
 - **[GelSlim 5.0: Unifying Vision and Touch with a Single Fingertip Camera](https://arxiv.org/abs/2610.31334)** (2026) — 指尖传感器只用一个摄像头，通过切换照明交替获取“透过膜的视觉图像”和触觉图像，视觉与触觉共享同一视角、无需相机外参标定；再用 Transformer（VisTacFusion）融合两者。
+- **[HapTwin: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction](https://arxiv.org/abs/2611.41593)** (2026) — 只用一次自然手部交互（RGB-D 加指尖力传感器）重建带力学的铰接物体数字孪生：实测力、接触与逐帧位姿共同拟合物体专属关节阻力规律，涵盖摩擦、卡扣与弹簧。在四个真实物体的九次交互中接触力 RMSE 平均降低约 66%。 · [项目页](https://tt-232.github.io/HapTwin/)
 - **[Heterogeneous Tactile Transformer](https://arxiv.org/abs/2606.29948)** (2026) — 跨传感器的统一触觉表征：各传感器独立编码器加共享 Transformer 主干，在新的 160 万帧四传感器配对数据集上预训练，可迁移到新任务和未见传感器。 · [代码](https://github.com/jxbi1010/HTT) · [项目页](https://jxbi1010.github.io/htt-gh-page/)
 - **[How Firm Should a Grasp Be?](https://arxiv.org/abs/2610.11221)** (2026) — 在抓取过程中用视触觉实时估计物体的质量、弹性和摩擦，从而施加刚好足够的最小夹持力；并提供一个测量了物理属性的水果蔬菜数据集。
 - **[Inference-time Policy Steering via Vision and Touch](https://arxiv.org/abs/2606.14981)** (2026) — 视觉+触觉的推理时策略引导：视觉采样验证决定执行何种行为，触觉引导的扩散编辑修正局部接触，并由视触觉潜在世界模型打分。报告比基础策略提升 51%。 · [代码](https://github.com/yilin-wu98/vital) · [项目页](https://yilin-wu98.github.io/vital_website)
@@ -96,4 +98,4 @@ _触觉传感器、触觉表征与接触丰富的控制。_
 
 **另见**
 
-[Never Too Late for Force](vla.zh-CN.md), [CoRA-VTLA](vla.zh-CN.md), [FORTH](vla.zh-CN.md), [FORCA](manipulation.zh-CN.md), [ContactBench 1.0](manipulation.zh-CN.md), [CARD](manipulation.zh-CN.md), [ForceLDM](manipulation.zh-CN.md), [DeCAL](manipulation.zh-CN.md), [DexRemo](manipulation.zh-CN.md), [Physical Canvas](world-models.zh-CN.md), [DIFFTACTILE](sim.zh-CN.md), [Taccel](sim.zh-CN.md), [TacEx](sim.zh-CN.md), [EgoExplorer](datasets.zh-CN.md), [DexHLM](datasets.zh-CN.md), [ORCA](hardware.zh-CN.md), [Learning Visuotactile Skills with Two Multifingered Hands](hardware.zh-CN.md), [DOGlove](hardware.zh-CN.md), [SwapBot](hardware.zh-CN.md), [RUMI](hardware.zh-CN.md), [Self-Sensing Compliant Anthropomorphic Hand for Speed-Dictated Shared Force Control in Teleoperation](hardware.zh-CN.md)
+[Never Too Late for Force](vla.zh-CN.md), [CoRA-VTLA](vla.zh-CN.md), [FORTH](vla.zh-CN.md), [FORCA](manipulation.zh-CN.md), [ContactBench 1.0](manipulation.zh-CN.md), [CARD](manipulation.zh-CN.md), [ForceLDM](manipulation.zh-CN.md), [DeCAL](manipulation.zh-CN.md), [DexRemo](manipulation.zh-CN.md), [SwapBot In The Wild](manipulation.zh-CN.md), [Physical Canvas](world-models.zh-CN.md), [DIFFTACTILE](sim.zh-CN.md), [Taccel](sim.zh-CN.md), [TacEx](sim.zh-CN.md), [EgoExplorer](datasets.zh-CN.md), [DexHLM](datasets.zh-CN.md), [PULSE](datasets.zh-CN.md), [ORCA](hardware.zh-CN.md), [Learning Visuotactile Skills with Two Multifingered Hands](hardware.zh-CN.md), [DOGlove](hardware.zh-CN.md), [SwapBot](hardware.zh-CN.md), [RUMI](hardware.zh-CN.md), [Self-Sensing Compliant Anthropomorphic Hand for Speed-Dictated Shared Force Control in Teleoperation](hardware.zh-CN.md)

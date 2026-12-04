@@ -996,3 +996,107 @@
   tags: [navigation, memory, agents, spatial]
   takeaway_en: Replaces dense scene graphs (heavy for MLLMs) and image-text records (not executable) with a structured spatial memory that converts into executable geometric routes across sessions and goals.
   takeaway_zh: 针对跨会话、连续物体目标的场景级记忆设计：指出稠密场景图会给多模态大模型带来沉重的推理与上下文开销，而图文记录又无法直接转成可执行的几何路线；因而提出结构化的空间记忆，可直接转换为可执行的几何路线，用于智能体式导航系统。
+
+- title: 'EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory'
+  type: paper
+  arxiv: '2611.36464'
+  year: 2026
+  org: NJU-LINK Lab
+  code: https://github.com/NJU-LINK/EmbodiedExploreGym
+  project: https://nju-link.github.io/EmbodiedExploreGym.github.io/
+  added: 2026-12-04
+  rating: 1
+  topics: [navigation, datasets]
+  tags: [benchmark, llm, sim, evaluation, agentic]
+  takeaway_en: An UnrealZoo-based 3D gym and 307-task benchmark (12 types, 11 scenes) for MLLM embodied agents; reports 67.43% task completion by the best of 12 models, Gemini-4-Argon, with long-term memory key.
+  takeaway_zh: 基于 UnrealZoo 的可配置 3D 交互环境，配套 307 个任务、12 类任务、11 个室内外场景的基准，统一工具接口让评估聚焦任务规划；报告 12 个 MLLM 中最好的 Gemini-4-Argon 完成 67.43% 的任务，长期记忆是区分模型的关键。
+
+- title: 'Frontier-as-Token: Structured Spatial Reasoning for Zero-shot Object Navigation'
+  type: paper
+  arxiv: '2611.40343'
+  year: 2026
+  venue: IROS 2026
+  added: 2026-12-04
+  topics: [navigation]
+  tags: [zero-shot, vlm, sim, evaluation, reasoning]
+  takeaway_en: Zero-shot object nav with persistent frontier tokens for VLM comparison, Bayesian stopping, and quarantine of repeat false detections. Reports higher SR and SPL with fewer false stops on HM3D.
+  takeaway_zh: 把前沿当作有持久身份、可被 VLM 比较推理的 token，而非压成标量分数的几何点：用贝叶斯证据累积（融合检测置信度、几何一致性与 VLM 校验）替代阈值式停止，并对反复误检的实例做空间隔离以抑制循环假阳性。报告在 HM3D 上成功率与 SPL 均提升，误停与循环死锁显著减少。
+
+- title: 'Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering'
+  type: paper
+  arxiv: '2611.41729'
+  year: 2026
+  project: https://chenhongjin811.github.io/NavCWM/
+  added: 2026-12-04
+  topics: [navigation, world-models]
+  tags: [world-model, navigation, gaussian-splatting, planning, real]
+  takeaway_en: 'Training-free navigation world model: executable 3D scene code from views and instructions drives collision-free planning, then frozen renderers show futures. Target-Bench 0.277 to 0.503; real scenes.'
+  takeaway_zh: 训练无关的导航世界模型：先从第一视角观测与语言指令合成可执行 3D 场景代码，对照已见视图做视觉精修，再规划无碰撞路径；场景代码驱动冻结视频生成器或 3D 高斯泼溅渲染未来。报告 Target-Bench 加权总分由 0.277 提到 0.503，超过微调参考并获得训练无关 SOTA，且零样本迁移到另两个渲染器与真实室内外场景。
+
+- title: 'ArbiterVLN: Bounded Test-Time Arbitration for Vision-and-Language Navigation'
+  type: paper
+  arxiv: '2612.01567'
+  year: 2026
+  code: https://github.com/HYW1083/ArbiterVLN
+  added: 2026-12-04
+  topics: [navigation, learning]
+  tags: [vln, vlm, test-time, critic, r2r-ce, rxr-ce]
+  takeaway_en: 'Frozen VLN improved at test time: its action chunk races alternatives scored by move and stop critics trained on 7,705 episodes, shifts bounded. Reports +1.9-4.4 points for three policies on R2R-CE and RxR-CE.'
+  takeaway_zh: 在测试时改进冻结 VLN 策略：让策略自己的动作块与备选动作块竞争，由移动评论家和停止评论家打分，后者是小语言模型；二者仅用策略自身 7,705 个回合训练，且只能在有界范围内调整候选概率。报告在 R2R-CE 与 RxR-CE 上把三个冻结策略的成功率提高 1.9–4.4 个百分点。
+
+- title: 'ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation'
+  type: paper
+  arxiv: '2612.03729'
+  year: 2026
+  project: https://activemoma.github.io/
+  added: 2026-12-04
+  topics: [navigation, manipulation]
+  tags: [mobile-manipulation, agentic, distillation, real, sim]
+  takeaway_en: Agentic mobile manipulation framework that verifies teacher retry proposals by executing them from saved failure states, teaching when to retry or replan. 72.4% on six unseen tasks, within one point of its teacher.
+  takeaway_zh: 主动恢复的移动操作智能体：把教师对失败技能的回复当作待验证候选，从学生自身失败的存档状态执行教师、学生与参数网格候选，用实测结果监督重试或重规划决策。报告六个未见家庭任务 72.4%（无验证 66.4%），8B 学生决策比教师快 8 倍以上并能迁移真机。
+
+- title: 'RANGER: Learning Socially Aware Visual Navigation Skills via Guided Exploration and Refinement'
+  type: paper
+  arxiv: '2611.41562'
+  year: 2026
+  project: https://yhpang02.github.io/ranger/
+  added: 2026-12-04
+  topics: [navigation, learning]
+  tags: [real, rl, flow-matching, sim, data-collection]
+  takeaway_en: 'Social navigation: demos with experts and articulated pedestrians fine-tune a pedestrian-aware policy; Ranger-GRPO steers flow sampling with differentiable skill energies. One policy transfers to a real robot.'
+  takeaway_zh: 社交视觉导航：先用多专家与可动行人采集交互丰富示教，微调感知行人的策略；再用 Ranger-GRPO 以可微技能能量引导随机流采样偏向有希望的交互行为，并用轨迹奖励的组相对优势强化。报告在动态导航基准上提升有效性与交互安全，单一策略展现多种社交技能并直接迁移到真实人群环境。
+
+- title: 'EmbodiedBrain: 3D Visual Harness for Embodied Agents'
+  type: paper
+  arxiv: '2611.39655'
+  year: 2026
+  org: Zhejiang University
+  project: https://aim-uofa.github.io/EmbodiedBrain/
+  added: 2026-12-04
+  topics: [navigation, perception]
+  tags: [vlm, vln, memory, real, unitree-g1, long-horizon]
+  takeaway_en: 'A 3D visual harness for VLMs: a self-managed memory bank tracks progress and object locations, and targets are picked by pointing on a bird''s-eye view. Competitive on VLN and EQA; runs on a real Unitree G1.'
+  takeaway_zh: 面向现成 VLM 的 3D 视觉执行框架：模型自管记忆库记录进度、物体位置与场景知识，并在鸟瞰图上指选导航目标。在视觉语言导航、物体目标导航与具身问答上表现有竞争力，真机 Unitree G1 上完成长程任务。
+
+- title: 'QUEST: Q-Learning for Uncertainty-Guided Efficient Search Teams'
+  type: paper
+  arxiv: '2612.04948'
+  year: 2026
+  venue: NeurIPS 2026
+  added: 2026-12-04
+  topics: [navigation, learning, sim]
+  tags: [rl, sim, multi-robot, robustness, heterogeneous]
+  takeaway_en: 'Decentralized graph Q-learning for search teams: robots choose waypoints from shared belief, teammate routes and budget; one policy serves single robots and UAV-UGV teams. F-score 0.910 vs 0.875 over 1,000 episodes.'
+  takeaway_zh: 面向机器人搜索队的图 Q 学习：每台机器人依据共享信念、队友位置与路线及剩余预算异步选择航点，同一策略接口覆盖单机、同构与 UAV-UGV 异构队伍。报告四台地面机器人 1,000 回合 F-score 0.910，最强学习基线为 0.875。
+
+- title: 'Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation'
+  type: paper
+  arxiv: '2611.39285'
+  year: 2026
+  code: https://github.com/AIGeeksGroup/Nav3R
+  project: https://aigeeksgroup.github.io/Nav3R
+  added: 2026-12-04
+  topics: [navigation, perception]
+  tags: [memory, 3d, navigation, sim, point-cloud]
+  takeaway_en: Streaming reconstruction as memory for a frozen navigation policy, admitting goal clusters only if persistent and more confident than its own. HM3D ObjectNav-v2 success 65.4% to 69.0% over 1,000 episodes.
+  takeaway_zh: 把流式场景重建变成给冻结导航策略用的受控记忆：几何一致的更新进入有界记忆，目标簇只有在持续存在且比策略自身候选更自信时才被注入 MTU3D。报告 HM3D ObjectNav-v2 全部 1,000 个验证回合成功率 65.4%→69.0%（+3.60 点），SPL 提升 1.47 点。

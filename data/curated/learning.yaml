@@ -1897,3 +1897,147 @@
   tags: [whole-body, humanoid, pretraining-order, real]
   takeaway_en: Builds humanoid whole-body intelligence from the body up - Action first, then Language, then Vision - rather than borrowing the arm-centric VLA recipe, since whole-body demos are scarce.
   takeaway_zh: 主张人形全身智能应“从身体向上”构建：先建立可靠的动作能力（以执行落地为根基的运动技能），再引入语言，最后视觉——而不是照搬以机械臂为中心的 VLA 配方，因为全身示教稀缺，不完美的动作会破坏平衡。
+
+- title: Vision Pretraining for Efficient Online Reinforcement Learning
+  type: paper
+  arxiv: '2611.38518'
+  year: 2026
+  project: https://khhung-906.github.io/vrp/
+  added: 2026-12-04
+  topics: [learning, manipulation]
+  tags: [rl, pretraining, efficiency, sim, benchmark]
+  takeaway_en: Vision or imitation pretraining often matches random init in online RL; VRP instead pretrains with TD plus action-contrastive losses. 2.08x sample efficiency with EXPO; PPO robomimic success 86.4% to 96.8%.
+  takeaway_zh: 指出通用视觉模型或模仿学习预训练的编码器在在线 RL 中常与随机初始化持平甚至更差；VRP 改用 TD 学习加动作对比损失预训练，让表示编码任务进度与动作对回报的影响。报告搭配 EXPO 在 3 个 robomimic 与 15 个 RLBench 任务上样本效率为随机初始化的 2.08 倍，PPO 在 robomimic 成功率 86.4%→96.8%。
+
+- title: Hindsight Unlocks Robot Test-Time Compute
+  type: paper
+  arxiv: '2611.39882'
+  year: 2026
+  project: https://sunwoohong.github.io/r2v/
+  added: 2026-12-04
+  topics: [learning, manipulation]
+  tags: [grasping, evaluation, world-model, efficiency]
+  takeaway_en: Outcome clips judge success better than pre-action prediction (AUC 0.85 vs 0.70); R2V trains a verifier from recorded executions to re-rank candidates. Grasp success rises 47.5% to 69.0% vs 59.6% direct supervision.
+  takeaway_zh: 指出执行录像远比事前预测更容易判断动作能否成功（AUC 0.85 对 0.70），于是 R2V 先用标注记录拟合读者给执行打分，再训练仅凭场景与候选动作预测该分数的验证器，在执行前重排候选。动作生成器固定时，抓取成功率由单候选的 47.5% 升到 69.0%，高于直接监督的 59.6%；16 条标注源回合加未标注录像的神经验证器可匹敌 128 条标注的直接监督。
+
+- title: 'GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots'
+  type: paper
+  arxiv: '2612.02290'
+  year: 2026
+  project: https://gigaevo-robotics.github.io
+  added: 2026-12-04
+  topics: [learning, manipulation, sim]
+  tags: [agentic, evolutionary-search, coding-agents, long-horizon, behavior-1k, real, sim]
+  takeaway_en: 'Agentic evolutionary framework: coding agents and paired rollouts evolve closed-loop controllers, distilling experience into a skill library. Reports 0.689 Q-score on 14 BEHAVIOR-1K tasks and 98.36% on MIKASA tasks.'
+  takeaway_zh: 用编码智能体与配对父子 rollout 演化闭环机器人控制器、并把搜索经验蒸馏为可复用技能库的智能体进化框架。报告 14 个 BEHAVIOR-1K 任务平均任务级 Q 分数 0.689，MIKASA-Robo-VLA 的 90 个任务成功率 98.36%。
+
+- title: 'Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies'
+  type: paper
+  arxiv: '2612.02664'
+  year: 2026
+  venue: AAAI 2027
+  added: 2026-12-04
+  topics: [learning, manipulation]
+  tags: [failure-detection, evaluation, diffusion-policy, survival-analysis, runtime-monitoring]
+  takeaway_en: 'Training-free failure alarms for chunked diffusion policies audited: episode length alone hits AUROC 0.997 on early-terminating benchmarks; alarm-triggered resampling gains 0.25 points over 2,000 episodes.'
+  takeaway_zh: 在考虑回合时长的评估下审计分块扩散策略的无训练运行时失败报警。报告提前终止类基准上单看回合长度即可达 AUROC 0.997；而按报警触发直接重采样在 2,000 对配对回合中仅改变成功率 0.25 个百分点，无可检测收益。
+
+- title: On-Policy Distillation for Compact VLM Planners in Physical Harnesses
+  type: paper
+  arxiv: '2612.03077'
+  year: 2026
+  code: https://github.com/LilRodriguez/opd4phyAgent
+  added: 2026-12-04
+  topics: [learning, vla]
+  tags: [distillation, vlm-planner, on-policy, efficiency, libero, sim]
+  takeaway_en: 'On-policy distillation compresses a 27B VLM planner into 4B: the teacher labels the student''s own successes and failures in a fixed harness. Reports 65.1% on LIBERO-Pro, +7.75 over SFT, 3.15x teacher throughput.'
+  takeaway_zh: 在固定物理执行框架内用在线策略 rollout 把 27B VLM 规划器蒸馏成 4B 学生：冻结教师在相同观测、工具反馈与回复前缀下为学生自己的成功和失败交互给出下一 token 目标。报告 LIBERO-Pro 成功率 65.1%，比离线 SFT 高 7.75 个百分点，输出吞吐为教师的 3.15 倍。
+
+- title: 'Yuheng: Toward Universal Progress Modeling through In-Context Learning and Semantic Alignment'
+  type: paper
+  arxiv: '2611.38542'
+  year: 2026
+  project: https://primotion-ai.github.io/yuheng.github.io/
+  added: 2026-12-04
+  topics: [learning, datasets]
+  tags: [reward-model, foundation-model, evaluation, open-weights]
+  takeaway_en: Embodied progress model mapping observations onto ordered keyframes from one demo instead of elapsed time, exposing stalls and retries. Yuheng-27B beats prior reward models and GPT-6-Astra; weights released.
+  takeaway_zh: 面向具身策略的进度模型：用一条示范的有序关键帧与自定义进度锚点定位任意查询观测，按语义进度而非耗时对齐，能识别停滞、重试与回退。报告 Yuheng-27B 在分布外基准上超过专用奖励模型与 GPT-6-Astra，并开源权重。
+
+- title: 'CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning'
+  type: paper
+  arxiv: '2612.02746'
+  year: 2026
+  venue: AAAI 2027
+  added: 2026-12-04
+  topics: [learning, manipulation]
+  tags: [diffusion-policy, rl, efficiency, sim]
+  takeaway_en: 'CHORD replays denoising-chain transitions off-policy for diffusion-policy RL, re-baselining with the current critic, stopping at a KL threshold. Robomimic TRANSPORT: 0.05 to 0.52 with no extra interaction.'
+  takeaway_zh: 扩散策略强化学习的高效异策略回放：保留最近 H 轮去噪链转移，把存储的每步对数概率当作行为策略，用当前评论家重新基线化优势，并按 KL 阈值停止更新；不增加环境交互。报告 robomimic TRANSPORT 由 DPPO 的 0.05 提升到 0.52，稀缺预算下 Kitchen-COMPLETE 由 2.02 升到 4.00。
+
+- title: What Should an Embodied Policy Model Remember? Learning Policy-Sufficient Memory for Non-Markovian Robotic Control
+  type: paper
+  arxiv: '2612.05151'
+  year: 2026
+  venue: AAAI 2027
+  added: 2026-12-04
+  topics: [learning, manipulation]
+  tags: [memory, real, sim, diffusion-policy]
+  takeaway_en: 'PSM learns a fixed-size policy-conditioning memory: event queries fill slots updated by keep/write/accumulate/forget operators. RMBench: Diffusion Policy 5.8% to 26.6%, Mem-0 39.2% to 48.2%; real 19.2% to 27.5%.'
+  takeaway_zh: 把记忆当作固定大小的策略条件状态：PSM 用事件查询从多模态特征抽取事件 token 填入记忆槽，以可学习的保留、写入、累积、遗忘算子更新，由标准机器人学习目标训练，推理内存恒定。报告 RMBench 上 Diffusion Policy 平均成功率 5.8%→26.6%、Mem-0 39.2%→48.2%，真机 19.2%→27.5%。
+
+- title: '$\nabla$PO: Ultra-Efficient Policy Optimization Through Environment Gradients'
+  type: paper
+  arxiv: '2611.39503'
+  year: 2026
+  project: https://sailab.ai/nablapo/
+  added: 2026-12-04
+  topics: [learning, sim, locomotion]
+  tags: [rl, gpu, humanoid, sim2real, unitree-g1, motion-tracking, efficiency]
+  takeaway_en: First-order RL with gradient clipping and exact MuJoCo contact adjoints on GPU. Trains all 40 LAFAN1 humanoid clips in 1.5 min, 200x faster than a 6-hour PPO run; zero-shot on a real G1.
+  takeaway_zh: 基于环境梯度的一阶策略优化：逐样本相对批次中位数裁剪梯度、多步动作目标回归形成自动动作空间信赖域，并在自研 GPU 引擎中以精确伴随计算 MuJoCo 接触梯度。报告单卡 1.5 分钟追平 6 小时 PPO 的回报平台（200 倍加速），训练全部 40 条 LAFAN1 人形动作，并零样本部署到真实 Unitree G1。
+
+- title: 'Not Where You Think: Which Steps Matter to Robot Policies'
+  type: paper
+  arxiv: '2612.03212'
+  year: 2026
+  code: https://github.com/FlowerNeverFade/Not-Where-You-Think
+  project: https://not-where-you-think.github.io/
+  added: 2026-12-04
+  topics: [learning, manipulation]
+  tags: [evaluation, failure-detection, vla, sim, robustness]
+  takeaway_en: 'Controlled push and correction experiments overturn the assumption that contact events matter most: for VLA and world action models a push costs 7.4-34.1 success points during approach vs 4.4-13.6 at the grasp.'
+  takeaway_zh: 用受控实验检验“关键步是接触事件”的假设：同一仿真状态分叉、只给手一个短促水平推衡量误差代价，再用只在短窗口行动的残差策略衡量可修正性。报告四个基准八个任务套件上，接触前接近阶段的推挤造成 7.4–34.1 个百分点成功率损失，抓取处仅 4.4–13.6；抓取处修正也最难学。
+
+- title: 'ProgressFlip: Learning Frame-Level Relative Progress for Long-Horizon Tasks from Human Interventions'
+  type: paper
+  arxiv: '2611.38804'
+  year: 2026
+  project: https://progressflip.github.io/
+  added: 2026-12-04
+  topics: [learning, manipulation]
+  tags: [real, sim, long-horizon, imitation-learning, data-collection]
+  takeaway_en: Signed temporal offsets between observation pairs give frame-level progress labels on human intervention data with no annotation; QDW-BC adds progress and difficulty weighting. Reports +11.6% over SOTA.
+  takeaway_zh: 把人类干预数据变成逐帧进度标签：用观测对之间的有符号时间偏移监督失败与恢复，无需人工标注；QDW-BC 再按帧进度与阶段难度加权更新。在四个 RoboDojo 仿真任务与两个真机多阶段任务上平均成功率比最强基线高 11.6%。
+
+- title: Regularized Online Residual RL for High-Dimensional Action Chunks
+  type: paper
+  arxiv: '2612.01035'
+  year: 2026
+  project: https://minsungyoon.org/projects/rrl-ac/
+  added: 2026-12-04
+  topics: [learning, vla, manipulation]
+  tags: [rl, vla, real, sim, efficiency, bimanual]
+  takeaway_en: 'Residual RL for frozen VLAs with 264-528D chunks: conservative critics, ensemble pessimism and adaptive anchoring curb overestimation; async execution and caching speed training. Real kettle assembly 33.3% to 80.0%.'
+  takeaway_zh: 面向冻结 VLA 与 264–528 维动作块的带正则残差强化学习：同批自助、保守评论家、集成悲观与自适应锚定抑制 Q 值高估；异步执行把经验吞吐提升 3.1 倍，VLA 计算卸载与输出缓存把更新吞吐提升 87 倍。真机双臂水壶装配成功率从 33.3% 升到 80.0%。
+
+- title: 'InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning'
+  type: paper
+  arxiv: '2612.04415'
+  year: 2026
+  project: https://InSync-robotics.github.io
+  added: 2026-12-04
+  topics: [learning, vla, navigation]
+  tags: [rl, vla, hierarchical, agentic, reasoning]
+  takeaway_en: Aligns a System 2 VLM planner with System 1 execution via a world-state verifier using pre/post-execution checks, dropped at inference. Up to 4.5x faster training than GRPO and 1.3x higher success on unseen tasks.
+  takeaway_zh: 用世界状态验证器把 System 2 的 VLM 规划器与 System 1 的执行对齐：执行前检查命令是否考虑预期状态变化，执行后检查后续规划是否适应真实结果，验证器只在训练时使用。报告训练效率最高为 GRPO 的 4.5 倍；在 EB-Habitat 未见环境与任务上成功率至少高 1.3 倍、规划不一致少 3 倍。

@@ -1537,3 +1537,176 @@
   tags: [tokenization, quantization, temporal, real]
   takeaway_en: 'Action tokenization should care about temporal error: a residual-feedback encoder lets later tokens compensate earlier rounding. Insertion 15.42% to 43.33% at 8 bits; real charger 6% to 36% at 4 bits.'
   takeaway_zh: 指出逐点重建准确并不保证序列命令的运动被保留：精细操作中量化误差沿动作累积。CarryQ 用残差反馈编码器让后续 token 补偿先前舍入误差，不改码本、解码器或预算，使跨时间抵消增强并降低累积误差。等预算回放成功率提高 8.84–30.67 个百分点；8 比特下 USB-C 插入仿真 15.42%→43.33%，真机 4 比特 6%→36%。
+
+- title: 'NavOCR: A Dataset Generator for Navigation-Relevant Text Detection in Mobile Robots'
+  type: paper
+  arxiv: '2612.03322'
+  year: 2026
+  venue: NeurIPS 2026
+  code: https://github.com/kc-ml2/NavOCR
+  added: 2026-12-04
+  topics: [datasets, navigation]
+  tags: [dataset, navigation, vlm, data-generation]
+  takeaway_en: 'Builds navigation-relevant OCR datasets without curation: OCR plus maps locate text, a VLM filter keeps only place identifiers, and a detector trains within a day. Compact models outperform LLMs.'
+  takeaway_zh: 自动生成“与导航相关”的 OCR 数据集，无需人工筛选：用常规 OCR 与开放地图资源定位文本，再由视觉语言嵌入模型过滤，只保留店招、房间名、楼层标识等地点标识，从网络图像到训练出检测器可在一天内完成。报告小模型在检测精度与计算效率上优于大语言模型和开放词表检测器，并提升机器人定位与建图所需的语义线索质量。
+
+- title: 'RoboFailAtlas: Structured Reward Learning from Diverse Robot Failures'
+  type: paper
+  arxiv: '2611.41560'
+  year: 2026
+  project: https://liangroup-nju.github.io/RoboFailAtlas-2026/
+  added: 2026-12-04
+  topics: [datasets, manipulation, learning]
+  tags: [dataset, failure-data, failure-analysis, reward-model, real, sim]
+  takeaway_en: 'Failure-centric dataset: 124,354 trajectories over 85 tasks, 29,500 event-annotated. A structured reward model lifts PPO success to 50.6% across five tasks; failure-guided corrective demos help on real robots.'
+  takeaway_zh: 以失败为中心的操作数据集：覆盖 85 个任务的 124,354 条轨迹，定义 36 类失败，并对其中 29,500 条做事件级标注。基于它的结构化奖励模型把五个任务上的 PPO 平均成功率提到 50.6%，失败引导的纠正演示在真机上也带来提升。
+
+- title: Can VLMs Reason When to Stop for Human Safety?
+  type: paper
+  arxiv: '2612.00917'
+  year: 2026
+  org: NVIDIA
+  venue: NeurIPS 2026
+  project: https://ryohachiuma.github.io/VESPER/
+  added: 2026-12-04
+  topics: [datasets, vla]
+  tags: [benchmark, safety, vlm, dataset, video]
+  takeaway_en: 'Benchmark testing whether VLMs in VLA pipelines anticipate harm and override instructions when a person enters a robot''s path: 458 matched safe/dangerous videos. Evaluates 20 VLMs; all fail to decide properly.'
+  takeaway_zh: VESPER 视频基准：当有人突然进入机器人执行任务的危险区域时，考察 VLM 能否预判伤害、让人类安全优先于服从指令并决定继续还是停止。数据集共 458 段视频，安全与危险版本成对匹配；评估 20 个 VLM，结果显示它们都无法正确决策。
+
+- title: 'HuGEM: A Humanoid Manipulation Dataset with Paired Goal- and Execution-Level Instructions'
+  type: paper
+  arxiv: '2612.05026'
+  year: 2026
+  project: https://scholarchoi-yjchoi.github.io/HuGEM/
+  added: 2026-12-04
+  topics: [datasets, manipulation, vla]
+  tags: [dataset, humanoid, instruction-following, real, vla, benchmark]
+  takeaway_en: 'Humanoid dataset: 33,365 real demos over four task families, each paired with goal- and execution-level instructions. A controlled benchmark shows policies trained on both still miss specified execution details.'
+  takeaway_zh: 真实人形机器人操作数据集：四个任务族共 33,365 条演示，每条行为同时配一句目标级指令和一句更具体的执行级指令。基于它构建受控真机基准，发现同时用两种粒度训练的策略任务成功率高，但仍不够可靠地遵循指定的执行细节。
+
+- title: 'Same Scene, Different Story: Evaluating Robot Perception Across Scene Phases in the Wild'
+  type: paper
+  arxiv: '2611.38184'
+  year: 2026
+  project: https://irvlutd.github.io/RPX
+  added: 2026-12-04
+  topics: [datasets, perception]
+  tags: [dataset, benchmark, evaluation, real]
+  takeaway_en: Perception benchmark of 100 real scenes before, during and after manipulation, with ground truth for six tasks. Across 49 models, depth and tracking show significant phase effects; none clears both diagnostics.
+  takeaway_zh: 机器人感知基准：用 RGB-D 传感器在操作前、中、后拍摄 100 个真实场景，并为六类感知任务提供共享真值。评测 49 个模型后发现深度与跟踪存在显著的场景阶段效应，且没有一个模型同时达到两项诊断指标。
+
+- title: 'RoboBuilder: A Precision Assembly Benchmark for Robot Foundation Models'
+  type: paper
+  arxiv: '2611.41336'
+  year: 2026
+  project: https://vineet2104.github.io/RoboBuilder/
+  added: 2026-12-04
+  topics: [datasets, manipulation, vla]
+  tags: [benchmark, evaluation, foundation-model, sim]
+  takeaway_en: Precision assembly benchmark with short- and long-horizon tasks requiring millimeter-level placement from text or CAD. GPT-6-Astra reaches only 1.8% at 1 mm; failures carry over to real 3D-printed assemblies.
+  takeaway_zh: 面向机器人基础模型的精密装配基准：任务来自机械装配文献，要求在毫米级完成相对、度量与受约束放置，目标由文本或 CAD 图给出。报告 GPT-6-Astra 在短任务 1 mm 阈值下仅 1.8% 成功，真机 3D 打印装配也复现这些精度失败。
+
+- title: 'AIRoA MoMa: A Fleet-Scale Platform for Mobile-Manipulation Data Collection, Conversion, and VLA Pre-Training'
+  type: paper
+  arxiv: '2611.40310'
+  year: 2026
+  project: https://research.airoa.io/publications/moma/
+  added: 2026-12-04
+  topics: [datasets, vla, manipulation]
+  tags: [dataset, vla, mobile-manipulation, teleoperation, pretraining, real, open-weights]
+  takeaway_en: '80,000+ teleoperation hours from 56 robots at eight sites yield a released 5,025-hour step-level dataset, a ROS-to-LeRobot converter, and a π0.5 checkpoint pretrained on 15,952 hours. Fine-tuned: 60/70 real trials.'
+  takeaway_zh: 移动操作数据平台：56 台机器人在 8 个站点采集逾 8 万小时遥操作数据，发布 5,025 小时按步骤成功的数据集、ROS 转 LeRobot 工具，以及在 15,952 小时数据上持续预训练的 π0.5 检查点。报告微调策略在 5 个任务 14 个步骤的 70 次真机试验中成功 60 次（85.7%）。
+
+- title: 'RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents'
+  type: paper
+  arxiv: '2612.02012'
+  year: 2026
+  org: FudanCVL
+  code: https://github.com/FudanCVL/roboescape
+  project: https://fudancvl.github.io/robotics/roboescape/
+  added: 2026-12-04
+  topics: [datasets, sim, navigation]
+  tags: [benchmark, sim, long-horizon, evaluation, data-generation]
+  takeaway_en: 'RoboEscape composes mechanisms into escape rooms, validates levels by symbolic planning and Isaac Sim physics, scoring long-horizon robot-use agents. 11 models, 560 attempts: best 60% single-room, 18.8% multi-room.'
+  takeaway_zh: RoboEscape 用可复用机关组合生成密室，经符号规划与 Isaac Sim 物理执行双重验证，自动度量长时程具身智能体的进度并分析失败；智能体需探索房间、组合线索、操作机关并避免不可逆错误。报告 11 个模型共 560 次计分尝试，最佳单房间逃脱率 60%、多房间 18.8%。
+
+- title: 'MIKASA-Robo-MMM: Evaluating Memory in Mobile Manipulation'
+  type: paper
+  arxiv: '2611.41642'
+  year: 2026
+  added: 2026-12-04
+  topics: [datasets, vla, navigation]
+  tags: [benchmark, memory, sim, mobile-manipulation, evaluation]
+  takeaway_en: 'A simulated-kitchen benchmark for memory in mobile manipulation: 6,000 planner-generated demos fine-tune five memory-augmented VLAs. The best reaches 10.7% mean success vs 1.8% for a memoryless control.'
+  takeaway_zh: 面向移动操作记忆的仿真厨房基准：机器人需用先前工作区的观察指导后续动作。用运动规划器生成 6,000 条示范，微调五种记忆机制不同的 VLA 与一个无记忆对照；报告最强记忆增强策略 HAMLET 平均成功率 10.7%，对照仅 1.8%，且所有策略在另外三项任务各 100 次试验中全部失败。
+
+- title: 'RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?'
+  type: paper
+  arxiv: '2611.41314'
+  year: 2026
+  code: https://github.com/JunhaoWu7/RIFT
+  project: https://rift-team.github.io
+  added: 2026-12-04
+  topics: [datasets, sim, manipulation]
+  tags: [benchmark, sim, agentic, 3d, real, real-to-sim]
+  takeaway_en: '100 tasks: can coding agents rebuild interactive, simulatable worlds from one photo? Best agent scores ~50.7-56.6/100, ~5x a single-pass baseline; its scenes lift real bimanual contact success from 0% to 16.7%.'
+  takeaway_zh: 100 个单图任务的基准：考察编码智能体能否从一张照片重建可交互、可物理仿真的世界。最强智能体得分约 50.7–56.6（满分 100），约为单次生成基线的 5 倍；在其重建场景中微调的策略把真机双臂接触操作成功率从 0% 提到 16.7%。
+
+- title: What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment
+  type: paper
+  arxiv: '2612.02930'
+  year: 2026
+  project: https://forall-labs.github.io/OpenCaP/
+  added: 2026-12-04
+  topics: [datasets, learning]
+  tags: [benchmark, evaluation, llm, open-weights, robustness, harness]
+  takeaway_en: '21 open-weight models (0.6B-32B) rerun a code-as-policy benchmark across API levels: success rate hides silent failures, pipeline bugs and repair cost; privileged scores of 26.5% fall to 2.8% on the sensor API.'
+  takeaway_zh: 用 21 个开源权重模型（0.6B–32B）在特权 API 与传感器 API 两级重跑代码即策略基准。发现成功率掩盖静默失败、评测流程缺陷与修复成本：特权 API 下 26.5% 的成绩在传感器 API 上跌到 2.8%。将公开失败程序、最小修复与可复算的声明登记表。
+
+- title: 'DexUnison: A Benchmark and Automated Data Engine for Dexterous Manipulation'
+  type: paper
+  arxiv: '2612.03165'
+  year: 2026
+  project: https://dexunison.github.io/
+  added: 2026-12-04
+  topics: [datasets, manipulation, sim]
+  tags: [benchmark, dexterous, sim, data-generation, dexterous-hand]
+  takeaway_en: '100-task dexterous benchmark with DexFactory, an automated data engine: code-as-policy builds objects and programs, reference-guided RL turns retargeted human interactions into skills, and the suite self-expands.'
+  takeaway_zh: 包含 100 个桌面灵巧任务的仿真基准，配套自动数据引擎 DexFactory：代码即策略从提示生成任务物体与控制程序，参考引导强化学习把重定向的人手交互变成技能，递归自我改进持续扩展任务集。现有代表性策略在该基准上仍很吃力。
+
+- title: 'PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities'
+  type: paper
+  arxiv: '2611.39720'
+  year: 2026
+  venue: NeurIPS 2026
+  project: https://scut-hai.github.io/PULSE/
+  added: 2026-12-04
+  rating: 1
+  topics: [datasets, tactile]
+  tags: [dataset, tactile, benchmark, motion-tracking, evaluation]
+  takeaway_en: 'Five-modality 100 Hz dataset from 40 volunteers over 8 daily-activity scenarios: mocap with finger articulation, EMG, eye tracking, IMU and finger pressure; 7,300+ annotated segments with cross-modal benchmarks.'
+  takeaway_zh: 来自 40 名志愿者、8 类日常活动场景的五模态同步数据集：全身动捕（含手指关节）、表面肌电、双目眼动、可穿戴 IMU 与指端压力阵列，统一以 100 Hz 对齐，含 7,300 余个标注动作片段，并提供跨模态基准任务。
+
+- title: 'PersonaRobotBench: A Benchmark for User-Preference Inference and Personalized Robot Execution'
+  type: paper
+  arxiv: '2612.01475'
+  year: 2026
+  project: https://matraix-ai.github.io/PersonaRobotBench-website/
+  added: 2026-12-04
+  topics: [datasets, manipulation]
+  tags: [benchmark, humanoid, unitree-g1, sim, evaluation]
+  takeaway_en: 'Personalization benchmark: 1,000 profiles, 100 tasks, 217 counterfactual personas on a Unitree G1 in Isaac Sim, scoring outcome and process. With ground-truth preferences, planners show 14.9-32.9% strict success.'
+  takeaway_zh: 个性化机器人执行基准：把 1,000 个共享用户画像与 100 个日常任务、217 个固定场景反事实人物配对，在 NVIDIA Isaac Sim 的 Unitree G1 上同时评估结果与过程。报告即便给出真实偏好，各规划器严格成功率仍只有 14.9–32.9%，同一任务内不同人物间差距达 11.4–20.9 个百分点。
+
+- title: 'EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments'
+  type: paper
+  arxiv: '2612.04362'
+  year: 2026
+  org: MirroS
+  project: https://embodiverse.github.io
+  added: 2026-12-04
+  topics: [datasets, sim]
+  tags: [benchmark, sim, cross-embodiment, foundation-model, evaluation, real-to-sim]
+  takeaway_en: 'Open-world embodiment benchmark: 1,000 real-to-sim tasks, 143 embodiments, plus configuration, sensor and actuator faults. Frontier models show embodiment awareness yet struggle with precise contact and stability.'
+  takeaway_zh: 开放世界本体的物理智能基准：经 real-to-sim 流程构建覆盖 143 种本体的 1000 个任务，并加入缺失配置信息、传感器故障与执行器故障等扰动。报告前沿基础模型已展现本体感知与在线辨识，但精确接触控制与连续动态稳定仍不可靠。

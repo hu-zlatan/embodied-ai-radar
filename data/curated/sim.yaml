@@ -752,3 +752,62 @@
   tags: [dataset, scientific-instruments, simulation, agents]
   takeaway_en: 500 instrument assets across five disciplines (general lab, chemistry, biology, medical lab, physics), modeled part by part, so embodied agents can train on realistic wet-lab operations in simulation.
   takeaway_zh: 提供五个学科（通用实验、化学、生物、医学检验、物理）共 500 个高质量科学仪器资产，逐个部件建模、行为贴近真实，让具身智能体可在仿真中训练湿实验操作，而不必冒险直接在真实仪器上练。
+
+- title: 'Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation'
+  type: paper
+  arxiv: '2611.31098'
+  year: 2026
+  org: NVIDIA
+  code: https://github.com/real2worlds2real/real2worlds2real
+  project: https://real2worlds2real.github.io
+  added: 2026-12-04
+  topics: [sim, manipulation]
+  tags: [real-to-sim, sim2real, agentic, data-generation, scaling, real]
+  takeaway_en: NVIDIA's agentic Real2Sim2Real loop builds digital twins, expands them into executable 'cousins', and distills skills to orchestrate data generation and training. Reports real-world transfer; diversity helps.
+  takeaway_zh: NVIDIA 的智能体式 Real2Sim2Real 自改进框架：工具编排器仅凭少量视觉观测与任务描述构建数字孪生，并扩展成物理可执行的“数字表亲”，用视觉与执行反馈反复修正几何与物理；再把验证过的流程蒸馏为可复用技能，统筹数据生成、策略学习与优化。报告真机迁移成功，世界越多样收益越大。
+
+- title: 'RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?'
+  type: paper
+  arxiv: '2612.00957'
+  year: 2026
+  project: https://robosimready.github.io
+  added: 2026-12-04
+  topics: [sim, datasets]
+  tags: [benchmark, evaluation, real-to-sim, agentic, sim]
+  takeaway_en: 'Simulation-ready real2sim benchmark: coding agents turn room videos, objects or demos into assets that must pass loading, contact and robot-interaction tests. Six agents; best composite score 43/100.'
+  takeaway_zh: 把 Real2Sim 的“可仿真性”变成显式可执行要求的基准：六款编码智能体需根据房间视频、物体参考或机器人示范构建原生仿真资产，并接受加载、接触稳定性与机器人交互（关节、抓取、示范回放）测试。报告最高综合分仅 43/100，智能体在不同检查项上各有失败，机器人很少能在其搭出的房间里运行。
+
+- title: 'TwinScaler: Scaling Up Real-world Robot Demonstrations via Automated Digital Twin Reconstruction, Identification, and Simulation'
+  type: paper
+  arxiv: '2611.41005'
+  year: 2026
+  project: https://dexhand.github.io/TwinScaler_Official/
+  added: 2026-12-04
+  topics: [sim, manipulation, datasets]
+  tags: [sim2real, synthetic-data, real-to-sim, data-generation, real, deformable]
+  takeaway_en: 'From 10 real demos per task, TwinScaler builds a digital twin via texture/scale/pose fitting and replay-based physics identification, then scales to 300 synthetic trajectories: +35.39% sim, +39.06% real success.'
+  takeaway_zh: 从真机示教自动重建数字孪生：VLM 代理提供场景理解与物理先验，迭代优化纹理、尺度、位姿，并用回放式物理辨识校准刚体、铰接和可变形物体参数；再自动采样初始状态与增广场景。报告每任务 10 条真机示教扩到 300 条合成轨迹，仿真成功率提升 35.39%、真机提升 39.06%。
+
+- title: 'USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation'
+  type: paper
+  arxiv: '2612.03411'
+  year: 2026
+  org: NVIDIA
+  code: https://github.com/NVlabs/USDCraft
+  project: https://nvlabs.github.io/USDCraft/v2/
+  added: 2026-12-04
+  topics: [sim, manipulation]
+  tags: [sim, sim2real, real, synthetic-data, open-source, deformable]
+  takeaway_en: A coding agent writes objects as physics-typed part programs (rigid, rod, shell, volume) with a self-improving loop that keeps every stability fix. Policies trained on its deformable assets transfer to a real robot.
+  takeaway_zh: 由编码智能体把日常物体写成带物理类型的部件程序（刚体、杆、壳、体积），并用自我改进循环把每次稳定性或校验修复沉淀下来供后续物体复用。在生成的可变形物体上训练的仿真策略可迁移到真实机器人。
+
+- title: 'PaletteSim: Fast Multi-Engine Neural Simulation'
+  type: paper
+  arxiv: '2611.38697'
+  year: 2026
+  project: https://dongwon-son.github.io/palettesim/
+  added: 2026-12-04
+  topics: [sim, locomotion]
+  tags: [neural-simulator, sim, sim2real, real, humanoid, contact-rich]
+  takeaway_en: Neural simulator learning contact dynamics from four physics engines, with a calibration latent. Reports higher throughput than MJWarp and PhysX plus learned baselines; a G1 walking policy transfers to real hardware.
+  takeaway_zh: 从四个物理引擎学习接触动力学的神经仿真器，其连续引擎潜变量可在拟合实测运动时校准、也可在策略训练中随机化。报告吞吐量高于 MJWarp、PhysX 与学习型基线；在仿真中训练的 G1 行走策略可迁移到真实硬件。

@@ -2099,3 +2099,148 @@
   tags: [humanoid, embodied-cognition, simulation, agents]
   takeaway_en: Simulates humanoid agents whose behavior couples internal cognitive states, the environment and physically grounded motion - human-like daily activity, not high-level reasoning or repeated execution alone.
   takeaway_zh: 让仿真人形智能体的行为同时耦合内部认知状态、外部环境与物理落地的运动，而不是偏重高层推理或重复低层动作之一；面向日常生活中拟人行为的生成，走的是具身认知路线。
+
+- title: 'SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain'
+  type: paper
+  arxiv: '2612.03074'
+  year: 2026
+  project: https://aneeshc12.github.io/SplatSlopes/
+  added: 2026-12-04
+  topics: [locomotion, sim]
+  tags: [humanoid, sim2real, gaussian-splatting, real, robustness]
+  takeaway_en: 3D Gaussian splatting builds photorealistic Real2Sim2Real environments for RGB test-time training of humanoid locomotion; reports a 23-point average success gain, 2.0 m/s generalization, real-humanoid deployment.
+  takeaway_zh: 用 3D 高斯泼溅生成照片级 Real2Sim2Real 环境，对基于 RGB 的人形运动策略做测试时训练；报告在多种策略、本体与地形上平均成功率提升 23 个百分点，可泛化到 2.0 m/s 的速度，并在真实人形平台上验证部署。
+
+- title: 'SOLE Searching: Simulated Foot Drops for Perceptive Humanoid Locomotion'
+  type: paper
+  arxiv: '2612.01397'
+  year: 2026
+  project: https://genrobo.github.io/SOLE/
+  added: 2026-12-04
+  topics: [locomotion, perception]
+  tags: [humanoid, unitree-g1, sim2real, affordance, real, sim]
+  takeaway_en: 'Simulated foot drops label foothold affordance, training a LiDAR/depth encoder. Unitree G1: 95% success over 34 terrains (89% with height maps), 75% on stepping stones and beams, zero-shot on real hardware.'
+  takeaway_zh: 在仿真中让机器人脚与踝在随机负载和推力下反复踩踏地形，为每块地形估计落脚可靠的“支撑概率”，用它监督小型循环编码器从 LiDAR 与深度预测该概率与地形高度，并在 RL 中引导策略走向高概率落脚点。报告 Unitree G1 在 34 类地形成功率 95%（仅高度图 89%），踏步石、横梁等最难关卡 75%，并零样本上真机，包括走运行中的扶梯。
+
+- title: 'ViSiR-Parkour: Visual Sim-to-Real Locomotion for Scalable and Generalizable Legged Robot In-the-Wild Parkour'
+  type: paper
+  arxiv: '2611.39105'
+  year: 2026
+  project: https://visir-parkour.github.io
+  added: 2026-12-04
+  topics: [locomotion, sim]
+  tags: [sim2real, parkour, quadruped, real, stereo, perception]
+  takeaway_en: 'Sim-to-real parkour: a privileged teacher over scaled-up terrain, a success-rate curriculum, and a stereo student yielding metric depth. Policies transfer with no depth-noise augmentation or fine-tuning.'
+  takeaway_zh: 面向野外跑酷的视觉 sim-to-real 方案：在扩展的多样地形分布上训练单一特权教师，用通行成功率驱动的课程重新分配训练地形，再把机载双目观测转成与仿真一致的干净米制深度。策略直接迁移，无需深度噪声增强或真机微调。
+
+- title: 'Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model'
+  type: paper
+  arxiv: '2611.41771'
+  year: 2026
+  code: https://github.com/leggedrobotics/terrain-grounded-imagination
+  added: 2026-12-04
+  topics: [locomotion, world-models]
+  tags: [world-model, humanoid, quadruped, sim, contact-rich]
+  takeaway_en: World model for legged locomotion that learns only the robot's response to pre-generated terrain; rewards and perception come from terrain queries. Matches PPO success with 6.1x/4.9x less time (humanoid/quadruped).
+  takeaway_zh: 感知式足式运动的训练配方：世界模型只学机器人对预生成地形的响应，奖励、终止与感知由可微地形几何查询得到，换地形或感知只改查询。报告相同迭代下训练时间约为 PPO 的 1/6.1（人形 2.5D 地形）和 1/4.9（接触丰富四足），成功率相当或更高。
+
+- title: Intent-Aware Whole-Body Coordination for Human-Humanoid Collaborative Transport
+  type: paper
+  arxiv: '2611.39356'
+  year: 2026
+  project: https://intent-aware-transport.github.io
+  added: 2026-12-04
+  topics: [locomotion, manipulation]
+  tags: [humanoid, loco-manipulation, whole-body, real, force, distillation]
+  takeaway_en: 'Human-humanoid transport: a virtual-impedance teacher distills to a proprioception-only student; an object-centric controller handles tilting and payloads. Less guiding force, real doorway/dumping tasks.'
+  takeaway_zh: 人—人形机器人协同搬运：用随速度变化的虚拟阻抗模型刻画人的引导并训练特权教师，再蒸馏成仅凭本体感知历史输出的循环学生；物体中心全身控制器把一致运动学与随负载变化的姿态引导纳入策略训练。报告持续搬运时人的引导力显著降低，并在窄门通过与倒箱等真实任务中完成平面移动加物体倾斜。
+
+- title: Safety-Conditioned Motion Tracking for Humanoid Robots
+  type: paper
+  arxiv: '2612.03087'
+  year: 2026
+  project: https://amazon-far.github.io/safe_motion_tracking
+  added: 2026-12-04
+  topics: [locomotion, control]
+  tags: [humanoid, safety, motion-tracking, real, rl, sim2real]
+  takeaway_en: 'Safety-conditioned humanoid tracking: tracks agile references when clear and minimally adjusts near obstacles instead of a model-based safety layer. 97% lower constraint-violation magnitude and hardware transfer.'
+  takeaway_zh: 把安全作为条件训练人形全身运动跟踪：远离障碍时正常跟踪敏捷参考，靠近障碍时只做最小调整以保持安全，不依赖强动力学假设的纯模型安全层；在高度受限场景报告预期约束违反幅度降低 97%，并成功迁移到硬件实现无碰撞跟踪。
+
+- title: 'Art2Sim: Learning Physically Executable Full-Body Humanoid Interaction with Articulated Objects from Video Priors'
+  type: paper
+  arxiv: '2611.41803'
+  year: 2026
+  project: https://alvinyh.github.io/Art2Sim/
+  added: 2026-12-04
+  topics: [locomotion, manipulation, sim]
+  tags: [humanoid, human-video, whole-body, contact-rich, sim, real-to-sim]
+  takeaway_en: 'Video-to-physics pipeline for humanoids and articulated objects: contact-aware reconstruction aligns hand and arm to the moving link, then a residual policy on a frozen whole-body tracker. Success 38.6% to 68.1%.'
+  takeaway_zh: 把单目人物-关节物体交互视频与资产转成可物理执行的人形技能：接触感知的关节重建用视觉-语言接触线索和抓握先验把手臂与手对齐到运动连杆，再在冻结的全身跟踪器上学习残差策略，用细粒度接触与阶段进度奖励稳住手指并推动被动关节。报告真实视频上执行成功率从最强物理基线 38.6% 提升到 68.1%。
+
+- title: 'TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields'
+  type: paper
+  arxiv: '2612.01924'
+  year: 2026
+  project: https://jinxxo-j.github.io/TeamField/
+  added: 2026-12-04
+  topics: [locomotion, learning]
+  tags: [humanoid, rl, sim, benchmark, whole-body]
+  takeaway_en: 'RL for humanoid teams carrying objects: a motion field treats object and team as one rigid body and converts its collision-free motion into per-robot commands. Adds CarryBench for cluttered carrying.'
+  takeaway_zh: 面向人形团队协作搬运的强化学习框架：把物体与所有机器人建模为单一刚体，用运动场联合引导团队平移与旋转穿过无碰撞空间，再转换成每台人形的独立指令；两阶段训练先在开阔空间跟随团队指令，再在杂乱环境中执行。还提出 CarryBench，覆盖窄通道、急转弯与杂乱场景，报告在未见布局与路线类型上优于现有方法。
+
+- title: 'Hold Before You Step: The Information Requirement of In-Place Push Recovery on Force-Sensorless Humanoids'
+  type: paper
+  arxiv: '2611.38538'
+  year: 2026
+  project: https://juunghyeon.github.io/hold-before-you-step/
+  added: 2026-12-04
+  topics: [locomotion, control]
+  tags: [humanoid, real, sim, unitree-g1, robustness, force]
+  takeaway_en: 'Force-sensorless humanoid push recovery: on a simulated G1 holdable force falls ~3.7% per 10 ms; on the real G1 an IMU-plus-floating-base estimate trails a load cell by 29 ms and steps drop 49%.'
+  takeaway_zh: 研究无力矩传感器的双足机器人原地推恢复：保持决策能容忍多少延迟与误差？仿真 G1 上可保持推力每 10 ms 约降 3.7%。真机 G1 上用 IMU 与浮动基座模型的估计仅滞后称重传感器 29 ms（力矩观测器为 57 ms），步数减少 49%。
+
+- title: 'ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video'
+  type: paper
+  arxiv: '2611.39194'
+  year: 2026
+  project: https://atlas-humanoid.github.io
+  added: 2026-12-04
+  topics: [locomotion, manipulation, learning]
+  tags: [humanoid, real, sim, human-video, loco-manipulation, whole-body, agentic]
+  takeaway_en: 'One human video and one prompt: motion splits into navigation and interaction, contacts align to objects, and a frozen whole-body tracker with online model-based RL runs it. Real floor picks rise from 25% to 63%.'
+  takeaway_zh: 一段人类视频加一句提示词即可让人形机器人做全身移动操作：动作分为导航与交互阶段，接触按物体可供性与几何对齐，冻结全身跟踪器配合在线基于模型的强化学习执行。真机地面抓取靠在线修正从 25% 升到 63%。
+
+- title: 'PoolBot: A Humanoid Robot for Playing Complete Racks of Pool'
+  type: paper
+  arxiv: '2612.01696'
+  year: 2026
+  org: Peking University
+  code: https://github.com/Alice-in-oven/PoolBot
+  project: https://alice-in-oven.github.io/PoolBot/
+  added: 2026-12-04
+  topics: [locomotion, manipulation, sim]
+  tags: [humanoid, sim, unitree-g1, rl, whole-body, planning]
+  takeaway_en: 'Simulated Unitree G1 plays complete racks of pool: a shot planner checks base poses and ranks shots under noise, RL policies walk and strike. Median aim error 0.10°; all eight balls cleared in 79.1% of 512 layouts.'
+  takeaway_zh: 让仿真 Unitree G1 打完整局台球：击球规划器做运动学可行性检查，并在大于击球策略误差的扰动下用蒙特卡洛给球路排序，强化学习策略负责走位与击球。方向中位误差 0.10°，512 种随机布局中 79.1% 清光八球。
+
+- title: Perceptive whole-body loco-manipulation in the wild
+  type: paper
+  arxiv: '2612.00607'
+  year: 2026
+  venue: Science Robotics
+  added: 2026-12-04
+  topics: [locomotion, manipulation]
+  tags: [real, quadruped, humanoid, loco-manipulation, whole-body, motion-tracking]
+  takeaway_en: 'A whole-body policy unifies rough-terrain walking with end-effector tracking via terrain-adaptive references and base-motion compensation. Hardware: 1.58 cm/0.91° precision, 4.9 cm writing on stairs, 7.7 m/s throws.'
+  takeaway_zh: 用一个感知式全身策略把崎岖地形行走与精确的末端速度跟踪统一起来：操作参考写在随地形自适应的控制系里，用螺旋线性插值生成恒速轨迹并补偿基座运动。报告真机平均末端精度 1.58 cm / 0.91°，边爬室外楼梯边写连笔字误差 4.9 cm，抛掷末端速度达 7.7 m/s。
+
+- title: What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid
+  type: paper
+  arxiv: '2612.03747'
+  year: 2026
+  code: https://github.com/menloresearch/cyclotron
+  added: 2026-12-04
+  topics: [locomotion, sim]
+  tags: [real, humanoid, sim2real, open-source, rl]
+  takeaway_en: 'Sim-to-real lessons from an open-source humanoid: which hardware mismatches must be modeled, not randomized. One policy transfers to three assembled units without tuning, walking through kicks on four surfaces.'
+  takeaway_zh: 在自建开源人形 Asimov 1 上系统梳理仿真到现实的工程选择：固件、执行器建模与随机化如何匹配，哪些失配必须显式建模而不能靠域随机化。报告同一策略无需逐机调参即可迁移到三台独立组装的整机，实现能抗踢、在四种地面稳定的全向行走，并开源训练代码。

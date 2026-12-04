@@ -2386,3 +2386,249 @@
   tags: [chunking, contact, analysis, post-training]
   takeaway_en: Chunked manipulation fails at contact and decision-branching boundaries, not uniform drift; bounding delayed gain before touch lifts async completion 41.4% to 90.6% and cuts peak force 452.9 N to 183.6 N.
   takeaway_zh: 指出分块执行的操作失败集中在“物理接触边界”与“决策分岔边界”，而非平滑运动段的均匀漂移（后者局部可收缩）：在接触前限制延迟增益、并用闭合回撤探测压缩后位移，使异步完成率从 41.4% 提到 90.6%、峰值反作用力从 452.9 N 降到 183.6 N；在反馈边界截断监督并做接触重规划，把流匹配卡死恢复率从 35.0% 提到 88.3%，而不分岔任务不受影响。
+
+- title: 'LangSteer: Inference-Time Steering of Generative Policies with Language-Derived Value Maps'
+  type: paper
+  arxiv: '2612.04646'
+  year: 2026
+  code: https://github.com/MIT-CLEAR-Lab/LangSteer
+  added: 2026-12-04
+  topics: [manipulation, vla]
+  tags: [real, vlm, diffusion-policy, robustness, planning]
+  takeaway_en: A VLM turns each instruction into 3D value maps whose gradients steer a generative policy's denoising loop; reports CALVIN success within 3.1 points of unperturbed, the baseline losing up to 50.4.
+  takeaway_zh: 在推理阶段引导预训练生成式策略：VLM 把每条指令转成 3D 场景上的价值图，将梯度注入策略去噪循环，使语义解析与动作生成解耦；报告在 CALVIN 上四种指令扰动下成功率最多偏离 3.1 个百分点，而语言条件基线最多下降 50.4 个百分点。
+
+- title: 'RoboRAM: Random-Access Memory for Robots under Task-Progress Shifts'
+  type: paper
+  arxiv: '2611.39179'
+  year: 2026
+  project: https://kuanchengwang.github.io/RoboRAM/
+  added: 2026-12-04
+  topics: [manipulation, world-models]
+  tags: [memory, world-action-model, benchmark, real, long-horizon]
+  takeaway_en: 'Memory policy that jumps anywhere on its timeline: a world-action-model pseudo-timeline plus a self-supervised localizer pointing at the matching step. 86.6% vs ≤15.6% on shifted RMBench-Δ; 2,640 real trials.'
+  takeaway_zh: 让记忆策略在自身时间线上任意跳转：潜空间世界动作模型把观测历史外推成伪记忆时间线，自监督定位器把记忆指针移到与当前观测匹配的步骤，从而回退或快进。报告在任务进度偏移的 RMBench-Δ/RoboMemArena-Δ 上成功率 86.6%/51.4%，基线最高仅 15.6%/5.0%；2,640 次真机试验中偏移回合成功率 78.3% 与 61.3%。
+
+- title: 'DemoFlow: From One Demonstration to Unseen Interactions via 3D Flow'
+  type: paper
+  arxiv: '2611.40688'
+  year: 2026
+  project: https://gistailab.github.io/demoflow/
+  added: 2026-12-04
+  topics: [manipulation, learning]
+  tags: [imitation-learning, bimanual, 3d, real, sim]
+  takeaway_en: Edits one demonstration's 3D flow point-wise into new demos. One edited demo lifts 12 bimanual RLBench2 tasks from 21.1% to 73.1% and beats 25 unedited demos on real tasks, 71% vs 35%.
+  takeaway_zh: 把单条示范的 3D 流逐点编辑——移动点、点的流动与机器人手——即可合成新示范（换场景、换抽屉、换绳形），再训练只看流来预测动作的策略。报告在 12 个双臂 RLBench2 任务上把平均成功率由 21.1% 提到 73.1%，接近 25 条未编辑示范；真机四个任务上一条编辑示范平均 71%，优于 25 条示范的 35%。
+
+- title: 'AnyH: One Action-Chunking Policy for Any Execution Horizon'
+  type: paper
+  arxiv: '2612.04360'
+  year: 2026
+  code: https://github.com/Enderfga/AnyH
+  project: https://enderfga.cn/AnyH
+  added: 2026-12-04
+  topics: [manipulation, vla]
+  tags: [flow-matching, efficiency, real, sim, vla]
+  takeaway_en: 'Execution horizon as a runtime command: horizon-conditioned prefix learning and single-pass flow maps give one policy any horizon 2 to Hmax. Matches specialists, 11-12x faster, 59/60 Franka trials under delays.'
+  takeaway_zh: 把动作块的执行视界变成运行时可调的命令：在稀疏视界菜单上做视界条件前缀学习，并用单步流映射生成，使同一策略支持 2 到 Hmax 的任意整数视界（含训练未见的长度）。报告在 A2A、Consistency Policy 与 π0.5 三种骨干上匹配或超过逐视界专家，生成比十步流采样快 11–12 倍，注入推理延迟下真机 Franka 完成 59/60 次试验。
+
+- title: 'RoboPSer: Reliable and Diverse Robotic Pen Spinning via Guided Model-to-Policy Refinement'
+  type: paper
+  arxiv: '2611.41908'
+  year: 2026
+  project: https://robopser.pages.dev/
+  added: 2026-12-04
+  topics: [manipulation, learning]
+  tags: [dexterous, in-hand, contact-rich, sim2real, real, rl]
+  takeaway_en: Sim-to-real pipeline repairs a contact simulator with real trials, then learns residual controllers. Mean success over ten tasks rises 0% to 98%, with rotation beyond 20 minutes and partial zero-shot transfer.
+  takeaway_zh: 三阶段 sim-to-real 流程：先用真机试验修正接触仿真器，再在真实世界强化学习协调残差控制器。报告十个转笔任务平均成功率从 0% 升到 98%，部分任务持续旋转超过 20 分钟，并能在新物体上部分零样本泛化。
+
+- title: 'Situated Learning: Grounding Actions in Task Context'
+  type: paper
+  arxiv: '2612.03264'
+  year: 2026
+  project: https://guochen-xv.github.io/walle-demo/
+  added: 2026-12-04
+  topics: [manipulation, vla]
+  tags: [vla, hierarchical, long-horizon, real, sim, skill-library]
+  takeaway_en: A phase graph from unannotated demos links local goals and physical conditions to skills, guiding a phase-conditioned VLA. Reports 12% and 18% absolute gains on six RoboDojo and six real-robot tasks.
+  takeaway_zh: 从无阶段标注的演示中学习阶段图：每个阶段契约把局部目标与物理条件绑定到执行技能和参考运动，再用它训练阶段条件 VLA，部署时逐个检查物理结果后再推进。报告在六个 RoboDojo 任务与六个真机任务上平均成功率分别绝对提升 12% 与 18%。
+
+- title: 'Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation'
+  type: paper
+  arxiv: '2612.04330'
+  year: 2026
+  code: https://github.com/yy-yi/StageCraft
+  added: 2026-12-04
+  topics: [manipulation, perception, sim]
+  tags: [agentic, training-free, scene-reconstruction, 3d, planning, sim]
+  takeaway_en: Training-free agent rehearses motions in a reconstructed 3D scene, revises after failures and vets trajectories. Reports 45.65% over 46 instances, 55.7% fewer arm-movement commands than Agent-as-Policy.
+  takeaway_zh: 免训练智能体框架：用 RGB、深度、掩码与机器人状态重建任务相关的可动 3D 场景作为可重置沙盒，先在沙盒中排练动作、失败后修正场景或动作，执行前再审查轨迹。报告 46 个基准实例成功率 45.65%，相比 Agent-as-Policy 减少 55.7% 的机械臂移动指令。
+
+- title: Post-Grasp Retrieval in Cluttered Scenes via Zero-Shot VLM-guided Spatial Reasoning and Active Perception
+  type: paper
+  arxiv: '2612.04919'
+  year: 2026
+  venue: RA-L
+  added: 2026-12-04
+  topics: [manipulation, control]
+  tags: [grasping, retrieval, vlm, active-perception, clutter, real, sim]
+  takeaway_en: 'Post-grasp retrieval: voxel active perception picks views, a VLM makes a 3D direction field, TSDF geometry scores candidates. Reports 48.9% lower translational disturbance than cuRobo with incomplete geometry.'
+  takeaway_zh: 考虑扰动的抓取后取出规划器：体素主动感知选择信息量大的视角，VLM 把图像级方向推理聚合成 3D 取方向场，再与 TSDF 几何评分结合，选出语义合理且几何可行的取出方向。报告相比几何不完整的 cuRobo 平移扰动降低 48.9%。
+
+- title: 3D Manipulation Sketches Make Robot Data Generation Controllable
+  type: paper
+  arxiv: '2612.01057'
+  year: 2026
+  project: https://research.beingbeyond.com/sketch
+  added: 2026-12-04
+  topics: [manipulation, datasets]
+  tags: [data-generation, video-generation, synthetic-data, real]
+  takeaway_en: 'Editable 3D sketches generate demos: coarse object proxies and a moving sphere guide video generation; retained geometry recovers actions. 70.31% motion-control accuracy vs 9.11% text-only; real pi_0.5 23% to 41%.'
+  takeaway_zh: 用可编辑的 3D 操作草图合成机器人示范：粗糙物体代理加表示手部运动的球引导视频生成，保留的几何与轨迹用于恢复可执行动作。报告运动控制准确率 70.31%（纯文本 9.11%），真机 π0.5 上合成示范扩充后成功率 23%→41%。
+
+- title: 'Relate2Act: A Relationship-Conditioned Policy for Long-Horizon Manipulation'
+  type: paper
+  arxiv: '2612.02433'
+  year: 2026
+  project: https://relate2act.github.io/
+  added: 2026-12-04
+  topics: [manipulation, learning]
+  tags: [long-horizon, diffusion-policy, imitation-learning, real, sim]
+  takeaway_en: Relationship-conditioned long-horizon policy predicting the active command and its source/destination objects, tracking relations to re-ground them per stage. 78.9% vs 46.0% on RoboCasa-Relations; 81% vs 70% real.
+  takeaway_zh: 关系条件的长程操作策略：显式预测当前指令关系及其源、目标物体，用关系编码器判断关系是否成立以跟踪进度并重新定位物体，再把几何与关系送入扩散解码器。报告新基准 RoboCasa-Relations 全任务成功率 78.9%（3DDA 46.0%），真机 81.0% 对 70.0%。
+
+- title: 'Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions'
+  type: paper
+  arxiv: '2611.38281'
+  year: 2026
+  project: https://dexs0.com
+  added: 2026-12-04
+  topics: [manipulation, vla]
+  tags: [dexterous, real, foundation-model, contact-rich]
+  takeaway_en: A local hand-object controller that turns a generalist policy's coarse skill label and trajectory into multi-finger actions using proprioception and wrist depth. Tested in simulation and on real dexterous tasks.
+  takeaway_zh: 把通用策略给出的语义技能标签与粗略轨迹变成多指灵巧动作的本地手-物交互控制器：用本体感知与手腕深度观测把宏意图落地为手指级动作序列。在仿真与真实灵巧任务上评估，例如协调各手指操作喷雾瓶。
+
+- title: 'DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations'
+  type: paper
+  arxiv: '2611.39288'
+  year: 2026
+  project: https://dexmimicanything.github.io/
+  added: 2026-12-04
+  topics: [manipulation, learning]
+  tags: [dexterous, real, imitation-learning, retargeting, rl]
+  takeaway_en: Hand-object policy learns in-hand rotation, translation and regrasping from 40.1 h of human demos, generalizing to new motions and objects without per-object training. 80.4% unseen motions; 71.1% real Wuji Hand 2.
+  takeaway_zh: 单一手-物协同跟踪控制器从 40.1 小时人类示范中学习手中旋转、平移与重抓等技能，无需按物体或参考轨迹单独训练即可泛化到新物体与新运动。报告未见运动成功率 80.4%、新物体 69.7%，均大幅超过最强基线；并在 Wuji Hand 2 上用未见工具完成 6 项任务，运动跟踪成功率 71.1%。
+
+- title: 'OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements'
+  type: paper
+  arxiv: '2612.04581'
+  year: 2026
+  venue: AAAI 2027
+  added: 2026-12-04
+  topics: [manipulation, datasets, perception]
+  tags: [real, dataset, vlm, planning, evaluation]
+  takeaway_en: 'Turns a cluttered tabletop into a tidy arrangement: a VLM writes an object-wise plan, an image generator previews it, and the preview is compiled into joint target poses. Real-robot trials in four domains.'
+  takeaway_zh: 把杂乱桌面与简短指令变成整洁摆放：VLM 推断逐物体整理计划，图像生成器渲染整洁预览，再经关系通道与感知配准通道编译成带度量的摆放程序，联合推导所有目标位姿并由同一程序执行。构建 1,000 对人工核验的杂乱-整洁数据，报告三个 VLM 评委一致比 SG-Bot 至少高 17.8 分，并在四个桌面场景完成真机试验。
+
+- title: 'Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents'
+  type: paper
+  arxiv: '2612.05002'
+  year: 2026
+  code: https://github.com/Harbara-Ai/ManipISA
+  added: 2026-12-04
+  topics: [manipulation, vla]
+  tags: [agentic, llm, efficiency, harness]
+  takeaway_en: Interactive code-execution harness for low-cost LLMs to plan, monitor and verify manipulation. DeepSeek Flash scores 39.18 and 32.65% success on RoboDojo, beating GPT-6 Astra direct control, at $0.4592/success.
+  takeaway_zh: 面向机器人操作的交互式代码执行框架：以显式动作语义连接 LLM 与执行层，LLM 只做高层规划与目标生成，执行层负责运动计算、监控与目标达成校验，并用动作后的视觉与状态反馈闭环重规划。报告开箱即用 DeepSeek Flash 在 RoboDojo 上得分 39.18、成功率 32.65%，超过 GPT-6 Astra 直接控制基线（28.97/22.48%），每次成功 API 成本 0.4592 美元。
+
+- title: 'RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization'
+  type: paper
+  arxiv: '2611.32622'
+  year: 2026
+  org: zju3dv
+  code: https://github.com/zju3dv/RoboRecast
+  project: https://zju3dv.github.io/RoboRecast/
+  added: 2026-12-04
+  topics: [manipulation, sim, learning]
+  tags: [real, sim, data-generation, imitation-learning, agentic, open-source]
+  takeaway_en: An agent diagnoses failed interactions in simulation and edits scene or motion parameters until a transferred demo fits new layouts, objects or robots. Reports policy gains on real single-arm and sim bimanual tasks.
+  takeaway_zh: 仿真中的演示增强：智能体依据仿真反馈诊断失败的交互，改写场景或运动参数，使源动作在新布局、新物体或新本体上可执行。报告在真机单臂和仿真双臂任务上提升策略成功率，代码已开源。
+
+- title: 'Eq.Bot: Model-Agnostic Canonicalization for Equivariant Robotic Manipulation'
+  type: paper
+  arxiv: '2611.40348'
+  year: 2026
+  project: https://dj9425.github.io/Eq.Bot
+  added: 2026-12-04
+  topics: [manipulation, vla]
+  tags: [real, sim, vla, robustness, equivariance]
+  takeaway_en: 'Model-agnostic wrapper: observations map to learned canonical frame, the base policy runs once, actions map back per representation. Better manipulation on four sim benchmarks and three real tasks, modest overhead.'
+  takeaway_zh: 不改网络即可让任意 VLA 更抗旋转：观测先对齐到学习到的规范坐标系，基础策略只推理一次，再按动作表示把动作映射回原坐标。在四个仿真基准和三个真机任务上提升操作表现，推理开销不大。
+
+- title: 'SwapBot In The Wild: Learning Complex Robot Manipulation with Sensorized Tool-Centric End-Effectors'
+  type: paper
+  arxiv: '2612.00125'
+  year: 2026
+  project: https://personalrobotics.github.io/SwapBot-Wild
+  added: 2026-12-04
+  topics: [manipulation, tactile, hardware]
+  tags: [real, tactile, data-collection, contact-rich, long-horizon, tool-use]
+  takeaway_en: 'Sensorized tool end-effectors for spoons, knives, chopsticks and tongs, plus Tactile-as-Action: policy predicts future pose and tactile trajectories jointly. Success rises from 33% to 83% on contact-rich tasks.'
+  takeaway_zh: 一套以工具为中心的可传感末端执行器，覆盖勺子、刀等被动工具与筷子、夹子等铰接工具；并提出 Tactile-as-Action，让策略同时预测未来位姿与触觉轨迹。报告长程接触密集任务上平均成功率从 33% 提升到 83%。
+
+- title: 'EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying'
+  type: paper
+  arxiv: '2612.04361'
+  year: 2026
+  project: https://chloeqxq.github.io/egoco/
+  added: 2026-12-04
+  topics: [manipulation, locomotion, navigation]
+  tags: [humanoid, real, sim, unitree-g1, loco-manipulation, rl]
+  takeaway_en: 'Two humanoids carry a long object through rooms using LiDAR, proprioception and communication: waypoints chosen without a map, Kinematic-Consensus RL derives compatible commands. 2,000 sim routes, two real G1s.'
+  takeaway_zh: 两台人形机器人仅用机载激光雷达、本体感受和机器人间通信，就能抬着长物体穿过陌生房间：情境规划器无需先验地图选取物体航点，运动学共识强化学习推导相容指令。在 2,000 条仿真路线与两台真机 Unitree G1 上验证。
+
+- title: 'UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning'
+  type: paper
+  arxiv: '2612.05265'
+  year: 2026
+  project: https://yfang777.github.io/UniKey_Blog
+  added: 2026-12-04
+  topics: [manipulation, learning]
+  tags: [real, sim, data-generation, imitation-learning, robotwin, keypoints]
+  takeaway_en: Keypoints plan manipulation and flag deviations, triggering a planner that generates corrective demos after failures. 2.65x more data-efficient than dense sampling across three sim-to-real and ten RoboTwin tasks.
+  takeaway_zh: 同一组关键点承担三件事：把操作规划成关系关键点上的优化问题、监控进度以发现策略偏离、失败后由运动规划器接管生成纠正演示。在三个仿真到真机任务和十项 RoboTwin 任务上，数据效率比密集采样高 2.65 倍。
+
+- title: 'Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model'
+  type: paper
+  arxiv: '2611.41056'
+  year: 2026
+  project: https://sanbens.github.io/dexify/
+  added: 2026-12-04
+  topics: [manipulation, world-models]
+  tags: [dexterous, retargeting, human-video, sim, data-generation]
+  takeaway_en: Retargets human hand-object clips into feasible robot-hand trajectories with a differentiable world model. On 37 h and 3,406 objects, converts 69.4% of training and 51.0% of unseen-object clips in ~15 GPU-hours.
+  takeaway_zh: 用一条策略把记录的人类手-物交互片段转成物理可行的机器人手轨迹：通过可微世界模型反向传播训练，左右手共用镜像模块。在 37 小时、3,406 个物体上训练，约 15 GPU 小时把 69.4% 训练片段与 51.0% 未见物体零样本片段转成机器人轨迹，算力不到先前跟踪器的一半（15 对 34 GPU 小时）。
+
+- title: 'Harness^2: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation'
+  type: paper
+  arxiv: '2611.41846'
+  year: 2026
+  org: Galbot
+  project: https://galaxygeneralrobotics.github.io/Harness-2/
+  added: 2026-12-04
+  topics: [manipulation, vla]
+  tags: [real, bimanual, vlm, sim, synthetic-data]
+  takeaway_en: A coding agent trains the RL skills and localizers a VLM lacks for fine-grained manipulation; reports 69.0% on eight RoboDojo tasks (vs 38.5%), and beats a VLA given 100 real demos on a physical dual-arm setup.
+  takeaway_zh: 让编码智能体为 VLM 补齐细粒度操作所需能力：为每个任务阶段训练基于 RL 专家的视运动技能和视觉定位器；报告在八个 RoboDojo 任务上平均成功率从 38.5% 提升到 69.0%，并在真实双臂机器人上无需真机示范即胜过用每任务 100 条真机示范训练的 VLA。
+
+- title: Teaching Robots to Grasp Unknown Objects using Foundation Models and Quality-Diversity Algorithms
+  type: paper
+  arxiv: '2612.04702'
+  year: 2026
+  project: https://aletarsi.github.io/grasp_unknown_objects/
+  added: 2026-12-04
+  topics: [manipulation, perception]
+  tags: [grasping, foundation-model, evolutionary-search, real, sim]
+  takeaway_en: 'Learns to grasp a novel object from one stereo pair and a short text prompt in roughly six minutes: SAM 3, SAM 3D and SAM-6D handle perception, quality-diversity search generates grasps. Reports 92.8% over 30 objects.'
+  takeaway_zh: 模块化抓取流程：仅凭一对双目图像和一句文本提示，约六分钟即可学会抓取新物体。SAM 3 分割、SAM 3D 重建网格、SAM-6D 估计位姿，质量-多样性算法离线生成大量候选抓取。报告在 30 个物体上成功率 92.8%。

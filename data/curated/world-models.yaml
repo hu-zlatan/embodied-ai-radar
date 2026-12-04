@@ -1995,3 +1995,194 @@
   tags: [memory, wam, long-horizon, events]
   takeaway_en: 'Endogenous and exogenous memory for WAMs: keeps what changed (content-selected) and flags unexpected events visible only in a small region, rather than storing all frames or compressing by position.'
   takeaway_zh: 为世界动作模型同时引入内源与外源记忆：既按内容而非回合位置挑选值得保留的信息（而非保留全部历史帧或按时间位置压缩），又能捕捉仅在小区域内可见、无法从观测历史预测的突发事件，以支撑长程任务。
+
+- title: 'TrackWAM: Learning Predictive Dynamics for Embodied Visual Tracking'
+  type: paper
+  arxiv: '2611.39292'
+  year: 2026
+  project: https://zeying-gong.github.io/TrackWAM-Web/
+  added: 2026-12-04
+  topics: [world-models, navigation]
+  tags: [real, quadruped, world-action-model, efficiency, zero-shot]
+  takeaway_en: 'Lightweight tracker: World Expert predicts the target''s current and future states, Action Expert emits short trajectories; reports 80.0% success at 100.2 ms on a Unitree Go2, SOTA on EVT-Bench and ForkTrack-Bench.'
+  takeaway_zh: 轻量具身视觉跟踪框架：World Expert 预测目标当前与未来空间状态，Action Expert 输出短机器人轨迹；报告在 Unitree Go2 上跨室内、室外与拥挤场景取得 80.0% 成功率、平均 100.2 ms 延迟，并在 EVT-Bench 与新提出的 ForkTrack-Bench 上达到最优。
+
+- title: 'LeMémoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds'
+  type: paper
+  arxiv: '2611.38780'
+  year: 2026
+  project: https://sadmanpinon.github.io/lememoire/
+  added: 2026-12-04
+  topics: [world-models, learning]
+  tags: [world-model, memory, planning, sim]
+  takeaway_en: JEPA world model with a memory of past transitions reads a dynamics code from action outcomes, adapting without weight updates. PushT out-of-range success 50% to 72%; beats test-time training 11 of 12 times.
+  takeaway_zh: 让 JEPA 世界模型以“当前世界里经历过的每次转移”构成的记忆为条件：从历史动作与结果中读出动力学码来调节预测，测试时只需把新转移写入记忆即可适应、不改权重。报告 PushT 超出训练范围的成功率 50%→72%，在 11/12 组配对比较中优于测试时训练；只保留当前回合的历史编码器只能拿回不到一半的增益。
+
+- title: 'Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models'
+  type: paper
+  arxiv: '2611.41017'
+  year: 2026
+  added: 2026-12-04
+  topics: [world-models, manipulation]
+  tags: [vlm, world-model, zero-shot, arm, real]
+  takeaway_en: 'Four logged action sequences become a frozen forecasting transcript for goal-image control: PushObj success rises 12.9% to 65.4%; on unseen shapes 62.7% vs 14.7-28.7% for world models.'
+  takeaway_zh: 把四条已记录的动作序列连同结果反馈冻结成一份“预测对话”，让冻结的视觉语言模型直接复用它做目标图像控制。报告 350 个 PushObj 回合上成功率由 12.9% 升到 65.4%（Claude Opus 5.5，权重与控制查询不变）；三个未见过形状上达 62.7%，而用 2 万条轨迹训练的世界模型仅 14.7–28.7%；Franka 七张照片实例 10/20 成功。
+
+- title: 'CliffStop: How many steps do WAMs need?'
+  type: paper
+  arxiv: '2612.02072'
+  year: 2026
+  project: https://happen-fan.github.io/cliffstop/
+  added: 2026-12-04
+  topics: [world-models]
+  tags: [world-action-model, efficiency, robotwin, sim]
+  takeaway_en: Training-free CliffStop replays recorded chunks under shorter schedules, stopping where action changes flatten. On RoboTwin 2.0 success moves -0.7 to +0.1 points; denoising 3.6x-18.3x faster.
+  takeaway_zh: 发现已发布世界动作模型的多数去噪调用是多余的：CliffStop 无需训练，先录制策略的动作块，再离线用更短调度回放，统计动作变化超过策略自身噪声水平的动作块比例，在比例趋稳处截断调用。报告 RoboTwin 2.0 上三个 WAM 的成功率仅变 -0.7 至 +0.1 分，去噪提速 3.6–18.3 倍；再用低秩适配器允许跳过 Transformer 块后达 22.1 倍。
+
+- title: 'BFA-WAM: Bridging Future Motion and Robot Action Generation'
+  type: paper
+  arxiv: '2611.38496'
+  year: 2026
+  project: https://bfa-wam.github.io/
+  added: 2026-12-04
+  topics: [world-models, manipulation]
+  tags: [world-action-model, wam, flow-matching, manipulation, future-prediction]
+  takeaway_en: A world-action model that supervises future optical flow, not just RGB, and modulates action denoising layer-wise with world features. One pass serves all denoising; no future frames decoded online.
+  takeaway_zh: 面向操作的世界动作模型：不只预测未来 RGB，还用光流显式监督未来运动，并把世界特征转成动作去噪各层的平移、缩放与门控。推理时单次世界模型前向即可提供注意力缓存与调制残差，无需解码未来帧或在线估计光流。
+
+- title: Measuring the Planner in Latent World Model Evaluation
+  type: paper
+  arxiv: '2611.41001'
+  year: 2026
+  added: 2026-12-04
+  topics: [world-models, control]
+  tags: [latent-world-model, evaluation, planning, benchmark-audit, empirical-study]
+  takeaway_en: 'Planner choice, not model quality, drives world-model rankings: rate-matched CEM searches one decision per five-action block, beats official results in all nine settings, explaining 55% of reported failures.'
+  takeaway_zh: 一篇审计：潜世界模型排行榜上的失败很大程度来自规划器而非模型本身。按动作块速率匹配的 CEM 每个五步动作块只搜索一个决策，在全部 9 个模型-基准设置中优于官方结果，并把 55% 的报告失败归因于搜索环节。
+
+- title: 'GSWAM: A Unified Gaussian World Action Model for Robotic Manipulation'
+  type: paper
+  arxiv: '2612.01342'
+  year: 2026
+  venue: CoRL 2026
+  project: https://xyz1206.github.io/GSWAM/
+  added: 2026-12-04
+  topics: [world-models, manipulation]
+  tags: [world-action-model, gaussian-splatting, 3dgs, manipulation, diffusion, sim, real]
+  takeaway_en: 'Gaussian-splat world action model: a Gaussian VAE compresses scenes to latents; a 3D-anchor diffusion transformer with decoupled flow timesteps generates actions and future scenes. Reports gains in sim and real.'
+  takeaway_zh: 把未来场景与动作联合建模搬进 3D 高斯泼溅空间的世界动作模型：先用高斯变分自编码器把场景压成几何一致的潜表示，再用 3D 锚点扩散 Transformer 与解耦流时间步同时生成动作与未来场景。报告在仿真与真机操作任务上均优于代表性方法。
+
+- title: 'SE-JEPA: Self-Evolving Latent World Models'
+  type: paper
+  arxiv: '2611.39434'
+  year: 2026
+  code: https://github.com/Celveen/SE-JEPA
+  project: https://celveen.github.io/SE-JEPA-Page/
+  added: 2026-12-04
+  topics: [world-models, learning]
+  tags: [world-model, planning, sim]
+  takeaway_en: Continual latent world model that clusters compatible trajectories into domains and trains a slow predictor each, no domain labels. Beats AdaJEPA by 15.4-18.7 points; online success 65.3% to 75.5%.
+  takeaway_zh: 持续学习的潜在世界模型：自动把可预测兼容的轨迹归入不同预测域，每域训练一个慢预测器，无需域标签或切换信号。报告比 AdaJEPA 高 15.4–18.7 个百分点，五轮部署中在线成功率从 65.3% 升到 75.5%。
+
+- title: Reading Uncertainty from Frozen World Models for Visual Planning
+  type: paper
+  arxiv: '2611.41027'
+  year: 2026
+  added: 2026-12-04
+  topics: [world-models, control]
+  tags: [world-model, planning, sim]
+  takeaway_en: A readout on a frozen visual world model predicts where each query point lands, then ranks candidates by heatmap overlap with the goal. Reports 86.3% block-lifting success versus 59.8% for keypoint cost.
+  takeaway_zh: 在冻结视觉世界模型上训练读出网络，把预测转成各查询点落点的热图，再用与目标热图的重叠给候选动作排序，为 CEM 提供更可分的代价。报告积木抬起任务成功率 86.3%，高于坐标关键点代价的 59.8%。
+
+- title: 'SpeedWAM: Motion-Aware Adaptive Speed Control for Robot Manipulation'
+  type: paper
+  arxiv: '2612.02078'
+  year: 2026
+  project: https://speedwam.github.io/
+  added: 2026-12-04
+  topics: [world-models, manipulation]
+  tags: [world-action-model, efficiency, real, sim]
+  takeaway_en: Speed-conditioned world-action model sampling action chunks at several speeds and picking one from state and history. 1.77x faster RoboTwin; real robots 1.67x speed and 21.67 points more success than always-fastest.
+  takeaway_zh: 带速度条件的 world-action model：按不同时间间隔联合训练动作与视频，执行时生成多个速度条件下的动作块，再结合机器人状态与执行历史选择。报告 RoboTwin 完成时间平均加速 1.77 倍；真机加速 1.67 倍，成功率比全程最高速度高 21.67 个百分点。
+
+- title: 'MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision'
+  type: paper
+  arxiv: '2612.03426'
+  year: 2026
+  org: Tsinghua University
+  project: https://thu-wangmx.github.io/MemE-WAM/
+  added: 2026-12-04
+  topics: [world-models, manipulation]
+  tags: [world-action-model, memory, long-horizon, efficiency, real]
+  takeaway_en: Memory-efficient world action model keeping recent observations sharp and compressing distant history, with a training-only latent-transition expert. 87.0% RMBench, 69.5% RoboMME, 2.8x faster action-chunk inference.
+  takeaway_zh: 记忆高效的世界动作模型：近期观测保留高时空分辨率，远期历史逐级压缩，并用仅训练时使用的潜在动作专家预测前后转移来塑造压缩表示。报告 RMBench 87.0%、RoboMME 69.5%，动作块推理比 LingBot-VA 快 2.8 倍。
+
+- title: 'SomaWAM: Learning How the Body Meets the World'
+  type: paper
+  arxiv: '2612.04358'
+  year: 2026
+  project: https://wang-yinxi.github.io/SomaWAM/
+  added: 2026-12-04
+  topics: [world-models, locomotion, manipulation]
+  tags: [world-action-model, humanoid, unitree-g1, real, whole-body, loco-manipulation]
+  takeaway_en: 'Body-grounded world action model: torque-colored multi-view skeletons plus a relation code of which body parts touch which objects, fused with video and action. 96.7% on SIMPLE; +21.3 real-G1 progress.'
+  takeaway_zh: 身体接地的世界动作模型：在多视角视频预测中加入带关节力矩着色的 2D 骨架图，暴露第一视角看不到的全身动力学与接触线索；再把身体部位动力学抽象为可解释关系码，与视频、动作在 Mixture-of-Transformers 中联合建模。报告 SIMPLE 平均成功率 96.7%，真实 Unitree G1 六任务平均进度较最强基线高 21.3 分。
+
+- title: 'SVA-WAM: Learning Future Representations for World Action Models via Subgoals and Visual-Action'
+  type: paper
+  arxiv: '2611.40464'
+  year: 2026
+  project: https://zwq456.github.io/SVA-WAM_web
+  added: 2026-12-04
+  topics: [world-models, manipulation]
+  tags: [world-action-model, long-horizon, libero, real]
+  takeaway_en: World action model with long-horizon subgoals and a visual-action bridge between video and action experts. 74.8% on LIBERO-Plus (+21.0 over baseline), 11.1% better on RMBench; real-world long-horizon manipulation.
+  takeaway_zh: 面向世界动作模型的长程子目标学习与视觉-动作桥接：前者捕捉任务后段进展以丰富未来表示，后者引入以机器人为中心的视觉-动作表示，并在视频与动作专家之间插入视觉-动作专家。报告 LIBERO-Plus 成功率 74.8%（高基线 21.0%）、长程 RMBench 高 11.1%，并在真实环境完成长程操作。
+
+- title: 'WASD: Writing Agents Steer Dreams'
+  type: paper
+  arxiv: '2612.02446'
+  year: 2026
+  project: https://wasd-tasl.github.io/
+  added: 2026-12-04
+  topics: [world-models, vla, control]
+  tags: [world-action-model, agentic, llm, libero, real, reasoning]
+  takeaway_en: Agents steer a world action model by rewriting its imagined future; zero-shot edits raise LIBERO-Recover success from 52.2% to 67.0% on OpenWAM, a tuned variant reaches 71.8%, and real-robot tests confirm.
+  takeaway_zh: 让通用智能体通过选择性改写世界动作模型想象的未来来引导它：零样本版本在执行前后各编辑一次预测，无需重训；调优版本把自动生成的成功引导轨迹与少量智能体技能数据纳入后训练，并校准运行时引导的适用性。报告 LIBERO-Recover 上 OpenWAM 从 52.2% 升到 67.0%、Cosmos 从 42.7% 升到 61.4%，调优后达 71.8%，并有真机实验。
+
+- title: 'RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos'
+  type: paper
+  arxiv: '2612.03019'
+  year: 2026
+  project: https://jiayi-wu-leo.github.io/robotzero/
+  added: 2026-12-04
+  topics: [world-models, manipulation, learning]
+  tags: [world-model, human-video, cross-embodiment, contact-rich, video-generation]
+  takeaway_en: Video world model post-trained only on human egocentric video, predicting action effects and contact via surface normals and a camera-frame contact field. Leads 18 of 20 dataset-metric pairs on five embodiments.
+  takeaway_zh: 仅用人类第一视角视频后训练的视频扩散世界模型：以视觉几何动作（观察相机系下的稠密表面法线）描述身体运动，以同一相机系下的视觉接触场表示接触、不依赖固定手指或关节索引；给定历史 RGB、VGA 与相机轨迹联合预测未来 RGB 与接触。报告在五种机器人本体上，视频保真与动作跟随的 18/20 个数据集-指标对中排名第一。
+
+- title: 'WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation'
+  type: paper
+  arxiv: '2611.41757'
+  year: 2026
+  org: ZIP Lab
+  code: https://github.com/alibaba-damo-academy/WorldOlympiad
+  project: https://alibaba-damo-academy.github.io/WorldOlympiad/#v2
+  added: 2026-12-04
+  topics: [world-models, datasets]
+  tags: [world-model, benchmark, evaluation, agentic, harness, sim]
+  takeaway_en: 'Agentic harness for world-model evaluation: physics-checked references per-model, failures become regression-tested fixes; Continuous Action Evaluation recovers RGB trajectories, exposing errors visual scores hide.'
+  takeaway_zh: 让评测本身由智能体执行的具身世界模型框架：自动合成经物理校验的参考、适配各模型的 rollout 接口，并把诊断出的失败变成带回归测试的修复。连续动作评测直接从 RGB 恢复轨迹，在 2,500 条 rollout 中揭示视觉评分掩盖的轨迹误差。
+
+- title: 'PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning'
+  type: paper
+  arxiv: '2611.38268'
+  year: 2026
+  org: Institute of Foundation Models
+  code: https://github.com/ifm-ai/PAN2
+  project: https://ifm.ai/pan/
+  added: 2026-12-04
+  topics: [world-models]
+  tags: [world-model, llm, video-generation, open-source, evaluation]
+  takeaway_en: 'Open world model: an LLM predicts time-grounded conceptual states and a latent diffusion model predicts appearance, so plans are checked step by step. Reports 84.5% on its 6D-PI suite and 34.0% full-plan completion.'
+  takeaway_zh: 开源世界模型 PAN 2：LLM 预测时间锚定的概念状态，潜扩散模型预测对应视觉外观，使仿真计划可逐步核验。报告六维物理智能基准 6D-PI 得分 84.5%，完整计划完成率 34.0%、单步完成率 75.1%，去掉任一部分完成率降为 0%。

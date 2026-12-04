@@ -3479,3 +3479,260 @@
   project: https://microsoft.github.io/CogACT2
   takeaway_en: 'A deliberately simple 2.4B VLA shows a general architecture goes far with better supervision: unified camera-space actions plus ImageAct turning stills into motion targets. Beats larger models on benchmarks.'
   takeaway_zh: 刻意简单的 2.4B VLA（VLM + 动作 Transformer）证明通用架构配上有效监督就能走很远：异构示教经稳健标定统一到相机空间动作，并用 ImageAct 把静态图像转成机器人运动目标以扩充监督。报告在多个仿真基准上超过更复杂的模型，并在三台真机上完成双臂与灵巧手任务。
+
+- title: 'QuadArm-VLA: Shaping Vision-Language-Action Systems for General Quadrupedal Whole-Body Loco-Manipulation'
+  type: paper
+  arxiv: '2611.40244'
+  year: 2026
+  project: https://quadarm-vla.github.io/
+  added: 2026-12-04
+  topics: [vla, locomotion, manipulation]
+  tags: [real, quadruped, loco-manipulation, whole-body, vla]
+  takeaway_en: A whole-body controller discovers arm-body coordination as a teleop interface, then a decoupled controller and VLA execute it; reports 91% average task progress on five real quadruped loco-manipulation tasks.
+  takeaway_zh: 先训练发现臂-身协调的全身控制器作为遥操作接口，再把该协调重表达为解耦控制器，并让 VLA 预测该接口；报告在五类移动、接触密集与受限操作任务上取得 91% 的平均任务进度，并提供真机演示。
+
+- title: 'RAPID: Architecture-Agnostic Post-Training for Real-World Humanoid Manipulation'
+  type: paper
+  arxiv: '2611.41658'
+  year: 2026
+  project: https://song-kun.github.io/RAPID/
+  added: 2026-12-04
+  topics: [vla, manipulation, locomotion]
+  tags: [real, humanoid, distillation, whole-body, efficiency]
+  takeaway_en: Post-training that distills a black-box VLA/WAM teacher into a compact whole-body humanoid student without teacher weights via offline, on-policy and intervention stages; reports 20.51% to 89.72% on four real tasks.
+  takeaway_zh: 与架构无关的后训练框架：无需教师参数，通过离线蒸馏、带教师接管的在线策略蒸馏与人工干预引导的 IQL 精修，把黑盒 VLA、WAM 或智能体教师转为紧凑全身人形学生控制器；报告四个真机任务平均成功率从 20.51% 升至 89.72%。
+
+- title: 'ProLA: Proprioception-Aware Low-Rank Adaptation for Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.01526'
+  year: 2026
+  project: https://aim-skku.github.io/ProLA/
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, libero, real, efficiency, foundation-model]
+  takeaway_en: A LoRA variant giving vision, language and proprioception separate low-rank spaces so proprioception is not drowned out; reports +5.6 points on LIBERO, +18.8 on state-critical tasks, 27% to 40% on four real tasks.
+  takeaway_zh: 面向 VLA 的本体感知低秩适配：为视觉、语言与本体感知分别建立低秩空间并平衡特征尺度，避免本体感知被淹没；报告三个 LIBERO 套件平均比 LoRA 高 5.6 个百分点，状态关键任务最多高 18.8，四个真机任务从 27% 升到 40%。
+
+- title: 'ReCal-VLA: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mixing'
+  type: paper
+  arxiv: '2611.41252'
+  year: 2026
+  code: https://github.com/zhaChang2/ReCal-VLA
+  project: https://zhachang2.github.io/ReCal-VLA-page/
+  added: 2026-12-04
+  topics: [vla, learning, world-models]
+  tags: [vla, rl, world-model, libero, real, efficiency]
+  takeaway_en: 'Hybrid GRPO for VLAs in world models: separate advantage normalization, plus free WM replays that set WM weight and real-data fraction. +7.6 points on LIBERO; 45% fewer cloth-folding robot episodes.'
+  takeaway_zh: 面向 VLA 的混合 GRPO 后训练：分别归一化环境组与世界模型组的优势，再按权重缩放世界模型优势；每阶段末无需交互地把环境动作回放进世界模型，用双向回归确定该权重与下一阶段真机数据比例，并按任务组是否有混合结果分配真机 rollout。报告四个 LIBERO 套件平均提升 7.6 分，真机叠衣比固定混合少用 45% 回合。
+
+- title: 'Sight: Anchoring Execution Intent in Robotic Policies'
+  type: paper
+  arxiv: '2611.39515'
+  year: 2026
+  project: https://w11111f.github.io/sight/
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, vla-post-training, bimanual, robotwin, real, sim, grounding]
+  takeaway_en: Post-training that pins which arm acts on which object via a shared arm-target assignment and region priors. Reports Tianji M6 success rising 47% to 83% and +13.75 points for π0.5 on four RoboTwin 2.0 tasks.
+  takeaway_zh: 把“用哪只手臂操作哪个物体”固化进策略的后训练框架：用共享的臂-目标指派表示，加上目标与末端执行器区域先验和指派条件注意力监督。报告天机 M6 真机平均成功率从 47% 升到 83%，π0.5 在四个 RoboTwin 2.0 任务上平均提升 13.75 个百分点。
+
+- title: 'T4CT: Learning to Act from Test-Time Associative Memory'
+  type: paper
+  arxiv: '2611.40505'
+  year: 2026
+  project: https://youngju-na.github.io/T4CT/
+  added: 2026-12-04
+  topics: [vla, manipulation, learning]
+  tags: [vla, memory, flow-matching, non-markovian, real]
+  takeaway_en: VLA memory failures traced to flow matching, where noisy actions leak the intended choice; an action readout initializes flow generation. Matches or beats memory baselines on benchmarks and real non-Markovian tasks.
+  takeaway_zh: 把 VLA 用不上历史线索归因于流匹配训练：部分加噪的训练动作会泄露目标选择，降低模型学习依赖记忆选动作的动力；为此训练动作读出模块，并用它初始化流生成。报告在 MIKASA-Robo-VLA 与 RMBench 上成功率不逊或优于记忆增强基线，并评估真实非马尔可夫操作任务。
+
+- title: 'SPINDLE: Real-Time Proprioceptive Correction for Execution-Robust Action-Chunked VLAs'
+  type: paper
+  arxiv: '2611.41225'
+  year: 2026
+  project: https://farida-ali.github.io/spindle/
+  added: 2026-12-04
+  topics: [vla, control, manipulation]
+  tags: [vla, proprioception, policy-execution, real, libero, efficiency]
+  takeaway_en: 'Finetuning-free corrector for frozen chunked VLAs: inverts proprioceptive shortfall via calibrated gains, adding a bounded correction. Reports +24.3-32.3 points on LIBERO and +6.7-13.3 in 240 real myCobot trials.'
+  takeaway_zh: 面向冻结动作分块 VLA 的免微调执行层校正器：比较预测与实测本体状态，把差距经离线校准增益反演，并对下一动作施加有界修正。报告 LIBERO 执行器衰减下成功率提升 24.3–32.3 个百分点；myCobot 320 上 240 次真机试验提升 6.7–13.3 个百分点，每步仅 0.4 毫秒 CPU。
+
+- title: Steering Policies with Emergent Registers
+  type: paper
+  arxiv: '2612.01958'
+  year: 2026
+  project: https://three-bee.github.io/registeer_website
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, vlm, test-time, steering, safety, robustness]
+  takeaway_en: VLA action tokens attend to visually uninformative patches - registers - more than task-relevant ones. RegiSteer adds test-time residuals there, steering frozen policies along target directions, no weight updates.
+  takeaway_zh: 发现 VLA 的动作 token 主要关注视觉上无信息的图像块（动作寄存器），且屏蔽这些块对预测轨迹的影响远大于屏蔽任务相关图像 token。RegiSteer 在测试时向动作寄存器注入残差，无需更新权重即可把冻结策略导向指定的笛卡尔方向，并支持空间安全约束。
+
+- title: Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction
+  type: paper
+  arxiv: '2611.39249'
+  year: 2026
+  project: https://berkegokmen1.github.io/contrastive-direction-steering/
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, flow-matching, real, world-action-model]
+  takeaway_en: 'Unsupervised test-time steering for flow-matching policies: directions learned from data, no labels or weight updates, push each denoising step toward a target. 3.7-7.8x LIBERO success; real Franka arm 32% to 79%.'
+  takeaway_zh: 面向流匹配策略的无监督测试时引导：从训练数据学习可复用的动作空间方向，无需标签或更新权重，推理时对每个去噪步施加推力，把策略引向目标。报告 LIBERO 成功率提升 3.7–7.8 倍，真机 Franka 从 32% 升到 79%。
+
+- title: 'FreeAct: Demonstration-Free Robot Adaptation via Action-Grounded Generated Videos'
+  type: paper
+  arxiv: '2611.40406'
+  year: 2026
+  venue: NeurIPS 2026
+  project: https://freeact.pages.dev
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, video-generation, latent-actions, synthetic-data, data-generation]
+  takeaway_en: Demonstration-free VLA adaptation that labels generated videos with discrete latent actions aligned to end-effector SE(3) and gripper motion. Success rises from 2% to 57%, then 74% with MLLM self-evolution.
+  takeaway_zh: 无需示教的 VLA 适配：从多机器人视频学习离散潜在动作 token，并与末端 SE(3) 运动、夹爪状态对齐，再用生成的目标域视频做伪标注注入预训练与适配。报告目标域偏移下成功率从 2% 升到 57%，再经多模态大模型引导自进化到 74%。
+
+- title: Compatibility-Conditioned Policy Preservation for Continual Vision-Language-Action Learning
+  type: paper
+  arxiv: '2611.38725'
+  year: 2026
+  project: https://legenddddd.github.io/C2P2/
+  added: 2026-12-04
+  topics: [vla, learning]
+  tags: [vla, real, sim, robustness]
+  takeaway_en: 'Continual VLA learning without replay: pair observations with other tasks'' instructions so preservation targets don''t clash with action labels, and gate by vision-language compatibility. Gains in sim and real arms.'
+  takeaway_zh: 面向 VLA 持续学习：把当前观测与其他任务的指令配对，使保持约束与真实动作监督分离，避免回放覆盖不足和蒸馏目标冲突；再由指令中的物体线索与视觉-语言相似度自适应选择观测并加权。报告在仿真基准和真实机械臂操作上同时改善策略保持与整体表现。
+
+- title: Towards Agentic Embodied Intelligence
+  type: paper
+  arxiv: '2611.40518'
+  year: 2026
+  project: https://agenticei.github.io/AEI-Survey-page/
+  added: 2026-12-04
+  topics: [vla, learning, navigation]
+  tags: [survey, agentic, foundation-model, safety, evaluation, reasoning]
+  takeaway_en: 'Survey recasting embodied AI as closed-loop agency: feedforward policies suffer compounding covariate drift and lack in-situ recovery; maps grounding, deliberation, execution, reflection, safety, data, evaluation.'
+  takeaway_zh: 以能动性视角重构具身智能的综述：指出端到端前馈策略把连续物理交互当作无约束开环生成，存在复合协变量漂移、长时程注意力分散和缺乏原位纠错，主张转向由物理落地、审慎规划、运动执行与原位反思构成的认知闭环，并梳理模型、基础设施、安全、数据、环境与评测的挑战。
+
+- title: Residual Ordered Action Tokenization
+  type: paper
+  arxiv: '2612.00919'
+  year: 2026
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, efficiency, real, sim, latent-actions]
+  takeaway_en: 'ROAT refines ordered action tokenization with residuals, no larger vocabulary: affine residual quantization recovers fine detail, interleaved pairs keep prefix decoding. +9.5 points simulation success over OAT.'
+  takeaway_zh: 在有序动作分词（OAT）上加残差细化而不扩大词表：仿射残差量化找回单阶段量化丢失的细粒度动作细节，交错配对建模保留任意前缀解码。四个仿真基准与两个真机操作任务显示重构误差更低、成功率更高，平均仿真成功率较 OAT 提升 9.5 个百分点，参数与计算开销可忽略。
+
+- title: 'CUE-VLA: Adaptive Reuse and Grounded Refinement for Efficient and Reliable Manipulation'
+  type: paper
+  arxiv: '2612.01383'
+  year: 2026
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, efficiency, robotwin, libero]
+  takeaway_en: CUE-VLA adds query reuse and bounded corrections to a frozen policy with 2.96M extra parameters (0.68%). Reports 91.00% average success over 50 RoboTwin 2.0 tasks (+2.94 over TurboVLA) and 3.20x lower latency.
+  takeaway_zh: 轻量 VLA 框架：用目标引用绑定、几何结构潜在计划和短执行历史学习有界动作修正，冻结主策略；跳过查询的课程监督稠密/稀疏时序集成产生的命令，神经查询门依据复用命令分歧决定是否绕过完整图像条件策略。仅增 2.96M 参数（0.68%），报告全部 50 个 RoboTwin 2.0 任务平均成功率 91.00%（较 TurboVLA +2.94），控制步延迟 35.74→11.18 ms。
+
+- title: 'PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation'
+  type: paper
+  arxiv: '2612.04051'
+  year: 2026
+  venue: NeurIPS 2026
+  project: https://PACE-embodied-robotics.github.io
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, long-horizon, real, failure-detection, bimanual]
+  takeaway_en: 'PACE internalizes progress in a VLA: a foresight anchor predicts a terminal representation, progress is a geometric projection that conditions the action decoder. 98.7% on LIBERO, 74% on real arms.'
+  takeaway_zh: 让 VLA 内化任务进度：由观测与指令预测远期锚点（终端表示），进度作为几何投影从中涌现；模型据此得到“上一步推进多少、已走多远、下一步该走多远”的过去—现在—未来状态并条件化动作解码器，承诺与实现增量的差距还能做轻量失败检测。报告 LIBERO 98.7%、真实单臂与双臂操作 74%。
+
+- title: 'MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory'
+  type: paper
+  arxiv: '2611.35688'
+  year: 2026
+  org: KAIST AI
+  project: https://memjev.github.io/
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [memory, vlm, hierarchical, sim, efficiency]
+  takeaway_en: 'Fixed-size recurrent memory for a hierarchical VLM policy: visual history is compressed into one state and subgoals scored in a single pass. 57.3% on 16 RoboMME tasks vs 42.5% for MemER; 158 ms per decision.'
+  takeaway_zh: 为分层 VLM 策略加入固定大小循环记忆：视觉历史压缩进单一状态，候选子目标与物体单次前向打分。报告 RoboMME 全部 16 个任务成功率 57.3%（MemER 42.5%），每次决策中位 158 ms，对比方法均超 1 秒。
+
+- title: 'LATCH-VLA: Binding Historical Events to Closed-Loop Robot Actions'
+  type: paper
+  arxiv: '2612.01416'
+  year: 2026
+  code: https://github.com/chelseaalex/LATCH-VLA
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, memory, long-horizon, open-source]
+  takeaway_en: 'Closed-loop VLA for memory-dependent manipulation: a frozen video model scores event hypotheses, tracking pins them to objects, an object ledger records evidence. 91.25% on RoboMME, 4.69 points over SimpleMemVLA.'
+  takeaway_zh: 面向依赖记忆的操作任务的闭环 VLA：冻结视频模型给事件假设打分，视觉跟踪把证据锚定到当前物体身份，执行证据写入物体台账。RoboMME 总体成功率 91.25%，比 SimpleMemVLA 高 4.69 个百分点，代码已开源。
+
+- title: 'RoboVerify: A Self-Verification Framework for Agentic Robotics'
+  type: paper
+  arxiv: '2611.40769'
+  year: 2026
+  project: https://roboverify.github.io/
+  added: 2026-12-04
+  topics: [vla, navigation]
+  tags: [vla, agentic, llm, real, evaluation]
+  takeaway_en: 'Self-verification without training: sample recovery actions, then the same model picks one using code-computed geometric evidence. Closes 83% of the gap to a frontier agent at 7.4-10.3x lower cost.'
+  takeaway_zh: 免训练的自验证框架：高层的 LLM 智能体为每个决策采样多个候选动作，再由同一模型依据代码计算出的几何证据挑选。报告在 520 条 pi0.5 失败上以 7.4–10.3 倍更低成本弥合了与前沿智能体 83% 的成功率差距，真机成功率从 20.8% 提升到 75.0%。
+
+- title: 'SkilledVLA: Integrating Classical Skills into Vision-Language-Action Models'
+  type: paper
+  arxiv: '2611.41634'
+  year: 2026
+  project: https://rumilog.github.io/skilledvla/
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, real, unitree-g1, bimanual, long-horizon]
+  takeaway_en: 'Adds per-arm skill-classifier and target heads to a VLA so classical skills run inside the action space at native inference rate. Real Unitree G1: bimanual toss success 5% to 60%, long-horizon toast prep 20% to 50%.'
+  takeaway_zh: 在 VLA 上为每条手臂增加选择技能的分类头与参数化经典技能的目标头，让经典技能以原生推理频率直接进入动作空间。报告在真实 Unitree G1 上把双臂抛掷任务成功率从 5% 提升到 60%，长程烤面包任务从 20% 提升到 50%。
+
+- title: 'RoMA: VLM as Universal Robot Policy via Environment Scaling'
+  type: paper
+  arxiv: '2611.41797'
+  year: 2026
+  org: MMLab@NTU
+  code: https://github.com/vlm-as-policy/RoMA
+  project: https://vlm-as-policy.github.io/RoMA
+  added: 2026-12-04
+  topics: [vla, world-models]
+  tags: [vla, synthetic-data, sim, zero-shot, real, foundation-model]
+  takeaway_en: 'VLM as world model and policy: a coding agent builds 5,000 verified sim environments, the model post-trains inside with zero robot data, and transfers zero-shot. LIBERO-Pro 11.07% to 56.07%; 76.7% on 30 real trials.'
+  takeaway_zh: 让 VLM 同时充当世界模型与策略：编码智能体合成 5,000 个带自动验证成功判据的仿真环境，Qwen3.8-27B 在其中后训练、不用任何外部机器人数据或人类示范，随后零样本迁移。报告环境数从 100 增至 5,000 使 LIBERO-Pro 成功率由 11.07% 升至 56.07%，真机 30 次试验成功率 76.7%。
+
+- title: 'Pass-Critic: A Phase-Semantic Critic with Online-to-Offline Memory for Deployed Vision-Language-Action Policies'
+  type: paper
+  arxiv: '2612.05317'
+  year: 2026
+  venue: AAAI 2027
+  code: https://github.com/dreamkeeperhu/Pass-Critic
+  added: 2026-12-04
+  topics: [vla, manipulation]
+  tags: [vla, memory, evaluation, manipulation, robustness]
+  takeaway_en: Classifies action chunks as progressing, premature, redundant or infeasible against inferred task progress, with bounded recovery and dual memory. Up to +15.0 points on pi0.5 across four benchmarks; code released.
+  takeaway_zh: 按推断的任务进度把候选动作块判为推进、过早、冗余或不可行四种状态，只有通过校准验收的“推进”块能替换默认动作，并配以在线/离线双记忆复用经验。报告在四个操作基准上把 π0.5 成功率最高提升 15.0 个百分点，强控制器从 59.0% 提升到 61.1%，代码已开源。
+
+- title: 'Success Rates Are Not Model Properties: Controlled Diagnostics for VLA Evaluation'
+  type: paper
+  arxiv: '2611.38676'
+  year: 2026
+  added: 2026-12-04
+  topics: [vla, datasets]
+  tags: [evaluation, libero, vla, robustness, sim]
+  takeaway_en: 'A benchmark score is not a fixed property of the model: with weights frozen, changing initial states, instruction wording or execution horizon moves LIBERO and SimplerEnv scores by tens of points.'
+  takeaway_zh: 指出 VLA 的成功率并非模型固有属性：固定模型、只改变初始状态、指令文本或执行时域，LIBERO 与 SimplerEnv 的分数可大幅波动甚至反转排名（如去掉指令参数使 SmolVLA 最多提升 51.7 个百分点），并给出报告各模型敏感性的评估流程。
+
+- title: Can the General Public Teach Robots Using Vision-Language-Action Models? A Study on the Utility of VLAs and Data Collection Interfaces for Diverse User Populations
+  type: paper
+  arxiv: '2612.02385'
+  year: 2026
+  venue: HRI 2027
+  added: 2026-12-04
+  topics: [vla, datasets]
+  tags: [vla, teleoperation, data-collection, evaluation, hri]
+  takeaway_en: 24 younger and 12 older adults teaching a VLA via GELLO or VR prefer doing tasks themselves, with lower workload and higher trust. The taught task, not the interface, drives downstream VLA scores.
+  takeaway_zh: 一项 36 人研究（24 名年轻、12 名年长成人）：普通用户通过 GELLO 遥操作或 VR 教 VLA 新技能。两组都更愿意自己动手，工作负荷更低、信任更高；影响下游 VLA 表现的是所教任务而非采集接口。
