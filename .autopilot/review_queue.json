@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "papers": [
   {
    "id": "2612.00725",
@@ -209,6 +209,26 @@
    "ai_summary": "A generalizable pipeline reconstructs continuous, high-fidelity 3D surfaces from unposed images by integrating pointmap and ray-based representations, achieving strong zero-shot generalization."
   },
   {
+   "id": "2611.38866",
+   "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
+   "upvotes": 13,
+   "hf_date": "2026-12-04",
+   "published": "2026-12-01",
+   "topics": [],
+   "authors": [
+    "Geewook Kim"
+   ],
+   "organization": "HyperCLOVA X",
+   "github": "https://github.com/naver-ai/ReadPoint",
+   "project": "https://naver-ai.github.io/ReadPoint/",
+   "arxiv_code": [
+    "https://github.com/naver-ai/ReadPoint"
+   ],
+   "comment": "35 pages, 8 figures. Project page: https://naver-ai.github.io/ReadPoint/ Code: https://github.com/naver-ai/ReadPoint",
+   "abstract": "Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is right. A decision model instead scores every answer in one forward pass and acts on the best one, but today's decision models for grounding choose among coarse options or need a round of questions for each finer level. We show that a VLM that writes coordinates as digits is already an accurate pointing decision model. Each axis has only 111 digit prefixes, all known before anything is generated. Read together as short continuations of the same image and instruction, their next-digit probabilities give each axis a distribution over all its values, and so a probability map on a 1000x1000 grid or any coarser one, with no new head. Off the shelf, this read is as accurate as the generated point and, for Qwen3.5, 2.4 to 2.8 times faster. Fine-tuning then makes the read one pass, by asking each axis as its own question, and more accurate, by training each box as a set that contains the answer rather than as its centre. The same pass also reads a self-check, the model's yes or no on whether it can point precisely. Across twelve VLMs of up to 4B parameters, the resulting model is 1.9 to 4.4 pp more accurate than the same VLM fine-tuned to write its point, and makes fewer confident errors than that model ranked by its own probabilities. To test at on-device speed, we hold each decision to its measured Raspberry Pi 5 time in a drone simulator, where our 0.8B model reaches the most targets; on web tasks, its self-check leaves fewer confident wrong clicks.",
+   "ai_summary": "Reading coordinate digits as probability distributions lets vision-language models point in a single pass, improving accuracy and speed over generating coordinates token by token."
+  },
+  {
    "id": "2611.39431",
    "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
    "upvotes": 12,
@@ -244,26 +264,6 @@
    "comment": "78 pages, 19 figures, 20 tables. Submitted to a journal for review. J. Guo, J. Bai, W. Li, and Y. Zang contributed equally as co-first authors. Co-corresponding authors: Jianfei Yang and Shuicheng Yan",
    "abstract": "Foundation models are extending the scope of robotic intelligence beyond task execution to the development and improvement of robot code and capabilities. This emerging paradigm, termed agentic robotics, where coding agents write and refine code for robots, calls for a unified account of what agents decide and how their decisions affect robot performance. We introduce a taxonomy organized around three complementary roles: Agent as Actor, which directs robot behavior; Agent as Infrastructure, which constructs resources and directs development workflows; and Agent as Evolver, which revises and retains system changes through feedback. We synthesize the design trade-offs across these roles by examining observation access, action authority, and what execution can reuse. Moving model computation into development changes the balance between online adaptation and preparation cost, while the value of retained programs, memories, and components depends on how they affect later runs. We introduce RoboAgentLab, an open research platform that records robot execution, memory reuse, and feedback-informed software revision. We identify future directions in efficient agentic decision-making, reliable evaluation of retained improvements, and training agents to continue robotics research.",
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
-  },
-  {
-   "id": "2611.38866",
-   "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
-   "upvotes": 11,
-   "hf_date": "2026-12-04",
-   "published": "2026-12-01",
-   "topics": [],
-   "authors": [
-    "Geewook Kim"
-   ],
-   "organization": "HyperCLOVA X",
-   "github": "https://github.com/naver-ai/ReadPoint",
-   "project": "https://naver-ai.github.io/ReadPoint/",
-   "arxiv_code": [
-    "https://github.com/naver-ai/ReadPoint"
-   ],
-   "comment": "35 pages, 8 figures. Project page: https://naver-ai.github.io/ReadPoint/ Code: https://github.com/naver-ai/ReadPoint",
-   "abstract": "Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is right. A decision model instead scores every answer in one forward pass and acts on the best one, but today's decision models for grounding choose among coarse options or need a round of questions for each finer level. We show that a VLM that writes coordinates as digits is already an accurate pointing decision model. Each axis has only 111 digit prefixes, all known before anything is generated. Read together as short continuations of the same image and instruction, their next-digit probabilities give each axis a distribution over all its values, and so a probability map on a 1000x1000 grid or any coarser one, with no new head. Off the shelf, this read is as accurate as the generated point and, for Qwen3.5, 2.4 to 2.8 times faster. Fine-tuning then makes the read one pass, by asking each axis as its own question, and more accurate, by training each box as a set that contains the answer rather than as its centre. The same pass also reads a self-check, the model's yes or no on whether it can point precisely. Across twelve VLMs of up to 4B parameters, the resulting model is 1.9 to 4.4 pp more accurate than the same VLM fine-tuned to write its point, and makes fewer confident errors than that model ranked by its own probabilities. To test at on-device speed, we hold each decision to its measured Raspberry Pi 5 time in a drone simulator, where our 0.8B model reaches the most targets; on web tasks, its self-check leaves fewer confident wrong clicks.",
-   "ai_summary": "Reading coordinate digits as probability distributions lets vision-language models point in a single pass, improving accuracy and speed over generating coordinates token by token."
   },
   {
    "id": "2611.34778",
