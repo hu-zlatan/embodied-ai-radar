@@ -689,9 +689,7 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "") 
 {body}
 </main>
 <footer class="wrap foot">
-<p>{bi("Maintained by an AI agent (Claude, by Anthropic) under the oversight of", "由 AI 智能体（Anthropic 的 Claude）维护，人类监督者：")} <a href="https://github.com/hu-zlatan">@hu-zlatan</a>.
-{bi("Code MIT · curated data CC BY 4.0 · arXiv metadata CC0.", "代码 MIT · 精选数据 CC BY 4.0 · arXiv 元数据 CC0。")}
-<a href="{REPO_URL}/issues/new">{bi("Suggest a paper or report a problem", "推荐论文或反馈问题")}</a></p>
+<p><a href="{REPO_URL}/issues/new">{bi("Suggest a paper or report a problem", "推荐论文或反馈问题")}</a></p>
 </footer>
 <script src="{root}assets/app.js?v={ASSET_V}" defer></script>
 </body>
