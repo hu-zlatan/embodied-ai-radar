@@ -128,6 +128,54 @@
    "ai_summary": "A generalizable pipeline reconstructs continuous, high-fidelity 3D surfaces from unposed images by integrating pointmap and ray-based representations, achieving strong zero-shot generalization."
   },
   {
+   "id": "2612.05284",
+   "title": "Robots Should Not Start Over",
+   "upvotes": 15,
+   "hf_date": "2026-12-07",
+   "published": "2026-12-04",
+   "topics": [],
+   "authors": [
+    "Zeyu Lou",
+    "Yanhong Zeng",
+    "Shaohan Yu",
+    "Yong Wang",
+    "Ken Li",
+    "Jiazhe Wei",
+    "Wende Tan",
+    "Yujun Shen",
+    "Yukang Cao",
+    "Chenyang Si"
+   ],
+   "organization": null,
+   "github": "https://github.com/robbyant-research/Agentic-SnowBall",
+   "project": "https://robbyant-research.github.io/Agentic-SnowBall/",
+   "arxiv_code": [],
+   "comment": "17 pages, 10 figures. Appendix included",
+   "abstract": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first turns execution records into conditional cases and reusable knowledge, supplying the VLM with applicability conditions and supporting evidence. Using this context, the VLM determines how past experience applies to the current scene and takes new measurements where needed to adapt its actions. Feedback from these actions then informs the memory agent's revisions, closing a recursive loop in which experience guides execution and execution refines experience. Evaluations in simulation and on real robots demonstrate the value of carrying experience forward: SnowBall achieves an average success rate of 56.50% on RoboDojo, while fixed libraries raise task-averaged success on held-out settings from 27.3% to 35.5%. Further evaluations show fewer control decisions in later successful Franka trials and reuse across tasks and embodiments. Together, these results show why robots should not start over with every new task.",
+   "ai_summary": null
+  },
+  {
+   "id": "2611.38624",
+   "title": "GC-Motion: Streaming Text-to-Motion with Granularity-Aware Conditioning and Contact-Guided Decoding",
+   "upvotes": 14,
+   "hf_date": "2026-12-07",
+   "published": "2026-12-01",
+   "topics": [],
+   "authors": [
+    "Leo Fung",
+    "Jamie",
+    "Jack Yu",
+    "Zhao Wang"
+   ],
+   "organization": "LimX Dynamics",
+   "github": null,
+   "project": "https://gc-motion.pages.dev/live",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Streaming text-to-motion generates continuous motion from instructions that arrive one at a time, without access to future prompts. Training such a model should assign each piece of text to the motion it describes, yet many motion datasets caption entire clips without marking where each action begins and ends. We present GC-Motion, a streaming text-to-motion framework that learns from annotations of different temporal granularity. Its granularity-aware conditioning uses temporally aligned descriptions to supervise token-level diffusion forcing, while clip- and class-level captions train the same generator through whole-window denoising. A generated motion can still exhibit foot sliding when root displacement and local pose are decoded separately. Our contact-guided decoder uses predicted foot contacts and foot kinematics to adjust the horizontal root displacement before each block is emitted. Experiments show that granularity-aware conditioning reduces heading drift when incorporating additional motion data with mixed annotations. With the generator and latents fixed, contact-guided decoding lowers median stance-ankle speed from 5.08 to 1.44 cm/s. Compared with four streaming baselines, GC-Motion scores higher on text matching, smoothness, and physics while meeting our real-time targets. We further demonstrate real-time onboard generation on a full-size humanoid robot.",
+   "ai_summary": "GC-Motion generates continuous motion from sequential text prompts in real time by training with captions of varying temporal granularity and using contact-guided decoding to reduce foot sliding."
+  },
+  {
    "id": "2611.38866",
    "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
    "upvotes": 13,
@@ -146,6 +194,27 @@
    "comment": "35 pages, 8 figures. Project page: https://naver-ai.github.io/ReadPoint/ Code: https://github.com/naver-ai/ReadPoint",
    "abstract": "Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is right. A decision model instead scores every answer in one forward pass and acts on the best one, but today's decision models for grounding choose among coarse options or need a round of questions for each finer level. We show that a VLM that writes coordinates as digits is already an accurate pointing decision model. Each axis has only 111 digit prefixes, all known before anything is generated. Read together as short continuations of the same image and instruction, their next-digit probabilities give each axis a distribution over all its values, and so a probability map on a 1000x1000 grid or any coarser one, with no new head. Off the shelf, this read is as accurate as the generated point and, for Qwen3.5, 2.4 to 2.8 times faster. Fine-tuning then makes the read one pass, by asking each axis as its own question, and more accurate, by training each box as a set that contains the answer rather than as its centre. The same pass also reads a self-check, the model's yes or no on whether it can point precisely. Across twelve VLMs of up to 4B parameters, the resulting model is 1.9 to 4.4 pp more accurate than the same VLM fine-tuned to write its point, and makes fewer confident errors than that model ranked by its own probabilities. To test at on-device speed, we hold each decision to its measured Raspberry Pi 5 time in a drone simulator, where our 0.8B model reaches the most targets; on web tasks, its self-check leaves fewer confident wrong clicks.",
    "ai_summary": "Reading coordinate digits as probability distributions lets vision-language models point in a single pass, improving accuracy and speed over generating coordinates token by token."
+  },
+  {
+   "id": "2611.38651",
+   "title": "ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment",
+   "upvotes": 12,
+   "hf_date": "2026-12-07",
+   "published": "2026-12-01",
+   "topics": [],
+   "authors": [
+    "Jamie",
+    "Leo Fung",
+    "Jack Yu",
+    "Zhao Wang"
+   ],
+   "organization": "LimX Dynamics",
+   "github": null,
+   "project": "https://exechmr.pages.dev/live",
+   "arxiv_code": [],
+   "comment": "Submitted to CVPR2027",
+   "abstract": "Human motion recovery (HMR) from monocular video enables humanoid robot imitation, yet existing methods prioritize pose accuracy without explicitly modeling the transition dynamics required for reliable robot execution. Recent post-hoc fine-tuning with simulation-based tracking feedback treats recovery fidelity and executability as separate objectives, although human motion and robot action describe the same underlying aligned movement. We introduce ExecHMR, which jointly models human motion recovery and robot action prediction in a single training stage through inter-frame transition reasoning. ExecHMR uses a shared temporal Transformer with human reconstruction and temporal action branches, learning inter-frame transition dynamics for reliable execution from controller commands recorded in closed-loop simulation. To unify the two branches around this shared movement, bidirectional kinematic alignment matches label-relative residuals in a common kinematic space and alternates teacher roles, enabling mutual guidance while preserving single-pass inference. On test videos from 3DPW, EMDB and RICH, ExecHMR achieves 86.0% execution success, compared with 79.7% for GENMO and 76.3% for FlowHMR, leading all six baselines with the largest gains on fast motions. It also achieves the lowest camera-space errors on 3DPW and EMDB-1 among compared methods, and we demonstrate deployment on a physical humanoid.",
+   "ai_summary": null
   },
   {
    "id": "2611.39431",
@@ -185,30 +254,50 @@
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
   },
   {
-   "id": "2611.38624",
-   "title": "GC-Motion: Streaming Text-to-Motion with Granularity-Aware Conditioning and Contact-Guided Decoding",
+   "id": "2611.40739",
+   "title": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
    "upvotes": 10,
    "hf_date": "2026-12-07",
    "published": "2026-12-01",
-   "topics": [],
-   "authors": [
-    "Leo Fung",
-    "Jamie",
-    "Jack Yu",
-    "Zhao Wang"
+   "topics": [
+    "manipulation",
+    "world-models",
+    "learning"
    ],
-   "organization": "LimX Dynamics",
+   "authors": [
+    "Angyuan Ma",
+    "Boyuan Wang",
+    "Bingyao Yu",
+    "Chaojun Ni",
+    "Fengnian Zhang",
+    "Guan Huang",
+    "Guo Li",
+    "Guosheng Zhao",
+    "Hao Huang",
+    "Haoyun Li",
+    "Jiwen Lu",
+    "Jiangnan Shao",
+    "Lingfeng Wang",
+    "Mingxuan Ma",
+    "Peng Li",
+    "Qiuping Deng",
+    "Songling Liu",
+    "Wentao Tan",
+    "Xinze Chen",
+    "Xiaojie Jin"
+   ],
+   "organization": "GigaAI",
    "github": null,
-   "project": "https://gc-motion.pages.dev/live",
+   "project": "https://open-gigaai.github.io/giga-world-policy/",
    "arxiv_code": [],
    "comment": null,
-   "abstract": "Streaming text-to-motion generates continuous motion from instructions that arrive one at a time, without access to future prompts. Training such a model should assign each piece of text to the motion it describes, yet many motion datasets caption entire clips without marking where each action begins and ends. We present GC-Motion, a streaming text-to-motion framework that learns from annotations of different temporal granularity. Its granularity-aware conditioning uses temporally aligned descriptions to supervise token-level diffusion forcing, while clip- and class-level captions train the same generator through whole-window denoising. A generated motion can still exhibit foot sliding when root displacement and local pose are decoded separately. Our contact-guided decoder uses predicted foot contacts and foot kinematics to adjust the horizontal root displacement before each block is emitted. Experiments show that granularity-aware conditioning reduces heading drift when incorporating additional motion data with mixed annotations. With the generator and latents fixed, contact-guided decoding lowers median stance-ankle speed from 5.08 to 1.44 cm/s. Compared with four streaming baselines, GC-Motion scores higher on text matching, smoothness, and physics while meeting our real-time targets. We further demonstrate real-time onboard generation on a full-size humanoid robot.",
-   "ai_summary": "GC-Motion generates continuous motion from sequential text prompts in real time by training with captions of varying temporal granularity and using contact-guided decoding to reduce foot sliding."
+   "abstract": "Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics. However, robot demonstrations are costly and limited in diversity. Compared with gripper-based manipulation, dexterous manipulation also demands more complex coordination and contact control, resulting in conservative demonstration speeds that imitation-learned policies inherit. We introduce GigaWorld-Policy-0.6, a WAM that addresses these limitations through unified human-robot action representations and temporally compressed policy learning. Our key insight is to express human arm motion and retargeted hand motion in a robot-compatible action space, enabling human videos and robot demonstrations to jointly supervise action generation and visual dynamics. We curate a large-scale egocentric dataset with arm end-effector and dexterous-hand joint trajectories and combine it with real-robot demonstrations for hybrid training, translating diverse human interaction experience into executable robot skills. To address the slow execution of imitation-learned policies, we introduce temporally compressed policy learning, using synchronized frame-strided action and video targets to teach faster, coordinated arm-hand motions while preserving action-visual alignment. Evaluations in simulation and the real world show that GigaWorld-Policy-0.6 ranks first on Bench2Dex and HandsOn, while achieving the strongest real-world performance, demonstrating the benefits of human-robot data integration and temporal compression.",
+   "ai_summary": "GigaWorld-Policy-0.6 is a world-action model that combines unified human-robot action representations with temporally compressed policy learning to improve dexterous manipulation using human videos and robot demonstrations."
   },
   {
    "id": "2611.34778",
    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
-   "upvotes": 9,
+   "upvotes": 10,
    "hf_date": "2026-12-04",
    "published": "2026-11-26",
    "topics": [
@@ -235,54 +324,6 @@
    "arxiv_code": [],
    "comment": null,
    "abstract": "Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning, struggling with precise manipulation. Vision-language-action (VLA) and world-action (WAM) models are the opposite: they execute fast, smooth control on trained tasks, yet fail under domain shifts or when tasks require long-horizon memory and reasoning. Agentic robots therefore combine VLM reasoning and perception with precise VLA/WAM control through a policy harness. Yet harness design spans thousands of configurations, shifting success by tens of points with the same models. Moreover, testing even one design takes thousands of rollouts at high API and GPU cost, so prior works often commit to a single design chosen from few alternatives. To guide harness design, we evaluate over 470,000 rollouts across eight simulation benchmarks, six VLMs, and 15 VLA/WAM checkpoints. Seven controlled studies show effective harnesses must adapt to both VLM and VLA/WAM capabilities. Our findings specify what structure the VLM's policy code needs, where VLA manipulation needs help from tools and policy code, and when to involve the VLM at test time. The reference recipe X-Harness shows that these findings compose without weight updates, lifting base policies up to +42.8 points across memory, reasoning, and domain shifts.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.05284",
-   "title": "Robots Should Not Start Over",
-   "upvotes": 8,
-   "hf_date": "2026-12-07",
-   "published": "2026-12-04",
-   "topics": [],
-   "authors": [
-    "Zeyu Lou",
-    "Yanhong Zeng",
-    "Shaohan Yu",
-    "Yong Wang",
-    "Ken Li",
-    "Jiazhe Wei",
-    "Wende Tan",
-    "Yujun Shen",
-    "Yukang Cao",
-    "Chenyang Si"
-   ],
-   "organization": null,
-   "github": "https://github.com/robbyant-research/Agentic-SnowBall",
-   "project": "https://robbyant-research.github.io/Agentic-SnowBall/",
-   "arxiv_code": [],
-   "comment": "17 pages, 10 figures. Appendix included",
-   "abstract": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first turns execution records into conditional cases and reusable knowledge, supplying the VLM with applicability conditions and supporting evidence. Using this context, the VLM determines how past experience applies to the current scene and takes new measurements where needed to adapt its actions. Feedback from these actions then informs the memory agent's revisions, closing a recursive loop in which experience guides execution and execution refines experience. Evaluations in simulation and on real robots demonstrate the value of carrying experience forward: SnowBall achieves an average success rate of 56.50% on RoboDojo, while fixed libraries raise task-averaged success on held-out settings from 27.3% to 35.5%. Further evaluations show fewer control decisions in later successful Franka trials and reuse across tasks and embodiments. Together, these results show why robots should not start over with every new task.",
-   "ai_summary": null
-  },
-  {
-   "id": "2611.38651",
-   "title": "ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment",
-   "upvotes": 8,
-   "hf_date": "2026-12-07",
-   "published": "2026-12-01",
-   "topics": [],
-   "authors": [
-    "Jamie",
-    "Leo Fung",
-    "Jack Yu",
-    "Zhao Wang"
-   ],
-   "organization": "LimX Dynamics",
-   "github": null,
-   "project": "https://exechmr.pages.dev/live",
-   "arxiv_code": [],
-   "comment": "Submitted to CVPR2027",
-   "abstract": "Human motion recovery (HMR) from monocular video enables humanoid robot imitation, yet existing methods prioritize pose accuracy without explicitly modeling the transition dynamics required for reliable robot execution. Recent post-hoc fine-tuning with simulation-based tracking feedback treats recovery fidelity and executability as separate objectives, although human motion and robot action describe the same underlying aligned movement. We introduce ExecHMR, which jointly models human motion recovery and robot action prediction in a single training stage through inter-frame transition reasoning. ExecHMR uses a shared temporal Transformer with human reconstruction and temporal action branches, learning inter-frame transition dynamics for reliable execution from controller commands recorded in closed-loop simulation. To unify the two branches around this shared movement, bidirectional kinematic alignment matches label-relative residuals in a common kinematic space and alternates teacher roles, enabling mutual guidance while preserving single-pass inference. On test videos from 3DPW, EMDB and RICH, ExecHMR achieves 86.0% execution success, compared with 79.7% for GENMO and 76.3% for FlowHMR, leading all six baselines with the largest gains on fast motions. It also achieves the lowest camera-space errors on 3DPW and EMDB-1 among compared methods, and we demonstrate deployment on a physical humanoid.",
    "ai_summary": null
   },
   {
@@ -430,6 +471,29 @@
    "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
    "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
    "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
+  },
+  {
+   "id": "2611.36923",
+   "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
+   "upvotes": 5,
+   "hf_date": "2026-12-07",
+   "published": "2026-11-30",
+   "topics": [],
+   "authors": [
+    "Suyun Lee",
+    "Minsoo Choi",
+    "Jihwan Gong",
+    "Unghui Nam",
+    "Minji Bae",
+    "Byonghyo Shim"
+   ],
+   "organization": "Seoul National University",
+   "github": "https://github.com/lee-su-yun/DiVE",
+   "project": "https://lee-su-yun.github.io/DiVE/",
+   "arxiv_code": [],
+   "comment": "Published at the Conference on Robot Learning (CoRL 2026). Project page: https://lee-su-yun.github.io/DiVE/",
+   "abstract": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. We propose DiVE (Decomposed Visibility Estimator), a learned model that predicts two decomposed visibility maps: a view-resolvable map and a push-resolvable map, making explicit what each action mode can reveal. By converting these modality-specific predictions into a common visibility-gain scale, DiVE supports a hierarchical decision structure: the robot first chooses between observation and interaction, then selects the specific action through a mode-specific policy. In simulation, DiVE improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. Deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. Project page: https://lee-su-yun.github.io/DiVE/",
+   "ai_summary": null
   }
  ],
  "curated_link_updates": [
@@ -522,6 +586,11 @@
    "code": "https://github.com/Lexie-YU/LeanWAM"
   },
   {
+   "id": "2612.07941",
+   "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+   "code": "https://github.com/kdwonn/DPC"
+  },
+  {
    "id": "2611.37268",
    "title": "VimRobo: Empowering Spatio-Temporal Reasoning over Long-Horizon Embodied Experience via In-Context Scene Relation Reconstruction",
    "project": "https://atomrecur.github.io/VimRobo/"
@@ -565,6 +634,12 @@
    "id": "2612.04415",
    "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
    "code": "https://github.com/InSync-robotics/InSync"
+  },
+  {
+   "id": "2612.07080",
+   "title": "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
+   "code": "https://github.com/Embodion/BennuFork",
+   "project": "https://embodion.github.io/BennuFork/"
   },
   {
    "id": "2611.34849",
