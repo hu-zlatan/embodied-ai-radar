@@ -2,85 +2,6 @@
  "updated": "2026-12-07",
  "papers": [
   {
-   "id": "2612.07985",
-   "title": "StereoViT: Stereo Vision Transformer for Robust Robot Manipulation",
-   "published": "2026-12-07",
-   "topics": [
-    "manipulation"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://kristen-z.github.io/projects/stereovit"
-   ],
-   "comment": null,
-   "authors": [
-    "Dingxi Zhang",
-    "Alexey Gavryushin",
-    "Bernt Schiele",
-    "Marc Pollefeys",
-    "Haofei Xu"
-   ],
-   "abstract": "Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB. Yet unlike monocular vision, stereo lacks a widely adopted feature backbone for robot learning: leading stereo models rely on cost volumes, feature warping, and iterative refinement, so their geometry emerges over many refinement steps, leaving intermediate features less suited for direct reuse. Inspired by recent evidence that these inductive biases are not strictly necessary for accuracy, we present StereoViT, a streamlined stereo vision transformer that provides both accurate disparity and transferable stereo features for robotic manipulation. StereoViT first uses a depth-pretrained ViT to encode each view, and then a transformer decoder to relate the stereo pair with attention, predicting disparity in a single feed-forward pass. With one checkpoint, StereoViT ranks first on KITTI 2012 and 2015 (all metrics), ETH3D (BP-0.5), Middlebury (BP-4), and Spring (all metrics) and is 1.5-4.8% faster than most competing methods. Its depth yields the highest grasp success among stereo methods, while its frozen stereo features match the strongest diffusion policy baselines in clean scenes and achieve much higher success rates under domain randomization on the RoboTwin 2.0 benchmark. Real-world experiments further confirm these gains in unseen scenes. Project Page: https://kristen-z.github.io/projects/stereovit",
-   "fetched": "2026-12-07"
-  },
-  {
-   "id": "2612.07966",
-   "title": "A Simple World Action Model",
-   "published": "2026-12-07",
-   "topics": [
-    "world-models"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://haodong2000.github.io/FAR/"
-   ],
-   "comment": "Project page: https://haodong2000.github.io/FAR/",
-   "authors": [
-    "Haodong Li",
-    "Shaoteng Liu",
-    "Wei Huang",
-    "Tianyu Wang",
-    "Chongjian Ge",
-    "Shuai Yang",
-    "Chenzhi Liu",
-    "Zanyi Wang",
-    "Xi Chen",
-    "Xiaojuan Qi",
-    "Yukang Chen",
-    "Zhe Lin",
-    "Manmohan Chandraker"
-   ],
-   "abstract": "World action models (WAMs) use visual world modeling to guide action prediction from current observations. In the setting of next-action-chunk prediction on tasks seen during training, existing WAMs often use downstream visual fine-tuning, future imagination, and iterative action denoising to turn pretrained vision models into robot policies. But are these mechanisms necessary? We show that good pretrained visual features suffice. We introduce FAR (feature-to-action regression), a simple and fast WAM recipe that regresses actions directly from frozen visual features using only an $L_1$ loss. It generates action chunks in one forward pass without future imagination and keeps the vision backbones fixed during training. We implement FAR with seven pretrained visual encoders and evaluate it on LIBERO, RoboTwin 2.0, and real-world conveyor grasping tasks. Our best configurations achieve 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs. On real-world conveyor grasping tasks, FAR achieves 60% success at 6.0 cm/s, compared with 0% for FastWAM and $π_{0.5}$. Thanks to FAR's algorithmic simplicity and hardware acceleration, our fastest configurations achieve median H100 latencies of 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded). To our knowledge, in this setting, FAR is one of the simplest and fastest (when hardware accelerated) WAM recipes to date, with highly competitive performance. Project page: https://haodong2000.github.io/FAR/",
-   "fetched": "2026-12-07"
-  },
-  {
-   "id": "2612.07941",
-   "title": "Denoising Predictive Coding: End-to-End Generative World Models",
-   "published": "2026-12-07",
-   "topics": [
-    "world-models"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://kdwonn.github.io/dpc/"
-   ],
-   "comment": "https://kdwonn.github.io/dpc/",
-   "authors": [
-    "Dongwon Kim",
-    "Yeho Gwon",
-    "Gawon Seo",
-    "Ying Wang",
-    "Gaoyue Zhou",
-    "Jeany Son",
-    "Suha Kwak"
-   ],
-   "abstract": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.",
-   "fetched": "2026-12-07"
-  },
-  {
    "id": "2612.07823",
    "title": "Harnessing MLLMs through Stateful Active Perception for 3D Fine-Grained Embodied Reasoning",
    "published": "2026-12-07",
@@ -179,31 +100,6 @@
     "Huimin Lu"
    ],
    "abstract": "Humanoid robots for general-purpose applications must handle interactions beyond their predefined skills, but acquiring new skills should not require retraining the controller. We present AgentHOI, an agentic framework for humanoid loco-manipulation that integrates an interaction behavior foundation model (BFM) with an agent for skill acquisition and reuse. The BFM exploits forward-backward representations and unsupervised reinforcement learning to embed body and object states in a shared latent space. Its policy follows reward, goal, and motion prompts using only proprioception and object pose. For multi-stage tasks, the agent combines measured latent behaviors with newly generated reward prompts to build state-feedback programs. It improves these programs based on trial outcomes and adds them to a persistent skill library when they pass designed completion criteria. In simulation, AgentHOI outperforms four recent interaction controllers on box pickup, carrying, pushing and kicking. Across four tasks without predefined callable skills, AgentHOI achieves 79.0% held-out success, against 69.9% for staged reward programs. Real-world demonstrations on a humanoid further show shelf placement with acquired skills, long-horizon box transport, object-free dancing, adaptation to changing goals, and recovery from falls, failed grasps, and human interference. These results indicate that AgentHOI can support the acquisition and reuse of new skills without updating the underlying controller. Project page: https://agenthoi.github.io/",
-   "fetched": "2026-12-07"
-  },
-  {
-   "id": "2612.07347",
-   "title": "TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining",
-   "published": "2026-12-07",
-   "topics": [
-    "manipulation",
-    "tactile"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://touchhub2027.github.io/"
-   ],
-   "comment": "16 pages, 10 figures. Project page: https://touchhub2027.github.io/",
-   "authors": [
-    "Junhao Gong",
-    "Jiawei Lin",
-    "Chenze Yu",
-    "Chuqiao Lyu",
-    "Xiaojun Liang",
-    "Wenbo Ding"
-   ],
-   "abstract": "3D kinematic retargeting transfers human hand motion across robot embodiments, yet tactile signals remain tied to the recording glove. Differences in sensing principles, taxel layouts, and surface coverage make transferring touch from gloves to robot hands difficult. We present TouchHub, a plug-and-play framework that maps human glove touch directly to a robot hand's native taxels without paired contacts or retraining. TouchHub separates hand geometry from sensor response. It registers sensor layouts on a shared MANO surface to localize contacts, uses a self-supervised within-sensor transformer to sharpen contact footprints, and aligns response scales with a monotone calibrator. Using only 3D layouts and unlabeled touch recordings, the frozen model transfers touch across previously unseen, heterogeneous skins, recovering sharp sub-finger contacts while suppressing cross-finger spillover. Across hands with different sensing principles and taxel layouts, retargeted human touch improves closed-loop manipulation even with few robot demonstrations.",
    "fetched": "2026-12-07"
   },
   {
@@ -306,37 +202,6 @@
    "fetched": "2026-12-07"
   },
   {
-   "id": "2612.07016",
-   "title": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model",
-   "published": "2026-12-07",
-   "topics": [
-    "world-models",
-    "navigation",
-    "sim"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://li-yitong.github.io/EleNav/"
-   ],
-   "comment": "8 pages, 6 figures. Project page: https://li-yitong.github.io/EleNav/",
-   "authors": [
-    "Yitong Li",
-    "Zhen Luo",
-    "Luyang Mei",
-    "Jinchuan Zhang",
-    "Ziquan Lan",
-    "Wanyu Li",
-    "Xincheng Tang",
-    "Wenkang Hu",
-    "Lai Jiang",
-    "Zhengjie Shu",
-    "Ruigang Yang"
-   ],
-   "abstract": "Embodied agents are moving from the laboratory into the open human world, making courteous navigation among people a defining requirement for human-robot coexistence. Elevators, which robots must share with people to serve multi-floor buildings, pose this requirement at its most demanding: within a narrow doorway and a fleeting time window, a robot must resolve right-of-way conflicts with exiting, entering, and crossing pedestrians. We present EleNav, which learns such courtesy entirely in simulation and transfers it zero-shot to a real robot. A code world model generates the worlds in which an interaction-aware action-chunk policy learns to reason jointly about pedestrians, doors, and scene geometry from camera and LiDAR, and at deployment predicts pedestrian motion to correct unsafe actions before execution. Across 480 simulated test worlds, EleNav achieves a 94.6 +/- 1.0% success rate and a 94.7 +/- 0.8% social compliance rate, outperforming ACT, Diffusion Policy, and Flow Matching; in 480 real-trajectory replays, its success rate is 91.7% versus 77.1-85.4%. On a wheeled-legged Unitree A2-W among people in a real elevator lobby, it succeeds in 56 of 60 trials (93.3%).",
-   "fetched": "2026-12-07"
-  },
-  {
    "id": "2612.07001",
    "title": "Annealed Particle Consensus for Multimodal Motion Planning",
    "published": "2026-12-07",
@@ -358,25 +223,6 @@
     "Masashi Yokozuka"
    ],
    "abstract": "Sampling-based model predictive control (MPC) requires efficient exploration of high-dimensional control-sequence spaces under a limited sampling budget. A key challenge is to refine multiple promising solution candidates while preserving sufficient diversity among them. We propose Annealed Particle Consensus (APC), a unified framework that promotes consensus within promising solution regions while preserving diversity across them. By varying its parameters, APC continuously interpolates between single-mode exploitation and multimodal exploration. We evaluate APC on navigation tasks with unicycle and omnidirectional vehicle models, as well as on quadruped locomotion. Despite substantial differences in the degree of multimodality required across these tasks, APC can be adapted to each task through black-box parameter tuning within the same framework. APC outperforms existing methods across most benchmark settings and performs consistently well across all evaluated tasks. Finally, real-world experiments with dynamic obstacles demonstrate the practical applicability of APC. Project page: https://smrg-aist.github.io/proj_mz_apc/",
-   "fetched": "2026-12-07"
-  },
-  {
-   "id": "2612.06920",
-   "title": "Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics",
-   "published": "2026-12-07",
-   "topics": [],
-   "venue": null,
-   "code": [
-    "https://github.com/By-Crux/thinking-faster"
-   ],
-   "project": [
-    "https://by-crux.github.io/thinking-faster/"
-   ],
-   "comment": "19 pages. Project page: https://by-crux.github.io/thinking-faster/ Code, prompts and data: https://github.com/By-Crux/thinking-faster",
-   "authors": [
-    "Sam Padilla"
-   ],
-   "abstract": "Two reasons are usually given for why large language models do not control machines at the motor command level. The first is speed. A fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding. The model may not know the dynamics well enough to choose those commands, however long it thinks. We test them separately on bicycle riding, a clear case of fast control that depends on the dynamics. A simulated Unitree G1 humanoid rides through a slalom in three setups, from an e-bike it is bolted to, to a bike it sits on freely and has to pedal. In the first arm, direct control, frontier models choose joint targets at every step, while we freeze the simulation between steps to give them unlimited time to think. With time frozen, Claude Opus 5.5 finished 5 of 9 first-attempt rides, while Claude Fable 5.2 and GPT 6.2 Astra each finished 2 of their 3. With three seconds per step or in real time no ride finished. In the second arm, code as policy, the same models write a controller and practice it on full rides, within a fixed range of sideways shoves, backpacks and tyre grips. In the third, PPO trains a policy on the same range. Opus's controllers finished 122 of 126 held-out rides inside the practice range against 95 for PPO, and 67 against 55 beyond it. They pedal in full circles, while every PPO policy settled on ratcheting the cranks back and forth. We show that the clock, not missing knowledge, is what stops direct control on two of the three setups, and that writing and practicing code is a promising approach to supply what is still missing on the third, matching or beating PPO on every setup with under a thousandth of its experience. We contribute a design that changes only the clock, a like-for-like comparison with PPO on the same held-out rides, and the code, prompts and data behind every number.",
    "fetched": "2026-12-07"
   },
   {
@@ -497,29 +343,6 @@
     "Chen Feng"
    ],
    "abstract": "Long-term robot autonomy requires spatial memory that persists over time and adapts as the environment changes. Most robotic systems build this memory on dense 3D geometric maps, which are costly to keep semantically up-to-date and degrade as pose and depth errors accumulate over large scenes and long deployments. We argue that precise global geometry as spatial memory is no longer a prerequisite: with today's open-vocabulary perception, vision-language understanding, and learned navigation policies, a memory carefully organized in feature space can be an effective format of robot's spatial memory, and an even better one for long-term deployment in dynamic environments. We present DejaVenu, a metric-free dynamic spatial memory built solely from RGB observations. DejaVenu incrementally consolidates visual experiences into a set of semantic place cells that encode places and associated objects as compact visual-semantic representations. These cells form a graph-structured memory that supports efficient and localized recall, update, and forgetting without expensive global re-mapping or dense semantic-geometric integration. We also introduce DejaZoo, a real-world benchmark of 12 scenes traversed repeatedly with scripted object additions, removals, and relocations. On DejaZoo, DejaVenu outperforms eleven geometric and topological memories in change-aware object state estimation by 14.3 F1 points, with the best retrieval accuracy among RGB-only methods. It also matches memories built from ground-truth depth and pose on GOAT-Bench and, in real-world navigation, improves three navigation policies on two robots.",
-   "fetched": "2026-12-07"
-  },
-  {
-   "id": "2612.06391",
-   "title": "DOLA: Latent Action Representation Learning from Delta Observations",
-   "published": "2026-12-07",
-   "topics": [],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://dola-ssl.github.io"
-   ],
-   "comment": null,
-   "authors": [
-    "Zichen Jeff Cui",
-    "Gaoyue Zhou",
-    "Pierrick Rugery",
-    "Hengkai Pan",
-    "Bowen Tan",
-    "Yann LeCun",
-    "Lerrel Pinto"
-   ],
-   "abstract": "Latent action models aim to learn action representations from video, enabling visuomotor learning beyond action-labeled demonstrations. Since actions cause state changes, their representations should reflect the visual changes they produce. We present DOLA (Delta-Observation Latent Actions), which builds this prior into a jointly learned visual encoder and inverse dynamics model: latent actions are constructed from differences between consecutive observation embeddings, with autoregressive forward prediction and action grounding shaping the representation. We then evaluate latent action models as action representation learners using two standard measures: linear probing of frozen representations, and downstream task performance of policies trained in latent action space. On simulated benchmarks, DOLA achieves the lowest linear probe error on three manipulation benchmarks, and strong downstream policy performance across all four environments, using less than 7% of the parameters of the strongest baseline. Trained on unpaired demonstrations from two robot embodiments, DOLA learns shared action structure that supports cross-embodiment transfer. On a real Franka arm, a single model trained on random task-agnostic calibration data enables zero-shot execution of generated video plans across diverse manipulation tasks, including language-conditioned object pickup in clutter. Videos are available at https://dola-ssl.github.io",
    "fetched": "2026-12-07"
   },
   {
@@ -1810,25 +1633,6 @@
     "Yu-Chiang Frank Wang"
    ],
    "abstract": "Long-horizon memory-dependent manipulation requires Vision-Language-Action (VLA) models to remember past observations and executed actions. While existing methods attach a memory module to maintain visual history, adding more frames to their memory state increases computation and storage overhead without necessarily improving performance, and visual history alone does not record what the robot has done. In this paper, we propose SnapAct, an efficient VLA memory framework that achieves a lightweight and informative memory via visual-action tokens. SnapAct takes a snapshot as a visual anchor at each policy call, and trains a self-supervised action module to summarize the actions executed between these anchors into a token through reconstruction. These visual-action tokens enable memory-enhanced policy learning, turning the VLA into a history-aware policy conditioned on what it saw and did before. Extensive experiments on two long-horizon memory benchmarks demonstrate that SnapAct achieves strong performance with up to $12.8\\times$ less computation and $49\\times$ less storage than state-of-the-art memories. Its memory further helps the policy imitate demonstrated motions in an action-native manner, while each action token can be decoded back into robot actions, keeping every past moment retrievable.",
-   "fetched": "2026-12-03"
-  },
-  {
-   "id": "2612.03306",
-   "title": "Rethinking Active Perception with Passive VLMs",
-   "published": "2026-12-03",
-   "topics": [],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://leesangoh.github.io/rethinking-active-perception/"
-   ],
-   "comment": "Project page: https://leesangoh.github.io/rethinking-active-perception/",
-   "authors": [
-    "Sangoh Lee",
-    "Sangwoo Mo",
-    "Wook-Shin Han"
-   ],
-   "abstract": "Vision-language models (VLMs) excel at interpreting what they see, but the evidence a question needs is often out of view, e.g., inside a closed container or behind an occluding object. Active perception acquires such missing evidence, yet choosing an informative action requires anticipating a view not yet seen. This choice often comes from an exploration strategy developed separately from the model that interprets observations. We show that pretrained VLMs already know how to explore, and identify the conditions under which this capability approaches oracle-view accuracy. One frozen VLM selects camera and interaction commands and decides when to answer, without additional active perception training or an external exploration strategy. We elicit this capability by having the model state the evidence it needs, predict what an action will reveal, and review the resulting observation before choosing its next action. Across 17 tasks and 2,420 ESI-Bench questions, Qwen3.8-27B and Muse Glimmer-30B reach 72.8% and 68.3% average task accuracy, within 0.7 and 2.5 points of their oracle-view accuracies, and on held-out scenes Qwen exceeds the strongest of five exploration baselines by 11.2 points with fewer actions. This elicitation helps when the model reasons over it, raising Qwen's accuracy over the benchmark's original setup by 5.9 points with reasoning but only 0.5 points without it. Most remaining errors come from answering incorrectly despite sufficient evidence or stopping before acquiring it, not from running out of actions. On a physical mobile manipulator, Qwen answers 66.9% of 160 questions across eight tasks, against 24.4% from the initial view and 71.9% from oracle views captured by a human operator.",
    "fetched": "2026-12-03"
   },
   {
