@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "papers": [
   {
    "id": "2612.00725",
    "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
-   "upvotes": 237,
+   "upvotes": 238,
    "hf_date": "2026-12-04",
    "published": "2026-12-02",
    "topics": [
@@ -22,45 +22,6 @@
    "comment": "Technical report. 30 pages, 6 figures, 5 tables",
    "abstract": "As multimodal large language models (MLLMs) move from static perception into embodied agents, they must do more than interpret a curated frame: they must actively explore an environment, synthesize scattered clues, and act reliably as their own interventions reshape the world. Yet existing benchmarks rarely disentangle whether an agent fails to find evidence, reason over it, or execute multi-stage dependencies. We introduce PuzzleMixEscape, an interactive 3D escape-room benchmark of 94 levels spanning six core capabilities and four difficulty tiers that cross exploration scope with puzzle complexity. Across six frontier MLLMs, we uncover a striking knowing--doing chasm: models readily solve standalone puzzles---and reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every level. Trajectory diagnostics show that models usually locate key clues and act purposefully, but struggle to perceive failed physical actions visually and to sustain multi-stage plans. To mitigate long-horizon state loss, we propose CoordMem, an evidence-grounded memory architecture that decouples memory curation from action selection; selectively surfacing task-relevant context lifts escape rate by +4.2%, whereas dumping full memory yields zero gain.",
    "ai_summary": "PuzzleMixEscape is an interactive 3D escape-room benchmark that reveals frontier multimodal large language models struggle with long-horizon exploration and multi-stage reasoning, and CoordMem, an evidence-grounded memory architecture, improves performance by selectively surfacing task-relevant context."
-  },
-  {
-   "id": "2611.18397",
-   "title": "Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent",
-   "upvotes": 174,
-   "hf_date": "2026-11-16",
-   "published": "2026-11-16",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Run Luo",
-    "Kuan Zhang",
-    "Qi Deng",
-    "Yukun Chen",
-    "Zhihao Yang",
-    "Yufei Zhang",
-    "Renrong Hu",
-    "Yi Zhang",
-    "Guiyu Ma",
-    "Tianyu Fan",
-    "Longze Chen",
-    "Hao Sun",
-    "Jiaming Li",
-    "Jiaming Yang",
-    "Xiaohao Liu",
-    "Tao Tan",
-    "Minzheng Wang",
-    "Hangtian Jia",
-    "Shuai Yuan",
-    "Lvdi Wang"
-   ],
-   "organization": null,
-   "github": "https://github.com/RainBowLuoCS/Gamer",
-   "project": "https://mihoyo-gamer.github.io/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "We introduce Gamer, a generalist agent framework built for long-horizon tasks in complex interactive environments. Its end-to-end architecture combines perception, memory management, and multi-step reasoning. A shared training and deployment pipeline supports interaction with both conventional 2D graphical interfaces and complex 3D simulated worlds. We first continue pre-training on a dataset constructed from tens of thousands of hours of device-level keyboard and mouse interaction. These trajectories span simulated games and embodied environments, allowing the model to learn environmental dynamics across both physical and virtual domains. Sparse-thinking instruction tuning then substantially reduces redundant computation while preserving the reasoning needed for complex decisions. We train the policy for long-horizon interaction with a stable multi-turn reinforcement learning method that addresses finite context windows, accumulated rollout errors, and sparse rewards. For real-time interaction, a cloud-edge inference engine serves numerous simulated game environments concurrently, supports unbounded-context execution, and keeps online inference latency low. Across multiple challenging 3D open-world games, Gamer demonstrates solid generalization and operational efficiency comparable to skilled players. It also achieves competitive results on a range of conventional 2D game benchmarks. These results suggest that even repetitive keyboard and mouse trajectories can support substantial gains from scaling data and learning algorithms. Training on these trajectories helps Gamer learn complex skills more steadily in environments with both physical and digital properties. This approach offers a path toward generalist agents that can interact across digital and physical worlds.",
-   "ai_summary": "Gamer is a generalist agent framework that integrates perception, memory, and multi-step reasoning, trained through continued pre-training, sparse-thinking instruction tuning, and multi-turn reinforcement learning to interact efficiently in 2D and 3D environments."
   },
   {
    "id": "2612.05163",
@@ -118,6 +79,26 @@
    "ai_summary": null
   },
   {
+   "id": "2612.03306",
+   "title": "Rethinking Active Perception with Passive VLMs",
+   "upvotes": 33,
+   "hf_date": "2026-12-04",
+   "published": "2026-12-03",
+   "topics": [],
+   "authors": [
+    "Sangoh Lee",
+    "Sangwoo Mo",
+    "Wook-Shin Han"
+   ],
+   "organization": "Pohang University of Science and Technology",
+   "github": "https://github.com/Leesangoh/rethinking-active-perception-code",
+   "project": "https://leesangoh.github.io/rethinking-active-perception/",
+   "arxiv_code": [],
+   "comment": "Project page: https://leesangoh.github.io/rethinking-active-perception/",
+   "abstract": "Vision-language models (VLMs) excel at interpreting what they see, but the evidence a question needs is often out of view, e.g., inside a closed container or behind an occluding object. Active perception acquires such missing evidence, yet choosing an informative action requires anticipating a view not yet seen. This choice often comes from an exploration strategy developed separately from the model that interprets observations. We show that pretrained VLMs already know how to explore, and identify the conditions under which this capability approaches oracle-view accuracy. One frozen VLM selects camera and interaction commands and decides when to answer, without additional active perception training or an external exploration strategy. We elicit this capability by having the model state the evidence it needs, predict what an action will reveal, and review the resulting observation before choosing its next action. Across 17 tasks and 2,420 ESI-Bench questions, Qwen3.8-27B and Muse Glimmer-30B reach 72.8% and 68.3% average task accuracy, within 0.7 and 2.5 points of their oracle-view accuracies, and on held-out scenes Qwen exceeds the strongest of five exploration baselines by 11.2 points with fewer actions. This elicitation helps when the model reasons over it, raising Qwen's accuracy over the benchmark's original setup by 5.9 points with reasoning but only 0.5 points without it. Most remaining errors come from answering incorrectly despite sufficient evidence or stopping before acquiring it, not from running out of actions. On a physical mobile manipulator, Qwen answers 66.9% of 160 questions across eight tasks, against 24.4% from the initial view and 71.9% from oracle views captured by a human operator.",
+   "ai_summary": "Pretrained vision-language models can actively explore to gather missing visual evidence, select actions, and decide when to answer, achieving near oracle-view accuracy without additional active perception training."
+  },
+  {
    "id": "2611.40699",
    "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
    "upvotes": 33,
@@ -141,26 +122,6 @@
    "comment": "40 pages, 13 figures",
    "abstract": "Photography represents one of the largest consumer markets worldwide. However, capturing compelling photographs has long relied on human judgment to actively adjust 3D viewpoints and framing, giving rise to professional photographers. We introduce Embodied Photography, which delegates this decision-making processtoAI:anagentobservesego-centricRGBviewsandexecutescontinuous6-DoFactionsin3Dspacetoseek stronger compositions. Lacking interactive testbeds and aligned trajectory data, prior work relies on 2D edits, open-loop generation, or per-scene search rather than generalizable 3D policies. We build EZCAM: (1) Data: Automated curation and graph search across Internet videos, game engines, and 3D Gaussian Splatting (3DGS) yield 443,811 score-ascending records (347,111 Internet clips, 61,000 game, and 35,700 3DGS trajectories) pairing RGB streams with 6-DoF motions. (2) Benchmark: A 49-scene 3DGS interactive benchmark enables free 6-DoF capture under continuous-path 3D collision checking and unified step budgets. (3) Policy and Insights: We train EZCAM-Policy, a flow-matching Diffusion Transformer with an aesthetic-pretrained encoder and score conditioning that predicts 32-step 6-DoF action chunks for closed-loop control with dynamic onboard top-K shutter selection. Its design reflects two insights: (i) intermediate transitions have locally non-monotonic aesthetics, making long-horizon chunk prediction essential; and (ii) aesthetic pretraining and score features supply compositional priors absent in navigation backbones. EZCAM-Policy outperforms baselines across unseen aesthetic scorers on our benchmark, wins 93.8% of 1,590 blinded human preferences (N= 106) over per-scene best baselines, and transfers zero-shot to live game engines and a DJI Matrice 30T drone with NVIDIA Orin NX.",
    "ai_summary": null
-  },
-  {
-   "id": "2612.03306",
-   "title": "Rethinking Active Perception with Passive VLMs",
-   "upvotes": 31,
-   "hf_date": "2026-12-04",
-   "published": "2026-12-03",
-   "topics": [],
-   "authors": [
-    "Sangoh Lee",
-    "Sangwoo Mo",
-    "Wook-Shin Han"
-   ],
-   "organization": "Pohang University of Science and Technology",
-   "github": "https://github.com/Leesangoh/rethinking-active-perception-code",
-   "project": "https://leesangoh.github.io/rethinking-active-perception/",
-   "arxiv_code": [],
-   "comment": "Project page: https://leesangoh.github.io/rethinking-active-perception/",
-   "abstract": "Vision-language models (VLMs) excel at interpreting what they see, but the evidence a question needs is often out of view, e.g., inside a closed container or behind an occluding object. Active perception acquires such missing evidence, yet choosing an informative action requires anticipating a view not yet seen. This choice often comes from an exploration strategy developed separately from the model that interprets observations. We show that pretrained VLMs already know how to explore, and identify the conditions under which this capability approaches oracle-view accuracy. One frozen VLM selects camera and interaction commands and decides when to answer, without additional active perception training or an external exploration strategy. We elicit this capability by having the model state the evidence it needs, predict what an action will reveal, and review the resulting observation before choosing its next action. Across 17 tasks and 2,420 ESI-Bench questions, Qwen3.8-27B and Muse Glimmer-30B reach 72.8% and 68.3% average task accuracy, within 0.7 and 2.5 points of their oracle-view accuracies, and on held-out scenes Qwen exceeds the strongest of five exploration baselines by 11.2 points with fewer actions. This elicitation helps when the model reasons over it, raising Qwen's accuracy over the benchmark's original setup by 5.9 points with reasoning but only 0.5 points without it. Most remaining errors come from answering incorrectly despite sufficient evidence or stopping before acquiring it, not from running out of actions. On a physical mobile manipulator, Qwen answers 66.9% of 160 questions across eight tasks, against 24.4% from the initial view and 71.9% from oracle views captured by a human operator.",
-   "ai_summary": "Pretrained vision-language models can actively explore to gather missing visual evidence, select actions, and decide when to answer, achieving near oracle-view accuracy without additional active perception training."
   },
   {
    "id": "2611.34115",
@@ -266,6 +227,27 @@
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
   },
   {
+   "id": "2611.38624",
+   "title": "GC-Motion: Streaming Text-to-Motion with Granularity-Aware Conditioning and Contact-Guided Decoding",
+   "upvotes": 10,
+   "hf_date": "2026-12-07",
+   "published": "2026-12-01",
+   "topics": [],
+   "authors": [
+    "Leo Fung",
+    "Jamie",
+    "Jack Yu",
+    "Zhao Wang"
+   ],
+   "organization": "LimX Dynamics",
+   "github": null,
+   "project": "https://gc-motion.pages.dev/live",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Streaming text-to-motion generates continuous motion from instructions that arrive one at a time, without access to future prompts. Training such a model should assign each piece of text to the motion it describes, yet many motion datasets caption entire clips without marking where each action begins and ends. We present GC-Motion, a streaming text-to-motion framework that learns from annotations of different temporal granularity. Its granularity-aware conditioning uses temporally aligned descriptions to supervise token-level diffusion forcing, while clip- and class-level captions train the same generator through whole-window denoising. A generated motion can still exhibit foot sliding when root displacement and local pose are decoded separately. Our contact-guided decoder uses predicted foot contacts and foot kinematics to adjust the horizontal root displacement before each block is emitted. Experiments show that granularity-aware conditioning reduces heading drift when incorporating additional motion data with mixed annotations. With the generator and latents fixed, contact-guided decoding lowers median stance-ankle speed from 5.08 to 1.44 cm/s. Compared with four streaming baselines, GC-Motion scores higher on text matching, smoothness, and physics while meeting our real-time targets. We further demonstrate real-time onboard generation on a full-size humanoid robot.",
+   "ai_summary": "GC-Motion generates continuous motion from sequential text prompts in real time by training with captions of varying temporal granularity and using contact-guided decoding to reduce foot sliding."
+  },
+  {
    "id": "2611.34778",
    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
    "upvotes": 9,
@@ -296,6 +278,80 @@
    "comment": null,
    "abstract": "Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning, struggling with precise manipulation. Vision-language-action (VLA) and world-action (WAM) models are the opposite: they execute fast, smooth control on trained tasks, yet fail under domain shifts or when tasks require long-horizon memory and reasoning. Agentic robots therefore combine VLM reasoning and perception with precise VLA/WAM control through a policy harness. Yet harness design spans thousands of configurations, shifting success by tens of points with the same models. Moreover, testing even one design takes thousands of rollouts at high API and GPU cost, so prior works often commit to a single design chosen from few alternatives. To guide harness design, we evaluate over 470,000 rollouts across eight simulation benchmarks, six VLMs, and 15 VLA/WAM checkpoints. Seven controlled studies show effective harnesses must adapt to both VLM and VLA/WAM capabilities. Our findings specify what structure the VLM's policy code needs, where VLA manipulation needs help from tools and policy code, and when to involve the VLM at test time. The reference recipe X-Harness shows that these findings compose without weight updates, lifting base policies up to +42.8 points across memory, reasoning, and domain shifts.",
    "ai_summary": null
+  },
+  {
+   "id": "2612.05284",
+   "title": "Robots Should Not Start Over",
+   "upvotes": 8,
+   "hf_date": "2026-12-07",
+   "published": "2026-12-04",
+   "topics": [],
+   "authors": [
+    "Zeyu Lou",
+    "Yanhong Zeng",
+    "Shaohan Yu",
+    "Yong Wang",
+    "Ken Li",
+    "Jiazhe Wei",
+    "Wende Tan",
+    "Yujun Shen",
+    "Yukang Cao",
+    "Chenyang Si"
+   ],
+   "organization": null,
+   "github": "https://github.com/robbyant-research/Agentic-SnowBall",
+   "project": "https://robbyant-research.github.io/Agentic-SnowBall/",
+   "arxiv_code": [],
+   "comment": "17 pages, 10 figures. Appendix included",
+   "abstract": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first turns execution records into conditional cases and reusable knowledge, supplying the VLM with applicability conditions and supporting evidence. Using this context, the VLM determines how past experience applies to the current scene and takes new measurements where needed to adapt its actions. Feedback from these actions then informs the memory agent's revisions, closing a recursive loop in which experience guides execution and execution refines experience. Evaluations in simulation and on real robots demonstrate the value of carrying experience forward: SnowBall achieves an average success rate of 56.50% on RoboDojo, while fixed libraries raise task-averaged success on held-out settings from 27.3% to 35.5%. Further evaluations show fewer control decisions in later successful Franka trials and reuse across tasks and embodiments. Together, these results show why robots should not start over with every new task.",
+   "ai_summary": null
+  },
+  {
+   "id": "2611.38651",
+   "title": "ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment",
+   "upvotes": 8,
+   "hf_date": "2026-12-07",
+   "published": "2026-12-01",
+   "topics": [],
+   "authors": [
+    "Jamie",
+    "Leo Fung",
+    "Jack Yu",
+    "Zhao Wang"
+   ],
+   "organization": "LimX Dynamics",
+   "github": null,
+   "project": "https://exechmr.pages.dev/live",
+   "arxiv_code": [],
+   "comment": "Submitted to CVPR2027",
+   "abstract": "Human motion recovery (HMR) from monocular video enables humanoid robot imitation, yet existing methods prioritize pose accuracy without explicitly modeling the transition dynamics required for reliable robot execution. Recent post-hoc fine-tuning with simulation-based tracking feedback treats recovery fidelity and executability as separate objectives, although human motion and robot action describe the same underlying aligned movement. We introduce ExecHMR, which jointly models human motion recovery and robot action prediction in a single training stage through inter-frame transition reasoning. ExecHMR uses a shared temporal Transformer with human reconstruction and temporal action branches, learning inter-frame transition dynamics for reliable execution from controller commands recorded in closed-loop simulation. To unify the two branches around this shared movement, bidirectional kinematic alignment matches label-relative residuals in a common kinematic space and alternates teacher roles, enabling mutual guidance while preserving single-pass inference. On test videos from 3DPW, EMDB and RICH, ExecHMR achieves 86.0% execution success, compared with 79.7% for GENMO and 76.3% for FlowHMR, leading all six baselines with the largest gains on fast motions. It also achieves the lowest camera-space errors on 3DPW and EMDB-1 among compared methods, and we demonstrate deployment on a physical humanoid.",
+   "ai_summary": null
+  },
+  {
+   "id": "2612.06207",
+   "title": "Diffusion-Based View Synthesis Revisited",
+   "upvotes": 8,
+   "hf_date": "2026-12-04",
+   "published": "2026-12-04",
+   "topics": [],
+   "authors": [
+    "Jian Zhang",
+    "Bangya Liu",
+    "Nuo Chen",
+    "Hao Wang",
+    "Sisong Bei",
+    "Xinyu Gong",
+    "Gordon Wetzstein",
+    "Yipeng Wang",
+    "Zhiwen Fan"
+   ],
+   "organization": "Physical Automation Intelligence Lab",
+   "github": "https://github.com/phai-lab/ViewNext",
+   "project": "https://phai-lab.github.io/ViewNext/",
+   "arxiv_code": [],
+   "comment": "Project page: https://phai-lab.github.io/ViewNext/",
+   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+   "ai_summary": "A video diffusion model adapted for novel view synthesis preserves the frozen backbone’s strengths while adding precise camera control, enabling both sparse-view and continuous-trajectory generation with high perceptual quality and low training cost."
   },
   {
    "id": "2612.02438",
@@ -349,32 +405,6 @@
    "comment": "8-page main paper with references and supplementary material (15 pages); 5 figures, 13 tables. Code: https://github.com/starsholic/AeroRSI Project page: https://starsholic.github.io/AeroRSI/",
    "abstract": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at scale and rule-based planners cannot supply reliably. In this paper, we present AeroRSI, a recursive self-improvement framework in which an aerial navigation policy iteratively learns from its own failures. Our key insight is that a failing policy should judge its own repairs by flying on from them. Judged in this way, its sampled actions and even rule-based proposals that hurt it when imitated directly become reliable supervision. Moreover, an episode terminates at its first failure, concealing subsequent failures until the earlier ones are repaired. AeroRSI thus renews its supervision in every round, anchoring the failures of the current policy, verifying repairs by its continuation, and distilling them while keeping its behavior elsewhere. On TravelUAV, three rounds raise the success rate of a supervised 2B-parameter policy from 46.4% to 67.5% and reduce collisions by half, surpassing the previous state of the art by 10.6 points from the same initialization without extra human labels or inference cost. Code and models are available at https://github.com/starsholic/AeroRSI.",
    "ai_summary": null
-  },
-  {
-   "id": "2612.06207",
-   "title": "Diffusion-Based View Synthesis Revisited",
-   "upvotes": 7,
-   "hf_date": "2026-12-04",
-   "published": "2026-12-04",
-   "topics": [],
-   "authors": [
-    "Jian Zhang",
-    "Bangya Liu",
-    "Nuo Chen",
-    "Hao Wang",
-    "Sisong Bei",
-    "Xinyu Gong",
-    "Gordon Wetzstein",
-    "Yipeng Wang",
-    "Zhiwen Fan"
-   ],
-   "organization": "Physical Automation Intelligence Lab",
-   "github": "https://github.com/phai-lab/ViewNext",
-   "project": "https://phai-lab.github.io/ViewNext/",
-   "arxiv_code": [],
-   "comment": "Project page: https://phai-lab.github.io/ViewNext/",
-   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
-   "ai_summary": "A video diffusion model adapted for novel view synthesis preserves the frozen backbone’s strengths while adding precise camera control, enabling both sparse-view and continuous-trajectory generation with high perceptual quality and low training cost."
   },
   {
    "id": "2612.06090",
@@ -542,6 +572,11 @@
    "id": "2610.29677",
    "title": "Toward Recursive Self-Improvement in Physical AI",
    "code": "https://github.com/Physical2RSI/Awesome-Physical2RSI"
+  },
+  {
+   "id": "2611.30254",
+   "title": "Innata-0: A Native Embodied World System with Model-Agent Co-Design",
+   "code": "https://github.com/baai-eai/innata-framework-inference"
   },
   {
    "id": "2611.33010",
