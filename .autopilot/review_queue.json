@@ -2,28 +2,6 @@
  "updated": "2026-12-07",
  "papers": [
   {
-   "id": "2612.00725",
-   "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
-   "upvotes": 238,
-   "hf_date": "2026-12-04",
-   "published": "2026-12-02",
-   "topics": [
-    "datasets"
-   ],
-   "authors": [
-    "Ran Chen",
-    "Haodong Wang",
-    "Haojian Huang"
-   ],
-   "organization": null,
-   "github": "https://github.com/r1234chen/PuzzleMixEscape",
-   "project": "https://r1234chen.github.io/PuzzleMixEscape/",
-   "arxiv_code": [],
-   "comment": "Technical report. 30 pages, 6 figures, 5 tables",
-   "abstract": "As multimodal large language models (MLLMs) move from static perception into embodied agents, they must do more than interpret a curated frame: they must actively explore an environment, synthesize scattered clues, and act reliably as their own interventions reshape the world. Yet existing benchmarks rarely disentangle whether an agent fails to find evidence, reason over it, or execute multi-stage dependencies. We introduce PuzzleMixEscape, an interactive 3D escape-room benchmark of 94 levels spanning six core capabilities and four difficulty tiers that cross exploration scope with puzzle complexity. Across six frontier MLLMs, we uncover a striking knowing--doing chasm: models readily solve standalone puzzles---and reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every level. Trajectory diagnostics show that models usually locate key clues and act purposefully, but struggle to perceive failed physical actions visually and to sustain multi-stage plans. To mitigate long-horizon state loss, we propose CoordMem, an evidence-grounded memory architecture that decouples memory curation from action selection; selectively surfacing task-relevant context lifts escape rate by +4.2%, whereas dumping full memory yields zero gain.",
-   "ai_summary": "PuzzleMixEscape is an interactive 3D escape-room benchmark that reveals frontier multimodal large language models struggle with long-horizon exploration and multi-stage reasoning, and CoordMem, an evidence-grounded memory architecture, improves performance by selectively surfacing task-relevant context."
-  },
-  {
    "id": "2612.05163",
    "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
    "upvotes": 42,
@@ -77,26 +55,6 @@
    "comment": null,
    "abstract": "Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real time, and pursue complex objectives over extended temporal horizons. While recent game agents have demonstrated promising capabilities in small-scale games and isolated segments of AAA titles, sustained gameplay remains challenging due to highly state-dependent action semantics and the tension between real-time responsiveness and long-horizon reasoning. To address these challenges, we introduce ZETA (Zeroth Embodied Task Agent), a generalist embodied agent powered by our trained vision-language model, MOSS-ZETA-preview. ZETA adopts a dual-system architecture that decouples fast, reactive control (System 1) from long-horizon reasoning and memory management (System 2), allowing the agent to respond to immediate environmental changes while maintaining persistent task awareness. Furthermore, we introduce a dual-path inference infrastructure that addresses KV cache inconsistency arising from history compression, enabling efficient inference over prolonged interactions. ZETA successfully completes 20 hours of main-story gameplay in Grand Theft Auto V (GTA V) and demonstrates promising cross-game generalization to Grand Theft Auto VI (GTA VI) in live-streamed gameplay. We release our dual-system agent framework and inference infrastructure, with the model weights to follow upon the official model release. As a bonus, we release gameplay trajectories collected by ZETA in GTA VI to facilitate future research on world models.",
    "ai_summary": null
-  },
-  {
-   "id": "2612.03306",
-   "title": "Rethinking Active Perception with Passive VLMs",
-   "upvotes": 33,
-   "hf_date": "2026-12-04",
-   "published": "2026-12-03",
-   "topics": [],
-   "authors": [
-    "Sangoh Lee",
-    "Sangwoo Mo",
-    "Wook-Shin Han"
-   ],
-   "organization": "Pohang University of Science and Technology",
-   "github": "https://github.com/Leesangoh/rethinking-active-perception-code",
-   "project": "https://leesangoh.github.io/rethinking-active-perception/",
-   "arxiv_code": [],
-   "comment": "Project page: https://leesangoh.github.io/rethinking-active-perception/",
-   "abstract": "Vision-language models (VLMs) excel at interpreting what they see, but the evidence a question needs is often out of view, e.g., inside a closed container or behind an occluding object. Active perception acquires such missing evidence, yet choosing an informative action requires anticipating a view not yet seen. This choice often comes from an exploration strategy developed separately from the model that interprets observations. We show that pretrained VLMs already know how to explore, and identify the conditions under which this capability approaches oracle-view accuracy. One frozen VLM selects camera and interaction commands and decides when to answer, without additional active perception training or an external exploration strategy. We elicit this capability by having the model state the evidence it needs, predict what an action will reveal, and review the resulting observation before choosing its next action. Across 17 tasks and 2,420 ESI-Bench questions, Qwen3.8-27B and Muse Glimmer-30B reach 72.8% and 68.3% average task accuracy, within 0.7 and 2.5 points of their oracle-view accuracies, and on held-out scenes Qwen exceeds the strongest of five exploration baselines by 11.2 points with fewer actions. This elicitation helps when the model reasons over it, raising Qwen's accuracy over the benchmark's original setup by 5.9 points with reasoning but only 0.5 points without it. Most remaining errors come from answering incorrectly despite sufficient evidence or stopping before acquiring it, not from running out of actions. On a physical mobile manipulator, Qwen answers 66.9% of 160 questions across eight tasks, against 24.4% from the initial view and 71.9% from oracle views captured by a human operator.",
-   "ai_summary": "Pretrained vision-language models can actively explore to gather missing visual evidence, select actions, and decide when to answer, achieving near oracle-view accuracy without additional active perception training."
   },
   {
    "id": "2611.40699",
@@ -569,6 +527,11 @@
    "project": "https://atomrecur.github.io/VimRobo/"
   },
   {
+   "id": "2612.03306",
+   "title": "Rethinking Active Perception with Passive VLMs",
+   "code": "https://github.com/Leesangoh/rethinking-active-perception-code"
+  },
+  {
    "id": "2610.29677",
    "title": "Toward Recursive Self-Improvement in Physical AI",
    "code": "https://github.com/Physical2RSI/Awesome-Physical2RSI"
@@ -642,6 +605,11 @@
    "id": "2612.04362",
    "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
    "code": "https://github.com/MirroS-Lab/EmbodiVerse"
+  },
+  {
+   "id": "2612.00725",
+   "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+   "code": "https://github.com/r1234chen/PuzzleMixEscape"
   }
  ]
 }
