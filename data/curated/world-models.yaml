@@ -2219,3 +2219,36 @@
   tags: [world-action-model, efficiency, sim, real, video-generation, pretraining]
   takeaway_en: World action models run future tokens at full depth; LeanWAM routes them sparsely with boundary anchoring, keeping video prediction. 2.04x cheaper training, higher success on LIBERO, RoboTwin 2.0 and real tasks.
   takeaway_zh: 世界动作模型通常让未来 token 走与动作相同的全深度计算；LeanWAM 用边界锚定的稀疏路由，在共享主干内实现非对称计算并保留视频预测目标，报告训练计算成本最多降到约二分之一（2.04×），同时在 LIBERO、RoboTwin 2.0 与真机任务上提高成功率。
+
+- title: 'A Simple World Action Model'
+  type: paper
+  arxiv: '2612.07966'
+  year: 2026
+  rating: 1
+  project: https://haodong2000.github.io/FAR/
+  added: 2026-12-07
+  topics: [world-models, vla]
+  tags: [wam, frozen-backbone, efficiency, real, sim]
+  takeaway_en: 'Good frozen features suffice: FAR regresses action chunks from frozen features with one L1 loss, no future imagination, no fine-tuning; 98.5% on LIBERO, 93.0% on RoboTwin 2.0, 60% vs 0% on real conveyor grasping.'
+  takeaway_zh: 回归即世界动作模型：FAR 冻结视觉主干，仅用 L1 损失从特征直接回归动作块，不做未来想象、不微调编码器。报告 LIBERO 98.5%、RoboTwin 2.0 93.0%；真机传送带抓取在 6 cm/s 下成功率 60%（FastWAM 与 π0.5 为 0%）；H100 上中位延迟约 5.7 ms。
+
+- title: 'Denoising Predictive Coding: End-to-End Generative World Models'
+  type: paper
+  arxiv: '2612.07941'
+  year: 2026
+  project: https://kdwonn.github.io/dpc/
+  added: 2026-12-07
+  topics: [world-models, learning]
+  tags: [world-model, jepa, video, robot-data, real]
+  takeaway_en: 'A video generative model turned JEPA: the denoising loss trains the latent itself, learning structure end to end; a from-scratch DPC-WAM matches larger VLA and WAM models on 4,500 hours of robot data.'
+  takeaway_zh: 把视频生成模型改造成 JEPA 世界模型：用去噪损失本身学隐表征，端到端联合训练动力学，而非在像素或预先固定的 VAE 特征上预测。作者报告 DPC 在真实驾驶与导航上优于冻结表征和确定性预测；从零训练的 DPC-WAM 仅用 4,500 小时机器人数据，参数远少于同类 VLA/WAM 仍性能相当。
+
+- title: 'Invariance Is Not Enough: Action-Grounding for Distractor-Robust Planning with JEPA World Models'
+  type: paper
+  arxiv: '2612.07779'
+  year: 2026
+  added: 2026-12-07
+  topics: [world-models, control]
+  tags: [jepa, world-model, robustness, planning, analysis]
+  takeaway_en: 'JEPA planning needs more than invariance: uncontrolled motion can push control state out of the latent. CALI adds cross-view equivalence and a training-only inverse-dynamics loss, reaching 90%+ with unseen distractors.'
+  takeaway_zh: JEPA 世界模型的规划不能只靠外观不变性：可预测的干扰运动也会把控制相关信息挤出错空间。CALI 在跨视角预测一致性之外，加入只在训练时使用的逆动力学目标（作用于潜空间变化），在 PushT 与 Two-Room 的可见及留出干扰下规划成功率均超过 90%，且不改动规划器。

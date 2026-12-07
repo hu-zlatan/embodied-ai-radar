@@ -3770,3 +3770,75 @@
   tags: [vla, memory, real, long-horizon, efficiency, reasoning]
   takeaway_en: Qwen3.5-4B VLA reasoning over hundreds of past images via cached features, parallel reasoning decoding and grouped action tokens. 74.4% on real shell-game and drawer tasks vs 44.4%; 381 ms at 258k visual tokens.
   takeaway_zh: 基于 Qwen3.5-4B 的 VLA：用缓存视觉特征与模型状态、并行解码推理、成组预测动作 token，从而对数百张历史图像推理并保持实时。报告真机猜壳与抽屉收纳任务平均成功率 74.4%（最强基线 44.4%），单张 H100 上 25.8 万视觉 token 推理 381 ms、100 万 token 824 ms。
+
+- title: '$Ψ_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation'
+  type: paper
+  arxiv: '2612.06431'
+  year: 2026
+  added: 2026-12-07
+  topics: [vla, locomotion]
+  tags: [humanoid, vla, world-model, real, long-horizon, whole-body]
+  takeaway_en: An image world model predicts a future frame; a VLA conditioned on it streams actions to a whole-body controller, sustaining up to five minutes of humanoid loco-manipulation. Reports 25% higher success in novel scenes.
+  takeaway_zh: 可引导的人形 VLA：时间条件图像世界模型先预测未来画面作为目标，再让 VLA 以该画面为条件输出动作，经全身控制器实时执行，实现最长 5 分钟的移动操作；7 项真机任务中，新场景（物体与布局均未见）成功率比最强基线高 25%，跨任务切换进度高 43%。
+
+- title: 'FAR-1: a robotics-native omni-model'
+  type: paper
+  arxiv: '2612.06623'
+  year: 2026
+  added: 2026-12-07
+  topics: [vla, world-models]
+  tags: [foundation-model, multimodal, any-to-any, world-model]
+  takeaway_en: 'A robotics-native any-to-any model: one autoregressive backbone handles text, images, depth, masks and actions; the report claims it beats SAM 3 and DepthAnything3 on perception and rivals frontier VLMs at lower compute.'
+  takeaway_zh: 机器人原生统一模型：单一自回归骨干同时处理文本、图像、深度、分割掩码与机器人动作；技术报告称其在多项感知任务上超过 SAM 3、DepthAnything3 等专用模型，以更低算力与前沿通用模型相当，并能做视觉生成而不损感知与理解。
+
+- title: 'StereoViT: Stereo Vision Transformer for Robust Robot Manipulation'
+  type: paper
+  arxiv: '2612.07985'
+  year: 2026
+  rating: 1
+  project: https://kristen-z.github.io/projects/stereovit
+  added: 2026-12-07
+  topics: [manipulation, perception]
+  tags: [stereo, depth, backbone, manipulation, real, sim]
+  takeaway_en: A single stereo ViT backbone for manipulation that predicts disparity in one feed-forward pass; reports first place on KITTI, ETH3D, Middlebury and Spring, plus higher RoboTwin 2.0 success under domain randomization.
+  takeaway_zh: 给机器人操作用的立体视觉骨干：深度预训练 ViT 分别编码双目图像，再由 Transformer 解码器一次前向回归视差。报告在 KITTI 2012/2015、ETH3D、Middlebury 与 Spring 上全面领先，冻结的立体特征在 RoboTwin 2.0 域随机化下成功率明显高于扩散策略基线，真机未见场景同样有效。
+
+- title: 'Cléo: From Robot-Use To Robot-Dev Agents'
+  type: paper
+  arxiv: '2612.07934'
+  year: 2026
+  added: 2026-12-07
+  topics: [vla, learning]
+  tags: [agent, robot-dev, rl, sim, real, automation]
+  takeaway_en: 'Robot-dev agents instead of slow per-step reasoning: the agent builds a simulated environment, generates data, trains a policy and iterates until a fast controller deploys on real robots, with zero task-specific demos.'
+  takeaway_zh: 机器人开发智能体：不在推理时逐步调用大模型，而是由 Cléo 自己搭建仿真环境、生成数据、训练策略并自主迭代，最终把快速控制器部署到真机。无需任务级人类示教，任务覆盖反应式控制、精密操作与多臂协同。
+
+- title: 'Robot morphology bridges task intent and robot-native action for embodied intelligence'
+  type: paper
+  arxiv: '2612.07456'
+  year: 2026
+  added: 2026-12-07
+  topics: [vla, learning]
+  tags: [cross-embodiment, morphology, zero-shot, generalization, sim]
+  takeaway_en: 'Morphology pretraining lets a policy read the target body''s description and map task intent to feasible actions: zero-shot success rises from 8.1% to 44.8%, and 11.6% to 38.5% over 36 unseen arm-gripper pairs.'
+  takeaway_zh: 面向机器人形态的表征预训练：EmbodiVerse-110K 收录 11 万余种可追溯构型，策略读取目标机器人描述，把共享任务意图转成该体可执行的动作，无需目标本体示教或参数更新；6–7 自由度末端空间迁移的零样本成功率从 8.1% 升到 44.8%，36 种未见机械臂-夹爪组合从 11.6% 升到 38.5%。
+
+- title: 'TRACE: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection'
+  type: paper
+  arxiv: '2612.06941'
+  year: 2026
+  added: 2026-12-07
+  topics: [vla]
+  tags: [vla, failure-detection, attention, real, reliability]
+  takeaway_en: 'A lightweight VLA failure detector reusing the action expert''s action-to-action attention: failures are preceded by stalled, oscillatory or dispersed patterns, spotted in one forward pass across pi0, pi0.5 and RhinoVLA.'
+  takeaway_zh: VLA 失败检测：复用动作专家中的 action-to-action 注意力，发现失败前常出现停滞、振荡或分散的模式，用一个轻量检测器建模动作块内部关系及其跨重规划演化，单次前向即可判断；在 π0、π0.5、RhinoVLA 与真机任务上准确率和及时性领先，延迟开销可忽略。
+
+- title: 'From Expert Paths to Task Failure: Visual Backdoors in MoE Robot Policies'
+  type: paper
+  arxiv: '2612.07000'
+  year: 2026
+  added: 2026-12-07
+  topics: [vla, learning]
+  tags: [vla, moe, security, backdoor, libero]
+  takeaway_en: 'Visual backdoors for MoE VLA policies: trigger-conditioned routing plus task-disrupting supervision drops closed-loop success to 0-0.2% while clean success stays 92.5-98.8% across 40 LIBERO tasks.'
+  takeaway_zh: 混合专家 VLA 的视觉后门：用触发图案定向激活指定专家，并对整条策略施加破坏性动作监督，同时以门控分布匹配与流速度蒸馏维持干净输入下的行为。在 HiMoE-VLA 四个 LIBERO 套件共 40 个任务上，干净成功率 92.5%–98.8%，触发后降至 0%–0.2%。

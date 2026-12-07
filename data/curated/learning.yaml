@@ -2052,3 +2052,66 @@
   tags: [rl, sim, libero, robotwin, evaluation]
   takeaway_en: 'Editors trained on 112 LIBERO-130 source tasks transfer to editor-held-out tasks: held-out success rises from 23.3% to 50.0-57.6% with no updates. Rescue grows with source breadth; harm tracks correction size.'
   takeaway_zh: 研究动作编辑能否跨任务共享：在 LIBERO-130 上用 112 个源任务训练编辑器，在不做更新的留出任务上把平均成功率从 23.3% 提到 50.0–57.6%；增益等于被救回的回合减受损回合，随源任务广度增加救回上升、损害下降，而损害随修正幅度增大——软惩罚配方损害 4.9–6.2% 留出回合，输出有界为 10.2%。
+
+- title: 'BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies'
+  type: paper
+  arxiv: '2612.07080'
+  year: 2026
+  added: 2026-12-07
+  topics: [learning, sim]
+  tags: [agent, coding-agent, sim, real, deployment, autonomy]
+  takeaway_en: 'Compute at development time, not inference: coding agents write controllers and fork sessions when stuck, grafting only gated changes; the frozen LLM-free policy scores 86.4 on 54 RoboDojo variants vs 74.2 official best.'
+  takeaway_zh: 把算力花在开发期而非推理期：编码智能体先写机器人控制器，卡住时分叉出并行会话，只有通过预注册配对检验的改动才被合回。12 轮、约 1.7 万次仿真批次后得到不调用大模型的冻结策略，在 RoboDojo 全部 54 个任务变体上得分 86.4、成功率 81.0%（最强官方提交 74.2 / 68.9%），并迁移到真机双臂。
+
+- title: 'Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics'
+  type: paper
+  arxiv: '2612.06920'
+  year: 2026
+  code: https://github.com/By-Crux/thinking-faster
+  project: https://by-crux.github.io/thinking-faster/
+  added: 2026-12-07
+  topics: [learning, vla]
+  tags: [llm, code-as-policy, rl, humanoid, benchmark, real]
+  takeaway_en: 'Frontier models ride a simulated G1 bike 5 of 9 first tries with time frozen, none in real time: the clock, not knowledge, blocks direct control. Controllers they write beat PPO, 122 vs 95 of 126 held-out rides.'
+  takeaway_zh: 大模型能否直接控制快动力学：冻结仿真时钟时，前沿模型在 G1 骑车过桩上 9 次首试成功 5 次；一旦限制为每步 3 秒或实时，则无一完成，瓶颈是时钟而非知识。让模型写控制器并在完整骑行上练习，Opus 的控制器在 126 次留出骑行中成功 122 次（PPO 95 次），所用经验不到 PPO 的千分之一。
+
+- title: 'AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments'
+  type: paper
+  arxiv: '2612.06980'
+  year: 2026
+  added: 2026-12-07
+  topics: [learning, locomotion]
+  tags: [rl, vlm, reward-design, humanoid, cross-embodiment, real]
+  takeaway_en: 'One human video, any body: a VLM splits the task into stages and writes a reward per stage, filtering the 95% of first attempts that give no signal, with a continuity constraint. 68.1-98.6% success on B1Z1, G1 and CURI.'
+  takeaway_zh: 一段人类视频即可为不同机器人训练移动操作策略：VLM 把长程任务拆成阶段、从视频读出意图并为每阶段写奖励，先筛掉无法训练的奖励（作者称 95% 的首次子任务奖励没有学习信号），再用技能连续性约束防止后续阶段遗忘。在四足机械臂 B1Z1、人形 G1 与轮式 CURI 上，单一视频达到 68.1%–98.6% 成功率。
+
+- title: 'DOLA: Latent Action Representation Learning from Delta Observations'
+  type: paper
+  arxiv: '2612.06391'
+  year: 2026
+  project: https://dola-ssl.github.io
+  added: 2026-12-07
+  topics: [learning, manipulation]
+  tags: [latent-action, world-model, video, cross-embodiment, real]
+  takeaway_en: 'Latent actions as visual deltas: DOLA derives them from consecutive-observation embedding differences with jointly learned encoder and inverse dynamics, under 7% of baseline parameters, and transfers across embodiments.'
+  takeaway_zh: 把潜动作定义为相邻观测嵌入之差：DOLA 联合学习视觉编码器与逆动力学模型，并用自回归前向预测和动作对齐塑造表征。三个操作基准上线性探针误差最低，参数不到最强基线的 7%；用两个本体的无配对演示学出共享动作结构，真机 Franka 上用任务无关标定数据训练单一模型即可零样本执行视频计划。
+
+- title: 'Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show'
+  type: paper
+  arxiv: '2612.06775'
+  year: 2026
+  added: 2026-12-07
+  topics: [learning]
+  tags: [survey, self-improvement, rsi, agent, evaluation]
+  takeaway_en: 'Survey of embodied recursive self-improvement: each gain traced to the artifact changed, the feedback environment and the comparison used; physical experiments show gains, but few isolate the procedure itself.'
+  takeaway_zh: 具身智能体递归自我改进的实证综述：把每项增益追溯到究竟改变了什么（策略、技能库、奖励与课程、智能体自写训练代码、硬件）、反馈来自哪个环境、与什么比较。真机实验显示机器人能定向收集经验、复用修复并反复改进策略，但少有工作能干净隔离改进过程本身的贡献；作者据此提出计入机器时间、重置与人工协助的配对实验设计。
+
+- title: 'Learning to Catch a Rocket Booster with Residual Reinforcement Learning'
+  type: paper
+  arxiv: '2612.06528'
+  year: 2026
+  added: 2026-12-07
+  topics: [learning, control]
+  tags: [rl, residual, control, sim, mujoco]
+  takeaway_en: 'Residual RL catches a rocket booster: one policy commands vehicle and a rotating tower under seven conditions; PPO from scratch never succeeds, residual PPO reaches 65.2+/-3.2% vs 57.9% for the controller alone.'
+  takeaway_zh: 用残差强化学习回收火箭助推器：单一策略同时控制助推器（油门、双摆角、滚转力矩）与可旋转、可伸缩的捕获臂，且七个条件同时满足才算接住。从头训练的 PPO 从未成功；在级联控制器上加残差、并把每个动作保持 5 个仿真步后，残差 PPO 成功率达 65.2±3.2%（最佳 72.5%），控制器本身为 57.9%。

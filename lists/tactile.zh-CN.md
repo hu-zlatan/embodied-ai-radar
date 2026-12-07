@@ -2,7 +2,7 @@
 
 _触觉传感器、触觉表征与接触丰富的控制。_
 
-共 89 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/tactile.yaml`](../data/curated/tactile.yaml) 生成，请勿直接编辑。
+共 90 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/tactile.yaml`](../data/curated/tactile.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/tactile.html) · [English](tactile.md)
 
@@ -57,6 +57,7 @@ _触觉传感器、触觉表征与接触丰富的控制。_
 - **[Tactile-Based Robotic Manipulation: From Mechanics-Driven to Data-Driven Perspectives](https://arxiv.org/abs/2610.30438)** (2026) — 综述（Annual Review of Control, Robotics, and Autonomous Systems 录用稿）：从接触力学建模到数据驱动学习，梳理触觉操作的发展，涵盖传感基础、状态表征、模仿学习、强化学习、VLA 与预测模型。
 - **[TactileStep: Sole Tactile Learning for Regulating Foot-Terrain Interaction in Humanoid Locomotion](https://arxiv.org/abs/2609.28959)** (2026) — CoRL 2026 Spotlight。把足底压力感知引入人形运动控制，目标是比“能完成但落地粗暴”的跑酷策略更柔和的足地接触。
 - **[Touch2Trace: Tactile-Driven Imitation Learning for Dexterous Cable Tracing](https://arxiv.org/abs/2609.15921)** (2026) — Touch2Trace 仅凭触觉让灵巧手完成线缆穿引：为 32x32 压阻触觉传感器自监督预训练编码器，配合 60 Hz 的轻量 Transformer 行为克隆策略；成功率 93%，无触觉时为 0%。
+- **[TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining](https://arxiv.org/abs/2612.07347)** (2026) — 无需成对接触数据的触觉重定向：把人类手套与机械手的传感器布局配准到同一 MANO 曲面，用自监督的传感器内 Transformer 锐化接触足迹，再用单调校准器对齐响应量级；冻结的模型即可把人类触觉迁移到未见过的异构电子皮肤，恢复细粒度接触并抑制跨指串扰，少示教下也能改善闭环操作。 · [项目页](https://touchhub2027.github.io/)
 - **[UniVTAC: A Unified Simulation Platform for Visuo-Tactile Manipulation Data Generation, Learning, and Benchmarking](https://arxiv.org/abs/2602.10093)** (2026) — 视触觉仿真数据合成平台，支持三种常用传感器，并基于合成数据训练视触觉编码器、发布 8 个任务的基准。报告基准成功率提升 17.1%，真机提升 25%。 · [代码](https://github.com/univtac/UniVTAC) · [项目页](https://univtac.github.io/)
 - **[VecTile: A Low-Cost Flexible Tactile Array for 3-DoF Force Sensing](https://arxiv.org/abs/2610.31472)** (2026) — 6 毫米厚的柔性触觉阵列：压阻层上的硅胶凸点把切向力转成可区分的压力分布，实现每个触点的三轴力测量；4x4 阵列成本不到 35 美元。报告称其提升了扩散策略插插头任务的表现。 · [项目页](https://jiannnh.github.io/VecTile/)
 - **[WT-UMI: Tactile-based Whole-Body Manipulation via Force-Supervised Contact-Aware Planning](https://arxiv.org/abs/2606.13232)** (2026) — 可穿戴的全身触觉接口，可用于人类演示和人形遥操作；规划器同时预测末端位姿与接触力，作为触觉导纳控制器的参考。在五个富接触任务上验证。 · [项目页](https://wt-umi.github.io/WTUMI/)
@@ -100,4 +101,4 @@ _触觉传感器、触觉表征与接触丰富的控制。_
 
 **另见**
 
-[Never Too Late for Force](vla.zh-CN.md), [CoRA-VTLA](vla.zh-CN.md), [FORTH](vla.zh-CN.md), [FORCA](manipulation.zh-CN.md), [ContactBench 1.0](manipulation.zh-CN.md), [CARD](manipulation.zh-CN.md), [ForceLDM](manipulation.zh-CN.md), [DeCAL](manipulation.zh-CN.md), [DexRemo](manipulation.zh-CN.md), [SwapBot In The Wild](manipulation.zh-CN.md), [Physical Canvas](world-models.zh-CN.md), [DIFFTACTILE](sim.zh-CN.md), [Taccel](sim.zh-CN.md), [TacEx](sim.zh-CN.md), [EgoExplorer](datasets.zh-CN.md), [DexHLM](datasets.zh-CN.md), [PULSE](datasets.zh-CN.md), [ORCA](hardware.zh-CN.md), [Learning Visuotactile Skills with Two Multifingered Hands](hardware.zh-CN.md), [DOGlove](hardware.zh-CN.md), [SwapBot](hardware.zh-CN.md), [RUMI](hardware.zh-CN.md), [Self-Sensing Compliant Anthropomorphic Hand for Speed-Dictated Shared Force Control in Teleoperation](hardware.zh-CN.md)
+[Never Too Late for Force](vla.zh-CN.md), [CoRA-VTLA](vla.zh-CN.md), [FORTH](vla.zh-CN.md), [FORCA](manipulation.zh-CN.md), [ContactBench 1.0](manipulation.zh-CN.md), [CARD](manipulation.zh-CN.md), [ForceLDM](manipulation.zh-CN.md), [DeCAL](manipulation.zh-CN.md), [DexRemo](manipulation.zh-CN.md), [SwapBot In The Wild](manipulation.zh-CN.md), [Physical Canvas](world-models.zh-CN.md), [DIFFTACTILE](sim.zh-CN.md), [Taccel](sim.zh-CN.md), [TacEx](sim.zh-CN.md), [EgoExplorer](datasets.zh-CN.md), [DexHLM](datasets.zh-CN.md), [PULSE](datasets.zh-CN.md), [MT-HOI](datasets.zh-CN.md), [ORCA](hardware.zh-CN.md), [Learning Visuotactile Skills with Two Multifingered Hands](hardware.zh-CN.md), [DOGlove](hardware.zh-CN.md), [SwapBot](hardware.zh-CN.md), [RUMI](hardware.zh-CN.md), [Self-Sensing Compliant Anthropomorphic Hand for Speed-Dictated Shared Force Control in Teleoperation](hardware.zh-CN.md)
