@@ -82,6 +82,45 @@
    "ai_summary": null
   },
   {
+   "id": "2612.05701",
+   "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+   "upvotes": 32,
+   "hf_date": "2026-12-08",
+   "published": "2026-12-04",
+   "topics": [],
+   "authors": [
+    "Shiyu Huang",
+    "Junjie He",
+    "Lianrui Fan",
+    "Qize Yu",
+    "Zetian Song",
+    "Wenxuan Song",
+    "Ieng Hou U",
+    "Peiyan Li",
+    "Yifan Xie",
+    "Jinkun Liu",
+    "Wen-Tse Chen",
+    "Huixuan Cheng",
+    "Ji Xie",
+    "Yue Chen",
+    "Yuran Wang",
+    "Kaixuan Wang",
+    "Hongming Chen",
+    "Jiadi You",
+    "Yiming Qin",
+    "Bowen Ping"
+   ],
+   "organization": "Roban",
+   "github": "https://github.com/Roban-AI/levels-of-embodied-intelligence",
+   "project": "https://roban-ai.github.io/blog/levels-of-embodied-intelligence/",
+   "arxiv_code": [
+    "https://github.com/Roban-AI/levels-of-embodied-intelligence"
+   ],
+   "comment": "47 pages, 8 figures, 15 tables. Project lead: Shiyu Huang. Corresponding author: Baoqiu Cui. Project page: https://roban-ai.github.io/blog/levels-of-embodied-intelligence Companion repository: https:/",
+   "abstract": "We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities. The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy. Operating experience can change policies, executable skills, or persistent memory. A retained skill can improve later behavior even when the underlying model weights stay fixed. Our evaluation protocol measures gains on tasks held out from practice across operating periods, using a matched control with the updated weights, skills, or memory held fixed to estimate the effect of the update. A reporting template traces each retained update to its source and records the human effort involved in practice, resets, and approval. We audited public evidence for 24 selected systems. The reports document different parts of the learning cycle, from months of experience collection to skill gains within individual sessions. No system in the sample had public evidence that met the full criteria for sustained autonomous improvement, mainly because physical runs were short or lacked matched controls. The roadmap proposes experiments to compare learning in service with further offline training, test retention of earlier skills through self-initiated learning cycles, and assess revised learning procedures on fresh learners facing unfamiliar tasks. The comparisons account for computation, robot time, and human assistance.",
+   "ai_summary": "A six-level framework for embodied intelligence evaluates how deployed systems retain and improve capabilities, and an audit of 24 systems finds no public evidence meeting full criteria for sustained autonomous improvement due to short physical runs and missing matched controls."
+  },
+  {
    "id": "2611.34115",
    "title": "A Simple Yet Effective Agent for Open-World Aerial Object Search",
    "upvotes": 24,
@@ -398,7 +437,7 @@
   {
    "id": "2611.36923",
    "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
-   "upvotes": 6,
+   "upvotes": 7,
    "hf_date": "2026-12-07",
    "published": "2026-11-30",
    "topics": [],
@@ -458,37 +497,9 @@
    "ai_summary": null
   },
   {
-   "id": "2612.02878",
-   "title": "Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation",
-   "upvotes": 6,
-   "hf_date": "2026-12-03",
-   "published": "2026-12-03",
-   "topics": [
-    "control"
-   ],
-   "authors": [
-    "Yuan Gao",
-    "Chen Li",
-    "Lim Yung Loon",
-    "Finn Rasmus Schäfer",
-    "Felix Jahncke",
-    "Mattia Piccinini",
-    "Qunying Song",
-    "Sebastian Schmidt",
-    "Johannes Betz"
-   ],
-   "organization": "TUM - Professorship of Autonomous Vehicle Systems",
-   "github": null,
-   "project": "https://tum-avs.github.io/Loop2Scenic/",
-   "arxiv_code": [],
-   "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
-   "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
-   "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
-  },
-  {
    "id": "2612.01893",
    "title": "KnowinAgent-for-RoboDojo Technical Report",
-   "upvotes": 5,
+   "upvotes": 6,
    "hf_date": "2026-12-04",
    "published": "2026-12-02",
    "topics": [
@@ -523,6 +534,34 @@
    "comment": null,
    "abstract": "We present KnowinAgent-for-RoboDojo (KARD), an embodied-agent harness for bimanual manipulation built around a fixed vision-language model (VLM) without demonstrations or weight updates. A coding agent controls both arms through short Python programs with immediate outcome checks, delegating fine contact alignment to a local agent under explicit step and motion limits. During scored practice, the agent edits instructions and Python helpers through interaction; cross-run review removes scene-specific coordinates and angles before freezing the skill for testing. At test time, active wrist views and calibrated 3D tools estimate object poses from RGB images alone, while stage budgets and home-return checks bound recovery. In local evaluation across 270 RoboDojo episodes (54 task variants), the RSI version of KARD with GPT-6 Astra achieves a mean score of 87.60/100 (82.8% success rate) from a median of two practice episodes and reuses standard-layout skills unmodified on 11 of 12 randomized variants. Without demonstrations, KARD also achieves 95.0% average success across 10 RoboTwin 2.0 tasks and improves the open-weight Qwen3.8-Flash-Next on RoboDojo from 31.4 to 36.8. Physical trials demonstrate online correction under grasp slip, transparent-object depth failure, and occlusion.",
    "ai_summary": "A fixed vision-language model embodied agent controls bimanual robot arms through editable Python programs and local contact alignment, achieving high manipulation success without demonstrations or weight updates."
+  },
+  {
+   "id": "2612.02878",
+   "title": "Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation",
+   "upvotes": 6,
+   "hf_date": "2026-12-03",
+   "published": "2026-12-03",
+   "topics": [
+    "control"
+   ],
+   "authors": [
+    "Yuan Gao",
+    "Chen Li",
+    "Lim Yung Loon",
+    "Finn Rasmus Schäfer",
+    "Felix Jahncke",
+    "Mattia Piccinini",
+    "Qunying Song",
+    "Sebastian Schmidt",
+    "Johannes Betz"
+   ],
+   "organization": "TUM - Professorship of Autonomous Vehicle Systems",
+   "github": null,
+   "project": "https://tum-avs.github.io/Loop2Scenic/",
+   "arxiv_code": [],
+   "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
+   "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
+   "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
   }
  ],
  "curated_link_updates": [
