@@ -4,7 +4,7 @@
   {
    "id": "2612.05701",
    "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
-   "upvotes": 112,
+   "upvotes": 121,
    "hf_date": "2026-12-08",
    "published": "2026-12-04",
    "topics": [],
@@ -123,7 +123,7 @@
   {
    "id": "2612.11007",
    "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
-   "upvotes": 31,
+   "upvotes": 32,
    "hf_date": "2026-12-08",
    "published": "2026-12-08",
    "topics": [
@@ -659,6 +659,53 @@
    "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
    "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
    "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
+  },
+  {
+   "id": "2612.10781",
+   "title": "The Illusion of Success: Why Valid Demonstrations Break Visuomotor Policies",
+   "upvotes": 5,
+   "hf_date": "2026-12-08",
+   "published": "2026-12-08",
+   "topics": [
+    "manipulation"
+   ],
+   "authors": [
+    "Hanyun Cui",
+    "Lingwei Cao",
+    "Kangye Ji",
+    "Yuan Meng",
+    "Zhi Wang"
+   ],
+   "organization": "Tsinghua University",
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Task success is the standard filter for keeping robot demonstrations. Yet successful demonstrations can still make strong visuomotor policies freeze in place or fail under new camera views. Our key insight is that task success verifies only open-loop action completion and leaves closed-loop visual observations unchecked. In this paper, we move beyond outcome-only filtering to formalize closed-loop reliability, revealing why outcome-valid demonstrations still break visuomotor policies and establishing principled criteria to prevent these failures. In time, a pause reaching one action-chunk execution window pairs a still image with zero motion. Executing zero motion leaves the image unchanged, locking the robot in a Freezing Trap. In space, generalizing to large camera shifts requires both true 3D perspective and object visibility. While 2D edits lack 3D parallax, naive 3D re-rendering preserves physical success yet clips key objects out of frame, leaving the policy visually blind. We introduce an annotation-free framework combining pause trimming, visibility-guarded viewpoint re-rendering, and test-time sampling with no new data. During offline curation, pause trimming keeps pauses below the execution window, and viewpoint re-rendering rejects 3D views clipping key objects. At deployment, test-time sampling draws multiple action chunks from frozen weights to escape residual freezing without retraining. Experiments across LIBERO, LIBERO-Plus, RoboCasa365, and a physical Franka FR3 arm show that our framework eliminates the Freezing Trap across π_{0.5}, GR00T N1.7, and OpenWAM, surpasses native baselines under severe camera shifts, and delivers consistent gains in real-human teleoperation and physical manipulation. Code will be released soon.",
+   "ai_summary": "A framework combining pause trimming, visibility-guarded viewpoint re-rendering, and test-time sampling improves closed-loop reliability of visuomotor policies under camera shifts without new data or retraining."
+  },
+  {
+   "id": "2612.07980",
+   "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+   "upvotes": 5,
+   "hf_date": "2026-12-08",
+   "published": "2026-12-07",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Jaden Park",
+    "Yiqun Mei",
+    "Yong Jae Lee",
+    "Shraman Pramanick"
+   ],
+   "organization": "Adobe",
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56\\,dB. We will release all code, data, and model checkpoints.",
+   "ai_summary": null
   }
  ],
  "curated_link_updates": [
@@ -818,6 +865,7 @@
   {
    "id": "2612.02290",
    "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+   "code": "https://github.com/CognitiveAISystems/GigaEvo-Robotics",
    "project": "https://gigaevo-robotics.com/"
   },
   {
