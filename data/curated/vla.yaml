@@ -3842,3 +3842,77 @@
   tags: [vla, moe, security, backdoor, libero]
   takeaway_en: 'Visual backdoors for MoE VLA policies: trigger-conditioned routing plus task-disrupting supervision drops closed-loop success to 0-0.2% while clean success stays 92.5-98.8% across 40 LIBERO tasks.'
   takeaway_zh: 混合专家 VLA 的视觉后门：用触发图案定向激活指定专家，并对整条策略施加破坏性动作监督，同时以门控分布匹配与流速度蒸馏维持干净输入下的行为。在 HiMoE-VLA 四个 LIBERO 套件共 40 个任务上，干净成功率 92.5%–98.8%，触发后降至 0%–0.2%。
+
+- title: 'Credit Where Credit Is Due: Milestone-Guided Reinforcement Learning for Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.09598'
+  year: 2026
+  project: https://jyugo-15.github.io/Every-Step-Counts/
+  added: 2026-12-08
+  topics: [vla, learning]
+  tags: [vla, rl, post-training, credit-assignment, sim]
+  takeaway_en: 'Milestone-guided RL for VLA post-training: a verifier rewards intermediate achievements at their completion times, so failed rollouts still teach. Reports +6.8% on LIBERO-Long and +6.0% on RoboTwin 2.0 with pi0.5.'
+  takeaway_zh: 面向 VLA 后训练的里程碑引导强化学习：用验证器识别多模态 rollout 中已完成的中途成就，并在完成时刻给奖励，让失败轨迹也能提供学习信号、缩短反馈延迟；在 LIBERO 与 RoboTwin 2.0 上评测三种 VLA，报告 π0.5 在 LIBERO-Long 提升 6.8%、RoboTwin 2.0 平均提升 6.0%。
+
+- title: 'RoboMOPD: Interaction-Efficient Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.09185'
+  year: 2026
+  project: https://zh-xinyu.github.io/robomopd-page
+  added: 2026-12-08
+  topics: [vla, learning]
+  tags: [vla, distillation, flow-matching, efficiency, sim]
+  takeaway_en: 'Consolidating fragmented VLA specialists into one policy: multi-teacher on-policy flow distillation with rollout reuse and calibrated allocation; at matched budgets, +15.8 and +6.2 points on RoboTwin 2.0 and LIBERO.'
+  takeaway_zh: 把分散的 VLA 专家合并成一个共享策略：多教师同策略蒸馏，按任务路由做解析 KL 流蒸馏，并用 rollout 复用与按进度校准的配额分配。在 RoboTwin 2.0 与 LIBERO 上合并 π0.5 SFT 与 GR00T RL 专家，相同轨迹预算下比标准 MOPD 分别提升 15.8 与 6.2 个百分点，教师-学生最大差距缩小约 40%。
+
+- title: 'SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models'
+  type: paper
+  arxiv: '2612.09158'
+  year: 2026
+  added: 2026-12-08
+  topics: [vla, navigation]
+  tags: [vla, harness, replanning, efficiency, real]
+  takeaway_en: 98.8% of fixed-interval planner calls repeat the current subgoal. SEER queries the frozen planner only on a changed goal predicate or deviating motion, cutting inferences 5-11x and nearly doubling long-horizon success.
+  takeaway_zh: 冻结机器人基础模型的固定间隔重规划很浪费：作者统计 98.8% 的规划器调用在重复当前子目标。SEER 只在目标谓词变化或观测运动偏离预测时触发规划，并用 Kalman 估计物体状态、事件记忆与保形校准的安全过滤；三个基准、三个规划器、六个策略上长程与记忆任务成功率接近翻倍，规划调用减少 5–11 倍，运行期新增禁区零进入。
+
+- title: 'EvoTac-VLA: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation'
+  type: paper
+  arxiv: '2612.09116'
+  year: 2026
+  project: https://diopwang.github.io/EvoTac-VLA/
+  added: 2026-12-08
+  topics: [vla, tactile, manipulation]
+  tags: [vla, tactile, contact, real, sim]
+  takeaway_en: 'Visuotactile VLA with contact foresight: tokens inside the action expert let denoising actions read predicted interaction, and a dynamics expert encodes tactile history; 83.5% UniVTAC, 77.3% over five real tasks.'
+  takeaway_zh: 带接触前瞻的视触觉 VLA：在动作专家内嵌可学习的触觉与视觉前瞻 token，让去噪中的动作单向读取未来交互表征；另有触觉动力学专家在 3D 力与力变化监督下编码短时触觉历史。报告 UniVTAC 83.5%、OpenViTac 70.16%、五项真机任务平均 77.3%，分别比 FTP-1 高 16.83、9.50 与 25.3 个百分点。
+
+- title: 'TopoDex: Topology-Structured Action Generation for Dexterous Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.08770'
+  year: 2026
+  added: 2026-12-08
+  topics: [vla, manipulation]
+  tags: [vla, dexterous, hand, topology, sim]
+  takeaway_en: 'Dexterous VLAs with hand topology built in: a shared TopoHand-21 interface plus global palm and local finger experts; robot-only training gives 68.08% RoboCasa and 72.33% DexMimicGen, +12.0 and +4.3 over StarVLA.'
+  takeaway_zh: 把手的拓扑结构写进灵巧 VLA：用人类与机器人共享的 TopoHand-21 几何接口，全局专家预测手掌轨迹，局部拓扑专家按骨骼连接、时序与指间交互生成手指动作，再经本体适配器转成原生指令。仅用机器人数据训练时，RoboCasa 68.08%、DexMimicGen 72.33%，比 StarVLA 高 12.00 与 4.33 个百分点；人类预训练进一步提升。
+
+- title: 'SG2Dex: Transferring Gripper VLAs to Dexterous Hands via Selective Adaptation'
+  type: paper
+  arxiv: '2612.08689'
+  year: 2026
+  project: https://sg2dex.caicai0052.workers.dev
+  added: 2026-12-08
+  topics: [vla, manipulation]
+  tags: [vla, dexterous, transfer, real]
+  takeaway_en: 'Gripper-to-dexterous transfer is asymmetric: arms carry over, hands do not. SG2Dex decouples arm and hand actions, conditions hands on arm context and anchors features to the frozen policy; best on 2 real robots.'
+  takeaway_zh: 从二指夹爪到灵巧手的迁移并不对称：手臂动作大体可复用，而手部控制需要大量本体特化。SG2Dex 把手臂与手部动作表示解耦，让手部预测以可迁移的手臂上下文为条件，并把部分多模态表征软锚定到冻结的夹爪策略；在两台真机、七项任务上均优于对比方法，多阶段任务收益最大。
+
+- title: 'Mixed-Initiative Hierarchical Robot Control with Procedural Memory'
+  type: paper
+  arxiv: '2612.08595'
+  year: 2026
+  added: 2026-12-08
+  topics: [vla, learning]
+  tags: [vla, hierarchical, memory, long-horizon, real]
+  takeaway_en: 'Mixed-initiative hierarchy with procedural memory: System 1 predicts actions and subgoal progress, so the VLA decides when to deliberate; System 2 plans and distils task recipes. 45.5% on RoboCasa365 vs 16.9% for pi0.5.'
+  takeaway_zh: 带程序性记忆的混合主动分层控制：System 1 同时预测动作与子目标完成进度，让 VLA 参与决定何时需要进一步推理；System 2 在规划、执行、总结三种模式下维护里程碑计划、监控执行并把演示蒸馏为可复用任务配方。RoboCasa365 上成功率 45.5%（π0.5 基线 16.9%），语言引导进一步到 53.7%；把冻结的 System 1 接入智能体编码框架后达 87.9%，71.4% 的控制步交给学习策略。

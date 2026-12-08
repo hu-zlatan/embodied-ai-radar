@@ -2251,3 +2251,46 @@
   tags: [jepa, world-model, robustness, planning, analysis]
   takeaway_en: 'JEPA planning needs more than invariance: uncontrolled motion can push control state out of the latent. CALI adds cross-view equivalence and a training-only inverse-dynamics loss, reaching 90%+ with unseen distractors.'
   takeaway_zh: JEPA 世界模型的规划不能只靠外观不变性：可预测的干扰运动也会把控制相关信息挤出错空间。CALI 在跨视角预测一致性之外，加入只在训练时使用的逆动力学目标（作用于潜空间变化），在 PushT 与 Two-Room 的可见及留出干扰下规划成功率均超过 90%，且不改动规划器。
+
+- title: 'DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data'
+  type: paper
+  arxiv: '2612.09718'
+  year: 2026
+  project: https://zhaorw02.github.io/DexWAM
+  added: 2026-12-08
+  topics: [world-models, manipulation, datasets]
+  tags: [wam, dexterous, human-video, egocentric, real]
+  takeaway_en: 'Dexterous WAM pretrained on 50K+ hours of egocentric human video: curation filters, retargets, aligns and annotates it; multi-view adaptation, wrist-view dropout and training-time RTC bridge to robots.'
+  takeaway_zh: 用超过 5 万小时第一视角人类数据预训练的灵巧世界动作模型：先把原始人类视频经过滤、重定向、对齐与分层语言标注整理成高质量演示，再在统一表征空间中预训练，并用多视角适配、随机腕视角丢弃与训练期 RTC 缩小观测差异；在域内与域外任务上均优于强基线。
+
+- title: 'TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models'
+  type: paper
+  arxiv: '2612.09653'
+  year: 2026
+  rating: 1
+  added: 2026-12-08
+  topics: [world-models, tactile, manipulation]
+  tags: [wam, tactile, dexterous, data-scaling, real]
+  takeaway_en: 'Unified tactile formats unlock scale: TouchWAM standardizes tactile latents and hand slots, estimates touch from sensorless video and adds tactile flow plus reflex; 8,048 hours reach 43.0% on HandsOn Core-50.'
+  takeaway_zh: 统一的触觉数据格式换来规模：TouchWAM 把触觉图像、形变图与力信号统一到共享区域的触觉潜变量，统一不同机械手与手臂坐标系，并从无传感器人类视频估计掌心接触。模型在 8,048 小时数据上预训练，加入触觉流与触觉反射；HandsOn Core-50 43.0%（最强基线 29.1%），真机十项任务 60.1%（45.8%），并开源数据、权重与格式规范。
+
+- title: 'From Foresight to Insight: Grounding Robotic Manipulation in Physical Dynamics'
+  type: paper
+  arxiv: '2612.09072'
+  year: 2026
+  added: 2026-12-08
+  topics: [world-models, vla]
+  tags: [wam, generalization, supervision, sim2real, analysis]
+  takeaway_en: 'World-model prediction is for generalization: GRIP predicts global views with object and arm annotations instead of onboard pixels, lifting RoboTwin 2.0 clean-to-randomized by 11.25 and real-robot success by 31.25.'
+  takeaway_zh: 世界模型预测到底教给了策略什么：作者发现去掉未来预测几乎不影响域内表现，却显著削弱域外泛化。GRIP 把预测目标从机载像素换成同步全局视角未来帧，并加入任务物体标注与整臂运动学监督，在损失中强调物体与手臂区域；三种 WAM 上 RoboTwin 2.0 干净→随机化提升至多 11.25 点，真机平均成功率提升 31.25 点。
+
+- title: 'Zero-Shot Control from Latent World Models via Compiled Transition Memory'
+  type: paper
+  arxiv: '2612.09657'
+  year: 2026
+  code: https://github.com/fndrkanlayte/jepa_cts
+  added: 2026-12-08
+  topics: [world-models, control]
+  tags: [jepa, world-model, planning, mdp, zero-shot]
+  takeaway_en: 'Compile-then-solve control for JEPA world models: merge observations into abstract states, keep recorded action-labeled transitions as edges, solve tasks by value iteration; beats CEM in all 16 settings.'
+  takeaway_zh: JEPA 世界模型的编译—求解式控制：按校准后的潜空间半径把观测合并为抽象状态，只把记录过的带动作标签转移作为边，编译成受支持约束的经验 MDP，再用价值迭代解每个新任务，无需额外训练。四个 JEPA 骨干 × 四个像素控制域共 16 种组合全部优于 CEM 规划；潜空间距离陷阱中成功率从 2.5% 升到 45.7%，被诱惑率从 62.3% 降到 16.7%。

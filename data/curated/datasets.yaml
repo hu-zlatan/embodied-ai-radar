@@ -1773,3 +1773,47 @@
   tags: [benchmark, mllm, exploration, long-horizon, memory]
   takeaway_en: 'A 94-level 3D escape-room benchmark for MLLMs: models escape 81.8% when clues are localized but fall to 9.1% when puzzles need extensive exploration, while humans clear every level; failed actions often go unseen.'
   takeaway_zh: 面向多模态大模型的 3D 密室逃脱交互基准（94 关、六类能力、四档难度）：线索集中时前沿模型逃脱率可达 81.8%，一旦需要大规模探索并在复杂谜题间切换就跌到 9.1%，而人类全部通关。轨迹诊断显示模型常看不出动作在物理上失败、难以维持多阶段计划；作者提出的 CoordMem 只重新呈现任务相关证据，使逃脱率提升 4.2%，而全量记忆无增益。
+
+- title: 'Robo3DSG: Benchmarking Spatial Understanding in Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.09378'
+  year: 2026
+  project: https://robo3dsg.github.io/
+  added: 2026-12-08
+  topics: [datasets, vla]
+  tags: [benchmark, spatial, 3d-scene-graph, vla, dataset]
+  takeaway_en: 'Benchmarking VLA spatial understanding by relation, not task success: 38k demonstrations over 400 relation cells and four composed-shift levels; current VLAs stay weak at metric grounding and re-selection.'
+  takeaway_zh: 按关系而非任务成败来评测 VLA 空间理解的基准：38,000 条演示覆盖 400 个关系单元（132 个留出），单臂与人形双臂两种本体，每条布局、演示步骤与 rollout 都带分层 3D 场景图，四个评测层级沿视觉、语义、物体—锚点距离与空间构型组合扰动；结果显示现有 VLA 在把空间指令落到度量几何、以及关系变化后重选物体上仍明显不足。
+
+- title: 'DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?'
+  type: paper
+  arxiv: '2612.08887'
+  year: 2026
+  project: https://demoshift.github.io/
+  added: 2026-12-08
+  topics: [datasets, learning]
+  tags: [benchmark, in-context-learning, human-video, robustness]
+  takeaway_en: 'DemoShift-Bench shifts camera, speed, distractors, added specifications and video-text conflicts for in-context robot policies: a 12-14 point success drop, and most ICL policies still follow text more than video.'
+  takeaway_zh: 上下文学习机器人策略能否应对日常随手拍的视频？DemoShift-Bench 用真实人类录像配操作任务，沿视角（俯视、第三人称、手持）、速度（2 倍/0.5 倍）、干扰物、附加约束（重复、避碰、选臂）与图文冲突五个轴做受控偏移；被评测的 ICL 策略与前沿智能体 VLM 策略平均成功率下降 12–14 个百分点，多数 ICL 策略仍主要依赖文本而非演示视频。
+
+- title: 'Who Moved the Robot? Humanoid Datasets Remember Their Operators'
+  type: paper
+  arxiv: '2612.08583'
+  year: 2026
+  rating: 1
+  project: https://unveil-humanoid-operators.github.io/
+  added: 2026-12-08
+  topics: [datasets, locomotion]
+  tags: [privacy, humanoid, retargeting, dataset, neurips]
+  takeaway_en: 'Retargeting may not anonymize: retargeted G1 trajectories give 96.0% gender classification and 97.2% Top-1 operator re-identification on 522 operators; unseen operators still leak age, height and weight.'
+  takeaway_zh: 把人动作重定向到人形机器人未必能匿名化操作者：在 BONES-SEED（522 名操作者、14.2 万条序列）上，重定向后的 Unitree G1 轨迹可 96.0% 判断性别、97.2% Top-1 重识别操作者；未见过的操作者上性别仍有 83.4%，年龄/身高/体重回归中位误差 2.1 岁、3.9 cm、5.3 kg。作者提出 UNVEIL 图网络度量并解释这种泄漏，指出其源于关节速度与活动范围等个体运动动力学。
+
+- title: 'RoboMetriX: Benchmarking Metric-Constrained Manipulation for Vision-Language Models'
+  type: paper
+  arxiv: '2612.08560'
+  year: 2026
+  added: 2026-12-08
+  topics: [datasets, manipulation]
+  tags: [benchmark, vlm, metric, manipulation]
+  takeaway_en: 'Metric-constrained manipulation benchmark: 20 tasks with episode-varying length, angle, area and volume constraints; nine frontier VLMs measure with motion but rarely turn the measurement into a physical outcome.'
+  takeaway_zh: 度量约束操作的基准：20 个任务，每个回合对长度、角度、面积与体积给出不同数值约束，配套成对的具身度量问答与度量约束执行两套协议，在同一初始场景下分别考察测量与执行。九个前沿 VLM、3,600 条轨迹显示模型会主动把机器人当量具（受控运动、视觉对齐、物理交互建立度量参考），但把测量结果可靠地做成物理结果仍有明显差距。

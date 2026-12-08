@@ -2653,3 +2653,23 @@
   tags: [dexterous, contact, mpc, retargeting, real, sim]
   takeaway_en: 'Bilevel optimization transfers human demos to new hands: outer picks contact correspondences by closed-loop performance, inner runs differentiable contact MPC; 82.5% real success vs 47.5%, retargeting 85x faster than RL.'
   takeaway_zh: 用双层优化把人类操作演示迁移到不同机械手：外层按闭环表现选择人手到机械手的接触点对应，内层用可微接触模型预测控制求解动作，同一套接触隐式 MPC 可直接上真机。12 项仿真任务（四指灵巧手、少指配置与平行夹爪）成功率与跟踪精度提升；真机成功率 82.5%（固定对应基线 47.5%），重定向速度约为 RL 流程的 85 倍。
+
+- title: 'THING: Driving Frozen Vision-Based Robot Policies by Active Touch'
+  type: paper
+  arxiv: '2612.09138'
+  year: 2026
+  added: 2026-12-08
+  topics: [manipulation, tactile]
+  tags: [tactile, active-perception, frozen-policy, manipulation, sim]
+  takeaway_en: 'Touch for vision-denied scenes: a tactile world model picks contacts by information gain and renders them into a frozen policy''s visual tokens; 21 policies fall below 3% without vision, THING recovers 47-70%.'
+  takeaway_zh: 用主动触觉驱动冻结的视觉策略：触觉世界模型融合接触观测，形成对潜形状与平面位姿的逐物体信念，按信息增益选接触并在解出任务物体后停止；再把接触渲染进策略的视觉 token 空间替代相机特征。21 个冻结策略（VLA、WAM、模仿学习、RL 与潜世界模型规划器）在物体被遮挡时平均成功率跌破 3%，THING 恢复到各自全视觉成功率的 47%–70%。
+
+- title: 'Hear the Contact: Retargeting Human Hand Motion and Sound to a Dexterous Robot Hand with an Acoustic World Model'
+  type: paper
+  arxiv: '2612.09437'
+  year: 2026
+  added: 2026-12-08
+  topics: [manipulation, world-models, tactile]
+  tags: [acoustic, retargeting, dexterous, contact, real]
+  takeaway_en: 'Retargeting with motion and sound: an acoustic world model predicts a robot contact''s sound, so a planner can match the recording; on 630 test taps, correct contact timing goes from 13% with motion alone to 91%.'
+  takeaway_zh: 用动作与声音两路参考重定向手部技能：声学世界模型以与手无关的接触描述加一小段物体声音签名预测机器人接触声，因此可从人手迁移到机械手与新物体；规划器同时要求动作跟随演示、预测声音匹配录音，先梯度规划再用 MPPI 精修。仿真的 630 次敲击中，只跟动作时 13% 及时接触，加入声音参考后达 91%；真机 48 次指甲敲击中从 2 次提升到 48 次（47 次接触部位正确）。

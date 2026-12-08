@@ -2265,3 +2265,36 @@
   tags: [humanoid, parkour, rl, sim2real, contact, real]
   takeaway_en: 'Adversarial force priors for humanoid parkour: a second discriminator models contact forces and accelerations, so one proprioception+depth policy runs and vaults without reference motions; 95% over 20 real trials.'
   takeaway_zh: 人形跑酷的对抗力先验：在动作判别器之外再加一个判别器，建模全身接触力及其引起的身体动力学，使单一策略仅凭本体感觉、深度与速度指令即可在跑与跳之间自主切换，无需参考动作。真机 4 种边界条件、障碍高 70–130 cm、偏航至 ±30° 共 20 次试验成功率 95%。
+
+- title: 'SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control'
+  type: paper
+  arxiv: '2612.09664'
+  year: 2026
+  rating: 1
+  project: https://chongyang-99.github.io/SparseToBody/
+  added: 2026-12-08
+  topics: [locomotion, manipulation]
+  tags: [humanoid, loco-manipulation, wbc, agentic, mujoco]
+  takeaway_en: 'Loco-manipulation reduced to six keypoint curves plus five-finger contact: an agent plans them in a DSL, compiles across four humanoids and frozen sparse WBCs keep balance—52/52 tasks, fleets of 12.'
+  takeaway_zh: 许多移动操作任务只依赖六个语义关键点（双手、骨盆、躯干朝向、双脚）沿可行 3D 曲线运动并保持五指接触。SParseToBody 用一个智能体在领域语言里规划关键点曲线，编译成四类异构人形的 C² 李群轨迹，平衡交给冻结的 50 Hz 稀疏全身控制器，去掉手臂/腿部 IK；MuJoCo 4.0 中 22 个任务、四个机器人 52/52 成功，双人形交接与最多 12 台协同均无摔倒。
+
+- title: 'PhysBridge: Learning Humanoid Skill Transitions to Target Motion States'
+  type: paper
+  arxiv: '2612.09024'
+  year: 2026
+  project: https://us03316-1.github.io/physbridge/
+  added: 2026-12-08
+  topics: [locomotion, sim]
+  tags: [humanoid, skill-transition, flow-matching, sim2real, real]
+  takeaway_en: PhysBridge learns a flow-matching bridge generator from simulated outcomes and alternates it with a physics tracker; jump entries reach 87.0% on Unitree G1, where baselines stay at or below 12%.
+  takeaway_zh: 要在任意相位（如跳跃腾空）进入下一个技能，需要一段机器人真能执行的过渡动作。PhysBridge 用流匹配生成过渡，再用物理跟踪器执行，把成功执行的结果当作生成器训练数据、失败执行按实际到达状态重标注，两者交替训练；Unitree G1 仿真中跳跃入口过渡成功率达 87.0%（基线 ≤12%，奖励加权微调 50.3%），换仿真器仍有效，并在真机 G1 上完成含跳跃的多种过渡。
+
+- title: 'ReLimb: Recovering Locomotion After Limb Loss with One Policy on a Wheel-Legged Robot'
+  type: paper
+  arxiv: '2612.08960'
+  year: 2026
+  added: 2026-12-08
+  topics: [locomotion, learning]
+  tags: [legged, damage-recovery, sim2real, policy, real]
+  takeaway_en: 'A single policy reading the last 0.1 s of proprioception plus motor-bus silence flags keeps a damaged wheel-legged robot moving: 95.8+/-1.4% of episodes across 448 damage conditions, no falls in 22 hardware trials.'
+  takeaway_zh: 轮腿机器人失去一个轮子、小腿或整条腿后，动力学、接触与电机反馈骤变。ReLimb 只输入最近 0.1 秒本体感觉，加上电机总线标记的静默电机，仍能按指令运动并在滚动与迈步间切换；用左右等变与特权教师引导训练。448 种损伤条件（56 类单/双腿损伤及镜像）中五个种子平均 95.8±1.4% 回合保持运动；真机 22 次试验从未摔倒，包括被角磨机切腿与 8 次行驶中拉断线缆。

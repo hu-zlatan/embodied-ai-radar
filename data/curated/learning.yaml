@@ -2114,3 +2114,24 @@
   tags: [rl, residual, control, sim, mujoco]
   takeaway_en: 'Residual RL catches a rocket booster: one policy commands vehicle and a rotating tower under seven conditions; PPO from scratch never succeeds, residual PPO reaches 65.2+/-3.2% vs 57.9% for the controller alone.'
   takeaway_zh: 用残差强化学习回收火箭助推器：单一策略同时控制助推器（油门、双摆角、滚转力矩）与可旋转、可伸缩的捕获臂，且七个条件同时满足才算接住。从头训练的 PPO 从未成功；在级联控制器上加残差、并把每个动作保持 5 个仿真步后，残差 PPO 成功率达 65.2±3.2%（最佳 72.5%），控制器本身为 57.9%。
+
+- title: 'One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO'
+  type: paper
+  arxiv: '2612.08663'
+  year: 2026
+  code: https://github.com/Aarav-111/Humanoid-Operating-System
+  added: 2026-12-08
+  topics: [learning, manipulation]
+  tags: [libero, grounding, no-training, benchmark, agentic]
+  takeaway_en: 'No learned motor policy: a language model names objects and steps once from the first frame; the robot re-finds them in 3D and general skills check results. 93.80% on LIBERO-PRO, above the best published VLA (73%).'
+  takeaway_zh: 完全不用学习到的动作策略：K9D-v2 让语言模型只看首帧、命名物体与步骤，之后每个回合用机器人相机在 3D 中重新找到它们，由通用技能执行并逐项检查；不使用机器人演示、不在 LIBERO 数据上训练、回合中不调用模型。官方 LIBERO-PRO 协议（200 任务 × 50 初始状态，代码冻结）报告 93.80%，比已发表最好的 VLA（73%）高 20 余点。
+
+- title: 'DETOX: Runtime Defense for Vision-Language-Action Models under Attack'
+  type: paper
+  arxiv: '2612.08621'
+  year: 2026
+  added: 2026-12-08
+  topics: [learning, vla]
+  tags: [security, vla, runtime-defense, telemetry, real]
+  takeaway_en: 'Runtime VLA defense using only robot telemetry: each step is compared with clean steps from the same context and the robot holds on alarm; it caught 99% of 391 harmful events before onset, preventing 93%.'
+  takeaway_zh: 只用机器人自身遥测做 VLA 运行时防御——攻击者要改遥测只能真的移动机器人：DETOX 将每一步与同一物理上下文中的干净步骤对比打分，超阈值即保持不动；无需攻击数据，只用干净运行与模拟物理故障拟合、再用干净运行校准。后门与指令攻击下，391 次突放、过力接触与超速中 99% 在发生前报警，93% 被阻止；真机 UR5e 上 10 次后门触发的开爪命令中 9 次保持成功。

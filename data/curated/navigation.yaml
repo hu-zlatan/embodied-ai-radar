@@ -1111,3 +1111,13 @@
   tags: [navigation, social, sim2real, wheeled-legged, real]
   takeaway_en: 'Sim-to-real social elevator navigation: a code world model generates training worlds and an action-chunk policy reasons over pedestrians, doors and geometry; 94.6% over 480 simulated worlds and 56/60 real lobby trials.'
   takeaway_zh: 在仿真中学会与人共乘电梯的礼貌导航并零样本迁移真机：代码世界模型生成训练场景，动作块策略联合推理行人、门与场景几何，部署时用行人运动预测在动作执行前纠正不安全指令；480 个仿真测试世界成功率 94.6%，真机大厅里 Unitree A2-W 60 次尝试成功 56 次（93.3%）。
+
+- title: 'Decoupling Spatial Memory in Navigation World Models'
+  type: paper
+  arxiv: '2612.09794'
+  year: 2026
+  added: 2026-12-08
+  topics: [navigation, world-models]
+  tags: [navigation, world-model, generalization, shortcut, aaai]
+  takeaway_en: Navigation world models memorize a scene's layout, not action dynamics; absolute pose stays decodable. DS-NWM strips the shortcut with a pose probe and adversarial training, improving unseen-scene prediction.
+  takeaway_zh: 导航世界模型在新场景泛化差，原因是冻结特征里仍能读回绝对位姿：模型靠记住训练场景的空间记忆来检索未来画面，而不是学可迁移的动作条件动力学。作者给出下一步观测预测的理论分解与位姿探针证据，提出 DS-NWM 用位姿探针加对抗学习把场景记忆从共享预测骨干中剥离；多个预测时域上未见场景更准，微调新环境时是更好的预训练模型。
