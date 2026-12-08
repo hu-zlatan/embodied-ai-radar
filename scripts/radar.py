@@ -4,6 +4,7 @@ Only dependency outside the standard library: PyYAML.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 from pathlib import Path
@@ -170,6 +171,63 @@ def load_resources() -> tuple[list[dict], list[str]]:
             errs.append(f"{where}: url must be https")
             continue
         out.append(r)
+    return out, errs
+
+
+CONF_REQUIRED = ("id", "name", "start", "end", "city", "url")
+
+
+def fmt_date_range(start: dt.date, end: dt.date) -> str:
+    """'Dec 6–12, 2026' / 'Sep 27 – Oct 1, 2026' / 'Dec 28, 2026 – Jan 3, 2027'."""
+    if start == end:
+        return f"{start:%b} {start.day}, {start.year}"
+    if start.year != end.year:
+        return f"{start:%b} {start.day}, {start.year} – {end:%b} {end.day}, {end.year}"
+    if start.month != end.month:
+        return f"{start:%b} {start.day} – {end:%b} {end.day}, {end.year}"
+    return f"{start:%b} {start.day}–{end.day}, {end.year}"
+
+
+def load_conferences() -> tuple[list[dict], list[str]]:
+    """Recent and upcoming conferences (data/conferences.yaml).
+
+    `start`/`end` are ISO dates. The build computes each status (finished / ongoing / upcoming)
+    and the display string from them, so the page stays correct without edits.
+    """
+    path = DATA / "conferences.yaml"
+    if not path.exists():
+        return [], []
+    try:
+        items = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as ex:
+        return [], [f"conferences.yaml: YAML error: {ex}"]
+    out, errs, seen = [], [], set()
+    for i, c in enumerate(items):
+        where = f"conferences.yaml#{i + 1}"
+        if not isinstance(c, dict):
+            errs.append(f"{where}: not a mapping")
+            continue
+        miss = [k for k in CONF_REQUIRED if not c.get(k)]
+        if miss:
+            errs.append(f"{where}: missing {', '.join(miss)}")
+            continue
+        if c["id"] in seen:
+            errs.append(f"{where}: duplicate id {c['id']}")
+            continue
+        seen.add(c["id"])
+        try:
+            start, end = dt.date.fromisoformat(str(c["start"])), dt.date.fromisoformat(str(c["end"]))
+        except ValueError:
+            errs.append(f"{where}: start/end must be ISO dates (YYYY-MM-DD)")
+            continue
+        if end < start:
+            errs.append(f"{where}: end is before start")
+            continue
+        bad = [k for k in ("url", "program") if c.get(k) and not str(c[k]).startswith("https://")]
+        if bad:
+            errs.append(f"{where}: {', '.join(bad)} must be https")
+            continue
+        out.append(dict(c, start=start, end=end, dates=fmt_date_range(start, end)))
     return out, errs
 
 

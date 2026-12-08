@@ -1,7 +1,8 @@
 """Offline data checks. Exit 1 on any curated-data error. Usage: python scripts/validate.py"""
 import sys
 
-from radar import entry_id, load_arxiv_feed, load_curated, load_embodiments, load_labs, load_resources, load_start, load_topics
+from radar import (entry_id, load_arxiv_feed, load_conferences, load_curated, load_embodiments, load_labs,
+                   load_resources, load_start, load_topics)
 
 
 def main() -> int:
@@ -40,6 +41,8 @@ def main() -> int:
     errs += rerrs
     _, serrs = load_start({entry_id(e) for e in entries})
     errs += serrs
+    _, xerrs = load_conferences()
+    errs += xerrs
     feed = load_arxiv_feed()
     for e in errs:
         print("ERROR:", e)

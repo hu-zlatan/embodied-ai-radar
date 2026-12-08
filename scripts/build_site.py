@@ -23,8 +23,9 @@ import yaml
 from hf_papers import load as load_hf, merge_links
 from project_code import merge as merge_project_code
 from repo_stats import apply_feed_stats, load_feed_stats, load_history, load_stats, repo_key, star_gains, stats_updated
-from radar import (ROOT, bibtex, classify, honor_of, load_program, venue_of, load_arxiv_feed, load_curated, load_curated_meta, load_embodiments,
-                   labs_of, load_labs, load_resources, load_start, load_topics, load_venue_papers)
+from radar import (ROOT, bibtex, classify, honor_of, load_program, venue_of, load_arxiv_feed, load_conferences, load_curated,
+                   load_curated_meta, load_embodiments, labs_of, load_labs, load_resources, load_start, load_topics,
+                   load_venue_papers)
 
 OUT = ROOT / "_site"
 SRC = ROOT / "site_src"
@@ -629,6 +630,85 @@ def rated_groups(cur: list[dict], tby: dict, root: str, tid: str) -> str:
     return "".join(out)
 
 
+CONF_LABEL = {"ongoing": ("On now", "正在进行"), "upcoming": ("Upcoming", "即将举行"),
+              "finished": ("Finished", "已结束")}
+CONF_BADGE = {"ongoing": "conf-b", "upcoming": "conf-u", "finished": "conf-f"}
+CONF_HEAD = {"ongoing": ("On now", "正在进行"), "upcoming": ("Upcoming", "即将举行"),
+             "finished": ("Recently finished", "近期结束")}
+
+
+def conf_count(c: dict, venues: dict) -> int:
+    """Papers in the radar for this conference (curated + accepted feed papers)."""
+    k = c.get("venue")
+    return (len(venues[k]["c"]) + len(venues[k]["f"])) if k in venues else 0
+
+
+def conference_page(confs: list[dict], venues: dict, prog: dict | None) -> str:
+    order = {"ongoing": 0, "upcoming": 1, "finished": 2}
+    confs = sorted(confs, key=lambda c: (order[c["status"]],
+                                         -c["end"].toordinal() if c["status"] != "upcoming" else c["start"].toordinal(),
+                                         c["name"]))
+    sections = []
+    for st in ("ongoing", "upcoming", "finished"):
+        group = [c for c in confs if c["status"] == st]
+        if not group:
+            continue
+        rows = []
+        for c in group:
+            n = conf_count(c, venues)
+            links = [f'<a href="{esc(c["url"])}" rel="noopener">{bi("Official site", "官网")}</a>']
+            if c.get("program"):
+                links.append(f'<a href="{esc(c["program"])}" rel="noopener">{bi("Program and accepted papers", "日程与录用论文")}</a>')
+            if n and c.get("venue") in VENUE_PAGES:
+                links.append(f'<a href="venues/{venue_slug(c["venue"])}.html">{bi(f"{n} papers in the radar →", f"本站收录 {n} 篇 →")}</a>')
+            elif n:
+                links.append(f'<a href="venues/index.html">{bi(f"{n} papers in the radar →", f"本站收录 {n} 篇 →")}</a>')
+            if prog and c["id"] == PROGRAM:
+                links.append(f'<a href="venues/{PROGRAM}-program.html">{bi("Program guide, every accepted paper →", "会议指南，含全部录用论文 →")}</a>')
+            note = bi(c.get("note_en", ""), c.get("note_zh", "")) if c.get("note_en") else ""
+            label = CONF_LABEL[st]
+            rows.append(
+                f'<div class="conf st-{st}"><div class="conf-head"><h2>{esc(c["name"])}</h2>'
+                f'<span class="badge conf-badge {CONF_BADGE[st]}">{bi(*label)}</span></div>'
+                f'<p class="muted">{esc(c["dates"])} · {esc(c["city"])}</p>'
+                + (f"<p>{note}</p>" if note else "")
+                + f'<p class="conf-links">{" · ".join(links)}</p></div>')
+        sections.append(f'<h2>{bi(*CONF_HEAD[st])}</h2>' + "".join(rows))
+    lead = bi("What is on now, what comes next, and where the accepted papers are. Dates and cities come "
+              "from the official conference pages; paper counts are live from the radar.",
+              "哪些会议正在进行、接下来是什么、录用论文在哪里。日期与城市来自会议官网，论文数实时统计自本站收录。")
+    tail = (f'<h2>{bi("Browse by venue", "按会议/期刊浏览")}</h2><p class="muted">'
+            f'{bi("Every conference and journal with at least", "收录论文不少于")} {VENUE_MIN} '
+            f'{bi("papers, newest year first.", "篇的会议与期刊，按年份从新到旧。")} '
+            f'<a href="venues/index.html">{bi("Venue index →", "会议索引 →")}</a></p>')
+    return f'<h1>{bi("Conferences", "会议日历")}</h1><p class="lead">{lead}</p>' + "".join(sections) + tail
+
+
+def conf_banner(confs: list[dict], venues: dict) -> str:
+    """Home-page strip: the conferences running now (else the next ones), linking to conferences.html."""
+    if not confs:
+        return ""
+    ongoing = [c for c in confs if c["status"] == "ongoing"]
+    pick = sorted(ongoing, key=lambda c: c["end"]) or sorted(
+        (c for c in confs if c["status"] == "upcoming"), key=lambda c: c["start"])[:1]
+    if not pick:
+        return ""
+    pick = pick[:2]
+
+    def short(c: dict) -> str:
+        d = c["dates"]
+        return d.replace(f", {c['start'].year}", "") if c["start"].year == c["end"].year else d
+
+    total = sum(conf_count(c, venues) for c in pick)
+    en = " and ".join(f"{c['name']} ({c['city'].split(',')[0]}, {short(c)})" for c in pick)
+    zh = "、".join(f"{c['name']}（{c['city'].split(',')[0]}，{short(c)}）" for c in pick)
+    head = ("On now:", "正在进行：") if ongoing else ("Next up:", "即将举行：")
+    tail = (f" — {total} accepted papers in the radar" if total else "",
+            f"——本站已收录 {total} 篇录用论文" if total else "")
+    return (f'<a class="confb" href="conferences.html"><b>{bi(*head)}</b> {bi(en, zh)}{bi(*tail)} '
+            f'<span class="more">{bi("Conference calendar →", "会议日历 →")}</span></a>')
+
+
 def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "") -> str:
     # nav tab of the section this page belongs to gets a highlighted box
     sections = [("index.html", "Home", "首页", lambda p: p in ("", "index.html")),
@@ -857,6 +937,11 @@ def build() -> int:
             venues.setdefault(k, {"c": [], "f": []})["f"].append(p)
     VENUE_PAGES.clear()
     VENUE_PAGES.update(k for k, g in venues.items() if len(g["c"]) + len(g["f"]) >= VENUE_MIN)
+    confs, cerrs = load_conferences()
+    if cerrs:
+        print(f"warning: {len(cerrs)} conference problems (run validate.py); skipping the broken rows")
+    for c in confs:
+        c["status"] = "upcoming" if today < c["start"] else ("finished" if today > c["end"] else "ongoing")
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -1026,7 +1111,9 @@ def build() -> int:
                  + f' · <a href="venues/index.html">{bi("All venues →", "全部 →")}</a></p>') if cur_v else ""
     trend_cols = "".join(f'<div class="tcol k-{k}">{h}</div>' for k, h in (("hf", hf_html), ("rise", rising_html), ("pop", popular_html)) if h)
     trend = f'<div class="trend">{trend_cols}</div>' if trend_cols else ""
+    confb = conf_banner(confs, venues)
     body = f"""<h1 class="sr-only">{bi("Embodied AI Radar: the map of embodied AI & robot learning", "具身智能雷达：具身智能与机器人学习全景图")}</h1>
+{confb}
 <div class="toprow">{prog_row}{stats}</div>
 {trend}
 <div id="home-static">
@@ -1293,8 +1380,15 @@ def build() -> int:
     vrows = "".join(f'<li><a href="{venue_slug(k)}.html">{esc(k)}</a> <span class="muted">({len(venues[k]["c"]) + len(venues[k]["f"])})</span></li>' for k in vkeys)
     (OUT / "venues" / "index.html").write_text(page("Papers by venue · Embodied AI Radar",
         f'<h1>{bi("Papers by venue", "按会议/期刊浏览")}</h1><p class="lead">{bi(f"Conferences and journals with at least {VENUE_MIN} papers in the radar, newest year first.", f"收录论文不少于 {VENUE_MIN} 篇的会议与期刊，按年份从新到旧排列。")}</p>'
+        f'<p><a class="more" href="../conferences.html">{bi("Conference calendar: what is on now, dates and official sites →", "会议日历：正在进行、日期与官网 →")}</a></p>'
         f'<p class="muted">{vnote}</p><ul class="tlist">{vrows or "<li class=muted>—</li>"}</ul>', "../",
         "Embodied AI and robotics papers grouped by venue: CoRL, RSS, ICRA, IROS, NeurIPS, CVPR and more.", "venues/index.html"), encoding="utf-8")
+
+    # ---- conference calendar: conferences.html (status computed from the dates in data/conferences.yaml)
+    if confs:
+        (OUT / "conferences.html").write_text(page("Conferences · Embodied AI Radar", conference_page(confs, venues, prog), "",
+            "Recent and upcoming embodied AI and robotics conferences: dates, cities, official sites, programs and the accepted papers in the radar.",
+            "conferences.html"), encoding="utf-8")
 
     # ---- robot-type pages: robots/<id>.html + robots/<id>.xml per embodiment, robots/index.html
     (OUT / "robots").mkdir()
@@ -1385,7 +1479,7 @@ def build() -> int:
         for f in verify_dir.iterdir():
             if f.is_file():
                 shutil.copy(f, OUT / f.name)
-    urls = ["", "search.html", "feed.html", "topics/index.html", "digest/index.html", "resources.html", "start.html", "code.html"] + [f"topics/{t['id']}.html" for t in topics] + [f"digest/{d.stem}.html" for d in digests] + [f"feed/{d}.html" for d in all_days] + [f"e/{e['id']}.html" for e in entries] + ["venues/index.html"] + [f"venues/{venue_slug(k)}.html" for k in vkeys] + ([f"venues/{PROGRAM}-program.html"] if prog else []) + ["robots/index.html"] + [f"robots/{m['id']}.html" for m in embs] + ["labs/index.html"] + [f"labs/{i}.html" for i in LAB_PAGES]
+    urls = ["", "search.html", "feed.html", "topics/index.html", "digest/index.html", "resources.html", "start.html", "code.html"] + (["conferences.html"] if confs else []) + [f"topics/{t['id']}.html" for t in topics] + [f"digest/{d.stem}.html" for d in digests] + [f"feed/{d}.html" for d in all_days] + [f"e/{e['id']}.html" for e in entries] + ["venues/index.html"] + [f"venues/{venue_slug(k)}.html" for k in vkeys] + ([f"venues/{PROGRAM}-program.html"] if prog else []) + ["robots/index.html"] + [f"robots/{m['id']}.html" for m in embs] + ["labs/index.html"] + [f"labs/{i}.html" for i in LAB_PAGES]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{today.isoformat()}</lastmod></url>\n" for u in urls)
