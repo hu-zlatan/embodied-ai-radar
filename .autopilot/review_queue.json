@@ -4,7 +4,7 @@
   {
    "id": "2612.05701",
    "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
-   "upvotes": 97,
+   "upvotes": 112,
    "hf_date": "2026-12-08",
    "published": "2026-12-04",
    "topics": [],
@@ -123,7 +123,7 @@
   {
    "id": "2612.11007",
    "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
-   "upvotes": 30,
+   "upvotes": 31,
    "hf_date": "2026-12-08",
    "published": "2026-12-08",
    "topics": [
@@ -305,29 +305,9 @@
    "ai_summary": "GigaWorld-Policy-0.6 is a world-action model that combines unified human-robot action representations with temporally compressed policy learning to improve dexterous manipulation using human videos and robot demonstrations."
   },
   {
-   "id": "2611.38866",
-   "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
-   "upvotes": 13,
-   "hf_date": "2026-12-04",
-   "published": "2026-12-01",
-   "topics": [],
-   "authors": [
-    "Geewook Kim"
-   ],
-   "organization": "HyperCLOVA X",
-   "github": "https://github.com/naver-ai/ReadPoint",
-   "project": "https://naver-ai.github.io/ReadPoint/",
-   "arxiv_code": [
-    "https://github.com/naver-ai/ReadPoint"
-   ],
-   "comment": "35 pages, 8 figures. Project page: https://naver-ai.github.io/ReadPoint/ Code: https://github.com/naver-ai/ReadPoint",
-   "abstract": "Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is right. A decision model instead scores every answer in one forward pass and acts on the best one, but today's decision models for grounding choose among coarse options or need a round of questions for each finer level. We show that a VLM that writes coordinates as digits is already an accurate pointing decision model. Each axis has only 111 digit prefixes, all known before anything is generated. Read together as short continuations of the same image and instruction, their next-digit probabilities give each axis a distribution over all its values, and so a probability map on a 1000x1000 grid or any coarser one, with no new head. Off the shelf, this read is as accurate as the generated point and, for Qwen3.5, 2.4 to 2.8 times faster. Fine-tuning then makes the read one pass, by asking each axis as its own question, and more accurate, by training each box as a set that contains the answer rather than as its centre. The same pass also reads a self-check, the model's yes or no on whether it can point precisely. Across twelve VLMs of up to 4B parameters, the resulting model is 1.9 to 4.4 pp more accurate than the same VLM fine-tuned to write its point, and makes fewer confident errors than that model ranked by its own probabilities. To test at on-device speed, we hold each decision to its measured Raspberry Pi 5 time in a drone simulator, where our 0.8B model reaches the most targets; on web tasks, its self-check leaves fewer confident wrong clicks.",
-   "ai_summary": "Reading coordinate digits as probability distributions lets vision-language models point in a single pass, improving accuracy and speed over generating coordinates token by token."
-  },
-  {
    "id": "2612.11709",
    "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
-   "upvotes": 12,
+   "upvotes": 13,
    "hf_date": "2026-12-08",
    "published": "2026-12-08",
    "topics": [],
@@ -350,6 +330,26 @@
    "comment": "Project page: https://polyu-vclab.github.io/WorldGround3D-page/ ; Code: https://github.com/PolyU-VCLab/WorldGround3D",
    "abstract": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category names, points, boxes) to identify targets. Natural requests, by contrast, often specify targets implicitly: they describe objects by appearance and spatial relations, indicate them through intent, or compose multiple constraints that current detectors struggle to handle. To fill this gap, we present WorldGround3D, an any-prompt monocular 3D grounding system in-the-wild: given an image and a free-form language query, we identify all intended objects and predict their metric 3D boxes. To this end, we develop WorldGround3D-Engine to convert 3D detection annotations into referring and reasoning queries with verified target sets, constructing WorldGround3D-1M (over 1M training queries) and WorldGround3D-Bench, a 17K-query human-reviewed benchmark spanning appearance, spatial referring, intent, and compositional reasoning. Finally, we train WorldGround3D, a VLM-based model that interprets visual and language prompts and decodes the complete target set in parallel. WorldGround3D achieves leading results on WorldGround3D-Bench, outperforming the strongest baseline by 11.0 ODS. Notably, it also generalizes to conventional 3D detection: WorldGround3D remains on par with the state-of-the-art WildDet3D on Omni3D, while surpassing it on WildDet3D-Bench and in zero-shot transfer to unseen Argoverse 2 and ScanNet.",
    "ai_summary": null
+  },
+  {
+   "id": "2611.38866",
+   "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
+   "upvotes": 13,
+   "hf_date": "2026-12-04",
+   "published": "2026-12-01",
+   "topics": [],
+   "authors": [
+    "Geewook Kim"
+   ],
+   "organization": "HyperCLOVA X",
+   "github": "https://github.com/naver-ai/ReadPoint",
+   "project": "https://naver-ai.github.io/ReadPoint/",
+   "arxiv_code": [
+    "https://github.com/naver-ai/ReadPoint"
+   ],
+   "comment": "35 pages, 8 figures. Project page: https://naver-ai.github.io/ReadPoint/ Code: https://github.com/naver-ai/ReadPoint",
+   "abstract": "Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is right. A decision model instead scores every answer in one forward pass and acts on the best one, but today's decision models for grounding choose among coarse options or need a round of questions for each finer level. We show that a VLM that writes coordinates as digits is already an accurate pointing decision model. Each axis has only 111 digit prefixes, all known before anything is generated. Read together as short continuations of the same image and instruction, their next-digit probabilities give each axis a distribution over all its values, and so a probability map on a 1000x1000 grid or any coarser one, with no new head. Off the shelf, this read is as accurate as the generated point and, for Qwen3.5, 2.4 to 2.8 times faster. Fine-tuning then makes the read one pass, by asking each axis as its own question, and more accurate, by training each box as a set that contains the answer rather than as its centre. The same pass also reads a self-check, the model's yes or no on whether it can point precisely. Across twelve VLMs of up to 4B parameters, the resulting model is 1.9 to 4.4 pp more accurate than the same VLM fine-tuned to write its point, and makes fewer confident errors than that model ranked by its own probabilities. To test at on-device speed, we hold each decision to its measured Raspberry Pi 5 time in a drone simulator, where our 0.8B model reaches the most targets; on web tasks, its self-check leaves fewer confident wrong clicks.",
+   "ai_summary": "Reading coordinate digits as probability distributions lets vision-language models point in a single pass, improving accuracy and speed over generating coordinates token by token."
   },
   {
    "id": "2611.39431",
@@ -453,6 +453,29 @@
    "ai_summary": "A systematic framework connecting vision-language model capabilities to downstream vision-language-action performance shows that stronger VLM benchmark scores can predict higher closed-loop success and that these capabilities persist through adaptation to shape action predictions."
   },
   {
+   "id": "2611.36923",
+   "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
+   "upvotes": 8,
+   "hf_date": "2026-12-07",
+   "published": "2026-11-30",
+   "topics": [],
+   "authors": [
+    "Suyun Lee",
+    "Minsoo Choi",
+    "Jihwan Gong",
+    "Unghui Nam",
+    "Minji Bae",
+    "Byonghyo Shim"
+   ],
+   "organization": "Seoul National University",
+   "github": "https://github.com/lee-su-yun/DiVE",
+   "project": "https://lee-su-yun.github.io/DiVE/",
+   "arxiv_code": [],
+   "comment": "Published at the Conference on Robot Learning (CoRL 2026). Project page: https://lee-su-yun.github.io/DiVE/",
+   "abstract": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. We propose DiVE (Decomposed Visibility Estimator), a learned model that predicts two decomposed visibility maps: a view-resolvable map and a push-resolvable map, making explicit what each action mode can reveal. By converting these modality-specific predictions into a common visibility-gain scale, DiVE supports a hierarchical decision structure: the robot first chooses between observation and interaction, then selects the specific action through a mode-specific policy. In simulation, DiVE improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. Deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. Project page: https://lee-su-yun.github.io/DiVE/",
+   "ai_summary": null
+  },
+  {
    "id": "2612.06207",
    "title": "Diffusion-Based View Synthesis Revisited",
    "upvotes": 8,
@@ -529,29 +552,6 @@
    ],
    "comment": "8-page main paper with references and supplementary material (15 pages); 5 figures, 13 tables. Code: https://github.com/starsholic/AeroRSI Project page: https://starsholic.github.io/AeroRSI/",
    "abstract": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at scale and rule-based planners cannot supply reliably. In this paper, we present AeroRSI, a recursive self-improvement framework in which an aerial navigation policy iteratively learns from its own failures. Our key insight is that a failing policy should judge its own repairs by flying on from them. Judged in this way, its sampled actions and even rule-based proposals that hurt it when imitated directly become reliable supervision. Moreover, an episode terminates at its first failure, concealing subsequent failures until the earlier ones are repaired. AeroRSI thus renews its supervision in every round, anchoring the failures of the current policy, verifying repairs by its continuation, and distilling them while keeping its behavior elsewhere. On TravelUAV, three rounds raise the success rate of a supervised 2B-parameter policy from 46.4% to 67.5% and reduce collisions by half, surpassing the previous state of the art by 10.6 points from the same initialization without extra human labels or inference cost. Code and models are available at https://github.com/starsholic/AeroRSI.",
-   "ai_summary": null
-  },
-  {
-   "id": "2611.36923",
-   "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
-   "upvotes": 7,
-   "hf_date": "2026-12-07",
-   "published": "2026-11-30",
-   "topics": [],
-   "authors": [
-    "Suyun Lee",
-    "Minsoo Choi",
-    "Jihwan Gong",
-    "Unghui Nam",
-    "Minji Bae",
-    "Byonghyo Shim"
-   ],
-   "organization": "Seoul National University",
-   "github": "https://github.com/lee-su-yun/DiVE",
-   "project": "https://lee-su-yun.github.io/DiVE/",
-   "arxiv_code": [],
-   "comment": "Published at the Conference on Robot Learning (CoRL 2026). Project page: https://lee-su-yun.github.io/DiVE/",
-   "abstract": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. We propose DiVE (Decomposed Visibility Estimator), a learned model that predicts two decomposed visibility maps: a view-resolvable map and a push-resolvable map, making explicit what each action mode can reveal. By converting these modality-specific predictions into a common visibility-gain scale, DiVE supports a hierarchical decision structure: the robot first chooses between observation and interaction, then selects the specific action through a mode-specific policy. In simulation, DiVE improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. Deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. Project page: https://lee-su-yun.github.io/DiVE/",
    "ai_summary": null
   },
   {
@@ -885,6 +885,11 @@
    "id": "2612.00725",
    "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
    "code": "https://github.com/r1234chen/PuzzleMixEscape"
+  },
+  {
+   "id": "2612.08887",
+   "title": "DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?",
+   "code": "https://github.com/MYMY-young/DemoShift-Bench"
   }
  ]
 }
