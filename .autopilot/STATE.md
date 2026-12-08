@@ -111,3 +111,4 @@ v0.1 is live at https://hu-zlatan.github.io/embodied-ai-radar/ (Pages deploys su
 - Archived repos found by stats: digit-interface, tacto, sparsh (facebookresearch), robotics_transformer (RT-1). Shown with an 'archived' badge; consider noting maintained forks if users ask.
 - Idea: stars in README (would need the stats workflow to regenerate README too).
 - Candidate anchors still missing: GraspNet-1Billion (no arXiv; CVPR page), GelSight 2017 sensor paper (MDPI Sensors, no arXiv).
+- Known issue (2026-12-08): on the EdgeOne mirror (embodied-ai-radar.com) every `/e/<id>.html` entry page 404s while the same paths work on GitHub Pages and all other mirror paths are fine; the mirror deployment seems to be missing the `e/` directory (1,922 of 2,112 files). Recorded in OWNER_TODO; the fix is an EdgeOne-side setting (file/URL rules) or renaming the directory, which needs the owner to choose.
