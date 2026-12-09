@@ -43,7 +43,7 @@
   {
    "id": "2612.05163",
    "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
-   "upvotes": 42,
+   "upvotes": 43,
    "hf_date": "2026-12-04",
    "published": "2026-12-04",
    "topics": [
@@ -67,6 +67,37 @@
    "arxiv_code": [],
    "comment": null,
    "abstract": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback. We introduce EviPilot, a VLM trained through a unified code-based harness that connects visual reasoning and environment interaction. A persistent Python workspace enables the model to compose tools, compute over their outputs, and reuse intermediate results. Training combines cold-start supervised fine-tuning with agentic reinforcement learning guided by verifiable answer rewards. Visual inputs remain fixed during training, but reasoning is interactive: the model executes code, inspects feedback, and revises its computations. The resulting policy transfers to VIGIL and EmbodiedBench without simulator rollouts during post-training. Across 12 visual benchmarks and closed-loop embodied evaluations, EviPilot improves results over the base VLM using the same harness. Trajectory analyses reveal task-dependent tool use, feedback-guided revision, and evidence acquisition from updated observations. Additional RL on VIGIL training tasks further improves performance. These results establish visual-question training as a practical route to learning evidence-use capabilities for embodied execution.",
+   "ai_summary": null
+  },
+  {
+   "id": "2612.11007",
+   "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+   "upvotes": 34,
+   "hf_date": "2026-12-08",
+   "published": "2026-12-08",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Yichen Liu",
+    "Guodong Lv",
+    "Yintianrun Zhang",
+    "Quanwei Zhang",
+    "Shilong Li",
+    "Hongyu Zhang",
+    "Kewei Zhang",
+    "Zhengzhe Chen",
+    "Jiaming Liu",
+    "Leixing Wang",
+    "Feixiang Ruan",
+    "Daquan Zhou"
+   ],
+   "organization": null,
+   "github": "https://github.com/DAGroup-PKU/ReEmbody",
+   "project": "https://dagroup-pku.github.io/ReEmbody.github.io/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that converts source demonstrations into real-ready training data without collecting task-specific target demonstrations. To preserve task relations and interaction order across embodiments, ReEmbody binds predefined task-family relation contracts to reconstructed source objects and extracts contact and timing evidence through source replay. These cues guide an LLM agent to develop controllers with target-specific grasps and motions and refine them through measured task and physical feedback. Accepted executions are rendered in a target workspace model, producing synchronized target-camera observations paired with target actions for policy fine-tuning. Across three tasks on two differently configured real robots, policies fine-tuned on the transferred data achieve 78.3-85.0% mean success without further real-world training. Across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, compared with 50.9% and 33.3% for our RoboTwin code-generation baseline.",
    "ai_summary": null
   },
   {
@@ -118,37 +149,6 @@
    "arxiv_code": [],
    "comment": "40 pages, 13 figures",
    "abstract": "Photography represents one of the largest consumer markets worldwide. However, capturing compelling photographs has long relied on human judgment to actively adjust 3D viewpoints and framing, giving rise to professional photographers. We introduce Embodied Photography, which delegates this decision-making processtoAI:anagentobservesego-centricRGBviewsandexecutescontinuous6-DoFactionsin3Dspacetoseek stronger compositions. Lacking interactive testbeds and aligned trajectory data, prior work relies on 2D edits, open-loop generation, or per-scene search rather than generalizable 3D policies. We build EZCAM: (1) Data: Automated curation and graph search across Internet videos, game engines, and 3D Gaussian Splatting (3DGS) yield 443,811 score-ascending records (347,111 Internet clips, 61,000 game, and 35,700 3DGS trajectories) pairing RGB streams with 6-DoF motions. (2) Benchmark: A 49-scene 3DGS interactive benchmark enables free 6-DoF capture under continuous-path 3D collision checking and unified step budgets. (3) Policy and Insights: We train EZCAM-Policy, a flow-matching Diffusion Transformer with an aesthetic-pretrained encoder and score conditioning that predicts 32-step 6-DoF action chunks for closed-loop control with dynamic onboard top-K shutter selection. Its design reflects two insights: (i) intermediate transitions have locally non-monotonic aesthetics, making long-horizon chunk prediction essential; and (ii) aesthetic pretraining and score features supply compositional priors absent in navigation backbones. EZCAM-Policy outperforms baselines across unseen aesthetic scorers on our benchmark, wins 93.8% of 1,590 blinded human preferences (N= 106) over per-scene best baselines, and transfers zero-shot to live game engines and a DJI Matrice 30T drone with NVIDIA Orin NX.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.11007",
-   "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
-   "upvotes": 32,
-   "hf_date": "2026-12-08",
-   "published": "2026-12-08",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Yichen Liu",
-    "Guodong Lv",
-    "Yintianrun Zhang",
-    "Quanwei Zhang",
-    "Shilong Li",
-    "Hongyu Zhang",
-    "Kewei Zhang",
-    "Zhengzhe Chen",
-    "Jiaming Liu",
-    "Leixing Wang",
-    "Feixiang Ruan",
-    "Daquan Zhou"
-   ],
-   "organization": null,
-   "github": "https://github.com/DAGroup-PKU/ReEmbody",
-   "project": "https://dagroup-pku.github.io/ReEmbody.github.io/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that converts source demonstrations into real-ready training data without collecting task-specific target demonstrations. To preserve task relations and interaction order across embodiments, ReEmbody binds predefined task-family relation contracts to reconstructed source objects and extracts contact and timing evidence through source replay. These cues guide an LLM agent to develop controllers with target-specific grasps and motions and refine them through measured task and physical feedback. Accepted executions are rendered in a target workspace model, producing synchronized target-camera observations paired with target actions for policy fine-tuning. Across three tasks on two differently configured real robots, policies fine-tuned on the transferred data achieve 78.3-85.0% mean success without further real-world training. Across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, compared with 50.9% and 33.3% for our RoboTwin code-generation baseline.",
    "ai_summary": null
   },
   {
@@ -225,36 +225,9 @@
    "ai_summary": "A generalizable pipeline reconstructs continuous, high-fidelity 3D surfaces from unposed images by integrating pointmap and ray-based representations, achieving strong zero-shot generalization."
   },
   {
-   "id": "2612.05284",
-   "title": "Robots Should Not Start Over",
-   "upvotes": 17,
-   "hf_date": "2026-12-07",
-   "published": "2026-12-04",
-   "topics": [],
-   "authors": [
-    "Zeyu Lou",
-    "Yanhong Zeng",
-    "Shaohan Yu",
-    "Yong Wang",
-    "Ken Li",
-    "Jiazhe Wei",
-    "Wende Tan",
-    "Yujun Shen",
-    "Yukang Cao",
-    "Chenyang Si"
-   ],
-   "organization": null,
-   "github": "https://github.com/robbyant-research/Agentic-SnowBall",
-   "project": "https://robbyant-research.github.io/Agentic-SnowBall/",
-   "arxiv_code": [],
-   "comment": "17 pages, 10 figures. Appendix included",
-   "abstract": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first turns execution records into conditional cases and reusable knowledge, supplying the VLM with applicability conditions and supporting evidence. Using this context, the VLM determines how past experience applies to the current scene and takes new measurements where needed to adapt its actions. Feedback from these actions then informs the memory agent's revisions, closing a recursive loop in which experience guides execution and execution refines experience. Evaluations in simulation and on real robots demonstrate the value of carrying experience forward: SnowBall achieves an average success rate of 56.50% on RoboDojo, while fixed libraries raise task-averaged success on held-out settings from 27.3% to 35.5%. Further evaluations show fewer control decisions in later successful Franka trials and reuse across tasks and embodiments. Together, these results show why robots should not start over with every new task.",
-   "ai_summary": null
-  },
-  {
    "id": "2611.39809",
    "title": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
-   "upvotes": 16,
+   "upvotes": 17,
    "hf_date": "2026-12-08",
    "published": "2026-12-01",
    "topics": [
@@ -289,6 +262,96 @@
    "comment": null,
    "abstract": "Embodied intelligence has long posed a formidable challenge and has often been regarded as distinct from the intelligence exhibited by language models. Yet frontier models' growing competence as virtual agents and their emerging ability to interact with physical environments suggest a closer connection between these forms of intelligence. We introduce Embodied Virtual-to-Real Agents (EVA), a conceptual framework for a progressive transition from virtual agency to physical intelligence. Environments and embodied agents are the basic elements of EVA, and recursive self-improvement is the route by which it would be realised: an embodied agent first improves through repeated interaction in an initial environment; the environment is then made more complex and closer to reality, and the agent continues to improve within it. This cycle repeats until the agent is capable enough to enter the real world, where the same process continues. As EVA is an early-stage concept, we gather recent research across language models, agents, and robotics into possible technical solutions for each step of this pathway, examining which components and connections existing approaches establish and which remain unsolved. The survey outlines a potential pathway toward general-purpose physical intelligence and identifies open challenges in sustaining self-improvement across simulated and real environments.",
    "ai_summary": "A conceptual framework called EVA proposes a progressive transition from virtual agents to physical intelligence through recursive self-improvement in increasingly realistic environments, while surveying existing research and open challenges."
+  },
+  {
+   "id": "2612.05284",
+   "title": "Robots Should Not Start Over",
+   "upvotes": 17,
+   "hf_date": "2026-12-07",
+   "published": "2026-12-04",
+   "topics": [],
+   "authors": [
+    "Zeyu Lou",
+    "Yanhong Zeng",
+    "Shaohan Yu",
+    "Yong Wang",
+    "Ken Li",
+    "Jiazhe Wei",
+    "Wende Tan",
+    "Yujun Shen",
+    "Yukang Cao",
+    "Chenyang Si"
+   ],
+   "organization": null,
+   "github": "https://github.com/robbyant-research/Agentic-SnowBall",
+   "project": "https://robbyant-research.github.io/Agentic-SnowBall/",
+   "arxiv_code": [],
+   "comment": "17 pages, 10 figures. Appendix included",
+   "abstract": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first turns execution records into conditional cases and reusable knowledge, supplying the VLM with applicability conditions and supporting evidence. Using this context, the VLM determines how past experience applies to the current scene and takes new measurements where needed to adapt its actions. Feedback from these actions then informs the memory agent's revisions, closing a recursive loop in which experience guides execution and execution refines experience. Evaluations in simulation and on real robots demonstrate the value of carrying experience forward: SnowBall achieves an average success rate of 56.50% on RoboDojo, while fixed libraries raise task-averaged success on held-out settings from 27.3% to 35.5%. Further evaluations show fewer control decisions in later successful Franka trials and reuse across tasks and embodiments. Together, these results show why robots should not start over with every new task.",
+   "ai_summary": null
+  },
+  {
+   "id": "2612.07734",
+   "title": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
+   "upvotes": 14,
+   "hf_date": "2026-12-09",
+   "published": "2026-12-07",
+   "topics": [
+    "vla",
+    "manipulation"
+   ],
+   "authors": [
+    "Bo Zhan",
+    "Junhao Tan",
+    "Rouru Ruan",
+    "Heshuai Li",
+    "Dongxu Zhou",
+    "Liang Zhang",
+    "Zhijun Yang",
+    "Wenhai Hu",
+    "Weihao Yu"
+   ],
+   "organization": null,
+   "github": "https://github.com/aitu-tech/LiteVA",
+   "project": null,
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler already specifies the task, so this grounding is redundant and the controller only needs to map visual and proprioceptive observations to actions. We present LiteVA, a 9.54M-parameter task-conditioned vision-action policy that replaces free-form language with a canonical task ID and spends its capacity on perception and control. It couples a pretrained ConvNeXt V2 Atto encoder with prefix mixture-of-transformers fusion, flow-matching action chunks, and a learned proprioceptive source prior. On a frozen 500-case RoboTwin 2.0 suite, LiteVA reaches 78.5% success, 48.2 percentage points above SmolVLA's 30.3%, with 47times fewer parameters. The advantage carries over to a physical workcell: on four real-world manipulation tasks, LiteVA succeeds in 67 of 100 trials, against 50 for SmolVLA. The policy also fits an embedded budget: on a Jetson AGX Orin, a TensorRT build of the simulated-task checkpoint generates a 50-action chunk in 14.2 ms end to end, 8times faster than SmolVLA's 113.9 ms and within the 33.3 ms period of a 30 Hz controller. These results position compact, task-conditioned policies as a practical route to industrial manipulation.",
+   "ai_summary": "A compact task-conditioned vision-action policy with a pretrained ConvNeXt V2 Atto encoder, mixture-of-transformers fusion, flow-matching action chunks, and a proprioceptive prior surpasses a larger VLA baseline in simulated and real manipulation while meeting embedded latency constraints."
+  },
+  {
+   "id": "2612.01887",
+   "title": "ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement",
+   "upvotes": 14,
+   "hf_date": "2026-12-09",
+   "published": "2026-12-02",
+   "topics": [
+    "vla",
+    "learning"
+   ],
+   "authors": [
+    "Xiaoya Lu",
+    "Zhichao Wu",
+    "Sukai Wang",
+    "Zeren Chen",
+    "Wenyuan Xie",
+    "Feng Han",
+    "Runkun Ju",
+    "Xiaowei Cai",
+    "Chiming Liu",
+    "Lu Sheng",
+    "Wei Shan",
+    "Maoqing Yao",
+    "Jing Shao",
+    "Guanghui Ren"
+   ],
+   "organization": "AgiBot World",
+   "github": "https://github.com/ursulalujun/ReViSE",
+   "project": "https://ursulalujun.github.io/ReViSE-Homepage/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "To adapt pretrained vision-language-action (VLA) policies to new environments, self-improvement methods train on rollouts collected by the policies themselves. Successful rollouts tend to come from cases the policy can already handle, leaving little direct supervision for challenging cases where it repeatedly fails. Some methods address these failures by directly correcting action trajectories, often requiring expert intervention or repeated queries to external models. To reduce the cost of policy correction, we introduce Reflective Visual Supervision for Embodied Policies (ReViSE), an iterative framework that co-trains a VLA policy on corrective vision-language examples from its own failed rollouts. A frontier vision-language model diagnoses failed rollouts offline and guides the annotation of what to manipulate, how to approach it, and how to interact with it under the original instruction. We co-train the policy on corrective VQA generated from failed rollouts and on action data from successful and instruction-relabeled failed rollouts, improving the shared backbone for action prediction. On LIBERO-PRO, ReViSE improves over three rounds and surpasses the strongest baseline by 8.40% under task perturbations at the same rollout budget. On real-world retail tasks, three iterations of ReViSE raise the success rate by 11.73% over rejection sampling fine-tuning.",
+   "ai_summary": null
   },
   {
    "id": "2611.40739",
@@ -421,40 +484,6 @@
    "ai_summary": null
   },
   {
-   "id": "2612.01887",
-   "title": "ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement",
-   "upvotes": 10,
-   "hf_date": "2026-12-09",
-   "published": "2026-12-02",
-   "topics": [
-    "vla",
-    "learning"
-   ],
-   "authors": [
-    "Xiaoya Lu",
-    "Zhichao Wu",
-    "Sukai Wang",
-    "Zeren Chen",
-    "Wenyuan Xie",
-    "Feng Han",
-    "Runkun Ju",
-    "Xiaowei Cai",
-    "Chiming Liu",
-    "Lu Sheng",
-    "Wei Shan",
-    "Maoqing Yao",
-    "Jing Shao",
-    "Guanghui Ren"
-   ],
-   "organization": "AgiBot World",
-   "github": "https://github.com/ursulalujun/ReViSE",
-   "project": "https://ursulalujun.github.io/ReViSE-Homepage/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "To adapt pretrained vision-language-action (VLA) policies to new environments, self-improvement methods train on rollouts collected by the policies themselves. Successful rollouts tend to come from cases the policy can already handle, leaving little direct supervision for challenging cases where it repeatedly fails. Some methods address these failures by directly correcting action trajectories, often requiring expert intervention or repeated queries to external models. To reduce the cost of policy correction, we introduce Reflective Visual Supervision for Embodied Policies (ReViSE), an iterative framework that co-trains a VLA policy on corrective vision-language examples from its own failed rollouts. A frontier vision-language model diagnoses failed rollouts offline and guides the annotation of what to manipulate, how to approach it, and how to interact with it under the original instruction. We co-train the policy on corrective VQA generated from failed rollouts and on action data from successful and instruction-relabeled failed rollouts, improving the shared backbone for action prediction. On LIBERO-PRO, ReViSE improves over three rounds and surpasses the strongest baseline by 8.40% under task perturbations at the same rollout budget. On real-world retail tasks, three iterations of ReViSE raise the success rate by 11.73% over rejection sampling fine-tuning.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.05699",
    "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
    "upvotes": 10,
@@ -489,7 +518,7 @@
   {
    "id": "2612.02438",
    "title": "SniffQA: Smelling and Reasoning about Hidden Sources in Odor Mixtures",
-   "upvotes": 9,
+   "upvotes": 10,
    "hf_date": "2026-12-02",
    "published": "2026-12-02",
    "topics": [
@@ -587,35 +616,6 @@
    "comment": "8-page main paper with references and supplementary material (15 pages); 5 figures, 13 tables. Code: https://github.com/starsholic/AeroRSI Project page: https://starsholic.github.io/AeroRSI/",
    "abstract": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at scale and rule-based planners cannot supply reliably. In this paper, we present AeroRSI, a recursive self-improvement framework in which an aerial navigation policy iteratively learns from its own failures. Our key insight is that a failing policy should judge its own repairs by flying on from them. Judged in this way, its sampled actions and even rule-based proposals that hurt it when imitated directly become reliable supervision. Moreover, an episode terminates at its first failure, concealing subsequent failures until the earlier ones are repaired. AeroRSI thus renews its supervision in every round, anchoring the failures of the current policy, verifying repairs by its continuation, and distilling them while keeping its behavior elsewhere. On TravelUAV, three rounds raise the success rate of a supervised 2B-parameter policy from 46.4% to 67.5% and reduce collisions by half, surpassing the previous state of the art by 10.6 points from the same initialization without extra human labels or inference cost. Code and models are available at https://github.com/starsholic/AeroRSI.",
    "ai_summary": null
-  },
-  {
-   "id": "2612.07734",
-   "title": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
-   "upvotes": 7,
-   "hf_date": "2026-12-09",
-   "published": "2026-12-07",
-   "topics": [
-    "vla",
-    "manipulation"
-   ],
-   "authors": [
-    "Bo Zhan",
-    "Junhao Tan",
-    "Rouru Ruan",
-    "Heshuai Li",
-    "Dongxu Zhou",
-    "Liang Zhang",
-    "Zhijun Yang",
-    "Wenhai Hu",
-    "Weihao Yu"
-   ],
-   "organization": null,
-   "github": "https://github.com/aitu-tech/LiteVA",
-   "project": null,
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler already specifies the task, so this grounding is redundant and the controller only needs to map visual and proprioceptive observations to actions. We present LiteVA, a 9.54M-parameter task-conditioned vision-action policy that replaces free-form language with a canonical task ID and spends its capacity on perception and control. It couples a pretrained ConvNeXt V2 Atto encoder with prefix mixture-of-transformers fusion, flow-matching action chunks, and a learned proprioceptive source prior. On a frozen 500-case RoboTwin 2.0 suite, LiteVA reaches 78.5% success, 48.2 percentage points above SmolVLA's 30.3%, with 47times fewer parameters. The advantage carries over to a physical workcell: on four real-world manipulation tasks, LiteVA succeeds in 67 of 100 trials, against 50 for SmolVLA. The policy also fits an embedded budget: on a Jetson AGX Orin, a TensorRT build of the simulated-task checkpoint generates a 50-action chunk in 14.2 ms end to end, 8times faster than SmolVLA's 113.9 ms and within the 33.3 ms period of a 30 Hz controller. These results position compact, task-conditioned policies as a practical route to industrial manipulation.",
-   "ai_summary": "A compact task-conditioned vision-action policy with a pretrained ConvNeXt V2 Atto encoder, mixture-of-transformers fusion, flow-matching action chunks, and a proprioceptive prior surpasses a larger VLA baseline in simulated and real manipulation while meeting embedded latency constraints."
   },
   {
    "id": "2612.07980",
