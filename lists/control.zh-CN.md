@@ -2,7 +2,7 @@
 
 _运动规划、轨迹优化、模型预测控制、安全滤波器与安全的学习型控制。_
 
-共 70 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/control.yaml`](../data/curated/control.yaml) 生成，请勿直接编辑。
+共 71 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/control.yaml`](../data/curated/control.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/control.html) · [English](control.md)
 
@@ -53,6 +53,7 @@ _运动规划、轨迹优化、模型预测控制、安全滤波器与安全的�
 - **[Optimal Control with Learned Critics under Unmodeled State Dependencies](https://arxiv.org/abs/2610.05359)** (2026) — 在 iLQR 模型预测控制中加入残差动力学网络和学习得到的动作价值评估器，并实现 GPU 批量 iLQR 并行求解数千个问题，用于接触难以建模时的基于模型强化学习。
 - **[PAKT: Physically-Aligned Kinesthetic Teaching for Reinforcement Learning](https://arxiv.org/abs/2609.25630)** (2026) — 面向真实世界强化学习的示教框架：人手拖动示教时轨迹始终满足策略可执行的运动学限制，并配套阻抗控制栈。报告工业插装任务节拍时间比 HIL-SERL 缩短 23–48%。 · [项目页](https://pakt-website.github.io/pakt-website)
 - **[PRISM: Polynomial Representations for Interaction-Structured Motor Control](https://arxiv.org/abs/2607.23473)** (2026) — 把策略 MLP 的第一层替换为可学习的乘性（双线性）特征，即插即用于强化学习与模仿学习。报告人形机器人存活率从 51.0% 提升到 92.5%，在摩擦、负载变化下依然有效。 · [代码](https://github.com/lsh3163/prism) · [项目页](https://lsh3163.github.io/prism/)
+- **[PhysicalHarm: Safety Testing of Foundation Models for Robotics](https://arxiv.org/abs/2612.10080)** (2026) — 机器人基础模型安全基准：约 100 个有害任务、四类仿真机器人、六类危险与三级隐蔽程度（显式/暗示/伪装），同时评 LLM 代码智能体、VLA 策略与世界动作模型。无攻防时 LLM 智能体 59.0% 尝试、51.0% 实际造成伤害；一句安全检查提醒把尝试降到 12.6%，而隐藏有害目标可升到 85.6%，暴露懒安全现象；VLA 几乎执行所有有害任务。 · [项目页](https://physicalharm.pages.dev/)
 - **[Physics-Informed Causal Reasoning for Nonstationary Robot Dynamics](https://arxiv.org/abs/2611.19251)** (2026) — 只更新从近期交互重新推断的上下文，让它条件化固定的物理信息网络，决定机器人的惯量与势能，从而无需重训练即可适应新物理条件。报告 Franka Panda 在 Isaac Sim 中对未见负载的预测误差降低 1.6–3.8 倍，并支持反事实力矩查询。 · [项目页](https://jungbbal.github.io/PICR/)
 - **[PoliMop: Policy-in-the-Loop Motion Planning in 3D Spaces for Mobile Robots](https://arxiv.org/abs/2611.18110)** (2026) — 动动力学 RRT 通过物理仿真中的策略 rollout 扩展节点，使规划反映机器人真实能力；质点预规划引导采样，规划时间最多减少 63%。适用于四足、人形与轮式机器人，并能自动利用放木板等环境改造扩大可达空间。 · [项目页](https://ariael21.github.io/polimop.html)
 - **[PolicyIK: High-Precision Inverse Kinematics for Robot Arms with Reinforcement Learning](https://arxiv.org/abs/2611.05372)** (2026) — 学习式目标条件逆运动学，能保持位置控制器静止时所需的偏置；报告在 93.5% 的留出仿真任务上误差低于 1 mm 和 0.2°，并可直接在真实机械臂上训练。 · [代码](https://github.com/Tinaliu0123/PolicyIK)

@@ -2,7 +2,7 @@
 
 _Motion planning, trajectory optimization, MPC, safety filters and safe learning-based control._
 
-70 entries. ⭐⭐⭐ must-read (one per topic) · ⭐⭐ highly recommended · ⭐ recommended. Generated from [`data/curated/control.yaml`](../data/curated/control.yaml); edit the YAML, not this file.
+71 entries. ⭐⭐⭐ must-read (one per topic) · ⭐⭐ highly recommended · ⭐ recommended. Generated from [`data/curated/control.yaml`](../data/curated/control.yaml); edit the YAML, not this file.
 
 [Back to the README](../README.md) · [Browse on the website](https://embodied-ai-radar.com/topics/control.html) · [中文](control.zh-CN.md)
 
@@ -53,6 +53,7 @@ _Motion planning, trajectory optimization, MPC, safety filters and safe learning
 - **[Optimal Control with Learned Critics under Unmodeled State Dependencies](https://arxiv.org/abs/2610.05359)** (2026) — Adds a residual dynamics network and a learned Q critic to iLQR MPC, with a GPU batched iLQR that solves thousands of problems in parallel, for model-based RL when contacts are poorly modeled.
 - **[PAKT: Physically-Aligned Kinesthetic Teaching for Reinforcement Learning](https://arxiv.org/abs/2609.25630)** (2026) — Kinesthetic teaching for real-world RL that keeps human guidance within the policy's kinematic limits, plus an impedance control stack. Reports 23–48% shorter cycle time vs HIL-SERL on industrial insertion. · [project](https://pakt-website.github.io/pakt-website)
 - **[PRISM: Polynomial Representations for Interaction-Structured Motor Control](https://arxiv.org/abs/2607.23473)** (2026) — Replaces a policy MLP's first layer with learned multiplicative (bilinear) features, plug-and-play for RL and imitation. Reports humanoid survival up from 51.0% to 92.5%, holding under friction and payload shifts. · [code](https://github.com/lsh3163/prism) · [project](https://lsh3163.github.io/prism/)
+- **[PhysicalHarm: Safety Testing of Foundation Models for Robotics](https://arxiv.org/abs/2612.10080)** (2026) — Safety benchmark: about 100 harmful tasks on four robots; LLM agents attempt harm in 59.0% of runs and execute 51.0%; a reminder drops attempts to 12.6%, hiding the goal raises them to 85.6%. · [project](https://physicalharm.pages.dev/)
 - **[Physics-Informed Causal Reasoning for Nonstationary Robot Dynamics](https://arxiv.org/abs/2611.19251)** (2026) — A re-inferred context conditions a fixed physics-informed network for the robot's inertia and potential energy, adapting without retraining. Reports 1.6-3.8x lower error under unseen payloads. · [project](https://jungbbal.github.io/PICR/)
 - **[PoliMop: Policy-in-the-Loop Motion Planning in 3D Spaces for Mobile Robots](https://arxiv.org/abs/2611.18110)** (2026) — Kinodynamic RRT that expands through physics-simulated policy rollouts, so plans respect the robot's real capabilities; mass-point preplan guidance cuts planning time by up to 63%. · [project](https://ariael21.github.io/polimop.html)
 - **[PolicyIK: High-Precision Inverse Kinematics for Robot Arms with Reinforcement Learning](https://arxiv.org/abs/2611.05372)** (2026) — Learned goal-conditioned inverse kinematics that can hold the offset a position controller needs at rest; reports errors within 1 mm and 0.2° on 93.5% of held-out simulated tasks and training directly on a real arm. · [code](https://github.com/Tinaliu0123/PolicyIK)

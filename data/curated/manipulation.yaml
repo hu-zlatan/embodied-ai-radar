@@ -2673,3 +2673,36 @@
   tags: [acoustic, retargeting, dexterous, contact, real]
   takeaway_en: 'Retargeting with motion and sound: an acoustic world model predicts a robot contact''s sound, so a planner can match the recording; on 630 test taps, correct contact timing goes from 13% with motion alone to 91%.'
   takeaway_zh: 用动作与声音两路参考重定向手部技能：声学世界模型以与手无关的接触描述加一小段物体声音签名预测机器人接触声，因此可从人手迁移到机械手与新物体；规划器同时要求动作跟随演示、预测声音匹配录音，先梯度规划再用 MPPI 精修。仿真的 630 次敲击中，只跟动作时 13% 及时接触，加入声音参考后达 91%；真机 48 次指甲敲击中从 2 次提升到 48 次（47 次接触部位正确）。
+
+- title: 'ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model'
+  type: paper
+  arxiv: '2612.11705'
+  year: 2026
+  project: https://contactforge.github.io
+  added: 2026-12-08
+  topics: [manipulation, world-models]
+  tags: [dexterous, contact, world-model, differentiable, real]
+  takeaway_en: 'Dexterous skills share contact dynamics: one contact-centric differentiable world model serves all demo-specific policies, optimized on imagined contact trajectories, cutting skill-learning cost in contact-rich tasks.'
+  takeaway_zh: 不同灵巧演示共享手-物接触动力学：ContactForge 训练一个共享的接触中心可微世界模型，各演示对应策略通过在其想象轨迹上反传优化，从而复用跨策略的物理经验；100 条抓放与 60 条手中旋转轨迹上，它降低了技能获取的计算开销，接触越丰富收益越明显。
+
+- title: 'Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove'
+  type: paper
+  arxiv: '2612.10550'
+  year: 2026
+  project: https://research.nvidia.com/labs/gear/dex-dagger/
+  added: 2026-12-08
+  topics: [manipulation, hardware]
+  tags: [dexterous, dagger, glove, gr00t, real]
+  takeaway_en: A compliant 16-DoF glove, kinematically matched to the hand, renders the policy's intended action and contact for correction; one round of 20 corrections lifts GR00T 2 from 0.29 to 0.69 on six real tasks.
+  takeaway_zh: 灵巧手 DAgger：16 自由度主动手套与机器人手指关节运动学匹配，通过柔顺控制把策略意图与接触反馈呈现给人，人可在策略持续运行时纠正并逐步交还控制。每任务一轮 20 条纠正即把后训练 GR00T 2 世界-动作模型在六项真机任务上的平均成功率从 0.29 提到 0.69（同量额外演示仅到 0.30，接管式 DAgger 到 0.48）。
+
+- title: 'ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos'
+  type: paper
+  arxiv: '2612.09925'
+  year: 2026
+  project: https://beomjun02.github.io/conact
+  added: 2026-12-08
+  topics: [manipulation, tactile]
+  tags: [hand, contact, human-video, bimanual, real]
+  takeaway_en: 'Contact as action: contact intensity on 3D keypoints, auto-labeled from 1M egocentric videos, lets a 20-DoF hand press as firmly as shown; with 20 teleoperated demos it more than doubles VLA baselines.'
+  takeaway_zh: 把接触当动作：在人类与机器人共享的 3D 关键点动作表示上增加每点接触强度，并在约 100 万段第一视角视频上自动标注（无需触觉传感器或人工标注），让策略从人类视频学会按多大力；部署时预测的接触可直接位移机器人手的关键点目标，无需力传感。真机双臂 20 自由度手上，仅 20 条遥操作演示即超过三种 VLA 基线，平均成功率翻倍以上。

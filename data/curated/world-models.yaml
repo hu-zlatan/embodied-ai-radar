@@ -2293,3 +2293,61 @@
   tags: [jepa, world-model, planning, mdp, zero-shot]
   takeaway_en: 'Compile-then-solve control for JEPA world models: merge observations into abstract states, keep recorded action-labeled transitions as edges, solve tasks by value iteration; beats CEM in all 16 settings.'
   takeaway_zh: JEPA 世界模型的编译—求解式控制：按校准后的潜空间半径把观测合并为抽象状态，只把记录过的带动作标签转移作为边，编译成受支持约束的经验 MDP，再用价值迭代解每个新任务，无需额外训练。四个 JEPA 骨干 × 四个像素控制域共 16 种组合全部优于 CEM 规划；潜空间距离陷阱中成功率从 2.5% 升到 45.7%，被诱惑率从 62.3% 降到 16.7%。
+
+- title: 'WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention'
+  type: paper
+  arxiv: '2612.10741'
+  year: 2026
+  rating: 1
+  code: https://github.com/YueWangWE/WE-Dream
+  project: https://yuewangwe.github.io/WE-Dream/
+  added: 2026-12-08
+  topics: [world-models, locomotion]
+  tags: [humanoid, wam, latent-action, pretraining, real]
+  takeaway_en: 16B humanoid world-action model pretrained on 10k hours of egocentric video; latent action pretraining plus routed attention beats the strongest baseline by 42.2 points in-distribution and 65.0 on unseen compositions.
+  takeaway_zh: 16B 人形世界-动作基础模型：用最多 1 万小时第一视角人类视频做潜动作预训练，并以路由注意力支持不生成未来视频的动作推理；作者建立九项长程家务的室内真机基准，G1 单一通才策略在分布内、新位置/物体/背景与未见技能组合上分别领先最强基线 42.2、51.7、65.0 个百分点。
+
+- title: 'UniWAVE: Unifying World as Video for Embodied Intelligence'
+  type: paper
+  arxiv: '2612.11656'
+  year: 2026
+  project: https://joshmiao.github.io/UniWAVE/
+  added: 2026-12-08
+  topics: [world-models, vla]
+  tags: [wam, video, action-representation, efficiency]
+  takeaway_en: 'Video-only world-action: a robot-centric, camera-decoupled action-video representation lets a video model predict actions directly, removing inverse-dynamics models and multi-view generation from closed-loop control.'
+  takeaway_zh: 纯视频的世界-动作框架：提出以机器人为中心、紧凑且与相机解耦的动作视频表示，让视频模型直接预测动作，不再需要逆动力学模型或多视角生成，从而在不同观测与动作配置下支持高效的闭环控制。
+
+- title: 'RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play'
+  type: paper
+  arxiv: '2612.11069'
+  year: 2026
+  project: https://boardersmoved.github.io/roboworld100-page/
+  added: 2026-12-08
+  topics: [world-models, datasets]
+  tags: [world-model, benchmark, play-data, real, sim]
+  takeaway_en: 'Play-driven world-model benchmark: human play data over ten manipulation categories and 100+ task-platform settings, scored on action and task-progress consistency, with closed-loop evaluation and in-model RL.'
+  takeaway_zh: 以人类玩耍数据为基础的世界模型基准：覆盖十类操作、100 余种任务-平台组合（真实与仿真、多种机器人与相机配置），除画面质量外还测动作一致性与任务进度一致性，并检验闭环策略评估、模型内强化学习及其迁移到真机的效果。
+
+- title: 'WorldTruth: Benchmarking Failure Fidelity in Robotic World Models'
+  type: paper
+  arxiv: '2612.11851'
+  year: 2026
+  project: https://worldtruth-benchmark.github.io/
+  added: 2026-12-09
+  topics: [world-models, datasets]
+  tags: [world-model, benchmark, failure, evaluation]
+  takeaway_en: 'WorldTruth tests whether world models simulate failures faithfully: a failure taxonomy, 506 agent-built templates and five consistency metrics; success hallucination turns out to be common.'
+  takeaway_zh: WorldTruth 检验世界模型能否忠实模拟动作失败：提出接近/定位、接触/抓取、运动/双臂协调、放置四类失败分类，用智能体构建并复核 506 个失败模式模板，从视觉与时间稳定性、动作一致性、物理一致性与失败事件一致性五方面评测。作者在文本条件与动作条件世界模型上发现「成功幻觉」普遍存在，会掩盖真实风险。
+
+- title: 'Exploring Visual Representations for World-Action Models'
+  type: paper
+  arxiv: '2612.12528'
+  year: 2026
+  code: https://github.com/robbyant-research/VR4WAM
+  project: https://robbyant-research.github.io/VR4WAM
+  added: 2026-12-09
+  topics: [world-models, vla]
+  tags: [wam, representation, controlled-study, pretraining, sim]
+  takeaway_en: Which visual space should a WAM use as state? Across 100+ models varying only that space, representation latents beat reconstruction latents mostly out of domain; aligning them to a second space as a target gives SOTA.
+  takeaway_zh: 世界动作模型该用哪种视觉空间表示状态？作者只改变这一空间、从零训练 100 多个同架构 WAM：表征潜变量作为状态优于重建潜变量，优势主要在域外；第二个空间作为训练目标（而非输入）时能兼得两者优点，由此得到「表征潜变量 + Feature Forcing」的简单配方，在约 2.4 万小时机器人数据上预训练后于 RoboTwin、RoboCasa 与 RoboDojo（无记忆策略中）达到最好成绩。

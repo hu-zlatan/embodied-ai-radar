@@ -3916,3 +3916,26 @@
   tags: [vla, hierarchical, memory, long-horizon, real]
   takeaway_en: 'Mixed-initiative hierarchy with procedural memory: System 1 predicts actions and subgoal progress, so the VLA decides when to deliberate; System 2 plans and distils task recipes. 45.5% on RoboCasa365 vs 16.9% for pi0.5.'
   takeaway_zh: 带程序性记忆的混合主动分层控制：System 1 同时预测动作与子目标完成进度，让 VLA 参与决定何时需要进一步推理；System 2 在规划、执行、总结三种模式下维护里程碑计划、监控执行并把演示蒸馏为可复用任务配方。RoboCasa365 上成功率 45.5%（π0.5 基线 16.9%），语言引导进一步到 53.7%；把冻结的 System 1 接入智能体编码框架后达 87.9%，71.4% 的控制步交给学习策略。
+
+- title: 'JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control'
+  type: paper
+  arxiv: '2612.10944'
+  year: 2026
+  rating: 1
+  project: https://mengmouxu.github.io/Jam/
+  added: 2026-12-08
+  topics: [vla, world-models]
+  tags: [vla, jepa, efficiency, sim, world-model]
+  takeaway_en: A causal predictor on one state token per view both forecasts the next state and writes action chunks from language; JAM's 0.09B policy hits 98.4% on LIBERO and runs 10-20x faster than pi0.5 and Fast-WAM.
+  takeaway_zh: 联合嵌入预测式动作模型：每个观测编码为单一状态 token，同一个因果预测器既预测下一状态、又按语言生成动作块；部署时 0.09B 策略仅用 RGB 与语言、无需本体感觉，LIBERO 平均成功率 98.4%，比 π0.5 与 Fast-WAM 快 10.1 与 20.1 倍，0.37B 变体在 RoboTwin 2.0 达 84.64%。
+
+- title: 'SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation'
+  type: paper
+  arxiv: '2612.11628'
+  year: 2026
+  project: https://blinleaf.github.io/spavla
+  added: 2026-12-08
+  topics: [vla, perception]
+  tags: [vla, 3d, spatial, dataset, real]
+  takeaway_en: 'Spatially enhanced VLA: geometry enters the VLM, ManiSpatial-565K supplies trajectory-aligned 3D QA, and spatial instructions become target answers; 83.1% on Google Robot, 65.6% on SimplerEnv-Spatial.'
+  takeaway_zh: 空间增强的 VLA：3D 感知模块把几何表征注入 VLM 主干，ManiSpatial-565K 提供与轨迹对齐的三维空间问答监督，再用渐进式训练把空间理解与控制对齐；执行时 VLM 把空间指令解析成目标/终点并直接条件化动作专家。报告 MMSI-Bench 48.6%、MindCube 95.1%，Google Robot 上 83.1%、新基准 SimplerEnv-Spatial 65.6%。

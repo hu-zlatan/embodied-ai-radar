@@ -2298,3 +2298,36 @@
   tags: [legged, damage-recovery, sim2real, policy, real]
   takeaway_en: 'A single policy reading the last 0.1 s of proprioception plus motor-bus silence flags keeps a damaged wheel-legged robot moving: 95.8+/-1.4% of episodes across 448 damage conditions, no falls in 22 hardware trials.'
   takeaway_zh: 轮腿机器人失去一个轮子、小腿或整条腿后，动力学、接触与电机反馈骤变。ReLimb 只输入最近 0.1 秒本体感觉，加上电机总线标记的静默电机，仍能按指令运动并在滚动与迈步间切换；用左右等变与特权教师引导训练。448 种损伤条件（56 类单/双腿损伤及镜像）中五个种子平均 95.8±1.4% 回合保持运动；真机 22 次试验从未摔倒，包括被角磨机切腿与 8 次行驶中拉断线缆。
+
+- title: 'MuscleMan: Safe Humanoid Whole-Body Dexterous Loco-Manipulation of Heavy Objects'
+  type: paper
+  arxiv: '2612.10181'
+  year: 2026
+  project: https://muscleman-robot.github.io
+  added: 2026-12-08
+  topics: [locomotion, manipulation]
+  tags: [humanoid, loco-manipulation, torque-limits, thermal, real]
+  takeaway_en: 'Humanoid torque and thermal limits block heavy loads: MuscleMan fuses whole-body and hand priors and bounds motor temperature, so a stock G1 clean-and-jerks 20.4 kg and pushes a 315 kg pallet truck.'
+  takeaway_zh: 重物会同时逼近人形机器人的力矩与热极限：MuscleMan 融合分别预训练的全身与灵巧手先验，用自动修正到不超力矩/热限的参考动作训练，并在微调时按每个身体与手指电机温度施加控制障碍过滤或拉格朗日热代价约束。未改装 Unitree G1 + Dex3-1 手完成 20.4 kg 抓举挺举、搬运 14.2 kg 梯子与 19.5 kg 推车、推动 315 kg 托盘车。
+
+- title: 'The Blind Skateboarder: Unlocking Dexterous Robotic Skateboarding via Interactive Perception'
+  type: paper
+  arxiv: '2612.11084'
+  year: 2026
+  project: https://aditya.bhatts.org/TheBlindSkateboarder
+  added: 2026-12-08
+  topics: [locomotion, manipulation]
+  tags: [humanoid, skateboard, contact, sim2real, real]
+  takeaway_en: 'Eight skateboard tricks performed blind from proprioception alone, with no board pose, vision or force sensing: a funneling curriculum learns footholds through contact and all eight run on the real robot.'
+  takeaway_zh: 会滑板的人形机器人：上板、蹬地、manual、ollie、shove-it、kickflip 等八个技巧完全盲执行，只用机载本体感觉，不测板姿、不用视觉/动捕/触觉/力矩。funneling 课程让各参考模仿策略从多样初始状态通过接触寻找技巧所需站位；仿真量化四项技能，真机部署全部八项。
+
+- title: 'AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing'
+  type: paper
+  arxiv: '2612.12289'
+  year: 2026
+  project: https://agentmimic.github.io/
+  added: 2026-12-09
+  topics: [locomotion, learning]
+  tags: [humanoid, cross-embodiment, weight-editing, llm-agent, real]
+  takeaway_en: 'Cross-embodiment humanoid transfer by editing weights with four LLM agents, no gradient training or original data: SONIC and SuperMimic move from Unitree G1 to the larger H2, validated on real robots.'
+  takeaway_zh: 用四个前沿 LLM 智能体闭环编辑权重，把人形全身跟踪策略迁移到新本体：网络智能体选择要改的权重/层，研究智能体在仿真中探查内部特征如何控制运动，编辑智能体给出结构化修改，sim-to-real 智能体用控制延迟与随机物理压测并据此迭代；无需梯度训练、原始数据或训练流程，SONIC 与 SuperMimic 从 Unitree G1 迁到更大的 H2，并在真机验证。

@@ -2135,3 +2135,47 @@
   tags: [security, vla, runtime-defense, telemetry, real]
   takeaway_en: 'Runtime VLA defense using only robot telemetry: each step is compared with clean steps from the same context and the robot holds on alarm; it caught 99% of 391 harmful events before onset, preventing 93%.'
   takeaway_zh: 只用机器人自身遥测做 VLA 运行时防御——攻击者要改遥测只能真的移动机器人：DETOX 将每一步与同一物理上下文中的干净步骤对比打分，超阈值即保持不动；无需攻击数据，只用干净运行与模拟物理故障拟合、再用干净运行校准。后门与指令攻击下，391 次突放、过力接触与超速中 99% 在发生前报警，93% 被阻止；真机 UR5e 上 10 次后门触发的开爪命令中 9 次保持成功。
+
+- title: 'Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.12304'
+  year: 2026
+  venue: NeurIPS 2026
+  added: 2026-12-09
+  topics: [learning, vla]
+  tags: [test-time, rl, vla, sim, neurips]
+  takeaway_en: 'Test-time RL for VLAs: broaden candidate action chunks while a simulator supplies physics-grounded process rewards, improving autoregressive and diffusion backbones on SimplerEnv-WidowX, DexMG and RoboCasa.'
+  takeaway_zh: VLA 的测试时强化学习：用模拟器提供的物理过程奖励引导动作块生成，在保持预训练先验的同时扩大有效动作空间、缓解稀疏结果奖励；在 SimplerEnv-WidowX、DexMG 与 RoboCasa 上对自回归与扩散两类 VLA 骨干均有一致提升（NeurIPS 2026）。
+
+- title: 'Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models'
+  type: paper
+  arxiv: '2612.13645'
+  year: 2026
+  code: https://github.com/sweta-98/RSAI_VLA_interp
+  added: 2026-12-09
+  topics: [learning, vla]
+  tags: [interpretability, sae, steering, vla, libero]
+  takeaway_en: 'Inference-time control for VLAs: a sparse autoencoder on weight vectors amplifies target concepts without new data; steering OpenVLA for ''fast'' cuts execution by 0.5-1.42 s and lifts success at some strengths.'
+  takeaway_zh: VLA 的推理期行为控制：把稀疏自编码器作用在权重向量而非激活上，在无需额外训练数据的情况下放大目标概念；在 OpenVLA-Libero10 的长程任务上，对「快速」概念做权重空间引导可将执行时间缩短 0.5–1.42 秒，并在部分强度下提升成功率，同时揭示不同概念可控性并不对称。
+
+- title: 'PIVOT: Policy Improvement via Trust-Region Optimization from Deployment Experience'
+  type: paper
+  arxiv: '2612.13002'
+  year: 2026
+  project: https://linshey.com/pivot/
+  added: 2026-12-09
+  topics: [learning, manipulation]
+  tags: [post-training, rl, flow-matching, real, bimanual]
+  takeaway_en: 'Post-training from experience: trust-region flow-matching turns demos, corrections and rollouts into stable updates with distributional TD values; precise bimanual tasks improve monotonically in success and throughput.'
+  takeaway_zh: 利用部署经验做后训练：信任域流匹配优化（TRFO）用带符号优势在信任域内吸引高价值转移、排斥低价值转移，同时保持流匹配的训练形式；每轮先用当前策略在真机采数据、用分布式 TD 估计转移价值，再更新策略并重新部署。精确接触密集的双臂任务上，多轮迭代成功率与吞吐单调提升。
+
+- title: 'Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents'
+  type: paper
+  arxiv: '2612.13193'
+  year: 2026
+  project: https://robota-ai.github.io/robota-rsi/
+  added: 2026-12-09
+  topics: [learning, vla]
+  tags: [harness, rsi, coding-agent, sim, real]
+  takeaway_en: 'Recursive self-improvement of robot-use harnesses: coding agents revise instructions and tools while weights stay fixed; pretraining, consolidation and post-training lift Opus 5.5 from 9.1% to 49.4% on RoboDojo.'
+  takeaway_zh: 机器人使用框架的递归自我改进：编码智能体依据执行反馈修改框架指令与可执行工具，模型权重保持不变；预训练学习共享策略与工具库，固化把工具组合/检查/恢复打包成原生技能，后训练再对每个目标任务适配策略。34 个 RoboDojo 配置上把 Opus 5.5 成功率从 9.1% 提到 49.4%，同布局下快 1.49 倍、模型成本降 45.5%。
