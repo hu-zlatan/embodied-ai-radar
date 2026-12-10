@@ -129,7 +129,7 @@
   {
    "id": "2612.00978",
    "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
-   "upvotes": 26,
+   "upvotes": 27,
    "hf_date": "2026-12-10",
    "published": "2026-12-02",
    "topics": [
@@ -372,6 +372,29 @@
    "ai_summary": "GigaWorld-Policy-0.6 is a world-action model that combines unified human-robot action representations with temporally compressed policy learning to improve dexterous manipulation using human videos and robot demonstrations."
   },
   {
+   "id": "2612.14355",
+   "title": "Bind-and-Reconstruct Post-Training for VLA In-Context Learning",
+   "upvotes": 15,
+   "hf_date": "2026-12-10",
+   "published": "2026-12-10",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Taewook Kang",
+    "Minjae Lee",
+    "Minjae Lee",
+    "Jonghyun Choi"
+   ],
+   "organization": "Seoul National University",
+   "github": null,
+   "project": "https://twkang43.github.io/projects/bridge/",
+   "arxiv_code": [],
+   "comment": "Project page: https://twkang43.github.io/projects/bridge",
+   "abstract": "Vision-Language-Action (VLA) policies are fine-tuned to perform new tasks. However, fine-tuning for each newly encountered task incurs cumulative computational costs and task execution delays. Recent approaches thus enable In-Context Learning (ICL) in VLA policies through post-training, since pretrained VLA policies do not readily support ICL. Yet these approaches do not fully utilize demonstration information given as context, limiting task adaptation. To address this, we propose BRIDGE (Binding and Reconstruction for In-context Demonstration-Guided Execution), a post-training recipe that enhances the use of multimodal information in demonstrations by (1) binding action tokens to observation and instruction tokens within each demonstration to better capture their mappings and (2) reconstructing demonstration actions to encourage the use of demonstration information when predicting actions for the query. Experiments on multiple VLA backbones and benchmarks show that BRIDGE enables effective adaptation to new tasks, making use of multimodal information and outperforming state-of-the-art VLA ICL methods.",
+   "ai_summary": "BRIDGE is a post-training method that improves in-context learning in vision-language-action policies by binding action tokens to observation and instruction tokens and reconstructing demonstration actions, enabling better adaptation to new tasks."
+  },
+  {
    "id": "2612.01887",
    "title": "ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement",
    "upvotes": 15,
@@ -406,27 +429,28 @@
    "ai_summary": null
   },
   {
-   "id": "2612.14355",
-   "title": "Bind-and-Reconstruct Post-Training for VLA In-Context Learning",
+   "id": "2612.15352",
+   "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
    "upvotes": 14,
    "hf_date": "2026-12-10",
    "published": "2026-12-10",
    "topics": [
-    "vla"
+    "datasets"
    ],
    "authors": [
-    "Taewook Kang",
-    "Minjae Lee",
-    "Minjae Lee",
-    "Jonghyun Choi"
+    "Jiaji Deng",
+    "Hao Chen",
+    "Yue Wu",
+    "Zhaoyang Liu",
+    "Bolin Ding"
    ],
-   "organization": "Seoul National University",
-   "github": null,
-   "project": "https://twkang43.github.io/projects/bridge/",
+   "organization": null,
+   "github": "https://github.com/tapeo-ai/robot-daily-exam",
+   "project": "https://www.robot-daily-exam.com/",
    "arxiv_code": [],
-   "comment": "Project page: https://twkang43.github.io/projects/bridge",
-   "abstract": "Vision-Language-Action (VLA) policies are fine-tuned to perform new tasks. However, fine-tuning for each newly encountered task incurs cumulative computational costs and task execution delays. Recent approaches thus enable In-Context Learning (ICL) in VLA policies through post-training, since pretrained VLA policies do not readily support ICL. Yet these approaches do not fully utilize demonstration information given as context, limiting task adaptation. To address this, we propose BRIDGE (Binding and Reconstruction for In-context Demonstration-Guided Execution), a post-training recipe that enhances the use of multimodal information in demonstrations by (1) binding action tokens to observation and instruction tokens within each demonstration to better capture their mappings and (2) reconstructing demonstration actions to encourage the use of demonstration information when predicting actions for the query. Experiments on multiple VLA backbones and benchmarks show that BRIDGE enables effective adaptation to new tasks, making use of multimodal information and outperforming state-of-the-art VLA ICL methods.",
-   "ai_summary": "BRIDGE is a post-training method that improves in-context learning in vision-language-action policies by binding action tokens to observation and instruction tokens and reconstructing demonstration actions, enabling better adaptation to new tasks."
+   "comment": "Project Page: www.robot-daily-exam.com",
+   "abstract": "Large language models (LLMs) are increasingly deployed as robot-use agents that directly control physical robots. However, most existing embodied benchmarks evaluate only isolated tasks, neglecting continual human interaction, persistent physical state, and cross-day self-improvement.\n  To address this gap, we introduce Robot Daily Exam (RDE), a benchmark in which an agent works 10 consecutive workdays in each of six realistic workplaces: Home, Office, Hospital, Library, Restaurant, and Supermarket. Each workplace includes a stateful user simulator that models daily routines and human-robot collaboration. Agents must operate continuously across workdays and distill interactive feedback into reusable workspace notes and control code, which tests their ability to self-improve in physical environments.\n  We evaluate frontier multimodal large language models (MLLMs) using the same Codex harness. Our main findings are threefold: (1) In the low-level motor-only (motors) mode, GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%) substantially outperform all other models (0.3%-6.6%), and the top five models all achieve positive cross-day gains (+1.9%-6.1%). (2) Cross-day memory yields consistent improvements across model tiers (+13.2%); keeping workplace constraints as hidden context lowers Day 1 scores relative to upfront disclosure, but interactive feedback drives richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10. (3) Using the user simulator as a verifier closely tracks physical verification in overall model rankings, yet systematically overestimates subtask completion, underscoring the need to decouple dialogue feedback from physical verification.",
+   "ai_summary": "A new benchmark evaluates multimodal large language model agents over ten consecutive workdays in six realistic workplaces, testing continual interaction, cross-day memory, and self-improvement through reusable workspace notes and control code."
   },
   {
    "id": "2612.07734",
@@ -456,30 +480,6 @@
    "comment": null,
    "abstract": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler already specifies the task, so this grounding is redundant and the controller only needs to map visual and proprioceptive observations to actions. We present LiteVA, a 9.54M-parameter task-conditioned vision-action policy that replaces free-form language with a canonical task ID and spends its capacity on perception and control. It couples a pretrained ConvNeXt V2 Atto encoder with prefix mixture-of-transformers fusion, flow-matching action chunks, and a learned proprioceptive source prior. On a frozen 500-case RoboTwin 2.0 suite, LiteVA reaches 78.5% success, 48.2 percentage points above SmolVLA's 30.3%, with 47times fewer parameters. The advantage carries over to a physical workcell: on four real-world manipulation tasks, LiteVA succeeds in 67 of 100 trials, against 50 for SmolVLA. The policy also fits an embedded budget: on a Jetson AGX Orin, a TensorRT build of the simulated-task checkpoint generates a 50-action chunk in 14.2 ms end to end, 8times faster than SmolVLA's 113.9 ms and within the 33.3 ms period of a 30 Hz controller. These results position compact, task-conditioned policies as a practical route to industrial manipulation.",
    "ai_summary": "A compact task-conditioned vision-action policy with a pretrained ConvNeXt V2 Atto encoder, mixture-of-transformers fusion, flow-matching action chunks, and a proprioceptive prior surpasses a larger VLA baseline in simulated and real manipulation while meeting embedded latency constraints."
-  },
-  {
-   "id": "2612.15352",
-   "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
-   "upvotes": 13,
-   "hf_date": "2026-12-10",
-   "published": "2026-12-10",
-   "topics": [
-    "datasets"
-   ],
-   "authors": [
-    "Jiaji Deng",
-    "Hao Chen",
-    "Yue Wu",
-    "Zhaoyang Liu",
-    "Bolin Ding"
-   ],
-   "organization": null,
-   "github": "https://github.com/tapeo-ai/robot-daily-exam",
-   "project": "https://www.robot-daily-exam.com/",
-   "arxiv_code": [],
-   "comment": "Project Page: www.robot-daily-exam.com",
-   "abstract": "Large language models (LLMs) are increasingly deployed as robot-use agents that directly control physical robots. However, most existing embodied benchmarks evaluate only isolated tasks, neglecting continual human interaction, persistent physical state, and cross-day self-improvement.\n  To address this gap, we introduce Robot Daily Exam (RDE), a benchmark in which an agent works 10 consecutive workdays in each of six realistic workplaces: Home, Office, Hospital, Library, Restaurant, and Supermarket. Each workplace includes a stateful user simulator that models daily routines and human-robot collaboration. Agents must operate continuously across workdays and distill interactive feedback into reusable workspace notes and control code, which tests their ability to self-improve in physical environments.\n  We evaluate frontier multimodal large language models (MLLMs) using the same Codex harness. Our main findings are threefold: (1) In the low-level motor-only (motors) mode, GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%) substantially outperform all other models (0.3%-6.6%), and the top five models all achieve positive cross-day gains (+1.9%-6.1%). (2) Cross-day memory yields consistent improvements across model tiers (+13.2%); keeping workplace constraints as hidden context lowers Day 1 scores relative to upfront disclosure, but interactive feedback drives richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10. (3) Using the user simulator as a verifier closely tracks physical verification in overall model rankings, yet systematically overestimates subtask completion, underscoring the need to decouple dialogue feedback from physical verification.",
-   "ai_summary": "A new benchmark evaluates multimodal large language model agents over ten consecutive workdays in six realistic workplaces, testing continual interaction, cross-day memory, and self-improvement through reusable workspace notes and control code."
   },
   {
    "id": "2611.38866",
