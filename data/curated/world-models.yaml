@@ -2351,3 +2351,45 @@
   tags: [wam, representation, controlled-study, pretraining, sim]
   takeaway_en: Which visual space should a WAM use as state? Across 100+ models varying only that space, representation latents beat reconstruction latents mostly out of domain; aligning them to a second space as a target gives SOTA.
   takeaway_zh: 世界动作模型该用哪种视觉空间表示状态？作者只改变这一空间、从零训练 100 多个同架构 WAM：表征潜变量作为状态优于重建潜变量，优势主要在域外；第二个空间作为训练目标（而非输入）时能兼得两者优点，由此得到「表征潜变量 + Feature Forcing」的简单配方，在约 2.4 万小时机器人数据上预训练后于 RoboTwin、RoboCasa 与 RoboDojo（无记忆策略中）达到最好成绩。
+
+- title: 'DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding'
+  type: paper
+  arxiv: '2612.15199'
+  year: 2026
+  project: https://dejaworld.github.io
+  added: 2026-12-10
+  topics: [world-models, vla]
+  tags: [world-model, in-context, video, adaptation, vla]
+  takeaway_en: DejaWorld grounds what an action means in each setup by selecting video-action examples in context, so one model learns from heterogeneous data and adapts to unseen setups without parameter updates.
+  takeaway_zh: 跨机器人/环境的动作条件世界模型：DejaWorld 在上下文中为每个查询挑选相关视频-动作示例来接地动作含义，从而用异构机器人数据训练一个模型，并在推理时无需参数更新或专门标定即可适配未见过的新设置；预测质量随部署经验累积而提升，并让 GPT 视觉语言策略在决策前预览候选动作的视觉后果。
+
+- title: 'Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data'
+  type: paper
+  arxiv: '2612.15177'
+  year: 2026
+  added: 2026-12-10
+  topics: [world-models, datasets]
+  tags: [wam, pretraining, human-video, memory, real]
+  takeaway_en: A world action model from two stages of continual pretraining on ~6,100 hours of 14 human, robot and simulation datasets, with a curation pipeline, a memory module for hidden completed interactions and a progress head.
+  takeaway_zh: 世界动作模型 Atom-0.5：Atom-Cur 流程先筛视觉质量、跨模态运动一致性与图文对齐，再用约 6,100 小时、14 个数据集（第一视角人类视频、真实机器人、仿真）分两阶段持续预训练，历史数据各阶段占 15%；视频与动作专家经联合注意力学习动力学，记忆模块保存子任务描述与关键观测，进度头提供进度监督。
+
+- title: 'Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models'
+  type: paper
+  arxiv: '2612.15069'
+  year: 2026
+  project: https://kevin2000a.github.io/lend_me_your_hands/
+  added: 2026-12-10
+  topics: [world-models, datasets]
+  tags: [egocentric, pretraining, wam, dataset, analysis]
+  takeaway_en: 'How should egocentric video be used for world-action pretraining? Varying one design choice at a time and then scaling to 17.5k hours: with no robot data it captures about 90% of the gain from 8.3k hours of robot data.'
+  takeaway_zh: 第一视角人类视频该怎么用于世界动作模型预训练？作者固定模型与机器人后训练流程，逐项改变设计选择（动作参考系、关节监督、纯视频预训练、人物外观、相机运动），再把最优配方扩到 17.5k 小时；在 LIBERO-Plus 与 RoboTwin 上，不用任何机器人数据，第一视角预训练可获得 8.3k 小时机器人数据所带来提升的约 90%。
+
+- title: 'EgoExoWM: Agent-Environment Factorization for World Models'
+  type: paper
+  arxiv: '2612.13857'
+  year: 2026
+  added: 2026-12-10
+  topics: [world-models, learning]
+  tags: [world-model, factorization, efficiency, adaptation]
+  takeaway_en: 'Split the world model into a low-dimensional agent modeled analytically and a learned agent-environment interaction: EgoExoWM beats baselines by 13 points with a third of the predictor parameters.'
+  takeaway_zh: 把世界模型拆成两部分：智能体（ego）用最小解析模型按已知方程预测自身状态，这些预测再去条件化一个学习模型来刻画智能体-环境交互。这样减少了需学习的动力学复杂度；OGBench Cube 与 Scene 上以约三分之一的预测器参数领先基线 13 个百分点，并能以极小性能损失适应控制器增益与频率变化。

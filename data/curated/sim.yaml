@@ -811,3 +811,15 @@
   tags: [neural-simulator, sim, sim2real, real, humanoid, contact-rich]
   takeaway_en: Neural simulator learning contact dynamics from four physics engines, with a calibration latent. Reports higher throughput than MJWarp and PhysX plus learned baselines; a G1 walking policy transfers to real hardware.
   takeaway_zh: 从四个物理引擎学习接触动力学的神经仿真器，其连续引擎潜变量可在拟合实测运动时校准、也可在策略训练中随机化。报告吞吐量高于 MJWarp、PhysX 与学习型基线；在仿真中训练的 G1 行走策略可迁移到真实硬件。
+
+- title: 'SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation'
+  type: paper
+  arxiv: '2612.14607'
+  year: 2026
+  rating: 1
+  code: https://github.com/xkqin/SpatialRT
+  added: 2026-12-10
+  topics: [sim, learning]
+  tags: [simulator, rendering, gpu, efficiency, rl]
+  takeaway_en: 'A pure-CUDA renderer decoupling physics from rendering: SpatialRT compiles static geometry and lighting into an O(1) GPU scene cache, at 1.01M FPS, over 200x faster than complex-scene simulators.'
+  takeaway_zh: 把物理与真实感渲染彻底解耦的纯 CUDA 渲染引擎：SpatialRT 在数秒内把静态几何与全局光照编译进一份 O(1) GPU 场景缓存，再按度量深度在 CUDA 寄存器中融合机器人、物体与同伴；可与 UE5、Isaac Lab、RoboLab、MuJoCo 两行 Python 对接。单 GPU 支持 65,535 个并发世界、1.01M FPS（比复杂场景模拟器快 208–2,466 倍），48 卡集群上 378 倍加速。

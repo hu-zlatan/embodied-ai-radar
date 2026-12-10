@@ -1850,3 +1850,45 @@
   tags: [world-model, evaluation, benchmark, foundation-model]
   takeaway_en: 'Unified world-model evaluation: 20 models, 24 benchmarks, eight capability dimensions and an index separating performance from coverage; foundation models rival specialists, yet planning does not imply execution.'
   takeaway_zh: 统一的世界模型评测：20 个模型、24 个基准、四类任务与八项能力维度，用 WorldAA 指数把「已支持任务上的表现」与「覆盖广度」分开；结果显示不同范式在任务能力上日益重叠但相对强弱依任务而定，基础模型在部分操作任务上可与专用策略匹敌，而强规划能力并不等于可靠执行，画面质量高也不代表物理动力学正确。
+
+- title: 'RobotArena$\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring'
+  type: paper
+  arxiv: '2612.15479'
+  year: 2026
+  project: https://robotarena360.github.io/
+  added: 2026-12-10
+  topics: [datasets, learning]
+  tags: [evaluation, digital-twin, agentic, gaussian-splatting, sim]
+  takeaway_en: One photo becomes an interactive 3D twin; a coding agent turns tasks into deterministic programs over simulator state, scoring success without VLM judges, and 20 DROID environments expose what binary success hides.
+  takeaway_zh: 用一张真实操作环境照片生成可交互 3D 数字孪生（生成式高斯重建 + 度量对齐 + 碰撞感知几何），支持任意视角；评测时由编码智能体把自然语言任务翻译成作用于仿真状态的确定性程序，把任务拆成可解释的物理里程碑，同时给出二元成功与连续进度，且评测时无需模型推理。20 个 DROID 环境、6 个策略上揭示二元成功掩盖的差异，智能体评分比 VLM 评分更接近人类判断。
+
+- title: 'RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs'
+  type: paper
+  arxiv: '2612.14646'
+  year: 2026
+  added: 2026-12-10
+  topics: [datasets, vla]
+  tags: [benchmark, dual-system, diagnosis, long-horizon, sim]
+  takeaway_en: 'Escape-room benchmark separating planner from executor failures: swapping System 2 or 1 for a privileged reference shows whether a VLA failed to choose or execute; eight VLM planners escape at most one scenario.'
+  takeaway_zh: 区分规划器与执行器失败的物理密室基准：Isaac Sim 中移动机械臂要发现线索与前置条件再动手；在子目标交接处用特权参考替换 System 2 或 System 1，即可判断失败来自选错子目标还是执行不了，并按人类评定的六档难度报告成功。八个 VLM 规划器最多解出一个场景，学习型 VLA 执行器在 43%–73% 试次成功；配套 RED 平台用同一 LeRobot/ROS 2 接口驱动仿真与真实 FFW-SG2。
+
+- title: 'RallyTT:A Motion-Capture Dataset with Benchmarks for Multi-Skill Control and Interaction Modeling in Humanoid Table Tennis'
+  type: paper
+  arxiv: '2612.14158'
+  year: 2026
+  venue: AAAI 2027
+  added: 2026-12-10
+  topics: [datasets, locomotion]
+  tags: [dataset, humanoid, table-tennis, mocap, imitation]
+  takeaway_en: 'A full-body table-tennis mocap dataset: 1,513 sequences, 2M+ frames at 240 Hz, 17 stroke skills; a skill-conditioned controller improves Forehand Slice returns by 58% and adaptive multi-skill returns by 91%.'
+  takeaway_zh: 全身乒乓球动捕数据集：8 名熟练选手、Xsens IMU 服，240 Hz 采集 1,513 段、200 余万帧，单人子集覆盖 17 种细分击球，双人子集含对拉、反冲与多拍相持。两个基准：技能条件化人形控制器与基于对手运动历史的交叉注意力 CVAE；正手削球单技能回球数 +58%，自适应多技能 +91%，配对数据支持对手条件响应预测。
+
+- title: 'CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs'
+  type: paper
+  arxiv: '2612.13899'
+  year: 2026
+  added: 2026-12-10
+  topics: [datasets, control]
+  tags: [security, benchmark, code-as-policy, safety, sim]
+  takeaway_en: 'Attacks on coding agents that program robots: 11 Isaac Sim tasks with ISO-12100 safety properties, under development-time and deployment-time attacks; across eight agentic models mean safety falls 28% and 32%.'
+  takeaway_zh: 针对编码智能体编写机器人程序的攻击基准：Isaac Sim 中 11 个操作任务，每个任务配一条基于 ISO-12100 的物理安全性质，分别在无攻击、开发期攻击（文本上下文或仿真场景被篡改）与部署期攻击（部署环境与开发时不一致）下评测。八个来自三家厂商的智能体模型上，平均安全分分别下降 28% 与 32%；被攻击程序很少把缺陷带到新本体，却会通过其生成的训练数据传给 VLA 策略。

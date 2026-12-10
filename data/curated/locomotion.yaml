@@ -2331,3 +2331,25 @@
   tags: [humanoid, cross-embodiment, weight-editing, llm-agent, real]
   takeaway_en: 'Cross-embodiment humanoid transfer by editing weights with four LLM agents, no gradient training or original data: SONIC and SuperMimic move from Unitree G1 to the larger H2, validated on real robots.'
   takeaway_zh: 用四个前沿 LLM 智能体闭环编辑权重，把人形全身跟踪策略迁移到新本体：网络智能体选择要改的权重/层，研究智能体在仿真中探查内部特征如何控制运动，编辑智能体给出结构化修改，sim-to-real 智能体用控制延迟与随机物理压测并据此迭代；无需梯度训练、原始数据或训练流程，SONIC 与 SuperMimic 从 Unitree G1 迁到更大的 H2，并在真机验证。
+
+- title: 'LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze'
+  type: paper
+  arxiv: '2612.15247'
+  year: 2026
+  rating: 1
+  added: 2026-12-10
+  topics: [locomotion, navigation]
+  tags: [humanoid, navigation, gaze, terrain, real]
+  takeaway_en: 'Loco, navigation and gaze in one policy and stage, no references or teacher: separate stability and navigation critics plus a self-supervised gaze prior; 80.9% of goals in obstacle/maze terrain, against at most 20.2%.'
+  takeaway_zh: 一个策略、一个训练阶段同时学步态、导航与注视，不用人类动作参考、教师策略或预训练模块：用稠密稳定通道与稀疏导航通道各自带评论家分离时间尺度，导航只给目标奖励、不规定路径，注视作为动作的一部分由事后自监督先验引导（奖励看向机器人随后走到的地方），深度帧重投影为随头部移动保持对齐的机器人中心高度图。仿真中障碍/迷宫地形到达 80.9% 目标（同奖励共享时间尺度至多 20.2%），真机可上楼梯、绕障并到达 20 米外目标。
+
+- title: 'From a Rider''s Manual to Riding Like a Pro: Skill-Retaining Reinforcement Learning for a Humanoid on a Self-Balancing Wheel'
+  type: paper
+  arxiv: '2612.14151'
+  year: 2026
+  project: https://aliarb.github.io/humanoid-ride/
+  added: 2026-12-10
+  topics: [locomotion, learning]
+  tags: [humanoid, residual-rl, skill-retention, sim]
+  takeaway_en: 'A humanoid learns to ride a self-balancing wheel from a manual of rules, with skills that keep their certificates: a residual policy earns authority tier by tier; at least 87% turn and 90% polygon success.'
+  takeaway_zh: 人形机器人像人一样学骑自平衡轮：先把骑手手册写成目标/失败谓词、安全集与符号规则，每学新技能都作为约束问题——在保持已有技能证书的前提下改进。Earned-Authority Apprenticeship 逐级给残差策略更多权限，只有新回合仍能验证旧技能时才保留检查点（证明以概率 ≥1-δ 保持）。MuJoCo 中练习后至少 87% 转弯、90% 绕多边形成功，免重训加导航层把迷宫/公园成功率从 17% 提到 91%（单种子仿真）。

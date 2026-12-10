@@ -3939,3 +3939,57 @@
   tags: [vla, 3d, spatial, dataset, real]
   takeaway_en: 'Spatially enhanced VLA: geometry enters the VLM, ManiSpatial-565K supplies trajectory-aligned 3D QA, and spatial instructions become target answers; 83.1% on Google Robot, 65.6% on SimplerEnv-Spatial.'
   takeaway_zh: 空间增强的 VLA：3D 感知模块把几何表征注入 VLM 主干，ManiSpatial-565K 提供与轨迹对齐的三维空间问答监督，再用渐进式训练把空间理解与控制对齐；执行时 VLM 把空间指令解析成目标/终点并直接条件化动作专家。报告 MMSI-Bench 48.6%、MindCube 95.1%，Google Robot 上 83.1%、新基准 SimplerEnv-Spatial 65.6%。
+
+- title: 'Steer-S1: Scaling World-Action Models via Steerability Pretraining'
+  type: paper
+  arxiv: '2612.15277'
+  year: 2026
+  rating: 1
+  added: 2026-12-10
+  topics: [vla, world-models]
+  tags: [wam, vlm-guidance, pretraining, sim, efficiency]
+  takeaway_en: 'A steerable WAM: an external VLM says what, which object and how, and 6,500 hours of steerability pretraining turn that into precise actions; success grows 55 points with data scale and reaches 80.1% on RoboTwin 2.0.'
+  takeaway_zh: 可引导的世界动作模型：外部 VLM 只给出做什么、操作哪个物体、如何移动，Steer-S1 经 6,500 小时 SteerData（子任务指令、目标框、2D 末端轨迹对齐）做可引导性预训练后把这些转成精确动作；引导进度建模同时预测动作与未来画面。随预训练数据扩大，下游成功率提升 55 点（标准 WAM 仅 11 点），RoboTwin 2.0 上 80.1%，VLM token 用量比直接控制少 96% 以上。
+
+- title: 'RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding'
+  type: paper
+  arxiv: '2612.15093'
+  year: 2026
+  project: https://robolive-latent2target.github.io
+  added: 2026-12-10
+  topics: [vla]
+  tags: [vlm, latent-grounding, real-time, harness, real]
+  takeaway_en: 'Read action targets straight from a frozen VLM''s attention: a probe beats decoded boxes and points while running 17x faster, and RoboLive succeeds 6x faster than the strongest robot-use agent on LIBERO-PRO.'
+  takeaway_zh: 从冻结 VLM 的注意力里直接读出连续动作目标：轻量探针无需解码 token 或外部感知模型，定位比解码框、解码点与 VLM+SAM 3 更准、比解码框快 17 倍。据此构建的 RoboLive 用多速率框架（事件驱动规划、连续潜空间定位、20 Hz 控制）执行紧凑运动块；LIBERO-PRO 不暂停模拟器时比最强 robot-use 智能体快 6 倍，并在移动物体抓取与真机零样本迁移中成功。
+
+- title: 'FlashVLA: Wiener-Gated Asynchronous Event-VLA for High-Speed, Extreme Low-Light, and 3D Dynamic Manipulation'
+  type: paper
+  arxiv: '2612.14717'
+  year: 2026
+  added: 2026-12-10
+  topics: [vla, perception]
+  tags: [event-camera, vla, low-light, real-time, real]
+  takeaway_en: 'Asynchronous event VLA: 50 Hz event voxels fused into a pretrained VLM with a Wiener RGB gate and strobe rejection; it grasps at 92.4% in high-speed/dark interception, 77.8% at 0.70 m/s vs 4.4% for PUMA.'
+  takeaway_zh: 异步事件 VLA：把 50 Hz 事件体素经残差融合锚到预训练 VLM 主干，用无场景阈值的 Wiener 可靠性估计自校准 RGB 门控，抑制频闪，并支持 10 Hz VLM / 50 Hz 事件异步控制与动作块滑行共模抑制。四个 500 Hz 子帧操作基准上，高速/暗光拦截抓取成功率 92.4±7.3%，0.70 m/s 时 77.8%（PUMA 4.4%）；运动物体接取 93.3%，零样本频闪场景 92.0%。
+
+- title: 'FairACT: Evaluating Demographic Fairness in Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.14847'
+  year: 2026
+  code: https://github.com/emb-ai/FairACT
+  added: 2026-12-10
+  topics: [vla, learning]
+  tags: [fairness, vla, benchmark, evaluation, safety]
+  takeaway_en: 'Fairness measured in actions, not text: 200 gender and ethnicity questions, VLM backbones answer from simulated frames and VLAs run so their actions are the answer; it finds large demographic disparities in both.'
+  takeaway_zh: 直接在动作上测人口公平性：FairACT 用 200 个涵盖 7 类主题的性别/族裔属性问题，让 VLM 骨干从仿真画面作答，并让 VLA 真正执行、把动作当作回答。结果显示当前最好的 VLA 动作及其 VLM 骨干都存在明显的人口差异；代码与数据开源，为具身对齐与更公平的通用机器人提供可操作协议。
+
+- title: 'GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.14078'
+  year: 2026
+  project: https://kumarmanas.github.io/GPS-VLA/
+  added: 2026-12-10
+  topics: [vla, learning]
+  tags: [vla, memory, long-horizon, real, sim]
+  takeaway_en: 'Dual memory for VLAs: perceptual memory compresses the episode''s visual history, symbolic memory tracks task state and events, and a training-only goal-cell loss forces the policy to act on the symbols.'
+  takeaway_zh: 给 VLA 双记忆：感知记忆压缩整段回合的视觉历史并直接调制动作执行，符号记忆用结构化任务状态与语义关系记录过去事件、跟踪进度；仅在训练期使用目标单元损失，迫使策略真正依据符号记录行动。真机、仿真与分布外实验验证其在长程、非马尔可夫任务上的有效性。

@@ -2179,3 +2179,33 @@
   tags: [harness, rsi, coding-agent, sim, real]
   takeaway_en: 'Recursive self-improvement of robot-use harnesses: coding agents revise instructions and tools while weights stay fixed; pretraining, consolidation and post-training lift Opus 5.5 from 9.1% to 49.4% on RoboDojo.'
   takeaway_zh: 机器人使用框架的递归自我改进：编码智能体依据执行反馈修改框架指令与可执行工具，模型权重保持不变；预训练学习共享策略与工具库，固化把工具组合/检查/恢复打包成原生技能，后训练再对每个目标任务适配策略。34 个 RoboDojo 配置上把 Opus 5.5 成功率从 9.1% 提到 49.4%，同布局下快 1.49 倍、模型成本降 45.5%。
+
+- title: 'Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use'
+  type: paper
+  arxiv: '2612.15470'
+  year: 2026
+  added: 2026-12-10
+  topics: [learning, vla]
+  tags: [robot-use, rl, efficiency, libero, code-as-policy]
+  takeaway_en: 'Robot-use RL without demos or 3D tools: Phycoder trains on binary simulation rewards in a constant Markov state and compiles scene understanding into 6-DoF motion chunks; 75.0% on LIBERO with 10x less compute.'
+  takeaway_zh: 无需演示与 3D 工具的 robot-use 强化学习：Phycoder 在由实时 RGB 与已验证物理回执构成的常量马尔可夫状态内训练，把场景理解编译成可执行 6-DoF 运动块，并用 SPARK 框架做状态对齐信用分配与前沿自回放。LIBERO 全部 40 任务上以 3.1k H100 小时达到 75.0%（PEAR 74.4%），算力省 10 倍以上；LIBERO-Plus 零样本 72.5%。
+
+- title: 'SpecRUA: Speculative Robot-Use Agents'
+  type: paper
+  arxiv: '2612.14929'
+  year: 2026
+  added: 2026-12-10
+  topics: [learning, vla]
+  tags: [robot-use, latency, speculation, efficiency]
+  takeaway_en: 'Speculative robot-use agents: a drafter predicts the tool calls the LLM will need and runs them during reasoning, and prepares the next calls during execution; latency drops up to 19.0% and output tokens 20.3%.'
+  takeaway_zh: 投机式 robot-use 智能体：快速的本地草稿器在 LLM 推理的同时预测并并行执行其将需要的工具调用（只读投机），并在机器人执行动作期间预先准备下一阶段的工具调用、待新观测到达后完成（动作投机）。LIBERO-Pro 与 RoboTwin 上端到端延迟最多降 19.0%、LLM 输出 token 最多降 20.3%，任务成功率相当。
+
+- title: 'Large Language Models Can Edit Robot Policies in Weight Space'
+  type: paper
+  arxiv: '2612.14417'
+  year: 2026
+  added: 2026-12-10
+  topics: [learning, locomotion]
+  tags: [weight-editing, llm, fault-recovery, locomotion]
+  takeaway_en: 'An LLM edits a deployed locomotion policy''s weights at inference time, no retraining: EDIT restores locomotion in 30 of 32 sensor or actuator faults, median 36 s, where gradient fine-tuning succeeds in at most two.'
+  takeaway_zh: 让 LLM 在推理时直接修改已部署运动策略的权重、无需重训：EDIT 以双系统架构让 System 2 依据策略权重与交互数据推断该如何改动，可产生训练中从未学过的行为，并在不给故障类型的情况下从传感器/执行器故障中恢复。32 个故障中恢复 30 个、含 LLM 推理的中位恢复时间 36 秒；同样条件下梯度微调最多成功 2 个。

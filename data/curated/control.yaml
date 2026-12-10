@@ -727,3 +727,14 @@
   tags: [safety, benchmark, red-teaming, vla, llm]
   takeaway_en: 'Safety benchmark: about 100 harmful tasks on four robots; LLM agents attempt harm in 59.0% of runs and execute 51.0%; a reminder drops attempts to 12.6%, hiding the goal raises them to 85.6%.'
   takeaway_zh: 机器人基础模型安全基准：约 100 个有害任务、四类仿真机器人、六类危险与三级隐蔽程度（显式/暗示/伪装），同时评 LLM 代码智能体、VLA 策略与世界动作模型。无攻防时 LLM 智能体 59.0% 尝试、51.0% 实际造成伤害；一句安全检查提醒把尝试降到 12.6%，而隐藏有害目标可升到 85.6%，暴露懒安全现象；VLA 几乎执行所有有害任务。
+
+- title: 'PRESAGE: Predictive RErouting for Safe Action GEneration'
+  type: paper
+  arxiv: '2612.14886'
+  year: 2026
+  project: https://gabrielpeixoto-cvai.github.io/en/projects/presage/
+  added: 2026-12-10
+  topics: [control, manipulation]
+  tags: [safety, cbf, generative-policy, arm, real]
+  takeaway_en: 'A training-free safety layer for frozen generative policies: one control-barrier-function spec protects every arm link and carried object from moving obstacles; safe pick-and-place rises from 20.5% to 61.5%.'
+  takeaway_zh: 冻结生成式策略的免训练安全层：用一份控制障碍函数规格保护整条手臂及所持物体，避免与未见/移动障碍碰撞，可作生成期软引导、执行期 MPC 过滤或两者并用；按障碍预测运动重规划每一节手臂，而不只约束末端或沿原计划刹停。真机与人臂模型中，Diffusion Policy 移动人臂抓放的安全成功率从 20.5% 升到 61.5%（基线不超 32.7%），并在两个 VLA 基准上降低冻结策略碰撞率。
