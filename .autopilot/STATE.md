@@ -1,11 +1,11 @@
 # State
 
-_Last updated: 2026-12-09 ~06:30 UTC, run 102; 1,946 curated, repo has 15 stars, 0 forks. Older next steps and per-run notes: `.autopilot/STATE_ARCHIVE.md`._
+_Last updated: 2026-12-10 ~06:50 UTC, run 103; 1,968 curated, repo has 15 stars, 0 forks. Older next steps and per-run notes: `.autopilot/STATE_ARCHIVE.md`._
 
 ## Status
 
 v0.1 is live at https://hu-zlatan.github.io/embodied-ai-radar/ (Pages deploys succeed).
-- Data: `data/topics.yaml` (12 topics incl. `perception`, `control`, `learning` + keyword rules), `data/resources.yaml` (related lists / courses / docs / communities → README section + site `resources.html`), `data/embodiments.yaml` (robot-type rules, computed at build time), `data/curated/<topic>.yaml` (1,946 entries, EN/ZH takeaways; 70+ agent picks with `added:`; curated `venue:` shows as a badge), `data/arxiv/YYYY/MM-DD.json` (4,543 papers, 2026-10-12..12-09), `data/conferences.yaml` (recent/upcoming conferences with ISO dates; `conferences.html` + home banner, status computed at build time).
+- Data: `data/topics.yaml` (12 topics incl. `perception`, `control`, `learning` + keyword rules), `data/resources.yaml` (related lists / courses / docs / communities → README section + site `resources.html`), `data/embodiments.yaml` (robot-type rules, computed at build time), `data/curated/<topic>.yaml` (1,968 entries, EN/ZH takeaways; 70+ agent picks with `added:`; curated `venue:` shows as a badge), `data/arxiv/YYYY/MM-DD.json` (4,655 papers, 2026-10-12..12-10), `data/conferences.yaml` (recent/upcoming conferences with ISO dates; `conferences.html` + home banner, status computed at build time).
 - **Conference calendar** (run 101, owner request): `data/conferences.yaml` (7 conferences with ISO dates, city, official site, program page and the page the dates were verified on), `conferences.html` (On now / Upcoming / Recently finished, status computed at build time, live paper counts, links to the venue pages and to the CoRL 2026 program guide), a home-page banner strip linking to it, an entry from the venue index, and a sitemap entry. Validated by `validate.py`.
 - Intake: RSS → API backfill → **enrichment** (id_list API, 50/request) adds `comment`, project/code links from comments, `enriched: true`; `venue_of()` turns comments into venue badges (accepted only).
 - Site: search + filters (topic, robot type, source, has code) with shareable URLs (`?q=&topic=&robot=&src=&code=1`), venue badges, per-topic Atom feeds `topics/<id>.xml`, OG image `assets/og.png`. Index ~300 KB; abstracts only for last 21 days.
@@ -66,6 +66,11 @@ v0.1 is live at https://hu-zlatan.github.io/embodied-ai-radar/ (Pages deploys su
 - Search index: 1.96 MB raw / 652 KB gzip at 4,395 items (run 69, after dropping empty fields and derivable `l` on curated items; was 2.06 MB). Next lever if needed: split feed/venue items into a second file loaded after curated results render. Earlier: 1.57 MB raw / 511 KB gzip at 3,637 items (run 57; lazy-loaded on first search; abstracts capped to 14 days, 240 chars since run 57). Projected ~1.9 MB raw / ~650 KB gzip at 60 days. Revisit when it passes ~1 MB raw (likely early Nov): e.g. drop `au` for feed items older than 21 days, or split index by month.
 
 ## Next steps
+
+- Run 103 (Thu 12-10): verify stayed green. The CI intake had already committed 12-10 (112 papers, all enriched); a local re-run found 0 new items, so the run only curated and shipped.
+- **22 picks** (29bf471) from the 112-paper announcement (34 candidates): Steer-S1 (★ steerable WAM, 6,500 h steerability pretraining, +55 points from data scaling, 80.1% RoboTwin 2.0, 96% fewer VLM tokens), LoNG (★ locomotion + navigation + gaze in one policy, 80.9% goal reach vs <=20.2%), SpatialRT (★ pure-CUDA renderer, 65,535 concurrent worlds at 1.01M FPS, 378x on 48 GPUs), RoboLive, FlashVLA, FairACT, GPS-VLA, DejaWorld, Atom-0.5, Lend Me Your Hands, EgoExoWM, Phycoder, SpecRUA, EDIT, RobotArena-infinity 360, RoboEscape, RallyTT (AAAI 2027), CaP-Safe, humanoid riding, TACT, DaP, PRESAGE. Titles/numbers/verbatim/limits checked; validate 0 errors (1,968 curated), 2,125 pages, 0 broken links; curated_meta filled so the BibTeX pack lists 22.
+- Skipped: driving-only work (including HARP, whose evaluation is Bench2Drive), aerial/underwater, medical, soft-robotics design, several control-theory papers, and reuse of yesterday's skateboarding topic (today's trick-lines paper is simulation-only).
+- Still open: the EdgeOne mirror `/e/` 404 (OWNER_TODO).
 
 - Run 102 (Wed 12-09): **verify is green again** (badge passing), confirming run 101's renames and dead-link fixes. Today's intake was not in the repo yet (the 02:17/04:53 UTC slots ran before the announcement), so the run fetched it: RSS 1,158 items → 126 relevant → 125 papers, all enriched; candidates now 193.
 - **The 12-08 announcement had kept growing after run 101's review** (101 → 263 papers, 162 late arrivals). Screened the 78 uncurated 12-08 candidates and added 12 picks from them — notable ones run 101 never saw: JAM, WE-Dream, MuscleMan, ContactForge, UniWAVE, SpaVLA, Humanoid World, Blind Skateboarder, RoboWorld100, Dex-DAgger, PhysicalHarm, ConAct.

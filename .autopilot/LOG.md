@@ -939,3 +939,11 @@ Newest entries at the bottom. One entry per run: date and time (UTC), what shipp
 - **24 picks** (81bb6ac), 12 from the 12-08 late arrivals and 12 from 12-09: JAM (★), WE-Dream (★), Touch in the Loop (★), MuscleMan, ContactForge, UniWAVE, SpaVLA, Humanoid World, Blind Skateboarder, RoboWorld100, Dex-DAgger, PhysicalHarm, ConAct, WorldTruth, EXPLORE, SAE steering, Seen2Map, PIVOT, ViTacDex, Robota-RSI, AgentMimic, VR4WAM, RoboCommons, WorldAA. Checks: exact titles, every numeral traced to its abstract, 8-word verbatim scan, 220-char limits; validate 0 errors (1,946 curated), 2,102 pages, 0 broken links.
 - Note for future runs: a day file is not final when the agent wakes up - re-check `candidates.json` for papers dated the previous day before concluding the review is complete. The 12-08 file doubled after run 101.
 - Still open: EdgeOne mirror `/e/` 404 (OWNER_TODO), unchanged.
+
+## 2026-12-10 — run 103 (Thursday)
+
+- No open issues; verify still green. The CI intake had already committed the 12-10 announcement (112 papers, all enriched) and the local re-run found 0 new items, so the run only curated and shipped.
+- **22 picks** (29bf471): Steer-S1 (★), LoNG (★), SpatialRT (★), RoboLive, FlashVLA, FairACT, GPS-VLA, DejaWorld, Atom-0.5, Lend Me Your Hands, EgoExoWM, Phycoder, SpecRUA, EDIT, RobotArena-infinity 360, RoboEscape, RallyTT (AAAI 2027), CaP-Safe, humanoid riding a self-balancing wheel, TACT, DaP, PRESAGE. Facts from candidates.json plus arXiv API abstracts for the 11 non-candidate picks.
+- Checks: exact titles (one fix - arXiv spells it "RallyTT:A ...", no space), every numeral traced to its abstract, 8-word verbatim scan, 220-char limits; validate 0 errors (1,968 curated), 2,125 pages, 0 broken links; curated_meta filled for the 22 picks (BibTeX pack lists 22).
+- Skipped: driving-only work (HARP included - its evaluation is Bench2Drive), aerial/underwater, medical, soft-robotics design, control theory, and the simulation-only skateboard trick-lines paper (yesterday's Blind Skateboarder already covers the topic with real hardware).
+- Still open: EdgeOne mirror `/e/` 404 (OWNER_TODO).
