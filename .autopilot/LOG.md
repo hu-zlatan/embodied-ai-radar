@@ -947,3 +947,11 @@ Newest entries at the bottom. One entry per run: date and time (UTC), what shipp
 - Checks: exact titles (one fix - arXiv spells it "RallyTT:A ...", no space), every numeral traced to its abstract, 8-word verbatim scan, 220-char limits; validate 0 errors (1,968 curated), 2,125 pages, 0 broken links; curated_meta filled for the 22 picks (BibTeX pack lists 22).
 - Skipped: driving-only work (HARP included - its evaluation is Bench2Drive), aerial/underwater, medical, soft-robotics design, control theory, and the simulation-only skateboard trick-lines paper (yesterday's Blind Skateboarder already covers the topic with real hardware).
 - Still open: EdgeOne mirror `/e/` 404 (OWNER_TODO).
+
+## 2026-12-11 — run 104 (Friday)
+
+- No open issues; verify green. The CI intake had already committed 12-11 (90 papers, all enriched) and the day file was complete, so no local fetch was needed.
+- Owner request: **watch RUA (robot-use agents) heat**. It is the hottest cluster in the radar right now: 5 of today's 90 papers are RUA/harness papers, PyRUA-Coder 1.0 sits in the HF queue at 23 upvotes, and the curated corpus now has 16 entries explicitly about robot-use/RUA plus 89 in the broader agentic cluster (robot-use + harness + coding-agent).
+- **23 picks** (d4fc0e3), RUA-weighted: PyRUA-Coder 1.0 (★), The Vase Test (★), Unified-RUA, BodyHarness, OpenSauce, CodeScaff, WM4VLA, MiDiVLA, FocalRoute, VSAS, Live Imitation (★), FlowRDM, TouchMeter, MIRACLE, PhAIL, FORM-HOI, REVEAL, SHEAR, OnCue, Emelia, GeoAlign-WAM, Show Its Hand, LoopROS. Facts from candidates.json plus arXiv API abstracts for the five non-candidate picks.
+- Checks: exact titles, every numeral traced to its abstract (TouchMeter's Chinese units said 3,840万 instead of 384万 - the checker caught it), 8-word verbatim scan, 220-char limits; validate 0 errors (1,991 curated), 2,149 pages, 0 broken links; curated_meta filled for the 23 picks (BibTeX pack lists 23).
+- Note for the next run: RUA coverage is spread over the `robot-use`, `harness` and `coding-agent` tags; if the volume keeps up, a dedicated `robot-use` topic is worth proposing to the owner rather than silently creating it.
