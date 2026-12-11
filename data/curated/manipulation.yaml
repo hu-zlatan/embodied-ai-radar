@@ -2717,3 +2717,35 @@
   tags: [coding-agent, dexterous, contact, teleoperation, real]
   takeaway_en: 'Dataset as policy: a coding agent cuts a 300-hour two-hand dataset into contact snippets, graphs them and fits them to new objects with vision and touch; 80% success on real unseen bottles and an eight-stage task.'
   takeaway_zh: 把数据集当策略：编码智能体把一个 300 小时、两只 22 自由度触觉手的遥操作数据集按手-物接触变化切成接触片段，把兼容手型的片段连成图；给定新指令，智能体在图上规划路径、用立体视觉与指尖触觉把片段拟合到物体，并补写片段覆盖不到的动作。真机上开三个未见瓶盖、彩色闪光下抓放、完成数据集中没有的八阶段任务，成功率 80%（无片段编码智能体 18%、同数据微调 VLA 0%）。
+
+- title: 'CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies'
+  type: paper
+  arxiv: '2612.16912'
+  year: 2026
+  project: https://123qwedsa123.github.io/CodeScaff/
+  added: 2026-12-11
+  topics: [manipulation, learning]
+  tags: [coding-agent, rl, bimanual, mobile, real]
+  takeaway_en: 'Agent-written programs as an RL scaffold: a teacher starts from states where the program worked and imitates only high-return actions; the visuomotor student reaches 95.9% vs 21.9% and deploys on a mobile bimanual robot.'
+  takeaway_zh: 把编码智能体写的程序当作强化学习的脚手架：教师从程序成功的中间状态出发，仅当评论家认为程序动作回报更高时才模仿它；再在学生访问到的状态上用教师示范与纠正动作训练视觉运动学生。十个物理随机化仿真任务上平均成功率 95.9%（原始程序 21.9%），学生无需再训练即部署到移动双臂机器人，完成取销、套环、插销、翻箱与双手抬杆入槽等六项任务。
+
+- title: 'REVEAL: Agentic In-Hand Manipulation for Visual Exploration'
+  type: paper
+  arxiv: '2612.16866'
+  year: 2026
+  project: https://reveal-inhand.github.io/
+  added: 2026-12-11
+  topics: [manipulation]
+  tags: [dexterous, in-hand, agentic, active-perception, real]
+  takeaway_en: 'Agentic in-hand exploration: the agent turns the object until a hidden mark comes into view, reads it, and picks the presentation orientation; 70.4% vs 44.2% in simulation, 87.5% vs 66.25% on real objects.'
+  takeaway_zh: 智能体式手中探索：目标标记常被手挡住，REVEAL 由智能体决定把物体转向哪里、转多久，从自己制造出的视角读取标记，再选择展示朝向；底层基于遮挡鲁棒位姿估计的局部策略在每次决策的数秒内把物体稳住。六个仿真物体平均成功率 70.4%（最强基线 44.2%），四个真实物体 87.5%（66.25%）；给同一智能体重复看首帧几乎收不回这部分收益——智能体贡献的是更好的视角而非更好的目标。
+
+- title: 'OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation'
+  type: paper
+  arxiv: '2612.16075'
+  year: 2026
+  added: 2026-12-11
+  topics: [manipulation, locomotion]
+  tags: [humanoid, policy-reuse, precision, real]
+  takeaway_en: 'Reuse a fixed humanoid whole-body policy for precision manipulation: OnCue subtracts the predicted arm-command joint motion from measurements; a physical G1 pockets 18 of 24 long cut shots without retraining.'
+  takeaway_zh: 部署时复用固定的人形全身策略做精密操作：OnCue 让独立手臂控制器与全身策略并存，用因果关节响应模型预测指令引起的关节运动并从测量值中减掉（不动 IMU 反馈），避免手改手臂关节引起的手臂-身体冲突；另设局部稳定性筛选在部署前发现不稳定的响应时间。不重训基础策略，真机人形用纯机载传感在 24 次长台球切球中打进 18 次。

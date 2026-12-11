@@ -3993,3 +3993,67 @@
   tags: [vla, memory, long-horizon, real, sim]
   takeaway_en: 'Dual memory for VLAs: perceptual memory compresses the episode''s visual history, symbolic memory tracks task state and events, and a training-only goal-cell loss forces the policy to act on the symbols.'
   takeaway_zh: 给 VLA 双记忆：感知记忆压缩整段回合的视觉历史并直接调制动作执行，符号记忆用结构化任务状态与语义关系记录过去事件、跟踪进度；仅在训练期使用目标单元损失，迫使策略真正依据符号记录行动。真机、仿真与分布外实验验证其在长程、非马尔可夫任务上的有效性。
+
+- title: 'PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent'
+  type: paper
+  arxiv: '2612.17172'
+  year: 2026
+  rating: 1
+  project: https://dagroup-pku.github.io/PyRUA-Lean/coder/
+  added: 2026-12-11
+  topics: [vla, learning]
+  tags: [robot-use, code-as-policy, open-weights, real-time, sim]
+  takeaway_en: 'Code is the action: PyRUA-Coder adds line-level context to executable code and trains a 27B agent in simulation; 1 s per inference turn, 18-45x fewer tokens than a reasoning agent, and 57.1% on RoboTwin 2.0.'
+  takeaway_zh: 把代码当动作，显式推理就变得多余：PyRUA-Coder 用行级语义注释保留代码表达不了的上下文（残差上下文推理），把直接末端控制与高层函数调用统一到同一表示，并在仿真中蒸馏 + 强化学习训练 27B 智能体；五个仿真基准上比同尺寸推理智能体少消耗 18–45 倍 token、每轮推理约 1 秒，RoboTwin 2.0 成功率 57.1%，并在未见过的真机双臂上实时零样本运行。
+
+- title: 'Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent'
+  type: paper
+  arxiv: '2612.16356'
+  year: 2026
+  added: 2026-12-11
+  topics: [vla]
+  tags: [robot-use, vlm, trajectory, real-time]
+  takeaway_en: 'One frozen VLM emits text, tool calls or a whole trajectory chunk through a dedicated sub-vocabulary: Unified-RUA-4B beats tool-augmented and text-action RUAs, at lower latency with no action-token leakage.'
+  takeaway_zh: 统一接口的 robot-use 智能体：同一个冻结 VLM 通过语言头的专用子词表，在一次前向中要么生成文本/工具调用、要么解码一整段连续轨迹；贪婪解码首 token 即可决定立即执行还是先推理，推理时复用缓存前缀。Unified-RUA-4B 仅一阶段离线 SFT 即在操作成功率与延迟上超过工具增强与文本动作的 RUA，并在未见场景零样本完成交互抓放，4,933 项评测中保持 VQA 与工具使用能力、无动作 token 泄漏。
+
+- title: 'Real-Time VLAs with World Model Foresight'
+  type: paper
+  arxiv: '2612.17132'
+  year: 2026
+  added: 2026-12-11
+  topics: [vla, world-models]
+  tags: [vla, latency, world-model, real-time, real]
+  takeaway_en: Asynchronous VLA chunking plans from stale observations; WM4VLA forecasts the execution-time observation with a horizon-conditioned world model, cutting forecast latency from 4.18 s to 31.3 ms.
+  takeaway_zh: 异步动作块仍用过期观测规划下一块：WM4VLA 先让世界模型预测执行时刻的观测，再据此推理动作，并用仅预测目标时刻、不生成中间帧的视界条件世界模型把预测延迟从 4.18 秒降到单张 RTX 4090 上 31.3 毫秒。Kinetix、Meta-World 与真机传送带动态抓取上，无论是否重训策略都优于实时异步 VLA 基线。
+
+- title: 'MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos'
+  type: paper
+  arxiv: '2612.16918'
+  year: 2026
+  project: https://weiyu0726.github.io/midivla/
+  added: 2026-12-11
+  topics: [vla]
+  tags: [vla, latent-action, internet-video, pretraining, real]
+  takeaway_en: 'Latent actions from internet video: MiDiVLA pins action dynamics to the coarsest quantization scale and adds temporal composition; EgoDex pretraining lifts SimplerEnv from 52.1% to 64.6%.'
+  takeaway_zh: 用互联网视频的潜动作预训练 VLA：观察到动作信息分布在多个量化尺度上，而最粗尺度是唯一没有上游路径、不会泄漏动作的位置，MiDiVLA 因此用退化约束把时间关键动力学集中到最粗尺度，并加时间组合分支促进可复用的转移。在 LARY、SimplerEnv 与四项真机 Franka 任务上验证；用 EgoDex 预训练把 SimplerEnv 平均成功率从 52.1% 提到 64.6%、Franka 从 38.7% 提到 61.7%。
+
+- title: 'FocalRoute: Where to Focus, What to Preserve for Visual Token Compression in Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.16444'
+  year: 2026
+  added: 2026-12-11
+  topics: [vla]
+  tags: [vla, token-compression, efficiency, real-time]
+  takeaway_en: 'A fixed visual-token budget reallocated across views per decision: a selector picks task-relevant tokens, an aggregator compresses the rest; pi0.5 at 64 tokens reaches 95.6% on LIBERO at 15.57 ms, 1.76x faster.'
+  takeaway_zh: 每个决策步在固定视觉 token 预算下跨视角重新分配：选择器挑出任务相关 token，聚合器把全部有效 token 压成少量摘要以保留视野外信息，离线语义标注校准预算并监督选择器。π0.5 配 64/128 个视觉 token 时 LIBERO 成功率 95.60%/97.05%，RTX 4090 端到端延迟 15.57/16.76 ms（原始 512 token 为 27.39 ms），加速 1.76/1.63 倍。
+
+- title: 'Visual State-Attention Stagnation for Detecting and Escaping VLA Failures'
+  type: paper
+  arxiv: '2612.16143'
+  year: 2026
+  project: https://hyeonbeomchoi.github.io/projects/vsas/
+  added: 2026-12-11
+  topics: [vla, learning]
+  tags: [vla, failure-detection, training-free, real]
+  takeaway_en: VLAs fail in loops where visual state and action attention stop changing (VSAS). A training-free detector accumulates the score and AVS amplifies tiny visual differences to break out, beating training-based detectors.
+  takeaway_zh: VLA 常陷入无效循环：视觉状态与动作相关注意力几乎不变，作者称之为视觉状态-注意力停滞（VSAS）。免训练检测器按决策累积 VSAS 分数、持续停滞即报警；AVS 用停滞分数门控地放大视觉状态的微小差异，让策略尝试的后果显现、从而改变注意力与动作。四个 VLA 策略上检测优于包括训练式在内的现有方法，AVS 在分布内、分布外与真机都提升成功率，且每次决策只做一次前向。

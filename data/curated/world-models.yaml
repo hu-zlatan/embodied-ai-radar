@@ -2393,3 +2393,14 @@
   tags: [world-model, factorization, efficiency, adaptation]
   takeaway_en: 'Split the world model into a low-dimensional agent modeled analytically and a learned agent-environment interaction: EgoExoWM beats baselines by 13 points with a third of the predictor parameters.'
   takeaway_zh: 把世界模型拆成两部分：智能体（ego）用最小解析模型按已知方程预测自身状态，这些预测再去条件化一个学习模型来刻画智能体-环境交互。这样减少了需学习的动力学复杂度；OGBench Cube 与 Scene 上以约三分之一的预测器参数领先基线 13 个百分点，并能以极小性能损失适应控制器增益与频率变化。
+
+- title: 'GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior'
+  type: paper
+  arxiv: '2612.16256'
+  year: 2026
+  project: https://lzrbit.github.io/GeoAlign-WAM/
+  added: 2026-12-11
+  topics: [world-models, vla]
+  tags: [wam, geometry, pointmap, real, sim]
+  takeaway_en: 'Geometry-aware WAM: RGB and base-frame pointmaps share latent grids, and a symmetric geometry-action loss aligns a future-latent head with the action expert; 97.4% LIBERO, 84.0% over three real tasks.'
+  takeaway_zh: 几何感知的世界动作模型：把 RGB 与机器人基坐标系下的像素对齐点图编码为兼容潜网格并沿空间宽度拼接，联合表示外观、三维结构与时间演化；动作专家从多模态上下文预测动作块，另有一个轻量卷积头从预测的未来潜变量产生辅助动作块，用对称几何-动作对齐损失惩罚两者不一致。推理时可去掉未来生成分支；LIBERO 97.4%、LIBERO-Plus 81.0%、遮挡版 83.1%、三项真机任务平均 84.0%。

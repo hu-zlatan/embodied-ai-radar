@@ -2353,3 +2353,24 @@
   tags: [humanoid, residual-rl, skill-retention, sim]
   takeaway_en: 'A humanoid learns to ride a self-balancing wheel from a manual of rules, with skills that keep their certificates: a residual policy earns authority tier by tier; at least 87% turn and 90% polygon success.'
   takeaway_zh: 人形机器人像人一样学骑自平衡轮：先把骑手手册写成目标/失败谓词、安全集与符号规则，每学新技能都作为约束问题——在保持已有技能证书的前提下改进。Earned-Authority Apprenticeship 逐级给残差策略更多权限，只有新回合仍能验证旧技能时才保留检查点（证明以概率 ≥1-δ 保持）。MuJoCo 中练习后至少 87% 转弯、90% 绕多边形成功，免重训加导航层把迷宫/公园成功率从 17% 提到 91%（单种子仿真）。
+
+- title: 'BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy'
+  type: paper
+  arxiv: '2612.16041'
+  year: 2026
+  added: 2026-12-11
+  topics: [locomotion, vla]
+  tags: [humanoid, harness, vlm, world-model, real]
+  takeaway_en: 'A two-level harness for new humanoids: a VLM decomposes instructions and calls motor experts sharing a generative controller, trained via adapters in a differentiable world model; 96.7% sim, 85% real, 100 A800 GPU-hours.'
+  takeaway_zh: 面向新人形本体的两层框架：预训练 VLM 把指令拆成子目标、按场景接上对应运动专家；专家共享一个生成式控制器主干，用轻量任务适配器在可微世界模型里高效训练；需要精确执行时，VLM 先用同一世界模型预演动作、修正运动 token 再执行。仿真基准 96.7%、真机任务 85% 成功率，训练全部运动专家仅需 100 A800 GPU 小时。
+
+- title: 'Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation'
+  type: paper
+  arxiv: '2612.16207'
+  year: 2026
+  project: https://nangongyeee.github.io/Emelia/
+  added: 2026-12-11
+  topics: [locomotion, manipulation]
+  tags: [humanoid, self-improvement, dagger, real]
+  takeaway_en: 'Build a destination-only policy and its reference library together: checked exploration adds references, mastery rehearses them, DAgger distills back; coverage 32% to 100%, OOD success 52.9% to 77.9%.'
+  takeaway_zh: 让人形移动操作不再受参考库上限约束：Emelia 的探索-掌握-蒸馏循环每轮由探索策略尝试稀疏目标，通过结果与过程检查的执行加入参考库，掌握策略闭环复现这些参考，再用 DAgger 把反馈蒸馏回探索器；更严的过程检查防止步态退化并保持跨模拟器迁移。从 651 条演示出发，三轮把覆盖从 32% 扩到 100%、分布外成功率从 52.9% 提到 77.9%；Unitree G1 上六项任务 128 次试验成功 122 次且零摔倒。

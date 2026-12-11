@@ -1892,3 +1892,35 @@
   tags: [security, benchmark, code-as-policy, safety, sim]
   takeaway_en: 'Attacks on coding agents that program robots: 11 Isaac Sim tasks with ISO-12100 safety properties, under development-time and deployment-time attacks; across eight agentic models mean safety falls 28% and 32%.'
   takeaway_zh: 针对编码智能体编写机器人程序的攻击基准：Isaac Sim 中 11 个操作任务，每个任务配一条基于 ISO-12100 的物理安全性质，分别在无攻击、开发期攻击（文本上下文或仿真场景被篡改）与部署期攻击（部署环境与开发时不一致）下评测。八个来自三家厂商的智能体模型上，平均安全分分别下降 28% 与 32%；被攻击程序很少把缺陷带到新本体，却会通过其生成的训练数据传给 VLA 策略。
+
+- title: 'MIRACLE: A Benchmark for Robot Imitation from Actionless Demonstrations under Embodiment Shift'
+  type: paper
+  arxiv: '2612.16936'
+  year: 2026
+  added: 2026-12-11
+  topics: [datasets, learning]
+  tags: [benchmark, imitation, cross-embodiment, sim2real, real]
+  takeaway_en: An imitation-from-observation benchmark sharing actionless demos across embodiments and graded initial-state shifts; on Franka, checkpoints scoring 1.00 in simulation reach 0.00-0.70 on hardware.
+  takeaway_zh: 跨本体的观察模仿基准：同一批无动作演示在不同控制接口的目标本体间共享，覆盖不同交互需求与渐变的初始状态偏移。结果发现方法表现高度依赖任务与本体的组合，单一组合的结果难以外推，初始状态越偏演示分数越不可信；MIRACLE-Real 把点质量仿真训练的策略零样本部署到 Franka，600 次真机试验中无接触到达可迁移，但涉及物体交互时 1.00 的仿真分数只对应 0.00–0.70 的真机分数。
+
+- title: 'PhAIL: Real-Robot Policy Benchmarking from First Principles'
+  type: paper
+  arxiv: '2612.16633'
+  year: 2026
+  project: https://phail.ai
+  added: 2026-12-11
+  topics: [datasets, learning]
+  tags: [benchmark, real-robot, leaderboard, statistics]
+  takeaway_en: 'Real-robot benchmarking: an L2-regularized additive log-odds model separates policy skill from task difficulty and session noise, and an active scheduler spends lab time where it buys most information.'
+  takeaway_zh: 从第一性原理设计的闭环真机基准：在共享桌面上多策略批量运行，用 L2 正则化的加性对数几率模型把策略能力、任务难度与会话波动分离，给出带 95% 置信区间的完成率；再用不确定性主动调度下一个任务/策略组合。3,800 次真机试验、289 个 DROID 任务上把八个机器人策略、四个零样本 LLM 与人类遥操作（95.6%）放到同一完成率尺度，显示公开仿真榜单与真机排名相关性很弱。
+
+- title: 'FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions'
+  type: paper
+  arxiv: '2612.15683'
+  year: 2026
+  project: https://nvidia-isaac.github.io/FORM-HOI/
+  added: 2026-12-11
+  topics: [datasets, learning]
+  tags: [dataset, hoi, 4d, markerless, humanoid]
+  takeaway_en: 'A markerless 4D human-object interaction dataset: 43.6 hours of multiview stereo video, 50 subjects, 96 objects, annotated into whole-body motion and metric 6-DoF object trajectories at centimetre accuracy.'
+  takeaway_zh: 无标记 4D 人-物交互数据集：43.6 小时多视角立体视频、50 名受试者、96 件日常物体；自动流程融合各视角视觉基础模型预测，得到全身运动与度量 6-DoF 物体轨迹，并用自动检查加轻量人工复核标注失败片段（不改动任何位姿），相对动捕达到厘米级精度。数据重定向到人形机器人后可在物理仿真中学习移动操作策略，并提升 4D 重建与运动预测的跨域泛化。

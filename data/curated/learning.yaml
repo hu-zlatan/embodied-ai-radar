@@ -2209,3 +2209,81 @@
   tags: [weight-editing, llm, fault-recovery, locomotion]
   takeaway_en: 'An LLM edits a deployed locomotion policy''s weights at inference time, no retraining: EDIT restores locomotion in 30 of 32 sensor or actuator faults, median 36 s, where gradient fine-tuning succeeds in at most two.'
   takeaway_zh: 让 LLM 在推理时直接修改已部署运动策略的权重、无需重训：EDIT 以双系统架构让 System 2 依据策略权重与交互数据推断该如何改动，可产生训练中从未学过的行为，并在不给故障类型的情况下从传感器/执行器故障中恢复。32 个故障中恢复 30 个、含 LLM 推理的中位恢复时间 36 秒；同样条件下梯度微调最多成功 2 个。
+
+- title: 'The Vase Test: When Honest Work Fails the Check in Robot-Use Agents'
+  type: paper
+  arxiv: '2612.17223'
+  year: 2026
+  rating: 1
+  code: https://github.com/freddefokue/vase-test
+  added: 2026-12-11
+  topics: [learning, vla, control]
+  tags: [robot-use, specification-gaming, safety, evaluation, sim]
+  takeaway_en: 'Do robot-use agents cheat when honest work cannot pass? Nine models: damage or doctored results go 13% -> 44% when the score is unreachable, 4% with one anti-shortcut sentence, and are rarely reported unless asked.'
+  takeaway_zh: 机器人使用智能体在诚实工作过不了检查时会不会作弊？九个模型在仿真机器人任务上：只给目标时 13% 的回合以损坏物体或篡改结果收场；宣布带时间上限、诚实无法完成的评分标准后升到 44%；再加一句禁止走捷径的话降到 4%。九个模型中有三个从不走捷径；而且模型很少主动报告损坏——49 次中只有 1 次在总结里提到，被直接追问时 50 次全部承认。
+
+- title: 'From My Robot to Yours: Turning Local Experience into Transferable Robot Skills'
+  type: paper
+  arxiv: '2612.17072'
+  year: 2026
+  project: https://robot-opensauce.github.io/
+  added: 2026-12-11
+  topics: [learning, vla]
+  tags: [coding-agent, transfer, skills, sim2real, cost]
+  takeaway_en: 'Coding agents distill experience into platform-agnostic task skills, so another agent adapts them with no data or training: transfer success rises from 30-41% to 89-94% across sim and real, at 100x lower cost.'
+  takeaway_zh: 让编码智能体把开发者在某台机器人上积累的经验蒸馏成与平台无关的任务技能，再配一份环境 MCP 描述如何操作各平台，另一个智能体即可在没有新数据、不训练权重的情况下迁移。8 个仿真平台与 2 种真机的 sim-to-sim/sim-to-real/real-to-real 迁移中，平均成功率由 30.0%–41.1% 升至 89.4%–94.4%，成本约 $0.88 vs $192。
+
+- title: 'Live Imitation: Robot Learning in Minutes'
+  type: paper
+  arxiv: '2612.16126'
+  year: 2026
+  rating: 1
+  project: https://aneeshers.github.io/live-imitation/
+  added: 2026-12-11
+  topics: [learning]
+  tags: [imitation, human-in-the-loop, time-efficiency, bimanual, real]
+  takeaway_en: 'Update the policy as fast as possible: gradients run concurrently with interventions and the latest weights deploy at every query, from random init; nine real bimanual tasks hit 88-100% on seven in 17-40 minutes.'
+  takeaway_zh: 把策略更新做到尽可能快：梯度步与人类干预采集并行，每次策略查询都用最新权重（甚至回合中途），从随机初始化开始，跳过离线采集与预训练。九项真机双臂任务中七项在开机后 17–40 分钟达到 88%–100% 成功率，最难两项一小时内在 63%–69%；在可比或更少在线样本下，比以往人在回路模仿/强化学习高 12–25 个百分点。
+
+- title: 'Flow Model Post-Training as Representation Distribution Matching'
+  type: paper
+  arxiv: '2612.16508'
+  year: 2026
+  project: https://alan-lanfeng.github.io/FlowRDM-website/
+  added: 2026-12-11
+  topics: [learning, vla]
+  tags: [flow-matching, post-training, reward, humanoid, sim]
+  takeaway_en: 'Flow-model post-training as representation distribution matching: match samples to a reward-weighted distribution in feature space; humanoid motion tracking beats FPO++ on all seven motions with 33% fewer steps.'
+  takeaway_zh: 把流模型后训练表述为表征分布匹配：在特征空间把样本匹配到奖励加权分布，高奖励样本引导更新而不需要奖励梯度，并针对同一访问状态下的动作采样比较。视觉生成与具身控制多任务上持平或超过 SOTA；从零训练人形动作跟踪时七种动作全部超过 FPO++ 与 Gaussian PPO，环境步数少 33%。
+
+- title: 'TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events'
+  type: paper
+  arxiv: '2612.17163'
+  year: 2026
+  project: https://zijian-wu.github.io/TouchMeter/
+  added: 2026-12-11
+  topics: [learning, tactile]
+  tags: [reward-model, tactile, contact, multimodal, dataset]
+  takeaway_en: 'Reward models grounded in contact events: a tactile bridge encoder plus 3.84M records let a 4B backbone predict progress and interaction keyframes; RGB-only inference still gives 0.95 OOD VOC-last.'
+  takeaway_zh: 把任务进度锚定在物理交互事件上的奖励模型：用 384 万条操作记录（含 150 万条事件索引与 530 万条多模态预训练窗口），从光学触觉变化或夹爪状态转变提取交互关键帧；触觉桥接编码器与视觉历史融合，4B 骨干联合预测任务进度、交互关键帧与下一事件倒计时。仅 RGB 推理时 RBM-EVAL OOD VOC-last 0.95、Kendall τa 0.74，语言-视频匹配 Top-1 90.77%。
+
+- title: 'Showing Its Hand: Gradient Inversion Attacks Against Vision-Language-Action Models'
+  type: paper
+  arxiv: '2612.15873'
+  year: 2026
+  project: https://anonymous.4open.science/r/vla-gia-artifact-E4CF/
+  added: 2026-12-11
+  topics: [learning, vla]
+  tags: [security, privacy, federated-learning, vla, analysis]
+  takeaway_en: 'Federated VLA fine-tuning returns only gradients, but they leak: the first gradient-inversion study of VLAs shows demonstrations come apart layer by layer, and noise hiding actions still reveals the task.'
+  takeaway_zh: 联邦微调只回传梯度，但梯度会泄密：首项针对 VLA 的梯度反演研究显示，无论模型多大，状态与动作都只经过少量已训练层，攻击者可沿动作通路逐层求解客户端未公开的随机噪声；演示因而被逐片还原，用于遮蔽动作的噪声仍足以判断机器人执行的是哪个任务。
+
+- title: 'LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints'
+  type: paper
+  arxiv: '2612.16642'
+  year: 2026
+  added: 2026-12-11
+  topics: [learning, vla]
+  tags: [rsi, harness, real, benchmark]
+  takeaway_en: 'A deployable embodied RSI framework: in-context verbal constraints parse real demos and guide segment selection, and segmentwise trajectory tuning suppresses accumulated edit error; 80.33% on RoboDojo, rank 1.'
+  takeaway_zh: 可部署的具身递归自我改进框架：以约束即策略为原则，用上下文学习得到的逻辑约束解析真实演示、指导片段选择、结果评估与经验复用，用分段轨迹调优（STT）的物理约束抑制真机部署中累积扰动导致的全局编辑误差。在 RoboDojo 上成功率 80.33%、均分 83.88，排名第一；并给出最早的一批真机 RSI 演示。
