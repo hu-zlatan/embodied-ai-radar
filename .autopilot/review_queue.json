@@ -4,7 +4,7 @@
   {
    "id": "2612.05701",
    "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
-   "upvotes": 84,
+   "upvotes": 86,
    "hf_date": "2026-12-08",
    "published": "2026-12-04",
    "topics": [],
@@ -129,7 +129,7 @@
   {
    "id": "2612.00978",
    "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
-   "upvotes": 27,
+   "upvotes": 28,
    "hf_date": "2026-12-10",
    "published": "2026-12-02",
    "topics": [
@@ -213,6 +213,43 @@
    "comment": "20 pages, 10 figures",
    "abstract": "Open-world aerial object search methods often rely on persistent spatial maps, learned world models, or task-specific policy training. To examine how far a minimal, training-free design can go, we introduce SimpleUAV, an agent built around a frozen, off-the-shelf vision-language model (VLM). SimpleUAV separates current-view target assessment from history-conditioned action selection, combining fresh candidate evidence with lightweight search context. Local geometry converts visual selections into bounded straight-line movements, depth-based checks halt blocked segments, and measured execution feedback guides subsequent decisions. This closed loop sustains search without persistent spatial maps or task-specific training. SimpleUAV achieves 41.61% Success Rate (SR) on UAV-ON and 11.98% on AerialDojo-200K, compared with 23.80% and 3.20% for the strongest prior baselines, respectively. With limited benchmark-specific adaptation, the same core agent transfers to aerial Vision-and-Language Navigation (VLN) on TravelUAV, improving Full SR by at least 19.66% across all three splits under L1 assistance. These results establish a strong baseline for evaluating when additional architectural complexity benefits aerial search.",
    "ai_summary": "A training-free aerial search agent built on a frozen vision-language model combines current-view target assessment, history-conditioned action selection, local geometry, and execution feedback to outperform prior baselines and transfer to aerial vision-and-language navigation."
+  },
+  {
+   "id": "2612.17172",
+   "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+   "upvotes": 23,
+   "hf_date": "2026-12-11",
+   "published": "2026-12-11",
+   "topics": [],
+   "authors": [
+    "Ruiyang Si",
+    "Guodong Lv",
+    "Jiayu Huang",
+    "Haoqing Wang",
+    "Xiaoyi Zhang",
+    "Kewei Zhang",
+    "Feixiang Ruan",
+    "Yintianrun Zhang",
+    "Yufan Deng",
+    "Yichen Liu",
+    "Xu Huang",
+    "Ye Huang",
+    "Yihao Zhang",
+    "Hao Chen",
+    "Shukai Gong",
+    "Duomin Wang",
+    "Haiwen Feng",
+    "Xiuyu Li",
+    "Zhen Dong",
+    "Daquan Zhou"
+   ],
+   "organization": "DAGroup-PKU",
+   "github": null,
+   "project": "https://dagroup-pku.github.io/PyRUA-Lean/coder/",
+   "arxiv_code": [],
+   "comment": "21 pages, 11 figures, 7 tables. Project page: https://dagroup-pku.github.io/PyRUA-Lean/coder/",
+   "abstract": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn. RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context.",
+   "ai_summary": null
   },
   {
    "id": "2612.11709",
@@ -539,6 +576,46 @@
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
   },
   {
+   "id": "2612.14377",
+   "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+   "upvotes": 11,
+   "hf_date": "2026-12-11",
+   "published": "2026-12-10",
+   "topics": [
+    "manipulation",
+    "navigation",
+    "control"
+   ],
+   "authors": [
+    "Zetian Song",
+    "Yijin Wang",
+    "Qize Yu",
+    "Yue Chen",
+    "Minghua He",
+    "Wenxuan Song",
+    "Hongming Chen",
+    "Yan Qin",
+    "Lianrui Fan",
+    "Haocheng Tang",
+    "Lihui Niu",
+    "Shiyu Huang",
+    "Haoang Li",
+    "Ping Luo",
+    "Jiaqi Zhang",
+    "Siwei Ma",
+    "Wen Gao"
+   ],
+   "organization": null,
+   "github": "https://github.com/kaname-madoka18/MobileRUA",
+   "project": "https://kaname-madoka18.github.io/mobilerua-page/",
+   "arxiv_code": [
+    "https://github.com/kaname-madoka18/MobileRUA"
+   ],
+   "comment": "19 pages, 3 figures, 9 tables, including appendices. Project page: https://kaname-madoka18.github.io/mobilerua-page/ Code: https://github.com/kaname-madoka18/MobileRUA Dataset: https://huggingface.co/",
+   "abstract": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).",
+   "ai_summary": null
+  },
+  {
    "id": "2612.05699",
    "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
    "upvotes": 11,
@@ -627,6 +704,29 @@
    "ai_summary": "A new benchmark and bio-inspired method enable vision-olfaction-language question answering by inferring odor mixtures from e-nose recordings and images, improving accuracy on seen and unseen mixtures."
   },
   {
+   "id": "2612.14234",
+   "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
+   "upvotes": 9,
+   "hf_date": "2026-12-10",
+   "published": "2026-12-10",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Yu-Fan Lin",
+    "Chih-Chung Hsu",
+    "Xin Li",
+    "Ming-Ching Chang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://vanlinlin.github.io/instruction-writeback/",
+   "arxiv_code": [],
+   "comment": "25 pages, including supplementary material. Project page: https://vanlinlin.github.io/instruction-writeback/",
+   "abstract": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
+   "ai_summary": null
+  },
+  {
    "id": "2611.36923",
    "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
    "upvotes": 8,
@@ -702,29 +802,6 @@
    ],
    "comment": "8-page main paper with references and supplementary material (15 pages); 5 figures, 13 tables. Code: https://github.com/starsholic/AeroRSI Project page: https://starsholic.github.io/AeroRSI/",
    "abstract": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at scale and rule-based planners cannot supply reliably. In this paper, we present AeroRSI, a recursive self-improvement framework in which an aerial navigation policy iteratively learns from its own failures. Our key insight is that a failing policy should judge its own repairs by flying on from them. Judged in this way, its sampled actions and even rule-based proposals that hurt it when imitated directly become reliable supervision. Moreover, an episode terminates at its first failure, concealing subsequent failures until the earlier ones are repaired. AeroRSI thus renews its supervision in every round, anchoring the failures of the current policy, verifying repairs by its continuation, and distilling them while keeping its behavior elsewhere. On TravelUAV, three rounds raise the success rate of a supervised 2B-parameter policy from 46.4% to 67.5% and reduce collisions by half, surpassing the previous state of the art by 10.6 points from the same initialization without extra human labels or inference cost. Code and models are available at https://github.com/starsholic/AeroRSI.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.14234",
-   "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
-   "upvotes": 6,
-   "hf_date": "2026-12-10",
-   "published": "2026-12-10",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Yu-Fan Lin",
-    "Chih-Chung Hsu",
-    "Xin Li",
-    "Ming-Ching Chang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://vanlinlin.github.io/instruction-writeback/",
-   "arxiv_code": [],
-   "comment": "25 pages, including supplementary material. Project page: https://vanlinlin.github.io/instruction-writeback/",
-   "abstract": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
    "ai_summary": null
   },
   {
