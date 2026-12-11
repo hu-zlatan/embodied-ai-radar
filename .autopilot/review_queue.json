@@ -705,6 +705,29 @@
    "ai_summary": null
   },
   {
+   "id": "2612.14234",
+   "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
+   "upvotes": 6,
+   "hf_date": "2026-12-10",
+   "published": "2026-12-10",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Yu-Fan Lin",
+    "Chih-Chung Hsu",
+    "Xin Li",
+    "Ming-Ching Chang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://vanlinlin.github.io/instruction-writeback/",
+   "arxiv_code": [],
+   "comment": "25 pages, including supplementary material. Project page: https://vanlinlin.github.io/instruction-writeback/",
+   "abstract": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.07980",
    "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
    "upvotes": 6,
@@ -832,29 +855,6 @@
    "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
    "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
    "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
-  },
-  {
-   "id": "2612.14234",
-   "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
-   "upvotes": 5,
-   "hf_date": "2026-12-10",
-   "published": "2026-12-10",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Yu-Fan Lin",
-    "Chih-Chung Hsu",
-    "Xin Li",
-    "Ming-Ching Chang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://vanlinlin.github.io/instruction-writeback/",
-   "arxiv_code": [],
-   "comment": "25 pages, including supplementary material. Project page: https://vanlinlin.github.io/instruction-writeback/",
-   "abstract": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
-   "ai_summary": null
   },
   {
    "id": "2612.10781",
