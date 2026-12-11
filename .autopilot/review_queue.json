@@ -603,6 +603,29 @@
    "ai_summary": "A taxonomy and open research platform organize coding agents in robotics into actor, infrastructure, and evolver roles, highlighting design trade-offs and future directions for agentic robotics."
   },
   {
+   "id": "2612.14234",
+   "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
+   "upvotes": 11,
+   "hf_date": "2026-12-10",
+   "published": "2026-12-10",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Yu-Fan Lin",
+    "Chih-Chung Hsu",
+    "Xin Li",
+    "Ming-Ching Chang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://vanlinlin.github.io/instruction-writeback/",
+   "arxiv_code": [],
+   "comment": "25 pages, including supplementary material. Project page: https://vanlinlin.github.io/instruction-writeback/",
+   "abstract": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.05699",
    "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
    "upvotes": 11,
@@ -689,29 +712,6 @@
    "comment": "10 pages, 8 figures, 5 tables. Project page: https://empactlab.github.io/SniffQA/",
    "abstract": "Smell often reveals what sight misses, such as fruit sealed in a bag, and electronic noses (e-noses) now let machines record odors. However, olfactory reasoning lacks benchmarks: existing olfaction datasets focus on odor classification or retrieval, and multimodal benchmarks omit olfaction. To this end, we introduce SniffQA, to our knowledge the first benchmark for vision-olfaction-language (VOL) question answering, with 30K questions across 16 tasks on 4,596 images, each assigned real e-nose recordings of 111 food-odor mixtures. We fix the smell of each image before writing its questions, which controls which sources are hidden and makes both vision and olfaction necessary. We further provide challenging evaluation settings, including held-out mixtures and a corruption set (e.g., darkness, haze, and occlusion), with human review and refinement. Based on SniffQA, we propose a novel bio-inspired approach, SniffTrace, for the perception bottleneck: existing e-nose encoders identify the exact odorants of fewer than 7% of sniffs from unseen mixtures. It builds on a key observation: the odorants of an ambiguous sniff can be inferred from the other sniffs of its food batch. Odor Belief Field (OBF) first pools unlabeled sniffs that share an odorant set with a hierarchical Dirichlet model and identifies each group from its images; a familiarity gate separates known from new batches, and an associative context captures cross-batch relations. Cortical Olfactory Reasoning (COR) then answers from the odor belief, its uncertainty, and the image. Extensive experiments show that SniffTrace achieves 86.3% accuracy with Qwen3.5-4B, 12.1 points above the best per-question model, and 76.0% on unseen mixtures, 15.2 points above the strongest baseline. Project page: https://empactlab.github.io/SniffQA/",
    "ai_summary": "A new benchmark and bio-inspired method enable vision-olfaction-language question answering by inferring odor mixtures from e-nose recordings and images, improving accuracy on seen and unseen mixtures."
-  },
-  {
-   "id": "2612.14234",
-   "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
-   "upvotes": 9,
-   "hf_date": "2026-12-10",
-   "published": "2026-12-10",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Yu-Fan Lin",
-    "Chih-Chung Hsu",
-    "Xin Li",
-    "Ming-Ching Chang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://vanlinlin.github.io/instruction-writeback/",
-   "arxiv_code": [],
-   "comment": "25 pages, including supplementary material. Project page: https://vanlinlin.github.io/instruction-writeback/",
-   "abstract": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
-   "ai_summary": null
   },
   {
    "id": "2611.36923",
