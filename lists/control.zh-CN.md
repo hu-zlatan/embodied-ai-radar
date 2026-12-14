@@ -23,7 +23,7 @@ _运动规划、轨迹优化、模型预测控制、安全滤波器与安全的�
 - ⭐ **[acados: a modular open-source framework for fast embedded optimal control](https://arxiv.org/abs/1910.13753)** (2019) — 高速非线性 MPC 与状态估计求解器，提供 Python/MATLAB 接口并可为嵌入式平台生成 C 代码。 · [代码](https://github.com/acados/acados)
 - ⭐ **[Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control](https://github.com/mit-biomimetics/Cheetah-Software)** (2018) — 四足机器人的凸 MPC：用简化刚体动力学把足端地面反作用力规划变成可实时求解的小规模 QP；众多开源四足控制器背后的经典基于模型的基线。
 - ⭐ **[Drake](https://drake.mit.edu/)** (2014) — 面向机器人的基于模型的工具箱：带接触的多体动力学仿真、数学规划与轨迹优化；MIT 操作与欠驱动课程即使用它。 · [代码](https://github.com/RobotLocomotion/drake)
-- ⭐ **[OMPL: The Open Motion Planning Library](https://ompl.kavrakilab.org/)** (2012) — 采样式运动规划器的标准库（RRT、RRT-Connect、PRM、RRT* 等众多算法），也是 MoveIt 默认的规划后端。 · [代码](https://github.com/ompl/ompl)
+- ⭐ **[OMPL: The Open Motion Planning Library](https://ompl.github.io/)** (2012) — 采样式运动规划器的标准库（RRT、RRT-Connect、PRM、RRT* 等众多算法），也是 MoveIt 默认的规划后端。 · [代码](https://github.com/ompl/ompl)
 - **[$λ$-Reachability: Geometric-Horizon Safety Bellman Equations for Humanoid Safety](https://arxiv.org/abs/2606.16022)** (2026) — λ-Reachability 用类似 TD(λ)、随机视野的多步估计器学习 Hamilton-Jacobi 安全值函数，并证明其为压缩映射；在仿真与真实人形上安全集估计更准确。
 - **[BarrierFormer: Transformer-Guided Predictive Barrier Enforcement for Safe Robot Control](https://arxiv.org/abs/2609.23896)** (2026) — 因果 Transformer 预测未来推演（代替动力学模型）并给名义控制器输出残差修正；障碍评估器沿推演检查 CBF 约束违例，从而像 MPC 一样前瞻安全，却无需在线求解优化。
 - **[BehaVerify: A Formal Verification Tool for Behavior Trees](https://arxiv.org/abs/2611.22403)** (2026) — 行为树与神经符号行为树的形式化验证工具箱：DSL 支持 LTL/CTL 规范，经“fastforwarding”高效编码到 nuXmv，可生成 Python/Haskell 实现并集成 PyTrees 与 ROS；已部署到多台自主机器人验证运行时监视器。 · [代码](https://github.com/verivital/behaverify)
