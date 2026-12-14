@@ -17,7 +17,7 @@ import sys
 
 from hf_papers import load as load_hf, merge_links
 from project_code import merge as merge_project_code
-from radar import ROOT, classify, load_arxiv_feed, load_curated, load_embodiments, load_topics, venue_of
+from radar import ROOT, classify, entry_slug, load_arxiv_feed, load_curated, load_embodiments, load_topics, venue_of
 from repo_stats import apply_feed_stats, load_feed_stats, load_history, load_stats, repo_key, star_gains
 
 PER_TOPIC = 6
@@ -52,7 +52,7 @@ def rising_section(entries: list[dict], end: dt.date) -> list[str]:
     for e in entries:
         k = repo_key(e.get("code"))
         if k:
-            owner[k] = (e["code"], e["title"], f"https://embodied-ai-radar.com/e/{e['id']}.html")
+            owner[k] = (e["code"], e["title"], f"https://embodied-ai-radar.com/e/{entry_slug(e['id'])}.html")
     top = sorted(((g, k) for k, g in gains.items() if g > 0 and k in owner), reverse=True)[:RISING]
     if not top:
         return []
@@ -136,7 +136,7 @@ def picks_section(picks: list[dict], topics: list[dict]) -> list[str]:
     for e in top:
         link = f"https://arxiv.org/abs/{e['arxiv']}" if e.get("arxiv") else (e.get("url") or e.get("code"))
         L.append(f"- **[{clean_title(e['title'])}]({link})** — {e['takeaway_en']} / {e['takeaway_zh']}"
-                 f" · [details · 详情](https://embodied-ai-radar.com/e/{e['id']}.html)")
+                 f" · [details · 详情](https://embodied-ai-radar.com/e/{entry_slug(e['id'])}.html)")
     if rest:
         L += ["", "### All other picks by topic · 其余精选（按主题）", ""]
         names = {t["id"]: f"{t['en']} · {t['zh']}" for t in topics}
@@ -148,7 +148,7 @@ def picks_section(picks: list[dict], topics: list[dict]) -> list[str]:
         for tid in order + ["other"]:
             if tid not in groups:
                 continue
-            items = " · ".join(f"[{clean_title(e['title']).split(':')[0].strip()}](https://embodied-ai-radar.com/e/{e['id']}.html)"
+            items = " · ".join(f"[{clean_title(e['title']).split(':')[0].strip()}](https://embodied-ai-radar.com/e/{entry_slug(e['id'])}.html)"
                                for e in sorted(groups[tid], key=lambda e: str(e["title"]).lower()))
             L.append(f"- **{names.get(tid, 'Other · 其他')}**: {items}")
     return L

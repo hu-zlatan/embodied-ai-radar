@@ -17,10 +17,10 @@
 - **新鲜**：GitHub Action 每天抓取 cs.RO 新论文（以及 cs.CV / cs.LG / cs.AI / cs.CL 中的机器人相关论文）并按主题标注，自动出现在网站上。
 - **好找**：快速静态网站，支持即时搜索（可直接输入中文关键词，如“人形 强化学习”“触觉”，自动匹配英文论文）与筛选（主题 · 机器人形态：机械臂、灵巧手、人形、足式、无人机… · 已录用会议（CoRL、NeurIPS、IROS 等） · 精选/每日 · 是否有代码），手机友好。已被会议接收的论文还按会议汇总成页面，例如 [CoRL 2026](https://embodied-ai-radar.com/venues/corl-2026.html?lang=zh)（[全部会议/期刊](https://embodied-ai-radar.com/venues/index.html?lang=zh)）；每种机器人形态也有独立页面和 Atom 订阅，例如 [人形](https://embodied-ai-radar.com/robots/humanoid.html?lang=zh) · [灵巧手](https://embodied-ai-radar.com/robots/hand.html?lang=zh) · [四足](https://embodied-ai-radar.com/robots/legged.html?lang=zh)；还可以按机构浏览，例如 [英伟达](https://embodied-ai-radar.com/labs/nvidia.html?lang=zh) · [清华大学](https://embodied-ai-radar.com/labs/tsinghua.html?lang=zh) · [上海人工智能实验室](https://embodied-ai-radar.com/labs/shanghai-ai-lab.html?lang=zh)（[全部机构](https://embodied-ai-radar.com/labs/index.html?lang=zh)）。
 - **双语**：每个精选条目都有中英文一句话要点，网站支持 EN / 中文 切换。
-- **好引用**：网站上每篇 arXiv 论文都可一键复制 BibTeX，[`curated.bib`](https://embodied-ai-radar.com/curated.bib) 打包了全部精选论文（由 arXiv 元数据生成）。每个精选条目都有独立的可分享页面，例如 [LEAP Hand](https://embodied-ai-radar.com/e/arxiv-2309.06440.html)。
+- **好引用**：网站上每篇 arXiv 论文都可一键复制 BibTeX，[`curated.bib`](https://embodied-ai-radar.com/curated.bib) 打包了全部精选论文（由 arXiv 元数据生成）。每个精选条目都有独立的可分享页面，例如 [LEAP Hand](https://embodied-ai-radar.com/e/arxiv-2309-06440.html)。
 - **不只是数量**：每篇论文显示其代码的 GitHub 星数；登上 [Hugging Face Daily Papers](https://huggingface.co/papers) 的论文还会显示社区点赞数（▲）。搜索可按二者排序，首页列出最近两周点赞最多的机器人论文。
 - **代码追踪**：[精选索引的全部开源仓库](https://embodied-ai-radar.com/code.html)集中在一页：GitHub 星标、本周新增、最后更新与检测到的许可证，可按主题和许可证筛选。
-- **可复用**：全部精选数据可下载为 [`curated.json`](https://embodied-ai-radar.com/curated.json) 或 [`curated.csv`](https://embodied-ai-radar.com/curated.csv)（可直接用 Excel 打开；CC BY 4.0），含主题、机器人类型、链接、中英文要点和 GitHub 星数，方便你做自己的工具。
+- **可复用 · AI Agent 原生友好**：全部精选数据可下载为 [`curated.json`](https://embodied-ai-radar.com/curated.json) 或 [`curated.csv`](https://embodied-ai-radar.com/curated.csv)（CC BY 4.0）；同时面向 AI 编程与科研 Agent 提供 [`llms.txt`](https://embodied-ai-radar.com/llms.txt) · [`latest.md`](https://embodied-ai-radar.com/latest.md) · [分片 JSON API](https://embodied-ai-radar.com/api/v1/manifest.json) · [Agent Skill (`SKILL.md`)](skill/SKILL.md) · [零依赖本地 MCP Server](scripts/radar_mcp.py)。
 
 | 内容 | 更新频率 |
 |---|---|

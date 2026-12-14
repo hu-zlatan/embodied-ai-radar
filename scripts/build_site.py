@@ -20,10 +20,11 @@ from pathlib import Path
 
 import yaml
 
+from build_agent_assets import write_agent_assets
 from hf_papers import load as load_hf, merge_links
 from project_code import merge as merge_project_code
 from repo_stats import apply_feed_stats, load_feed_stats, load_history, load_stats, repo_key, star_gains, stats_updated
-from radar import (ROOT, bibtex, classify, honor_of, load_program, venue_of, load_arxiv_feed, load_conferences, load_curated,
+from radar import (ROOT, bibtex, classify, entry_slug, honor_of, load_program, venue_of, load_arxiv_feed, load_conferences, load_curated,
                    load_curated_meta, load_embodiments, labs_of, load_labs, load_resources, load_start, load_topics,
                    load_venue_papers)
 
@@ -151,8 +152,49 @@ def emb_chips(ids: list[str]) -> str:
 
 
 def bi(en: str, zh: str, tag: str = "span") -> str:
-    """Bilingual text: both versions rendered, CSS shows the active one."""
-    return f'<{tag} lang="en">{esc(en)}</{tag}><{tag} lang="zh">{esc(zh)}</{tag}>'
+    """Bilingual text: both versions rendered, CSS shows the active one.
+    A CSS-hidden separator prevents search snippets and text-only agents from fusing EN+ZH tokens."""
+    return f'<{tag} lang="en">{esc(en)}</{tag}><span class="bi-sep" aria-hidden="true"> · </span><{tag} lang="zh">{esc(zh)}</{tag}>'
+
+
+def entry_href(eid: str, root: str = "") -> str:
+    return f"{root}e/{entry_slug(eid)}.html"
+
+
+def ld_script(obj: dict) -> str:
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def search_aliases(text: str) -> str:
+    """ASCII symbol aliases so queries like 'pi0', 'pi0.5', 'psi0', 'lambda0' find Greek-symbol titles."""
+    t = plain_title(text)
+    out = []
+    if "π" in t:
+        out.append(t.replace("π", "pi"))
+        out.append(re.sub(r"π\*?", "pi", t))
+        out.append(re.sub(r"π\*(\d)", r"pistar\1", t))
+    if "Ψ" in t or "ψ" in t:
+        out.append(t.replace("Ψ", "psi").replace("ψ", "psi"))
+    if "λ" in t or "Λ" in t:
+        out.append(t.replace("λ", "lambda").replace("Λ", "lambda"))
+    if not out:
+        return ""
+    tokens = []
+    for s in out:
+        for w in re.findall(r"[a-z0-9]+(?:[._-][a-z0-9]+)*", s.lower()):
+            if w not in tokens and any(w.startswith(p) for p in ("pi", "psi", "lambda")):
+                tokens.append(w)
+                if "." in w:
+                    tokens.append(w.replace(".", ""))
+    return " ".join(dict.fromkeys(tokens))
+
+
+def cap_date(d: str | None, today: dt.date) -> str:
+    s = str(d or "")[:10]
+    t = today.isoformat()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+        return t
+    return min(s, t)
 
 
 def links_of(e: dict) -> list[tuple[str, str, str]]:
@@ -183,12 +225,12 @@ def bib_block(b: str | None) -> str:
 
 
 def plain_title(t: str) -> str:
-    return re.sub(r"\$([πΨ])_\{?([^}$]+)\}?\$", r"\1\2", t)
+    return re.sub(r"\$([πΨλ])_\{?([^}$]+)\}?\$", r"\1\2", t)
 
 
 def title_html(t: str) -> str:
     # Render the few LaTeX titles we have ($π_0$, $π_{0.5}$) readably.
-    t = re.sub(r"\$([πΨ])_\{?([^}$]+)\}?\$", r"\1\2", t)
+    t = re.sub(r"\$([πΨλ])_\{?([^}$]+)\}?\$", r"\1\2", t)
     return esc(t).replace("π0.5", "π<sub>0.5</sub>").replace("π0", "π<sub>0</sub>")
 
 
@@ -283,7 +325,7 @@ def program_card(x: dict, s: dict | None, cur: dict | None, rec: dict | None, tb
     if project:
         links.append(f'<a href="{esc(project)}" rel="noopener">{bi("Project", "项目页")}</a>')
     if cur:
-        links.append(f'<a href="../e/{esc(cur["id"])}.html">{bi("Details", "详情")}</a>')
+        links.append(f'<a href="{esc(entry_href(cur["id"], "../"))}">{bi("Details", "详情")}</a>')
     authors = (rec or {}).get("authors", [])
     au = ", ".join(authors[:4]) + (" et al." if len(authors) > 4 else "")
     chips = "".join(f'<a class="chip topic t-{t}" href="../topics/{t}.html">{bi(tby[t]["en"], tby[t]["zh"])}</a>' for t in topics if t in tby)
@@ -338,7 +380,7 @@ def program_awards(papers: list[dict], extra: dict, cur_by_id: dict) -> str:
         return ""
     def link(x: dict) -> str:
         cur = cur_by_id.get(str(x.get("arxiv")))
-        href = (f'../e/{esc(cur["id"])}.html' if cur else f'https://arxiv.org/abs/{esc(str(x["arxiv"]))}' if x.get("arxiv")
+        href = (esc(entry_href(cur["id"], "../")) if cur else f'https://arxiv.org/abs/{esc(str(x["arxiv"]))}' if x.get("arxiv")
                 else f'https://openreview.net/forum?id={esc(x["or"])}')
         return f'<li><a href="{href}">{esc(x["title"])}</a></li>'
     note = bi(f"Award finalists ({len(rows)}), as listed on the", f"获奖提名论文（{len(rows)} 篇），见")
@@ -427,7 +469,7 @@ def code_page(by_repo: dict[str, dict], gains: dict[str, int], span: int, topics
         rows.append(f'<li data-t="{esc(" ".join(e["topics"]))}" data-s="{st["stars"]}" data-g="{g}" data-p="{esc(pushed)}" data-l="{lc}">'
                     f'<a class="cr-n" href="{esc(e.get("code") or f"https://github.com/{k}")}" rel="noopener">{esc(k)}</a>'
                     f' <span class="gh">★&nbsp;{fmt_stars(st["stars"])}</span>{rise}{arch}'
-                    f'<br><span class="muted"><a href="e/{esc(e["id"])}.html">{title}</a>{org}'
+                    f'<br><span class="muted"><a href="{esc(entry_href(e["id"]))}">{title}</a>{org}'
                     f'{" · " + lab if lab else ""}{" · " + bi("updated ", "更新于 ") + esc(pushed) if pushed else ""}</span></li>')
     def opt(v: str, en: str, zh: str, n: int | None = None) -> str:
         c = f" ({n})" if n is not None else ""
@@ -480,8 +522,8 @@ def similar_entries(entries: list[dict], n: int = 6, min_score: float = 0.12) ->
     return out
 
 
-def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[str]) -> str:
-    """Body of e/<id>.html: one curated entry with its takeaway, links, BibTeX and related entries."""
+def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[str], published: str | None = None) -> str:
+    """Body of e/<slug>.html: one curated entry with its takeaway, links, BibTeX and related entries."""
     t0 = topics_by_id[e["topics"][0]]
     crumbs = (f'<p class="muted"><a href="../topics/index.html">{bi("Topics", "主题")}</a> › '
               f'<a href="../topics/{t0["id"]}.html">{bi(t0["en"], t0["zh"])}</a></p>')
@@ -498,19 +540,29 @@ def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[s
     rel = ""
     if related:
         rel = (f'<h2>{bi("Similar entries", "相似条目")}</h2><ul class="tlist">'
-               + "".join(f'<li><a href="{esc(r["id"])}.html">{title_html(r["title"])}</a> '
+               + "".join(f'<li><a href="{esc(entry_slug(r["id"]))}.html">{title_html(r["title"])}</a> '
                          f'<span class="muted">· {esc(str(r["year"]))}{" · " + esc(r["org"]) if r.get("org") else ""}</span></li>'
                          for r in related)
                + f'</ul><p><a class="more" href="../topics/{t0["id"]}.html">{bi("All " + t0["en"] + " entries →", "查看全部" + t0["zh"] + "条目 →")}</a></p>')
+    slug = entry_slug(e["id"])
     ld = {"@context": "https://schema.org", "@type": SCHEMA_TYPE.get(e["type"], "CreativeWork"),
-          "name": plain_title(e["title"]), "url": f"{SITE_URL}e/{e['id']}.html",
-          "description": e["takeaway_en"], "sameAs": [u for _, _, u in links_of(e)], "dateCreated": str(e["year"]),
+          "name": plain_title(e["title"]), "url": f"{SITE_URL}e/{slug}.html",
+          "description": f"{e['takeaway_en']} / {e['takeaway_zh']}",
+          "sameAs": [u for _, _, u in links_of(e)], "dateCreated": str(e["year"]),
+          "datePublished": str(published or e.get("added") or e["year"]),
           "about": [topics_by_id[t]["en"] for t in e["topics"]]}
+    if e.get("arxiv"):
+        ld["identifier"] = f"arXiv:{e['arxiv']}"
+    if e.get("code"):
+        ld["codeRepository"] = e["code"]
+    if e.get("tags"):
+        ld["keywords"] = ", ".join(str(t) for t in e["tags"])
+    if e.get("venue"):
+        ld["isPartOf"] = {"@type": "Event", "name": str(e["venue"])}
     if authors:
         ld["author"] = [{"@type": "Person", "name": a} for a in authors[:20]]
-    ld_js = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return (crumbs + f'<div class="cards single">{curated_card(e, topics_by_id, "../", detail=True)}</div>' + au + rel
-            + f'\n<script type="application/ld+json">{ld_js}</script>')
+            + "\n" + ld_script(ld))
 
 
 def curated_card(e: dict, topics_by_id: dict, root: str, detail: bool = False) -> str:
@@ -526,7 +578,7 @@ def curated_card(e: dict, topics_by_id: dict, root: str, detail: bool = False) -
         star += f' <span class="badge new">{bi("new", "新")} {esc(str(e["added"]))}</span>'
     linkrow = " · ".join(f'<a href="{esc(u)}" rel="noopener">{bi(a, b)}</a>' for a, b, u in links)
     if not detail:
-        linkrow += f' · <a class="perma" href="{root}e/{esc(e["id"])}.html">{bi("Details", "详情")}</a>'
+        linkrow += f' · <a class="perma" href="{esc(entry_href(e["id"], root))}">{bi("Details", "详情")}</a>'
     st = repo_stat(e)
     if st:
         linkrow += f' <span class="gh" title="GitHub stars">★&nbsp;{fmt_stars(st["stars"])}</span>'
@@ -709,7 +761,26 @@ def conf_banner(confs: list[dict], venues: dict) -> str:
             f'<span class="more">{bi("Conference calendar →", "会议日历 →")}</span></a>')
 
 
-def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "") -> str:
+def collection_ld(name: str, url: str, desc: str, items: list[tuple[str, str]]) -> str:
+    """Schema.org CollectionPage + ItemList for topic, venue and robot-type index pages."""
+    return "\n" + ld_script({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": name,
+        "url": url,
+        "description": desc,
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(items),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": plain_title(t), "url": u}
+                for i, (t, u) in enumerate(items[:20])
+            ],
+        },
+    })
+
+
+def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", md_alt: str = "") -> str:
     # nav tab of the section this page belongs to gets a highlighted box
     sections = [("index.html", "Home", "首页", lambda p: p in ("", "index.html")),
                 ("search.html", "Search", "搜索", lambda p: p == "search.html"),
@@ -729,6 +800,7 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "") 
               f'{DY_ICON}<span>抖音@kian0711</span></a>')
     hsearch = (f'<form class="hsearch" action="{root}search.html" role="search">'
                f'<input name="q" type="search" placeholder="Search / 搜索…" aria-label="Search papers, code, datasets / 搜索论文、代码、数据集" autocomplete="off"></form>')
+    md_tag = f'\n<link rel="alternate" type="text/markdown" title="Markdown" href="{SITE_URL}{esc(md_alt)}">' if md_alt else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -737,7 +809,8 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "") 
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE_URL}{path}">
-<link rel="alternate" type="application/atom+xml" title="Embodied AI Radar" href="{root}feed.xml">{alt}
+<link rel="llms-txt" href="{SITE_URL}llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Embodied AI Radar" href="{root}feed.xml">{alt}{md_tag}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
@@ -757,7 +830,7 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "") 
 {hsearch}
 {dy_btn}
 {star_btn}
-<button id="lang" class="lang" type="button" aria-label="Switch language / 切换语言"><span lang="en">中文</span><span lang="zh">EN</span></button>
+<button id="lang" class="lang" type="button" aria-label="Switch language / 切换语言"><span lang="en">中文</span><span class="bi-sep" aria-hidden="true"> / </span><span lang="zh">EN</span></button>
 </div>
 <div class="starbar" id="starbar"><div class="wrap">
 <p>{bi("Most of this project is curated by Claude. Drop a star to cheer Claude on!", "本项目大量由 Claude 整理维护，点个 Star 给克劳德大小姐鼓励一下！")}</p>
@@ -769,7 +842,7 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "") 
 {body}
 </main>
 <footer class="wrap foot">
-<p><a href="{REPO_URL}/issues/new">{bi("Suggest a paper or report a problem", "推荐论文或反馈问题")}</a></p>
+<p><a href="{REPO_URL}/issues/new">{bi("Suggest a paper or report a problem", "推荐论文或反馈问题")}</a> · <span class="muted">{bi("For AI agents:", "AI Agent 入口：")}</span> <a href="{root}llms.txt">llms.txt</a> · <a href="{root}latest.md">latest.md</a> · <a href="{root}api/v1/manifest.json">JSON API</a> · <a href="{root}skill/SKILL.md">Skill / MCP</a></p>
 </footer>
 <script src="{root}assets/app.js?v={ASSET_V}" defer></script>
 </body>
@@ -793,8 +866,8 @@ def atom(papers: list[dict], title: str, path: str, today: dt.date) -> str:
 def picks_atom(entries: list[dict], today: dt.date, limit: int = 60) -> str:
     """Low-volume feed: only agent picks (curated entries with `added:`), newest first, bilingual takeaway."""
     picks = sorted((e for e in entries if e.get("added")), key=lambda e: (str(e["added"]), e["id"]), reverse=True)[:limit]
-    items = "".join(f"""<entry><title>{esc(e['title'])}</title><id>{SITE_URL}e/{esc(e['id'])}.html</id>
-<link href="{SITE_URL}e/{esc(e['id'])}.html"/><updated>{esc(str(e['added']))}T00:00:00Z</updated>
+    items = "".join(f"""<entry><title>{esc(e['title'])}</title><id>{SITE_URL}e/{esc(entry_slug(e['id']))}.html</id>
+<link href="{SITE_URL}e/{esc(entry_slug(e['id']))}.html"/><updated>{esc(str(e['added']))}T00:00:00Z</updated>
 <summary>{esc(e.get('takeaway_en', ''))}\n\n{esc(e.get('takeaway_zh', ''))}</summary></entry>""" for e in picks)
     latest = str(picks[0]["added"]) if picks else today.isoformat()
     return f"""<?xml version="1.0" encoding="utf-8"?>
@@ -960,8 +1033,12 @@ def build() -> int:
     site_cut = (today - dt.timedelta(days=FEED_DAYS_ON_SITE)).isoformat()
     idx = []
     for e in entries:
-        idx.append({"k": "c", "id": e["id"], "t": re.sub(r"\$([πΨ])_\{?([^}$]+)\}?\$", r"\1\2", e["title"]), "y": e["year"], "ty": e["type"],
-                    "o": e.get("org", ""), "en": e["takeaway_en"], "zh": e["takeaway_zh"],
+        t_plain = plain_title(e["title"])
+        m_cur = meta.get(e.get("arxiv") or "") or {}
+        au_cur = ", ".join((m_cur.get("authors") or [])[:8])
+        al_cur = search_aliases(e["title"])
+        idx.append({"k": "c", "id": e["id"], "t": t_plain, "y": e["year"], "ty": e["type"],
+                    "o": e.get("org", ""), "au": au_cur, "al": al_cur, "en": e["takeaway_en"], "zh": e["takeaway_zh"],
                     "tp": e["topics"], "em": e["emb"], "tg": e.get("tags") or [], "h": e["rating"],
                     "l": links_of(e)[0][2], "a": e.get("arxiv"), "c": e.get("code"), "p": e.get("project"),
                     "v": str(e["venue"]) if e.get("venue") else None,
@@ -972,8 +1049,9 @@ def build() -> int:
         idx[-1] = {k: v for k, v in it.items() if v not in (None, [], "")} | {"k": "c", "id": e["id"], "t": it["t"]}
     ab_cut = (today - dt.timedelta(days=FEED_ABSTRACT_DAYS)).isoformat()
     for p in [p for p in feed if p.get("published", "") >= site_cut] + backfill:
+        al_f = search_aliases(p["title"])
         it = {"k": "f", "id": p["id"], "t": p["title"], "d": p.get("published", ""),
-              "au": ", ".join(p.get("authors", [])[:4]), "tp": p.get("topics", []), "em": p["emb"],
+              "au": ", ".join(p.get("authors", [])[:4]), "al": al_f, "tp": p.get("topics", []), "em": p["emb"],
               "c": (p.get("code") or [None])[0], "pc": p.get("primary", ""), "v": paper_venue(p),
               "pj": (p.get("project") or [None])[0], "s": p.get("stars") if p.get("code") else None,
               "u": (p.get("hf") or {}).get("upvotes")}
@@ -1050,7 +1128,7 @@ def build() -> int:
         rows = "".join(
             f'<li><a href="{esc(e["code"])}" rel="noopener">{esc(e["code"].split("github.com/")[1].rstrip("/"))}</a>'
             f' <span class="nw"><span class="gh">★&nbsp;{fmt_stars(st["stars"])}</span>{gain_badge(repo_key(e["code"]) or "")}</span>'
-            f' <span class="muted">· <a href="e/{esc(e["id"])}.html">{short(e["title"])}</a></span></li>'
+            f' <span class="muted">· <a href="{esc(entry_href(e["id"]))}">{short(e["title"])}</a></span></li>'
             for st, e in popular)
         popular_html = (f'<h2>{bi("Most-starred open-source code", "最受关注的开源代码")}</h2>'
                         f'<p class="muted">{bi("GitHub stars of curated entries, refreshed weekly.", "精选条目的 GitHub 星标数，每周更新。")}</p>'
@@ -1065,7 +1143,7 @@ def build() -> int:
                 if k and k not in owner_of:
                     owner_of[k] = (u, p["title"], f'https://arxiv.org/abs/{p["id"]}')
         for k, e in by_repo.items():
-            owner_of[k] = (e["code"], e["title"], f'e/{e["id"]}.html')
+            owner_of[k] = (e["code"], e["title"], entry_href(e["id"]))
         top = sorted(((g, k) for k, g in gains.items() if g > 0 and k in owner_of), reverse=True)[:10]
         if top:
             rows = "".join(
@@ -1084,7 +1162,7 @@ def build() -> int:
             hf_rows[p["id"]] = (p["hf"]["upvotes"], p["title"], f'https://arxiv.org/abs/{p["id"]}')
     for a, e in cur_by_arxiv.items():
         if e.get("hf") and str(e["hf"].get("date", "")) >= hf_cut:
-            hf_rows[a] = (e["hf"]["upvotes"], e["title"], f'e/{e["id"]}.html')
+            hf_rows[a] = (e["hf"]["upvotes"], e["title"], entry_href(e["id"]))
     hf_top = sorted(hf_rows.items(), key=lambda x: (-x[1][0], x[0]))[:10]
     if hf_top:
         rows = "".join(
@@ -1112,6 +1190,36 @@ def build() -> int:
     trend_cols = "".join(f'<div class="tcol k-{k}">{h}</div>' for k, h in (("hf", hf_html), ("rise", rising_html), ("pop", popular_html)) if h)
     trend = f'<div class="trend">{trend_cols}</div>' if trend_cols else ""
     confb = conf_banner(confs, venues)
+    desc = (f"Bilingual (EN/中文) radar of embodied AI & robot learning: {len(entries)} verified papers on VLA, manipulation, tactile, humanoids, world models, sim-to-real, datasets, hardware. Daily.")
+    home_ld = ld_script({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Embodied AI Radar",
+                "alternateName": "具身智能雷达",
+                "url": SITE_URL,
+                "description": desc,
+                "inLanguage": ["en", "zh-CN"],
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": f"{SITE_URL}search.html?q={{search_term_string}}",
+                    "query-input": "required name=search_term_string",
+                },
+            },
+            {
+                "@type": "DataCatalog",
+                "name": "Embodied AI Radar Curated Index",
+                "url": SITE_URL,
+                "description": desc,
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "dataset": [
+                    {"@type": "Dataset", "name": "Curated embodied AI index (JSON)", "url": f"{SITE_URL}curated.json"},
+                    {"@type": "Dataset", "name": "Agent API v1 manifest (JSON)", "url": f"{SITE_URL}api/v1/manifest.json"},
+                ],
+            },
+        ],
+    })
     body = f"""<h1 class="sr-only">{bi("Embodied AI Radar: the map of embodied AI & robot learning", "具身智能雷达：具身智能与机器人学习全景图")}</h1>
 {confb}
 <div class="toprow">{prog_row}{stats}</div>
@@ -1128,10 +1236,11 @@ def build() -> int:
 <h2>{bi("Fresh from arXiv", "arXiv 最新")}</h2>
 <div class="cards">{fresh or '<p class="muted">' + bi("The daily feed starts with the first scheduled intake.", "每日论文将在首次定时收录后出现。") + '</p>'}</div>
 <p><a class="more" href="feed.html">{bi("See the full daily feed →", "查看完整每日论文 →")}</a></p>
-</div>"""
-    desc = (f"Bilingual (EN/中文) radar of embodied AI & robot learning: {len(entries)} verified papers on VLA, manipulation, tactile, humanoids, world models, sim-to-real, datasets, hardware. Daily.")
+</div>
+{home_ld}"""
     (OUT / "index.html").write_text(page("Embodied AI Radar · 具身智能雷达", body, "", desc, "",
-                                         alt='\n<link rel="alternate" type="application/atom+xml" title="Agent picks · Embodied AI Radar" href="picks.xml">'), encoding="utf-8")
+                                         alt='\n<link rel="alternate" type="application/atom+xml" title="Agent picks · Embodied AI Radar" href="picks.xml">',
+                                         md_alt="latest.md"), encoding="utf-8")
     # topic tiles under the search box: shown until the visitor searches or filters (app.js hides #home-static)
     search_grid = "".join(
         f'<a class="tile t-{t["id"]}" href="search.html?topic={t["id"]}"><h3>{bi(t["en"], t["zh"])}</h3>'
@@ -1152,7 +1261,8 @@ def build() -> int:
     bibnote = (f'<p><a href="../curated.bib" download>{bi(f"Download BibTeX for all {nbib} curated arXiv papers", f"下载全部 {nbib} 篇精选 arXiv 论文的 BibTeX")}</a></p>'
                if nbib else "")
     bibnote += (f'<p>{bi("Reuse the whole curated index (CC BY 4.0):", "复用全部精选数据（CC BY 4.0）：")} '
-                f'<a href="../curated.json">curated.json</a> · <a href="../curated.csv" download>curated.csv</a></p>')
+                f'<a href="../curated.json">curated.json</a> · <a href="../curated.csv" download>curated.csv</a> · '
+                f'<a href="../api/v1/manifest.json">api/v1</a></p>')
     bibnote += f'<p><a href="../venues/index.html">{bi("Browse papers by venue (CoRL, RSS, ICRA, NeurIPS…) →", "按会议/期刊浏览论文（CoRL、RSS、ICRA、NeurIPS…）→")}</a></p>'
     bibnote += f'<p><a href="../labs/index.html">{bi("Browse by lab or company (NVIDIA, Stanford, Shanghai AI Lab…) →", "按机构浏览（英伟达、斯坦福、上海人工智能实验室…）→")}</a></p>'
     bibnote += f'<p><a href="../robots/index.html">{bi("Browse papers by robot type (humanoid, quadruped, dexterous hand…) →", "按机器人形态浏览（人形、四足、灵巧手…）→")}</a></p>'
@@ -1165,20 +1275,24 @@ def build() -> int:
             f'<a href="../search.html?topic={t["id"]}&amp;robot={m["id"]}">{bi(m["en"], m["zh"])}</a> <span class="muted">({n})</span>'
             for m in embs if (n := sum(1 for x in in_topic if m["id"] in x.get("emb", []))))
         robot_row = f'<p class="muted">{bi("Search this topic by robot type:", "按机器人形态搜索本主题：")} {robot_links}</p>' if robot_links else ""
+        tdesc = f"{t['desc_en']} Curated papers, code and datasets plus daily arXiv updates."
+        tld = collection_ld(f"{t['en']} · {t['zh']}", f"{SITE_URL}topics/{t['id']}.html", tdesc,
+                            [(e["title"], f"{SITE_URL}e/{entry_slug(e['id'])}.html") for e in cur[:20]])
         body = f"""<h1>{bi(t["en"], t["zh"])}</h1>
 <p class="lead">{bi(t["desc_en"], t["desc_zh"])}</p>
 {robot_row}
 <h2>{bi("Curated", "精选")} <span class="muted">({len(cur)})</span></h2>
 {rated_groups(cur, tby, '../', t['id'])}
 <h2>{bi("Recent arXiv papers", "近期 arXiv 论文")} <span class="muted">({bi("auto-tagged", "自动标注")} · <a href="{t['id']}.xml">{bi("Atom feed", "Atom 订阅")}</a>)</span></h2>
-<div class="cards">{''.join(feed_card(p, tby, '../') for p in recent) or '<p class="muted">—</p>'}</div>"""
+<div class="cards">{''.join(feed_card(p, tby, '../') for p in recent) or '<p class="muted">—</p>'}</div>{tld}"""
         (OUT / "topics" / f"{t['id']}.html").write_text(
             page(f"{t['en']} · {t['zh']} · Embodied AI Radar", body, "../",
-                 f"{t['desc_en']} Curated papers, code and datasets plus daily arXiv updates.", f"topics/{t['id']}.html",
-                 alt=f'\n<link rel="alternate" type="application/atom+xml" title="{esc(t["en"])} · Embodied AI Radar" href="{t["id"]}.xml">'),
+                 tdesc, f"topics/{t['id']}.html",
+                 alt=f'\n<link rel="alternate" type="application/atom+xml" title="{esc(t["en"])} · Embodied AI Radar" href="{t["id"]}.xml">',
+                 md_alt=f"topics/{t['id']}.md"),
             encoding="utf-8")
 
-    # ---- one permalink page per curated entry: e/<id>.html
+    # ---- one permalink page per curated entry: e/<slug>.html (dotless so EdgeOne never 404s on arXiv IDs)
     (OUT / "e").mkdir()
     similar = similar_entries(entries)
     for e in entries:
@@ -1188,11 +1302,25 @@ def build() -> int:
             seen = {r["id"] for r in related} | {e["id"]}
             related = related + sorted((r for r in by_topic[t0] if r["id"] not in seen),
                                        key=lambda r: (-r.get("rating", 0), -int(r["year"]), r["title"]))[:6 - len(related)]
-        authors = (meta.get(e.get("arxiv") or "") or {}).get("authors") or []
-        desc_e = f"{e['takeaway_en']} {e['takeaway_zh']}"
-        (OUT / "e" / f"{e['id']}.html").write_text(
-            page(f"{plain_title(e['title'])} · Embodied AI Radar", entry_page(e, tby, related, authors), "../",
-                 desc_e, f"e/{e['id']}.html"), encoding="utf-8")
+        m_cur = meta.get(e.get("arxiv") or "") or {}
+        authors = m_cur.get("authors") or []
+        desc_e = f"{e['takeaway_en']} · {e['takeaway_zh']}"
+        slug = entry_slug(e["id"])
+        (OUT / "e" / f"{slug}.html").write_text(
+            page(f"{plain_title(e['title'])} · Embodied AI Radar",
+                 entry_page(e, tby, related, authors, published=m_cur.get("published")), "../",
+                 desc_e, f"e/{slug}.html"), encoding="utf-8")
+        if slug != e["id"]:
+            # Legacy dot-containing permalink stub for GitHub Pages (excluded from sitemap.xml).
+            target_url = f"{SITE_URL}e/{slug}.html"
+            stub = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                    f'<meta name="robots" content="noindex">'
+                    f'<link rel="canonical" href="{esc(target_url)}">'
+                    f'<meta http-equiv="refresh" content="0; url={esc(slug)}.html">'
+                    f'<title>Redirecting…</title>'
+                    f'<script>location.replace({json.dumps(slug + ".html")}+location.search+location.hash)</script>'
+                    f'</head><body><p>Moved to <a href="{esc(slug)}.html">{esc(plain_title(e["title"]))}</a>.</p></body></html>\n')
+            (OUT / "e" / f"{e['id']}.html").write_text(stub, encoding="utf-8")
 
     # ---- feed: feed.html = newest day + archive; feed/<date>.html = one page per day
     all_days = sorted({p["published"] for p in feed if p.get("published")}, reverse=True)
@@ -1242,7 +1370,7 @@ def build() -> int:
 <div class="quick start"><a class="qbtn" href="search.html">{bi("Search and filter all of it →", "搜索与筛选 →")}</a><a class="qbtn" href="#archive">{bi("Earlier days", "往日论文")}</a><a class="qbtn" href="venues/index.html">{bi("By venue", "按会议/期刊")}</a><a class="qbtn" href="robots/index.html">{bi("By robot type", "按机器人形态")}</a></div>
 {latest}
 {archive("", None)}"""
-    (OUT / "feed.html").write_text(page("Daily arXiv feed · Embodied AI Radar", body, "", "New embodied AI and robotics papers from arXiv, every day, tagged by topic.", "feed.html"), encoding="utf-8")
+    (OUT / "feed.html").write_text(page("Daily arXiv feed · Embodied AI Radar", body, "", "New embodied AI and robotics papers from arXiv, every day, tagged by topic.", "feed.html", md_alt="latest.md"), encoding="utf-8")
 
     # ---- digests
     digests = sorted(DIGEST.glob("*.md"), reverse=True) if DIGEST.exists() else []
@@ -1251,7 +1379,8 @@ def build() -> int:
         md = d.read_text(encoding="utf-8")
         (OUT / "digest" / f"{d.stem}.html").write_text(
             page(f"Weekly digest {d.stem} · Embodied AI Radar", f'<article class="prose">{md_to_html(md)}</article>', "../",
-                 f"Embodied AI Radar weekly digest {d.stem}", f"digest/{d.stem}.html"), encoding="utf-8")
+                 f"Embodied AI Radar weekly digest {d.stem}", f"digest/{d.stem}.html",
+                 md_alt=f"digest/{d.name}"), encoding="utf-8")
         dl.append(f'<li><a href="{d.stem}.html">{esc(d.stem)}</a></li>')
     (OUT / "digest" / "index.html").write_text(
         page("Weekly digests · Embodied AI Radar",
@@ -1284,7 +1413,7 @@ def build() -> int:
         sh = []
         for st in steps:
             rows = "".join(
-                f'<li><a href="e/{esc(i)}.html">{title_html(eby[i]["title"])}</a> '
+                f'<li><a href="{esc(entry_href(i))}">{title_html(eby[i]["title"])}</a> '
                 f'<span class="muted">· {esc(str(eby[i]["year"]))}{" · " + esc(eby[i]["org"]) if eby[i].get("org") else ""}</span>'
                 f'<br><span class="take">{bi(eby[i]["takeaway_en"], eby[i]["takeaway_zh"])}</span></li>'
                 for i in st["entries"])
@@ -1318,7 +1447,7 @@ def build() -> int:
             "robot_types": e.get("emb") or [], "highlight": bool(e.get("highlight")), "rating": e["rating"],
             "added": str(e["added"]) if e.get("added") else None,
             "takeaway_en": e["takeaway_en"], "takeaway_zh": e["takeaway_zh"],
-            "github_stars": st.get("stars"), "page": f"{SITE_URL}e/{e['id']}.html",
+            "github_stars": st.get("stars"), "page": f"{SITE_URL}e/{entry_slug(e['id'])}.html",
             "labs": [i for i in e.get("labs", []) if i in LAB_PAGES], "code_license": st.get("license")})
     (OUT / "curated.json").write_text(json.dumps({
         "name": "Embodied AI Radar - curated index", "source": SITE_URL,
@@ -1369,10 +1498,14 @@ def build() -> int:
             parts.append(f'<h2>{bi("Curated", "精选")} ({len(cur)})</h2><div class="cards">{"".join(curated_card(e, tby, "../") for e in cur)}</div>')
         if fp:
             parts.append(f'<h2>{bi("From arXiv", "来自 arXiv")} ({len(fp)})</h2><div class="cards">{"".join(feed_card(p, tby, "../") for p in fp)}</div>')
+        vdesc = f"{len(cur) + len(fp)} embodied AI and robotics papers accepted at {k}, with code links, topics and BibTeX; updated daily from arXiv."
+        v_items = [(e["title"], f"{SITE_URL}e/{entry_slug(e['id'])}.html") for e in cur[:20]] + [
+            (p["title"], f"https://arxiv.org/abs/{p['id']}") for p in fp[:max(0, 20 - len(cur))]
+        ]
+        vld = collection_ld(f"{k} papers", f"{SITE_URL}venues/{venue_slug(k)}.html", vdesc, v_items)
         (OUT / "venues" / f"{venue_slug(k)}.html").write_text(
-            page(f"{k} papers: embodied AI & robotics · Embodied AI Radar", "".join(parts), "../",
-                 f"{len(cur) + len(fp)} embodied AI and robotics papers accepted at {k}, with code links, topics and BibTeX; updated daily from arXiv.",
-                 f"venues/{venue_slug(k)}.html"), encoding="utf-8")
+            page(f"{k} papers: embodied AI & robotics · Embodied AI Radar", "".join(parts) + vld, "../",
+                 vdesc, f"venues/{venue_slug(k)}.html", md_alt=f"venues/{venue_slug(k)}.md"), encoding="utf-8")
     if prog:
         cur_by_id = {str(e["arxiv"]): e for e in entries if e.get("arxiv")}
         rec_by_id = {p["id"]: p for p in feed + backfill}
@@ -1404,6 +1537,9 @@ def build() -> int:
         tcount = " · ".join(
             f'<a href="../search.html?topic={t["id"]}&amp;robot={m["id"]}">{bi(t["en"], t["zh"])}</a> <span class="muted">({n})</span>'
             for t in topics if (n := sum(1 for x in cur + fp if t["id"] in (x.get("topics") or []))))
+        rdesc = f"{m['en']}: curated robot-learning papers, code and datasets plus new arXiv papers every day, with EN/中文 takeaways."
+        rld = collection_ld(f"{m['en']} · {m['zh']}", f"{SITE_URL}robots/{m['id']}.html", rdesc,
+                            [(e["title"], f"{SITE_URL}e/{entry_slug(e['id'])}.html") for e in cur[:20]])
         body = (f'<p class="muted"><a href="index.html">{bi("Robot types", "机器人形态")}</a> › {bi(m["en"], m["zh"])}</p>'
                 f'<h1>{bi(m["en"], m["zh"])}</h1>'
                 f'<p class="lead">{bi(f"{len(cur)} curated papers, code and datasets ({n_code} with code) and {len(fp)} recent arXiv papers tagged “{m["en"]}”.", f"{len(cur)} 个精选论文、代码与数据集（{n_code} 个附代码），以及 {len(fp)} 篇近期 arXiv 论文，均与「{m["zh"]}」相关。")}</p>'
@@ -1413,12 +1549,13 @@ def build() -> int:
                 f'<div class="cards">{"".join(curated_card(e, tby, "../") for e in cur) or "<p class=muted>—</p>"}</div>'
                 f'<h2>{bi("Recent arXiv papers", "近期 arXiv 论文")} <span class="muted">(<a href="{m["id"]}.xml">{bi("Atom feed", "Atom 订阅")}</a>)</span></h2>'
                 f'<div class="cards">{"".join(feed_card(p, tby, "../") for p in recent) or "<p class=muted>—</p>"}</div>'
-                + (f'<p><a href="../search.html?robot={m["id"]}&amp;src=f">{bi(f"All {len(fp)} feed papers in search →", f"在搜索中查看全部 {len(fp)} 篇 →")}</a></p>' if len(fp) > len(recent) else ""))
+                + (f'<p><a href="../search.html?robot={m["id"]}&amp;src=f">{bi(f"All {len(fp)} feed papers in search →", f"在搜索中查看全部 {len(fp)} 篇 →")}</a></p>' if len(fp) > len(recent) else "")
+                + rld)
         (OUT / "robots" / f"{m['id']}.html").write_text(
             page(f"{m['en']} papers · {m['zh']} · Embodied AI Radar", body, "../",
-                 f"{m['en']}: curated robot-learning papers, code and datasets plus new arXiv papers every day, with EN/中文 takeaways.",
-                 f"robots/{m['id']}.html",
-                 alt=f'\n<link rel="alternate" type="application/atom+xml" title="{esc(m["en"])} · Embodied AI Radar" href="{m["id"]}.xml">'),
+                 rdesc, f"robots/{m['id']}.html",
+                 alt=f'\n<link rel="alternate" type="application/atom+xml" title="{esc(m["en"])} · Embodied AI Radar" href="{m["id"]}.xml">',
+                 md_alt=f"robots/{m['id']}.md"),
             encoding="utf-8")
         (OUT / "robots" / f"{m['id']}.xml").write_text(
             atom(fp[:100], f"Embodied AI Radar — {m['en']}", f"robots/{m['id']}.xml", today), encoding="utf-8")
@@ -1444,7 +1581,7 @@ def build() -> int:
                 f'<p class="muted">{lnote}</p>'
                 + (f'<p class="muted">{bi("By topic:", "按主题：")} {tcount}</p>' if tcount else "")
                 + (f'<h2>{bi("Recently added", "最近加入")}</h2><ul class="tlist">'
-                   + "".join(f'<li><a href="../e/{esc(e["id"])}.html">{title_html(e["title"])}</a> <span class="muted">· {esc(str(e["added"]))}</span></li>' for e in newest)
+                   + "".join(f'<li><a href="{esc(entry_href(e["id"], "../"))}">{title_html(e["title"])}</a> <span class="muted">· {esc(str(e["added"]))}</span></li>' for e in newest)
                    + "</ul>" if newest else "")
                 + f'<h2>{bi("All entries", "全部条目")} <span class="muted">({len(cur)})</span></h2>'
                 f'<div class="cards">{"".join(curated_card(e, tby, "../") for e in cur)}</div>')
@@ -1462,15 +1599,45 @@ def build() -> int:
     (OUT / "code.html").write_text(page("Open-source robot learning code tracker · Embodied AI Radar", code_page(by_repo, gains, span, topics, today), "",
         f"{len(by_repo)} open-source embodied AI and robot learning repos with GitHub stars, weekly gain, last update and license.", "code.html"), encoding="utf-8")
 
+    # ---- agent-native static layer: /llms.txt, /latest.md, /topics/*.md, /venues/*.md, /robots/*.md, /api/v1/*, /skill/*
+    agent_counts = write_agent_assets(
+        out=OUT, today=today, topics=topics, embs=embs, entries=entries, feed=feed,
+        by_topic=by_topic, feed_by_topic=feed_by_topic, by_emb=by_emb, feed_by_emb=feed_by_emb,
+        venues=venues, vkeys=vkeys, venue_slug_fn=venue_slug, lab_list=lab_list, by_lab=by_lab,
+        digests=digests, meta=meta, stats=STATS, by_repo=by_repo, gains=gains, span=span,
+        repo_stat_fn=repo_stat, paper_venue_fn=paper_venue, paper_honor_fn=paper_honor,
+    )
+
     # ---- 404, robots, sitemap, atom
-    (OUT / "404.html").write_text(page("Not found · Embodied AI Radar", f'<h1>404</h1><p><a href="{SITE_URL}">{bi("Back to the radar", "返回首页")}</a></p>', SITE_URL, desc, "404.html"), encoding="utf-8")
+    redir_404 = (
+        '<script>try{var m=/(\\/e\\/arxiv-\\d{4})\\.(\\d{4,5})(?:\\.html)?$/.exec(location.pathname);'
+        'if(m)location.replace(location.pathname.replace(/(\\/e\\/arxiv-\\d{4})\\.(\\d{4,5})(?:\\.html)?$/,"$1-$2.html")+location.search+location.hash)}catch(e){}</script>'
+    )
+    (OUT / "404.html").write_text(
+        page("Not found · Embodied AI Radar",
+             f'<h1>404</h1><p><a href="{SITE_URL}">{bi("Back to the radar", "返回首页")}</a></p>{redir_404}',
+             SITE_URL, desc, "404.html"), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     # EdgeOne Pages config (ignored by GitHub Pages): 301 www.embodied-ai-radar.com -> root
     # domain. $wwwhost/$host is the documented www rule, used in reverse
     # (pages.edgeone.ai/document/edgeone-json: "也支持反向重定向（仅对自定义域名生效）").
     (OUT / "edgeone.json").write_text(json.dumps(
         {"redirects": [{"source": "$wwwhost", "destination": "$host", "statusCode": 301}]}, indent=2) + "\n")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
+    robots_txt = (
+        f"# Embodied AI Radar — public research index (MIT code, CC BY 4.0 curated data, CC0 arXiv metadata)\n"
+        f"# AI agent guide: {SITE_URL}llms.txt\n"
+        f"# Static JSON API: {SITE_URL}api/v1/manifest.json\n\n"
+        "User-agent: *\nAllow: /\n\n"
+        "User-agent: OAI-SearchBot\nAllow: /\n\n"
+        "User-agent: ChatGPT-User\nAllow: /\n\n"
+        "User-agent: Claude-SearchBot\nAllow: /\n\n"
+        "User-agent: Claude-User\nAllow: /\n\n"
+        "User-agent: PerplexityBot\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
+        "User-agent: Applebot-Extended\nAllow: /\n\n"
+        f"Sitemap: {SITE_URL}sitemap.xml\n"
+    )
+    (OUT / "robots.txt").write_text(robots_txt, encoding="utf-8")
     # IndexNow proves ownership with a public key file; see scripts/indexnow.py.
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
     # Search-engine ownership files the owner drops into site_src/verify/ are served from the site root.
@@ -1479,10 +1646,67 @@ def build() -> int:
         for f in verify_dir.iterdir():
             if f.is_file():
                 shutil.copy(f, OUT / f.name)
-    urls = ["", "search.html", "feed.html", "topics/index.html", "digest/index.html", "resources.html", "start.html", "code.html"] + (["conferences.html"] if confs else []) + [f"topics/{t['id']}.html" for t in topics] + [f"digest/{d.stem}.html" for d in digests] + [f"feed/{d}.html" for d in all_days] + [f"e/{e['id']}.html" for e in entries] + ["venues/index.html"] + [f"venues/{venue_slug(k)}.html" for k in vkeys] + ([f"venues/{PROGRAM}-program.html"] if prog else []) + ["robots/index.html"] + [f"robots/{m['id']}.html" for m in embs] + ["labs/index.html"] + [f"labs/{i}.html" for i in LAB_PAGES]
+
+    def entry_lastmod(e: dict) -> str:
+        if e.get("added"):
+            return cap_date(str(e["added"]), today)
+        pub = (meta.get(e.get("arxiv") or "") or {}).get("published")
+        if pub:
+            return cap_date(pub, today)
+        return cap_date(f"{e['year']}-01-01", today)
+
+    def digest_lastmod(stem: str) -> str:
+        m_w = re.match(r"^(\d{4})-W(\d{2})$", stem)
+        if m_w:
+            try:
+                return cap_date(dt.date.fromisocalendar(int(m_w.group(1)), int(m_w.group(2)), 7).isoformat(), today)
+            except ValueError:
+                pass
+        return cap_date(latest_date, today)
+
+    def max_date(dates: list[str], fallback: str) -> str:
+        valid = [d for d in dates if d]
+        return max(valid) if valid else fallback
+
+    site_fresh = cap_date(max_date([str(e["added"]) for e in entries if e.get("added")] + ([latest_date] if latest_date else []), today.isoformat()), today)
+    url_dates: list[tuple[str, str]] = [
+        ("", site_fresh),
+        ("search.html", site_fresh),
+        ("feed.html", cap_date(latest_date, today)),
+        ("topics/index.html", site_fresh),
+        ("digest/index.html", max_date([digest_lastmod(d.stem) for d in digests], site_fresh)),
+        ("resources.html", site_fresh),
+        ("start.html", site_fresh),
+        ("code.html", cap_date(stats_updated() or latest_date, today)),
+    ]
+    if confs:
+        url_dates.append(("conferences.html", site_fresh))
+    for t in topics:
+        td = max_date([entry_lastmod(e) for e in by_topic[t["id"]]] + [cap_date(p.get("published"), today) for p in feed_by_topic[t["id"]][:1]], site_fresh)
+        url_dates.append((f"topics/{t['id']}.html", td))
+    for d in digests:
+        url_dates.append((f"digest/{d.stem}.html", digest_lastmod(d.stem)))
+    for d in all_days:
+        url_dates.append((f"feed/{d}.html", cap_date(d, today)))
+    for e in entries:
+        url_dates.append((f"e/{entry_slug(e['id'])}.html", entry_lastmod(e)))
+    url_dates.append(("venues/index.html", site_fresh))
+    for k in vkeys:
+        vd = max_date([entry_lastmod(e) for e in venues[k]["c"]] + [cap_date(p.get("published"), today) for p in venues[k]["f"]], site_fresh)
+        url_dates.append((f"venues/{venue_slug(k)}.html", vd))
+    if prog:
+        url_dates.append((f"venues/{PROGRAM}-program.html", cap_date(prog.get("updated"), today)))
+    url_dates.append(("robots/index.html", site_fresh))
+    for m in embs:
+        rd = max_date([entry_lastmod(e) for e in by_emb[m["id"]]] + [cap_date(p.get("published"), today) for p in feed_by_emb[m["id"]][:1]], site_fresh)
+        url_dates.append((f"robots/{m['id']}.html", rd))
+    url_dates.append(("labs/index.html", site_fresh))
+    for i in LAB_PAGES:
+        ld_date = max_date([entry_lastmod(e) for e in by_lab[i]], site_fresh)
+        url_dates.append((f"labs/{i}.html", ld_date))
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{today.isoformat()}</lastmod></url>\n" for u in urls)
+        + "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{lm}</lastmod></url>\n" for u, lm in url_dates)
         + "</urlset>\n", encoding="utf-8")
     (OUT / "feed.xml").write_text(atom(feed[:100], "Embodied AI Radar — daily arXiv", "feed.xml", today), encoding="utf-8")
     (OUT / "picks.xml").write_text(picks_atom(entries, today), encoding="utf-8")
@@ -1490,7 +1714,8 @@ def build() -> int:
         (OUT / "topics" / f"{t['id']}.xml").write_text(
             atom(feed_by_topic[t["id"]][:100], f"Embodied AI Radar — {t['en']}", f"topics/{t['id']}.xml", today), encoding="utf-8")
     n = sum(1 for _ in OUT.rglob("*.html"))
-    print(f"built {n} pages into {OUT.relative_to(ROOT)}/ ({len(entries)} curated, {len(feed)} feed)")
+    print(f"built {n} pages into {OUT.relative_to(ROOT)}/ ({len(entries)} curated, {len(feed)} feed, "
+          f"{agent_counts['api_json']} api json, {agent_counts['md_files']} md)")
     return 0
 
 

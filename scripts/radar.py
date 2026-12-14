@@ -71,6 +71,11 @@ def entry_id(e: dict) -> str:
     return slug(e["title"])
 
 
+def entry_slug(eid: str) -> str:
+    """URL-safe filename stem for e/<slug>.html (replaces dots so EdgeOne static routing never 404s on arXiv IDs)."""
+    return str(eid).replace(".", "-")
+
+
 def validate_entry(e: dict, where: str, topic_ids: set[str]) -> list[str]:
     errs = []
     if not isinstance(e, dict):

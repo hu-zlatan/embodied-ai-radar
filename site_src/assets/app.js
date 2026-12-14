@@ -165,7 +165,7 @@
     function asText(list) {
       return list.map(function (s) {
         var h = s.b.querySelector('h3').cloneNode(true), other = lang() === 'zh' ? 'en' : 'zh';
-        h.querySelectorAll('[lang="' + other + '"]').forEach(function (e) { e.remove(); });
+        h.querySelectorAll('[lang="' + other + '"], .bi-sep').forEach(function (e) { e.remove(); });
         return h.textContent.replace(/\s+/g, ' ').trim() + ' — ' + s.b.querySelector('p.muted').textContent + '\n' +
           s.ps.map(function (p) { return '  - ' + (s.b.dataset.kind === 'poster' && p.no ? '#' + p.no + ' ' : '') + p.title + ' ' + p.url; }).join('\n');
       }).join('\n\n');
@@ -280,58 +280,107 @@
     return slug ? ' <a class="badge venue" href="venues/' + esc(slug) + '.html">' + esc(v) + '</a>' : ' <span class="badge venue">' + esc(v) + '</span>';
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/π\*?/g, 'pi').replace(/[Ψψ]/g, 'psi').replace(/[λΛ]/g, 'lambda');
+  }
+  function repoText(u) {
+    if (!u) return '';
+    var m = /github\.com\/([^/?#]+\/[^/?#]+)/i.exec(u);
+    if (!m) return '';
+    var slug = m[1].replace(/\/+$/, '').toLowerCase();
+    return slug + ' ' + slug.replace(/[-_/]+/g, ' ');
+  }
+  function urlText(u) {
+    if (!u) return '';
+    return String(u).replace(/^https?:\/\//i, '').replace(/[/?#=&._-]+/g, ' ').toLowerCase();
+  }
+  function withSpaced(s) {
+    var n = norm(s);
+    return n.indexOf('-') >= 0 ? n + ' ' + n.replace(/-/g, ' ') : n;
+  }
+  function prepItem(it) {
+    var repo = repoText(it.c) || repoText(it.l) || repoText(it.p);
+    var proj = urlText(it.p || it.pj);
+    it._t = withSpaced([it.t, it.al].filter(Boolean).join(' '));
+    it._id = norm([it.a, it.id, String(it.id || '').replace(/\./g, '-'), repo].filter(Boolean).join(' '));
+    it._tg = withSpaced((it.tg || []).join(' '));
+    it._m = withSpaced([it.o, it.au, it.v, it.pc].filter(Boolean).join(' '));
+    it._b = withSpaced([it.en, it.zh, it.ab, proj].filter(Boolean).join(' '));
+    it._s = [it._t, it._id, it._tg, it._m, it._b].join(' ');
+    it._repo = repo ? repo.split(' ')[0] : '';
+  }
   function load(cb) {
     if (data) return cb();
     if (loading) return;
     loading = true;
     fetch('data/index.json').then(function (r) { return r.json(); }).then(function (j) {
       data = j;
-      data.items.forEach(function (it) {
-        it._s = [it.t, it.en, it.zh, it.o, (it.tg || []).join(' '), it.au, it.ab, it.a, it.id, it.pc, it.v].join(' ').toLowerCase();
-      });
+      data.items.forEach(prepItem);
       cb();
     }).catch(function () { count.textContent = 'Could not load the search index.'; });
   }
   // Chinese query expansion: feed papers are English-only, so common Chinese terms are
-  // mapped to English substrings (matched against the lowercased index text). A Chinese
+  // mapped to English terms (matched against the lowercased index text). A Chinese
   // token without spaces ("人形机器人强化学习") is split greedily into known terms, each ANDed.
   var ZH = {
     '具身智能': ['embodied'], '具身': ['embodied'], '机器人': ['robot'],
-    '机械臂': [' arm', 'manipulator'], '操作': ['manipulat'], '操控': ['manipulat'],
-    '灵巧手': ['dexter', ' hand'], '灵巧操作': ['dexter'], '灵巧': ['dexter'], '抓取': ['grasp'],
-    '视触觉': ['visuotactile', 'visual-tactile', 'visuo-tactile'], '触觉': ['tactile', 'touch'],
-    '人形机器人': ['humanoid'], '人形': ['humanoid'], '四足': ['quadruped', 'legged'], '足式': ['legged'],
-    '运动控制': ['locomotion'], '步态': ['gait', 'locomotion'], '跑酷': ['parkour'], '全身控制': ['whole-body', 'whole body'],
-    '双臂': ['bimanual', 'dual-arm'], '移动操作': ['mobile manipulation'], '导航': ['navigat'],
+    '机器人智能体': ['robot-use', 'rua', 'agentic'], '智能体': ['agent', 'agentic', 'rua'],
+    '代码策略': ['code-as-policy', 'coding-agent', 'coding agent', 'harness'], '框架': ['harness', 'framework'],
+    '机械臂': ['arm', 'manipulator'], '操作': ['manipulat'], '操控': ['manipulat'],
+    '灵巧抓取': ['dexterous grasp', 'dexter'], '灵巧手': ['dexter', 'hand'], '灵巧操作': ['dexter'], '灵巧': ['dexter'], '抓取': ['grasp'],
+    '视触觉': ['visuotactile', 'visual-tactile', 'visuo-tactile'], '触觉传感器': ['tactile', 'gelsight', 'digit'], '触觉': ['tactile', 'touch'],
+    '人形机器人': ['humanoid'], '人形': ['humanoid'], '双足': ['biped', 'humanoid'], '四足': ['quadruped', 'legged'], '足式': ['legged'], '轮式': ['wheeled', 'mobile'],
+    '运动控制': ['locomotion'], '步态': ['gait', 'locomotion'], '跑酷': ['parkour'], '全身控制': ['whole-body', 'whole body'], '全身遥操作': ['whole-body teleop', 'teleop'],
+    '双臂': ['bimanual', 'dual-arm'], '移动操作': ['mobile manipulation'], '具身导航': ['vln', 'navigation'], '导航': ['navigat'],
     '视觉语言导航': ['vision-and-language navigation', 'vision-language navigation', 'vln'],
-    '世界动作模型': ['world action model', ' wam'], '世界模型': ['world model'], '视频生成': ['video generation'],
-    '扩散策略': ['diffusion polic'], '扩散': ['diffusion'], '流匹配': ['flow matching', 'flow-matching'],
-    '离线强化学习': ['offline rl', 'offline reinforcement'], '强化学习': ['reinforcement', ' rl'],
+    '世界动作模型': ['world action model', 'world-action', 'wam'], '世界动作': ['world-action', 'world action', 'wam'],
+    '世界模型': ['world model'], '视频生成': ['video generation'], '视频预测': ['video prediction', 'future video'],
+    '扩散策略': ['diffusion polic'], '扩散': ['diffusion'], '流匹配': ['flow matching', 'flow-matching'], '动作块': ['action chunk'],
+    '离线强化学习': ['offline rl', 'offline reinforcement'], '强化学习': ['reinforcement', 'rl'],
     '模仿学习': ['imitation', 'behavior cloning', 'behaviour cloning'], '行为克隆': ['behavior cloning', 'behaviour cloning'],
+    '自我改进': ['self-improv', 'self-evolv', 'rsi'], '自进化': ['self-evolv', 'self-improv', 'rsi'], '记忆': ['memory'], '蒸馏': ['distill'],
     '大语言模型': ['llm', 'language model'], '大模型': ['llm', 'language model', 'foundation model'],
     '基础模型': ['foundation model'], '视觉语言模型': ['vlm', 'vision-language model', 'vision language model'],
-    '视觉语言动作': ['vla', 'vision-language-action'], '多模态': ['multimodal', 'multi-modal'],
-    '虚实迁移': ['sim-to-real', 'sim2real'], '仿真': ['simulat'], '数据集': ['dataset'], '基准': ['benchmark'],
+    '视觉语言动作': ['vla', 'vision-language-action'], '多模态': ['multimodal', 'multi-modal'], '多视角': ['multi-view', 'multiview'],
+    '虚实迁移': ['sim-to-real', 'sim2real'], '仿真': ['simulat'], '数据集': ['dataset'], '基准测试': ['benchmark'], '基准': ['benchmark'],
     '评测': ['benchmark', 'evaluat'], '遥操作': ['teleop'], '运动规划': ['motion planning'], '路径规划': ['path planning'],
     '轨迹优化': ['trajectory optimization'], '轨迹': ['trajector'], '模型预测控制': ['mpc', 'model predictive'],
-    '安全': ['safe'], '点云': ['point cloud'], '三维重建': ['3d reconstruction', 'reconstruct'], '重建': ['reconstruct'],
+    '安全过滤': ['safety filter', 'cbf'], '安全': ['safe'], '点云': ['point cloud'], '三维重建': ['3d reconstruction', 'reconstruct'], '重建': ['reconstruct'],
     '建图': ['mapping'], '定位': ['locali'], '位姿估计': ['pose estimation'], '位姿': ['pose'], '深度估计': ['depth estimation'],
     '分割': ['segment'], '检测': ['detect'], '标定': ['calibrat'], '自动驾驶': ['driving', 'autonomous vehicle'],
     '无人机': ['drone', 'uav', 'aerial', 'quadrotor'], '水下': ['underwater'], '软体': ['soft robot'],
     '人机交互': ['human-robot interaction', 'hri'], '多机器人': ['multi-robot'], '泛化': ['generaliz'], '零样本': ['zero-shot'],
-    '推理': ['reasoning'], '规划': ['plan'], '视频': ['video'], '语言': ['language'], '开源': ['open-source', 'open source'],
+    '推理': ['reasoning'], '规划': ['plan'], '视频': ['video'], '语言': ['language'], '开源权重': ['open-weights', 'open weights'], '开源': ['open-source', 'open source'],
+    '实时': ['real-time', 'realtime'], '工业': ['industrial'], '接触丰富': ['contact-rich'], '接触': ['contact'],
     '低成本': ['low-cost', 'low cost'], '硬件': ['hardware'], '传感器': ['sensor'], '力控': ['force control', 'impedance'],
     '阻抗控制': ['impedance'], '预训练': ['pretrain', 'pre-train'], '后训练': ['post-train'], '微调': ['fine-tun'],
     '跨具身': ['cross-embodiment'], '长时程': ['long-horizon'], '可变形': ['deformable'], '布料': ['cloth'],
-    '装配': ['assembl'], '倒水': ['pour'], '家务': ['household'], '里程计': ['odometry'], '激光雷达': ['lidar'], '综述': ['survey']
+    '装配': ['assembl'], '倒水': ['pour'], '家务': ['household'], '家庭': ['household', 'home'], '里程计': ['odometry'], '激光雷达': ['lidar'], '综述': ['survey']
   };
   var ZH_KEYS = Object.keys(ZH).sort(function (a, b) { return b.length - a.length; });
-  var CJK = /[㐀-鿿]/, GENERIC = ['机器人', '具身', '具身智能'];
-  // Returns a list of groups; an item matches when, for every group, it contains any string in it.
+  var CJK = /[㐀-鿿]/, GENERIC = ['机器人', '具身', '具身智能'], SHORT_ASCII = /^[a-z0-9]{1,3}$/;
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function makeMatcher(term) {
+    var t = norm(term).trim();
+    if (!t) return null;
+    if (SHORT_ASCII.test(t)) {
+      var re = new RegExp('(?:^|[^a-z0-9])' + escapeRe(t) + '(?:$|[^a-z0-9])');
+      return { t: t, test: function (s) { return re.test(s); }, word: re };
+    }
+    var wre = CJK.test(t) ? null : new RegExp('(?:^|[^a-z0-9])' + escapeRe(t) + '(?:$|[^a-z0-9])');
+    return { t: t, test: function (s) { return s.indexOf(t) >= 0; }, word: wre };
+  }
+  // Returns a list of groups; an item matches when, for every group, it matches any term in it.
   function queryGroups(text) {
     var groups = [];
-    text.toLowerCase().split(/\s+/).filter(Boolean).forEach(function (t) {
-      if (!CJK.test(t)) { groups.push([t]); return; }
+    norm(text).split(/\s+/).filter(Boolean).forEach(function (t) {
+      if (!CJK.test(t)) {
+        var alts = [t];
+        if (t.indexOf('-') >= 0) alts.push(t.replace(/-/g, ' '));
+        groups.push(alts);
+        return;
+      }
       if (ZH[t]) { groups.push([t].concat(ZH[t])); return; }
       var found = [], i = 0;
       while (i < t.length) {
@@ -346,7 +395,47 @@
     });
     return groups;
   }
+  function scoreItem(it, compiledGroups, rawNorm) {
+    if (!compiledGroups.length) return 0;
+    var score = 0;
+    if (rawNorm) {
+      var rawNoDot = rawNorm.replace(/\./g, '-');
+      if ((it.a && (it.a === rawNorm || it.a.replace(/\./g, '-') === rawNoDot)) || it.id === rawNorm) score += 160;
+      if (it._repo && (it._repo === rawNorm || it._repo.split('/')[1] === rawNorm)) score += 140;
+      if (it._t === rawNorm || it._t.indexOf(rawNorm + ':') === 0 || it._t.indexOf(rawNorm + ' ') === 0) score += 120;
+      else if (rawNorm.indexOf(' ') >= 0 && it._t.indexOf(rawNorm) >= 0) score += 45;
+    }
+    for (var i = 0; i < compiledGroups.length; i++) {
+      var g = compiledGroups[i], best = 0;
+      for (var j = 0; j < g.length; j++) {
+        var m = g[j];
+        if (!m.test(it._s)) continue;
+        var s = 0;
+        if (m.test(it._id)) s = Math.max(s, 85);
+        if (m.test(it._t)) {
+          if (it._t.indexOf(m.t) === 0 || it._t.indexOf(m.t + ':') === 0) s = Math.max(s, 75);
+          else if (!m.word || m.word.test(it._t)) s = Math.max(s, 62);
+          else s = Math.max(s, 40);
+        }
+        if (m.test(it._tg)) s = Math.max(s, 30);
+        if (m.test(it._m)) s = Math.max(s, 22);
+        if (m.test(it._b)) s = Math.max(s, 10);
+        if (s > best) best = s;
+      }
+      if (!best) return -1;
+      score += best;
+    }
+    if (it.k === 'c') score += 8 + (it.h || 0) * 5;
+    if (it.s) score += Math.log10(it.s + 1) * 3;
+    if (it.u) score += Math.log10(it.u + 1) * 2;
+    return score;
+  }
   window.__radarQueryGroups = queryGroups;
+  window.__radarPrepItem = prepItem;
+  window.__radarScoreItem = function (it, text) {
+    var gs = queryGroups(text).map(function (g) { return g.map(makeMatcher).filter(Boolean); });
+    return scoreItem(it, gs, norm(text).trim());
+  };
   function topicChips(tp) {
     return (tp || []).map(function (t) { var n = data.topics[t]; return n ? '<a class="chip topic t-' + t + '" href="topics/' + t + '.html">' + esc(n[lang() === 'zh' ? 1 : 0]) + '</a>' : ''; }).join('');
   }
@@ -362,9 +451,9 @@
       if (it.a) links.push('<a href="https://arxiv.org/abs/' + esc(it.a) + '">' + (lang() === 'zh' ? '论文' : 'Paper') + '</a>');
       if (it.c) links.push('<a href="' + esc(it.c) + '">' + (lang() === 'zh' ? '代码' : 'Code') + '</a>');
       if (it.p) links.push('<a href="' + esc(it.p) + '">' + (lang() === 'zh' ? '项目页' : 'Project') + '</a>');
-      links.push('<a class="perma" href="e/' + esc(it.id) + '.html">' + (lang() === 'zh' ? '详情' : 'Details') + '</a>');
+      links.push('<a class="perma" href="e/' + esc(String(it.id).replace(/\./g, '-')) + '.html">' + (lang() === 'zh' ? '详情' : 'Details') + '</a>');
       if (it.u && it.a) links.push(hfLink(it.a, it.u).slice(3));
-      return '<article class="card"><div class="meta"><span class="badge">' + esc(it.ty) + '</span> ' + esc(it.y) + ' · ' + esc(it.o) + venueBadge(it.v) + (it.h ? ' <span class="rate r' + it.h + '" title="' + (lang() === 'zh' ? ['', '推荐', '强烈推荐', '必读'][it.h] : ['', 'Recommended', 'Highly recommended', 'Must-read'][it.h]) + '">' + '★★★'.slice(0, it.h) + '</span>' : '') +
+      return '<article class="card"><div class="meta"><span class="badge">' + esc(it.ty) + '</span> ' + esc(it.y) + (it.o ? ' · ' + esc(it.o) : '') + venueBadge(it.v) + (it.h ? ' <span class="rate r' + it.h + '" title="' + (lang() === 'zh' ? ['', '推荐', '强烈推荐', '必读'][it.h] : ['', 'Recommended', 'Highly recommended', 'Must-read'][it.h]) + '">' + '★★★'.slice(0, it.h) + '</span>' : '') +
         '</div><h3><a href="' + esc(it.l || 'https://arxiv.org/abs/' + it.a) + '">' + esc(it.t) + '</a></h3><p class="take">' + esc(lang() === 'zh' ? it.zh : it.en) +
         '</p><div class="links">' + links.join(' · ') + (it.s != null ? ' <span class="gh" title="GitHub stars">★ ' + (it.s >= 1000 ? (it.s / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : it.s) + '</span>' : '') + '</div><div class="chips">' + topicChips(it.tp) + embChips(it.em) + '</div></article>';
     }
@@ -389,29 +478,32 @@
     syncUrl();
     if (!active()) { out.innerHTML = ''; count.textContent = ''; if (home) home.hidden = false; return; }
     load(function () {
-      var groups = queryGroups(q.value);
-      var res = data.items.filter(function (it) {
-        if (fTopic.value && (it.tp || []).indexOf(fTopic.value) < 0) return false;
-        if (fEmb && fEmb.value && (it.em || []).indexOf(fEmb.value) < 0) return false;
-        if (fVen && fVen.value && !(it.v && (fVen.value === '*' || it.v === fVen.value || String(it.v).indexOf(fVen.value + ' ') === 0))) return false;
-        if (fKind.value && it.k !== fKind.value) return false;
-        if (fCode.checked && !it.c) return false;
-        for (var i = 0; i < groups.length; i++) {
-          var g = groups[i], hit = false;
-          for (var j = 0; j < g.length && !hit; j++) hit = it._s.indexOf(g[j]) >= 0;
-          if (!hit) return false;
-        }
-        return true;
-      });
+      var rawNorm = norm(q.value).trim();
+      var compiledGroups = queryGroups(q.value).map(function (g) { return g.map(makeMatcher).filter(Boolean); });
+      var scored = [];
+      for (var idx = 0; idx < data.items.length; idx++) {
+        var it = data.items[idx];
+        if (fTopic.value && (it.tp || []).indexOf(fTopic.value) < 0) continue;
+        if (fEmb && fEmb.value && (it.em || []).indexOf(fEmb.value) < 0) continue;
+        if (fVen && fVen.value && !(it.v && (fVen.value === '*' || it.v === fVen.value || String(it.v).indexOf(fVen.value + ' ') === 0))) continue;
+        if (fKind.value && it.k !== fKind.value) continue;
+        if (fCode.checked && !it.c) continue;
+        var sc = compiledGroups.length ? scoreItem(it, compiledGroups, rawNorm) : 0;
+        if (sc < 0) continue;
+        scored.push({ it: it, sc: sc });
+      }
       var mode = fSort ? fSort.value : '';
-      res.sort(function (a, b) {
+      scored.sort(function (x, y) {
+        var a = x.it, b = y.it;
         if (mode === 'stars') { var sa = a.s == null ? -1 : a.s, sb = b.s == null ? -1 : b.s; if (sa !== sb) return sb - sa; }
         if (mode === 'hf') { var ua = a.u || 0, ub = b.u || 0; if (ua !== ub) return ub - ua; }
         if (mode === 'new') { var da = a.d || String(a.y), db = b.d || String(b.y); if (da !== db) return da < db ? 1 : -1; }
+        if (!mode && compiledGroups.length && x.sc !== y.sc) return y.sc - x.sc;
         if (a.k !== b.k) return a.k === 'c' ? -1 : 1;
-        if (a.k === 'c') return (b.h - a.h) || (b.y - a.y);
+        if (a.k === 'c') return ((b.h || 0) - (a.h || 0)) || (b.y - a.y);
         return a.d < b.d ? 1 : -1;
       });
+      var res = scored.map(function (x) { return x.it; });
       var shown = res.slice(0, 200);
       count.textContent = (lang() === 'zh' ? '找到 ' + res.length + ' 条结果' : res.length + ' results') + (res.length > 200 ? (lang() === 'zh' ? '（显示前 200 条）' : ' (showing 200)') : '');
       out.innerHTML = '<div class="cards">' + shown.map(card).join('') + '</div>';

@@ -962,3 +962,10 @@ Newest entries at the bottom. One entry per run: date and time (UTC), what shipp
 - The HF review queue had 33 uncurated papers (first queued 12-10/12-11). **23 picks** (2328451), facts from review_queue.json abstracts, code links only for repos whose tree holds code (checked with `gh api .../contents`): LoEI (★, 103 HF), Kairos3.2, X-Harness, MobileRUA, Robot Daily Exam, KARD, RALLY, SnowBall, ReEmbody, EviPilot, BRIDGE, ReViSE, GigaWorld-Policy-0.6, LiteVA, Illusion of Success, RoboAgentLab, What Transfers to Action, instruction write-back, DiVE (CoRL 2026), SageVLA-A2, AOPSI, Xiaomi-Robotics-U1, EVA survey.
 - Skipped (10): ZETA (games), SimpleUAV, AeroRSI, EZCAM (aerial), Loop2Scenic (driving), FoundSurface, ViewNeXt, WorldGround3D (generic 3D vision), SniffQA, ReadPoint.
 - Checks: exact titles, every numeral traced to its abstract, 8-word verbatim scan (three phrases reworded), 220-char limits; validate 0 errors (2,014 curated), 2,172 pages, 0 broken links, README check clean.
+
+## 2026-12-14 — run 106 (owner request: optimize search & AI agent discoverability)
+
+- Diagnosed EdgeOne `/e/` 404 root cause via live HTTP checks: `e/lerobot.html` and `e/isaac-gr00t-n1-7.html` returned 200 while `e/arxiv-2406.09246.html` returned 404 (dot in filename). Migrated canonical entry paths to dotless `e/arxiv-XXXX-XXXXX.html` with `entry_slug()`, legacy stubs, `404.html` redirect fallback, updated digests/READMEs, and reset stale dot-URLs in `indexnow_sent.json`.
+- Fixed EN/ZH text fusion in `bi()` via CSS-hidden `.bi-sep`, added real per-URL `sitemap.xml` `<lastmod>`, explicit AI search crawlers in `robots.txt`, and `WebSite`/`DataCatalog`/`CollectionPage` JSON-LD.
+- Added 100% static Agent-native layer (`scripts/build_agent_assets.py`): `/llms.txt`, `/latest.md`, Markdown mirrors for topics/venues/robots/digests, sharded `/api/v1/*.json`, plus `skill/SKILL.md` and zero-dependency stdlib MCP server/CLI `scripts/radar_mcp.py`.
+- Upgraded `site_src/assets/app.js` and `data/index.json`: field-weighted relevance scoring, curated authors, GitHub repo names, `π0`↔`pi0` aliases, word-bounded short acronyms, expanded `ZH` dictionary.
