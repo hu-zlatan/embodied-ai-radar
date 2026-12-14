@@ -2404,3 +2404,38 @@
   tags: [wam, geometry, pointmap, real, sim]
   takeaway_en: 'Geometry-aware WAM: RGB and base-frame pointmaps share latent grids, and a symmetric geometry-action loss aligns a future-latent head with the action expert; 97.4% LIBERO, 84.0% over three real tasks.'
   takeaway_zh: 几何感知的世界动作模型：把 RGB 与机器人基坐标系下的像素对齐点图编码为兼容潜网格并沿空间宽度拼接，联合表示外观、三维结构与时间演化；动作专家从多模态上下文预测动作块，另有一个轻量卷积头从预测的未来潜变量产生辅助动作块，用对称几何-动作对齐损失惩罚两者不一致。推理时可去掉未来生成分支；LIBERO 97.4%、LIBERO-Plus 81.0%、遮挡版 83.1%、三项真机任务平均 84.0%。
+
+- title: 'Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents'
+  type: paper
+  arxiv: '2612.00978'
+  year: 2026
+  code: https://github.com/kairos-agi/kairos32
+  project: https://kairos-agi.github.io/kairos32_website/
+  added: 2026-12-14
+  topics: [world-models, vla]
+  tags: [wam, world-action-model, pretraining, egocentric, cross-embodiment, latent-actions]
+  takeaway_en: 'A world-action model built around steerability, pretrained on 200K hours of egocentric data with hierarchical instruction trees; reports 96.5% on LIBERO-Plus, 90.6% on RoboTwin 2.0 and 84.2% on RoboCasa50.'
+  takeaway_zh: '以“可操控性”为核心的世界-动作基础模型：用分层指令树对齐原子动作、子任务与长程目标，在 20 万小时第一视角数据上预训练，并用 Latent2Real 迁移运动先验到跨本体控制；预训练从 5 万增至 20 万小时，真机少样本成功率由 46.4% 升至 75.0%；LIBERO-Plus 96.5%、RoboTwin 2.0 90.6%、RoboCasa50 84.2%。'
+
+- title: 'AOPSI: Assisted On-Policy Self-Improvement for World Action Models'
+  type: paper
+  arxiv: '2612.07980'
+  year: 2026
+  added: 2026-12-14
+  topics: [world-models, learning]
+  tags: [wam, self-improvement, robocasa, sim]
+  takeaway_en: 'AOPSI rolls out a world-action model on composite RoboCasa tasks with no expert data; a scene graph diagnoses failures and triggers an assist, and successes feed back: +15.6 on the first composite task.'
+  takeaway_zh: 'AOPSI 在没有专家轨迹的 RoboCasa 组合任务上迭代自我改进世界-动作模型：失败时用谓词式场景图诊断语义错误并触发一次辅助动作，再让策略重试，成功轨迹回流训练池；同等训练预算下 RoboCasa 提升 3.2 分、首个组合任务提升 15.6 分，完整组合成功率翻倍以上。'
+
+- title: 'Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence'
+  type: paper
+  arxiv: '2612.01730'
+  year: 2026
+  org: Xiaomi
+  code: https://github.com/XiaomiRobotics/Xiaomi-Robotics-U1
+  project: https://robotics.xiaomi.com/xiaomi-robotics-u1.html
+  added: 2026-12-14
+  topics: [world-models, learning]
+  tags: [data-augmentation, image-editing, multi-view, generative, real]
+  takeaway_en: 'A 34B autoregressive editor for multi-view robot images that swaps, adds, removes or moves objects consistently across cameras; co-training XR-1 on edited views lifts real-robot OOD success from 11.1% to 82.2%.'
+  takeaway_zh: '小米 34B 自回归具身多视角编辑模型：一条指令即可对多相机图像做保形迁移、替换、增删与移动物体，并保持跨视角一致；联合训练编辑、由本体状态生成多视角场景与通用图像合成，再用 VLM 奖励的 GRPO 优化。用编辑后的观测协同训练 XR-1 策略，真机五项任务分布外成功率从 11.1% 升至 82.2%。'

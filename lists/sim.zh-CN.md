@@ -2,7 +2,7 @@
 
 _物理仿真器、GPU 并行训练与向真实机器人迁移。_
 
-共 79 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/sim.yaml`](../data/curated/sim.yaml) 生成，请勿直接编辑。
+共 80 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/sim.yaml`](../data/curated/sim.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/sim.html) · [English](sim.md)
 
@@ -56,6 +56,7 @@ _物理仿真器、GPU 并行训练与向真实机器人迁移。_
 - **[Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation](https://arxiv.org/abs/2611.31098)** (2026) — NVIDIA 的智能体式 Real2Sim2Real 自改进框架：工具编排器仅凭少量视觉观测与任务描述构建数字孪生，并扩展成物理可执行的“数字表亲”，用视觉与执行反馈反复修正几何与物理；再把验证过的流程蒸馏为可复用技能，统筹数据生成、策略学习与优化。报告真机迁移成功，世界越多样收益越大。 · [代码](https://github.com/real2worlds2real/real2worlds2real) · [项目页](https://real2worlds2real.github.io)
 - **[RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?](https://arxiv.org/abs/2612.00957)** (2026) — 把 Real2Sim 的“可仿真性”变成显式可执行要求的基准：六款编码智能体需根据房间视频、物体参考或机器人示范构建原生仿真资产，并接受加载、接触稳定性与机器人交互（关节、抓取、示范回放）测试。报告最高综合分仅 43/100，智能体在不同检查项上各有失败，机器人很少能在其搭出的房间里运行。 · [项目页](https://robosimready.github.io)
 - **[RoboSnap: One-Shot Real-to-Sim Scene Generation for Generalizable Robot Learning and Evaluation](https://arxiv.org/abs/2607.06699)** (2026) — 把单张 RGB 图像变成可用于仿真的场景：前景为碰撞可靠的资产，背景用 3D 高斯泼溅保持外观。可用于合成训练数据和与真机相关的策略评测；发布由 564 个 DROID 场景构建的 DROID-Sim。 · [项目页](https://robosnap.github.io)
+- **[Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](https://arxiv.org/abs/2612.15352)** (2026) — robot-use 智能体的“连续上班”基准：在家庭、办公室、医院、图书馆、餐厅、超市六个仿真场所各工作 10 个工作日，配有带状态的用户模拟器，要求把反馈沉淀为工作笔记和控制代码；纯电机模式下 GPT-6.2 Astra/Sol 达 31.7%/31.5%，其他模型仅 0.3–6.6%，跨天记忆平均提升 13.2%。 · [代码](https://github.com/tapeo-ai/robot-daily-exam) · [项目页](https://www.robot-daily-exam.com/)
 - **[SILO: Simulation-in-the-Loop Sim-to-Real Transfer for Multi-Stage Cable Routing](https://arxiv.org/abs/2607.04616)** (2026) — 多阶段线缆布线的仿真到真机强化学习：GPU 并行线缆仿真、局部化策略，加上执行时“仿真在环”的部署框架。报告成功率更高、节拍时间缩短一半。 · [项目页](https://silo-cable-routing.github.io/)
 - **[SIMPLE: Simulation-Based Policy Learning and Evaluation for Humanoid Loco-manipulation](https://arxiv.org/abs/2606.08278)** (2026) — 人形移动操作仿真平台，结合 MuJoCo 物理与 Isaac Sim 渲染：16 个全身任务、50 个室内场景、1000 多个物体资产，提供运动规划与 VR 数据管线，并评测模仿、VLA 与世界动作模型策略。
 - **[Scaling Sim-to-Real VLA Reinforcement Learning with Generative 3D Worlds](https://arxiv.org/abs/2603.18532)** (2026) — 用 3D 世界生成模型构建 100 个多样的可交互场景，对 VLA 做强化学习微调。报告仿真成功率从 9.7% 提升到 79.8%，真机从 21.7% 提升到 75%。 · [项目页](https://horizonrobotics.github.io/gail/scale-vla-rl)

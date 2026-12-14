@@ -2,7 +2,7 @@
 
 _视觉/激光 SLAM 与里程计、三维重建、物体位姿、深度估计与开放词汇场景地图。_
 
-共 73 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/perception.yaml`](../data/curated/perception.yaml) 生成，请勿直接编辑。
+共 74 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/perception.yaml`](../data/curated/perception.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/perception.html) · [English](perception.md)
 
@@ -52,6 +52,7 @@ _视觉/激光 SLAM 与里程计、三维重建、物体位姿、深度估计与
 - **[Language as a Sensor: Calibrated Spatial Belief Estimation in 3D Scenes from Natural Language](https://arxiv.org/abs/2606.08666)** (2026) — 把自然语言描述（如“包在桌上”）当作传感器观测：模型输出校准过的空间概率分布，并与机载感知融合到统一的信念地图中。在 VLA-3D 基准和真机上验证。 · [代码](https://github.com/MIT-SPARK/Language-As-A-Sensor) · [项目页](https://aryan-naveen.github.io/language-as-a-sensor/)
 - **[LateMatch: Breaking the Interaction Bottleneck via Cacheable Matching for Efficient Visual Localization](https://arxiv.org/abs/2610.25358)** (2026) — 重构深度特征匹配器，把跨图像交互推迟到最后几层，单图上下文模块可离线缓存。报告计算量降低一半以上，熵引导的 token 裁剪再省 10–14%。
 - **[Learning Adaptive Solvers for Distributed Factor Graph Optimization on Matrix Lie Groups](https://arxiv.org/abs/2607.08735)** (2026) — DeepCORD 把并行加速的黎曼优化器展开为可微迭代，并自监督学习一个依据优化阶段与通信状态调节求解参数的策略。在真实 SE(3) 位姿图与 SL(4) 子图对齐上测试。
+- **[Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes](https://arxiv.org/abs/2611.36923)** (2026) — 主动探索杂乱场景时，DiVE 分别预测“换视角能看清哪里”和“推动物体能暴露哪里”两张可见性图，换算到统一的可见性增益尺度，机器人先决定看还是推、再选具体动作；极端遮挡货架场景占据 IoU 提升 11.3%，每步快 13.2 倍，零样本真机找回 79.2% 的被遮挡物体。 · [代码](https://github.com/lee-su-yun/DiVE) · [项目页](https://lee-su-yun.github.io/DiVE/)
 - **[MVSim-SLAM-Bench: A Simulated LiDAR, Visual and Inertial Benchmark with Exact Trajectory and Map Ground Truth](https://arxiv.org/abs/2611.35334)** (2026) — 真值按构造精确的仿真 LiDAR-惯性里程计基准：15 个世界（街道、隧道、森林、多层建筑）、30 条六自由度轨迹共 20.1 公里、5 种载体（含四足与手持装置），渲染带逐点时间戳与语义标签的射线追踪旋转 LiDAR 与运动一致的 200 Hz IMU，并提供共享运动与随机抽样的配对变体（全局/滚动快门、三种 LiDAR 模型、三档噪声、含真实误差模型）。评测八种 LiDAR-only 与 LIO 配置。 · [代码](https://github.com/MOLAorg/mvsim_lio_benchmark)
 - **[MosaicIMU: Composing Carrier Experts for Generalizable Neural Inertial Odometry](https://arxiv.org/abs/2606.09355)** (2026) — 面向多种载体的神经惯性里程计：路由器组合各载体专家，新载体通过轻量残差分支适配。报告 ATE 比学习型基线降低 40%。
 - **[OpenVIO: A Versatile Open-Source Visual-Inertial Odometry System](https://arxiv.org/abs/2610.41671)** (2026) — MIT 许可的开源视觉惯性里程计，面向科研与实际应用。支持针孔、鱼眼相机及拼接 360° 图像，并在公开数据集上与其他开源 VIO 系统做了对比。 · [代码](https://github.com/93won/openvio)

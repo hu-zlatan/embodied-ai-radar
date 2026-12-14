@@ -2749,3 +2749,61 @@
   tags: [humanoid, policy-reuse, precision, real]
   takeaway_en: 'Reuse a fixed humanoid whole-body policy for precision manipulation: OnCue subtracts the predicted arm-command joint motion from measurements; a physical G1 pockets 18 of 24 long cut shots without retraining.'
   takeaway_zh: 部署时复用固定的人形全身策略做精密操作：OnCue 让独立手臂控制器与全身策略并存，用因果关节响应模型预测指令引起的关节运动并从测量值中减掉（不动 IMU 反馈），避免手改手臂关节引起的手臂-身体冲突；另设局部稳定性筛选在部署前发现不稳定的响应时间。不重训基础策略，真机人形用纯机载传感在 24 次长台球切球中打进 18 次。
+
+- title: 'MobileRUA: An Agent Framework for Household Mobile Manipulation'
+  type: paper
+  arxiv: '2612.14377'
+  year: 2026
+  code: https://github.com/kaname-madoka18/MobileRUA
+  project: https://kaname-madoka18.github.io/mobilerua-page/
+  added: 2026-12-14
+  topics: [manipulation, navigation]
+  tags: [robot-use, mobile-manipulation, agentic, behavior-1k, slam]
+  takeaway_en: 'A robot-use agent for household mobile manipulation: reachability masks drawn on the head view, an online TSDF map and two tiers of primitives; reports 42% success on 100 BEHAVIOR-1K tasks vs 26% for RoboHarness V2.'
+  takeaway_zh: '面向家庭移动操作的 robot-use 智能体框架：把单臂可达性掩码投影到头部视角辅助选站位与手臂，在线 SLAM 构建 TSDF 地图保留房间上下文，用目标级与动作级两层原语减少模型调用；无需逐任务训练，100 个 BEHAVIOR-1K 任务成功率 42.00%（RoboHarness V2 为 26.00%）。'
+
+- title: 'GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos'
+  type: paper
+  arxiv: '2611.40739'
+  year: 2026
+  project: https://open-gigaai.github.io/giga-world-policy/
+  added: 2026-12-14
+  topics: [manipulation, world-models]
+  tags: [wam, dexterous, human-video, egocentric, real]
+  takeaway_en: 'A world-action model for dexterous hands that maps human arm and retargeted hand motion into the robot action space, co-trains on human video and robot demos, and learns faster motions from frame-strided targets.'
+  takeaway_zh: '面向灵巧手的世界-动作模型：把人类手臂运动与重定向后的手部动作表达在机器人兼容的动作空间，用第一视角人类视频与真机示范共同监督动作生成和视觉动力学；再以跨帧步长的动作与视频目标做时间压缩学习，让策略比示范更快；在 Bench2Dex 与 HandsOn 上排名第一。'
+
+- title: 'LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation'
+  type: paper
+  arxiv: '2612.07734'
+  year: 2026
+  code: https://github.com/aitu-tech/LiteVA
+  added: 2026-12-14
+  topics: [manipulation]
+  tags: [efficiency, industrial, flow-matching, real-time, robotwin, real]
+  takeaway_en: 'Swaps language for a task ID: LiteVA is a 9.54M-parameter vision-action policy for industrial cells; 78.5% on 500 RoboTwin 2.0 cases vs 30.3% for SmolVLA, and 14.2 ms per 50-action chunk on Jetson AGX Orin.'
+  takeaway_zh: '工业工位里任务已由调度器指定，LiteVA 因此用任务 ID 取代自由语言，把 9.54M 参数全部用于感知与控制（ConvNeXt V2 编码器 + 流匹配动作块）；500 例 RoboTwin 2.0 成功率 78.5%（SmolVLA 30.3%），真机 100 次试验成功 67 次，Jetson AGX Orin 上 14.2 ms 生成 50 步动作块。'
+
+- title: 'KnowinAgent-for-RoboDojo Technical Report'
+  type: paper
+  arxiv: '2612.01893'
+  year: 2026
+  code: https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo
+  project: https://robo-harness.github.io/KnowinAgent-for-RoboDojo/
+  added: 2026-12-14
+  topics: [manipulation]
+  tags: [harness, coding-agent, bimanual, robodojo, self-improvement]
+  takeaway_en: 'A coding agent drives both arms via short checked Python programs and freezes skills after scored practice; with GPT-6 Astra it scores 87.60/100 on 270 RoboDojo episodes after a median of two practice runs.'
+  takeaway_zh: '围绕固定 VLM 的双臂操作 harness，无需示范或更新权重：编码智能体用带即时结果检查的短 Python 程序控制双臂，精细接触对准交给受限的本地智能体；练习中改写指令与辅助函数，复盘时剔除场景特定坐标后冻结技能。GPT-6 Astra 版本在 270 个 RoboDojo 回合上得分 87.60/100（成功率 82.8%），RoboTwin 2.0 十项任务平均 95.0%。'
+
+- title: 'Structuring Robotic Harnesses Through Adversarial and Collaborative Play'
+  type: paper
+  arxiv: '2611.37676'
+  year: 2026
+  code: https://github.com/rally-robot/rally
+  project: https://rally-robot.github.io/
+  added: 2026-12-14
+  topics: [manipulation, learning]
+  tags: [harness, code-as-policy, robustness, libero, real]
+  takeaway_en: 'RALLY adds a second agent that reads a harness''s code policy and proposes breaking variations or related tasks to refine it on; cross-task success rises from 11.7% to 62.8%, and real-robot trials on new tasks hit 92.5%.'
+  takeaway_zh: 'RALLY 把代码策略的打磨变成双人博弈：额外的智能体 Alice 阅读现有 harness（Bob）的策略，作为对手提出视角、物体位置等不改变任务的扰动，或作为合作者提出相关新任务；对抗模式让 ASPIRE、RHO、GaP 零样本成功率提升 13.7–19.9%，合作模式把同套件其他任务成功率从 11.7% 提到 62.8%，真机新任务成功率 92.5%。'

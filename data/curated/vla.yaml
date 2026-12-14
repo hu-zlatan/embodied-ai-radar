@@ -4057,3 +4057,94 @@
   tags: [vla, failure-detection, training-free, real]
   takeaway_en: VLAs fail in loops where visual state and action attention stop changing (VSAS). A training-free detector accumulates the score and AVS amplifies tiny visual differences to break out, beating training-based detectors.
   takeaway_zh: VLA 常陷入无效循环：视觉状态与动作相关注意力几乎不变，作者称之为视觉状态-注意力停滞（VSAS）。免训练检测器按决策累积 VSAS 分数、持续停滞即报警；AVS 用停滞分数门控地放大视觉状态的微小差异，让策略尝试的后果显现、从而改变注意力与动作。四个 VLA 策略上检测优于包括训练式在内的现有方法，AVS 在分布内、分布外与真机都提升成功率，且每次决策只做一次前向。
+
+- title: 'From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training'
+  type: paper
+  arxiv: '2612.05163'
+  year: 2026
+  project: https://xpeng-robotics.github.io/EviPilot
+  added: 2026-12-14
+  topics: [vla, learning]
+  tags: [vlm, agentic, rl, tool-use, harness]
+  takeaway_en: 'EviPilot trains a VLM inside a persistent Python workspace to call and combine perception tools, using SFT plus agentic RL on visual questions only; it carries over to VIGIL and EmbodiedBench with no simulator rollouts.'
+  takeaway_zh: 'EviPilot 让 VLM 在持久 Python 工作区里调用并组合感知与空间工具：先冷启动 SFT，再以可验证答案为奖励做智能体强化学习；训练只用视觉问答、不做仿真 rollout，却能迁移到 VIGIL 与 EmbodiedBench 闭环任务，在 12 个视觉基准上优于基座 VLM。'
+
+- title: 'Bind-and-Reconstruct Post-Training for VLA In-Context Learning'
+  type: paper
+  arxiv: '2612.14355'
+  year: 2026
+  project: https://twkang43.github.io/projects/bridge/
+  added: 2026-12-14
+  topics: [vla]
+  tags: [in-context-learning, post-training, adaptation]
+  takeaway_en: 'BRIDGE post-trains VLAs for in-context learning by binding each demo''s action tokens to its observation and instruction tokens and reconstructing demo actions, so new tasks are learned from context, not fine-tuning.'
+  takeaway_zh: 'BRIDGE 是让 VLA 具备上下文学习能力的后训练方法：在每段示范内把动作 token 与观测、指令 token 绑定，并要求重建示范动作，迫使模型真正利用上下文中的多模态示范；多个 VLA 骨干与基准上无需逐任务微调即可适应新任务，优于现有 VLA 上下文学习方法。'
+
+- title: 'ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement'
+  type: paper
+  arxiv: '2612.01887'
+  year: 2026
+  code: https://github.com/ursulalujun/ReViSE
+  project: https://ursulalujun.github.io/ReViSE-Homepage/
+  added: 2026-12-14
+  topics: [vla, learning]
+  tags: [self-improvement, vqa, co-training, libero, real]
+  takeaway_en: 'ReViSE has a frontier VLM diagnose a VLA''s failed rollouts offline and co-trains the policy on corrective VQA from them; reports +8.40% over the best baseline on LIBERO-PRO and +11.73% over RFT on real retail tasks.'
+  takeaway_zh: 'ReViSE 用前沿 VLM 离线诊断 VLA 的失败回合，生成“操作什么、如何接近、如何交互”的纠正性视觉问答，与成功及重标注失败回合的动作数据一起协同训练策略；LIBERO-PRO 任务扰动下比最强基线高 8.40%，真实零售任务三轮迭代比拒绝采样微调高 11.73%。'
+
+- title: 'RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving'
+  type: paper
+  arxiv: '2611.39431'
+  year: 2026
+  project: https://roboagentlab.github.io/
+  added: 2026-12-14
+  topics: [vla, learning]
+  tags: [survey, agentic, coding-agent, harness]
+  takeaway_en: 'A taxonomy of agentic robotics with coding agents as Actor, Infrastructure or Evolver, the trade-offs between them, and RoboAgentLab, an open platform logging execution, memory reuse and feedback-driven code revision.'
+  takeaway_zh: '把“编码智能体为机器人写代码、改代码”的智能体机器人学按三种角色梳理：作为执行者直接驱动行为、作为基础设施构建资源与开发流程、作为进化者依据反馈修改并保留系统变更；分析各角色的设计取舍，并发布记录执行、记忆复用与代码修订的开放研究平台 RoboAgentLab。'
+
+- title: 'What Transfers to Action: Linking VLM Capabilities to VLA Performance'
+  type: paper
+  arxiv: '2612.05699'
+  year: 2026
+  added: 2026-12-14
+  topics: [vla]
+  tags: [analysis, vlm, benchmark, interpretability]
+  takeaway_en: 'Do better VLMs make better VLAs? VLM-VLA-Bench scores manipulation-relevant VLM skills; higher scores can track closed-loop success, and activation patching shows backbone features still steer actions after adaptation.'
+  takeaway_zh: '更强的 VLM 能否带来更好的 VLA？作者构建面向操作能力的 VLM-VLA-Bench，并以多种 VLM 为骨干训练 VLA：基准分数较高时闭环成功率往往也更高；激活修补实验显示反事实骨干特征会把动作预测推向对应方向，说明这些能力在适配后仍影响动作。'
+
+- title: 'Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents'
+  type: paper
+  arxiv: '2611.34778'
+  year: 2026
+  org: Google Research
+  code: https://github.com/google-research/x-as-policies
+  project: https://google-research.github.io/x-as-policies/
+  added: 2026-12-14
+  topics: [vla]
+  tags: [harness, robot-use, agentic, analysis, wam, sim]
+  takeaway_en: '470,000+ rollouts over eight sim benchmarks with six VLMs and 15 VLA/WAM checkpoints show harness design must fit both the VLM and the controller; the X-Harness recipe adds up to +42.8 points without weight updates.'
+  takeaway_zh: 'robot-use 智能体 harness 设计的大规模实证：在 8 个仿真基准、6 个 VLM 与 15 个 VLA/WAM 检查点上跑了超过 47 万次 rollout，七项对照研究表明 harness 必须同时适配 VLM 的推理与 VLA/WAM 的控制能力；据此组合的参考方案 X-Harness 不改权重即可把基础策略最多提升 42.8 个百分点。'
+
+- title: 'Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back'
+  type: paper
+  arxiv: '2612.14234'
+  year: 2026
+  project: https://vanlinlin.github.io/instruction-writeback/
+  added: 2026-12-14
+  topics: [vla]
+  tags: [steering, training-free, instruction-following, interpretability, libero]
+  takeaway_en: 'Frozen VLAs often drift to their trained side despite a new instruction. Write-back re-injects the model''s own instruction-vs-neutral difference into image keys/values: π0.5 named-mug picks go from 50.8% to 94.2%.'
+  takeaway_zh: '冻结的 VLA 遇到新指令时常先朝指定物体出发、又被训练先验拉回。作者探查 9 个 VLA 家族，发现部分模型会把语言信息带入动作专家读取的图像键值；指令回写把模型自身“指令 − 中性提示”的差值按固定范数写回这些键值，无需重训：π0.5 选对杯子的比例从 50.8% 升至 94.2%，LIBERO-CF 从 11.4% 翻倍到 22.8%。'
+
+- title: 'SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning'
+  type: paper
+  arxiv: '2612.06090'
+  year: 2026
+  code: https://github.com/Sage-PhysicalAI/SageVLA-A-series
+  project: https://sage-physicalai.github.io/sagevla-a2
+  added: 2026-12-14
+  topics: [vla]
+  tags: [autoregressive, zero-shot, open-weights, flow-matching, real]
+  takeaway_en: 'One autoregressive backbone models visual history, reasoning, future images and actions in shared tokens, with a flow-matching decoder; after ~18,000 robot hours it does new tasks zero-shot on its pretraining robots.'
+  takeaway_zh: '统一任意到任意自回归推理的具身基础模型：同一视觉语言骨干在共享 token 空间里建模长视觉历史、结构化文本推理、正反两个顺序的未来图像与离散动作，再接轻量流匹配解码器做低延迟连续控制；用约 1.8 万小时机器人示范和 300 万条多模态问答训练，在预训练机器人上零样本完成全新操作任务，模型与代码开源。'
