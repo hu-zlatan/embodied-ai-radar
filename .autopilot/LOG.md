@@ -955,3 +955,10 @@ Newest entries at the bottom. One entry per run: date and time (UTC), what shipp
 - **23 picks** (d4fc0e3), RUA-weighted: PyRUA-Coder 1.0 (★), The Vase Test (★), Unified-RUA, BodyHarness, OpenSauce, CodeScaff, WM4VLA, MiDiVLA, FocalRoute, VSAS, Live Imitation (★), FlowRDM, TouchMeter, MIRACLE, PhAIL, FORM-HOI, REVEAL, SHEAR, OnCue, Emelia, GeoAlign-WAM, Show Its Hand, LoopROS. Facts from candidates.json plus arXiv API abstracts for the five non-candidate picks.
 - Checks: exact titles, every numeral traced to its abstract (TouchMeter's Chinese units said 3,840万 instead of 384万 - the checker caught it), 8-word verbatim scan, 220-char limits; validate 0 errors (1,991 curated), 2,149 pages, 0 broken links; curated_meta filled for the 23 picks (BibTeX pack lists 23).
 - Note for the next run: RUA coverage is spread over the `robot-use`, `harness` and `coding-agent` tags; if the volume keeps up, a dedicated `robot-use` topic is worth proposing to the owner rather than silently creating it.
+
+## 2026-12-14 — run 105 (Sunday evening PT, owner request in chat: "update papers")
+
+- No new arXiv announcement yet: a local intake run found the RSS channel still dated Sun 12-13 (0 new papers; candidates.json unchanged, reverted).
+- The HF review queue had 33 uncurated papers (first queued 12-10/12-11). **23 picks** (2328451), facts from review_queue.json abstracts, code links only for repos whose tree holds code (checked with `gh api .../contents`): LoEI (★, 103 HF), Kairos3.2, X-Harness, MobileRUA, Robot Daily Exam, KARD, RALLY, SnowBall, ReEmbody, EviPilot, BRIDGE, ReViSE, GigaWorld-Policy-0.6, LiteVA, Illusion of Success, RoboAgentLab, What Transfers to Action, instruction write-back, DiVE (CoRL 2026), SageVLA-A2, AOPSI, Xiaomi-Robotics-U1, EVA survey.
+- Skipped (10): ZETA (games), SimpleUAV, AeroRSI, EZCAM (aerial), Loop2Scenic (driving), FoundSurface, ViewNeXt, WorldGround3D (generic 3D vision), SniffQA, ReadPoint.
+- Checks: exact titles, every numeral traced to its abstract, 8-word verbatim scan (three phrases reworded), 220-char limits; validate 0 errors (2,014 curated), 2,172 pages, 0 broken links, README check clean.
