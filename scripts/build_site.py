@@ -522,7 +522,8 @@ def similar_entries(entries: list[dict], n: int = 6, min_score: float = 0.12) ->
     return out
 
 
-def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[str], published: str | None = None) -> str:
+def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[str],
+               published: str | None = None, abstract: str = "") -> str:
     """Body of e/<slug>.html: one curated entry with its takeaway, links, BibTeX and related entries."""
     t0 = topics_by_id[e["topics"][0]]
     crumbs = (f'<p class="muted"><a href="../topics/index.html">{bi("Topics", "主题")}</a> › '
@@ -537,6 +538,9 @@ def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[s
     lic = (repo_stat(e) or {}).get("license")
     if lic is not None:
         au += f'<p class="muted"><a href="../code.html">{bi("Code license", "代码许可证")}</a> {bi("(detected by GitHub): ", "（GitHub 检测）：")}{license_label(lic)}</p>'
+    abs_html = ""
+    if abstract:
+        abs_html = f'<details class="abs" open><summary>{bi("Abstract (arXiv)", "论文摘要（arXiv）")}</summary><p>{esc(abstract)}</p></details>'
     rel = ""
     if related:
         rel = (f'<h2>{bi("Similar entries", "相似条目")}</h2><ul class="tlist">'
@@ -545,24 +549,40 @@ def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[s
                          for r in related)
                + f'</ul><p><a class="more" href="../topics/{t0["id"]}.html">{bi("All " + t0["en"] + " entries →", "查看全部" + t0["zh"] + "条目 →")}</a></p>')
     slug = entry_slug(e["id"])
-    ld = {"@context": "https://schema.org", "@type": SCHEMA_TYPE.get(e["type"], "CreativeWork"),
-          "name": plain_title(e["title"]), "url": f"{SITE_URL}e/{slug}.html",
-          "description": f"{e['takeaway_en']} / {e['takeaway_zh']}",
-          "sameAs": [u for _, _, u in links_of(e)], "dateCreated": str(e["year"]),
-          "datePublished": str(published or e.get("added") or e["year"]),
-          "about": [topics_by_id[t]["en"] for t in e["topics"]]}
+    title_plain = plain_title(e["title"])
+    article_ld = {
+        "@type": SCHEMA_TYPE.get(e["type"], "CreativeWork"),
+        "name": title_plain,
+        "headline": title_plain,
+        "url": f"{SITE_URL}e/{slug}.html",
+        "description": f"{e['takeaway_en']} / {e['takeaway_zh']}",
+        "sameAs": [u for _, _, u in links_of(e)],
+        "dateCreated": str(e["year"]),
+        "datePublished": str(published or e.get("added") or e["year"]),
+        "about": [topics_by_id[t]["en"] for t in e["topics"]],
+    }
     if e.get("arxiv"):
-        ld["identifier"] = f"arXiv:{e['arxiv']}"
+        article_ld["identifier"] = f"arXiv:{e['arxiv']}"
     if e.get("code"):
-        ld["codeRepository"] = e["code"]
+        article_ld["codeRepository"] = e["code"]
     if e.get("tags"):
-        ld["keywords"] = ", ".join(str(t) for t in e["tags"])
+        article_ld["keywords"] = ", ".join(str(t) for t in e["tags"])
     if e.get("venue"):
-        ld["isPartOf"] = {"@type": "Event", "name": str(e["venue"])}
+        article_ld["isPartOf"] = {"@type": "Event", "name": str(e["venue"])}
     if authors:
-        ld["author"] = [{"@type": "Person", "name": a} for a in authors[:20]]
-    return (crumbs + f'<div class="cards single">{curated_card(e, topics_by_id, "../", detail=True)}</div>' + au + rel
-            + "\n" + ld_script(ld))
+        article_ld["author"] = [{"@type": "Person", "name": a} for a in authors[:20]]
+    crumb_ld = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Topics", "item": f"{SITE_URL}topics/index.html"},
+            {"@type": "ListItem", "position": 3, "name": t0["en"], "item": f"{SITE_URL}topics/{t0['id']}.html"},
+            {"@type": "ListItem", "position": 4, "name": title_plain, "item": f"{SITE_URL}e/{slug}.html"},
+        ],
+    }
+    ld = {"@context": "https://schema.org", "@graph": [article_ld, crumb_ld]}
+    return (crumbs + f'<div class="cards single">{curated_card(e, topics_by_id, "../", detail=True)}</div>'
+            + au + abs_html + rel + "\n" + ld_script(ld))
 
 
 def curated_card(e: dict, topics_by_id: dict, root: str, detail: bool = False) -> str:
@@ -780,9 +800,11 @@ def collection_ld(name: str, url: str, desc: str, items: list[tuple[str, str]]) 
     })
 
 
-def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", md_alt: str = "") -> str:
+def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", md_alt: str = "",
+         noindex: bool = False, og_type: str = "website") -> str:
     # nav tab of the section this page belongs to gets a highlighted box
-    sections = [("index.html", "Home", "首页", lambda p: p in ("", "index.html")),
+    home_href = root or "./"
+    sections = [("", "Home", "首页", lambda p: p in ("", "index.html")),
                 ("search.html", "Search", "搜索", lambda p: p == "search.html"),
                 ("feed.html", "Daily arXiv", "每日 arXiv", lambda p: p == "feed.html" or p.startswith("feed/")),
                 ("topics/index.html", "Topics", "主题", lambda p: p.startswith("topics/")),
@@ -790,7 +812,10 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", 
                 ("digest/index.html", "Weekly", "周报", lambda p: p.startswith("digest/")),
                 ("resources.html", "Learn", "资源", lambda p: p in ("resources.html", "start.html"))]
     on = ' class="on" aria-current="page"'
-    nav = "".join(f'<a href="{root}{href}"{on if hit(path) else ""}>{bi(en, zh)}</a>' for href, en, zh, hit in sections)
+    nav = "".join(
+        f'<a href="{home_href if href == "" else root + href}"{on if hit(path) else ""}>{bi(en, zh)}</a>'
+        for href, en, zh, hit in sections
+    )
     own = STATS.get(OWN_REPO, {}).get("stars")
     star_n = (f'<a class="ghb-n" href="{REPO_URL}/stargazers" rel="noopener" aria-label="{own} stargazers on GitHub">{fmt_stars(own)}</a>'
               if isinstance(own, int) and own > 0 else "")
@@ -801,6 +826,7 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", 
     hsearch = (f'<form class="hsearch" action="{root}search.html" role="search">'
                f'<input name="q" type="search" placeholder="Search / 搜索…" aria-label="Search papers, code, datasets / 搜索论文、代码、数据集" autocomplete="off"></form>')
     md_tag = f'\n<link rel="alternate" type="text/markdown" title="Markdown" href="{SITE_URL}{esc(md_alt)}">' if md_alt else ""
+    robots_tag = '<meta name="robots" content="noindex, follow">' if noindex else f'<link rel="canonical" href="{SITE_URL}{path}">'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -808,12 +834,12 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{SITE_URL}{path}">
+{robots_tag}
 <link rel="llms-txt" href="{SITE_URL}llms.txt">
 <link rel="alternate" type="application/atom+xml" title="Embodied AI Radar" href="{root}feed.xml">{alt}{md_tag}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{esc(og_type)}">
 <meta property="og:url" content="{SITE_URL}{path}">
 <meta property="og:image" content="{SITE_URL}assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -825,7 +851,7 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", 
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="{root}index.html">📡 {bi("Embodied AI Radar", "具身智能雷达")}</a>
+<a class="brand" href="{home_href}">📡 {bi("Embodied AI Radar", "具身智能雷达")}</a>
 <nav>{nav}</nav>
 {hsearch}
 {dy_btn}
@@ -1214,8 +1240,24 @@ def build() -> int:
                 "description": desc,
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "dataset": [
-                    {"@type": "Dataset", "name": "Curated embodied AI index (JSON)", "url": f"{SITE_URL}curated.json"},
-                    {"@type": "Dataset", "name": "Agent API v1 manifest (JSON)", "url": f"{SITE_URL}api/v1/manifest.json"},
+                    {
+                        "@type": "Dataset",
+                        "name": "Curated embodied AI index (JSON)",
+                        "description": "Structured bilingual (English and Chinese) dataset of 2,000+ curated embodied AI and robot learning papers, open-source code repositories, benchmarks, simulators, and hardware with verified arXiv IDs and takeaways.",
+                        "url": f"{SITE_URL}curated.json",
+                        "license": "https://creativecommons.org/licenses/by/4.0/",
+                        "creator": {"@type": "Organization", "name": "Embodied AI Radar", "url": SITE_URL},
+                        "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}curated.json"}],
+                    },
+                    {
+                        "@type": "Dataset",
+                        "name": "Agent API v1 manifest (JSON)",
+                        "description": "Machine-readable static JSON API catalog indexing daily arXiv cs.RO robotics feeds, per-topic and per-venue paper shards, GitHub star velocity, Hugging Face upvotes, and sharded arXiv ID lookup tables.",
+                        "url": f"{SITE_URL}api/v1/manifest.json",
+                        "license": "https://creativecommons.org/licenses/by/4.0/",
+                        "creator": {"@type": "Organization", "name": "Embodied AI Radar", "url": SITE_URL},
+                        "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}api/v1/manifest.json"}],
+                    },
                 ],
             },
         ],
@@ -1295,6 +1337,7 @@ def build() -> int:
     # ---- one permalink page per curated entry: e/<slug>.html (dotless so EdgeOne never 404s on arXiv IDs)
     (OUT / "e").mkdir()
     similar = similar_entries(entries)
+    feed_abs = {str(p["id"]): p["abstract"] for p in feed if p.get("id") and p.get("abstract")}
     for e in entries:
         t0 = e["topics"][0]
         related = similar[e["id"]]
@@ -1304,12 +1347,14 @@ def build() -> int:
                                        key=lambda r: (-r.get("rating", 0), -int(r["year"]), r["title"]))[:6 - len(related)]
         m_cur = meta.get(e.get("arxiv") or "") or {}
         authors = m_cur.get("authors") or []
-        desc_e = f"{e['takeaway_en']} · {e['takeaway_zh']}"
+        raw_desc = str(e["takeaway_en"]).strip()
+        desc_e = (raw_desc[:157].rstrip() + "…") if len(raw_desc) > 160 else raw_desc
         slug = entry_slug(e["id"])
+        abs_text = feed_abs.get(str(e.get("arxiv") or ""), "")
         (OUT / "e" / f"{slug}.html").write_text(
             page(f"{plain_title(e['title'])} · Embodied AI Radar",
-                 entry_page(e, tby, related, authors, published=m_cur.get("published")), "../",
-                 desc_e, f"e/{slug}.html"), encoding="utf-8")
+                 entry_page(e, tby, related, authors, published=m_cur.get("published"), abstract=abs_text), "../",
+                 desc_e, f"e/{slug}.html", og_type="article"), encoding="utf-8")
         if slug != e["id"]:
             # Legacy dot-containing permalink stub for GitHub Pages (excluded from sitemap.xml).
             target_url = f"{SITE_URL}e/{slug}.html"
@@ -1616,7 +1661,7 @@ def build() -> int:
     (OUT / "404.html").write_text(
         page("Not found · Embodied AI Radar",
              f'<h1>404</h1><p><a href="{SITE_URL}">{bi("Back to the radar", "返回首页")}</a></p>{redir_404}',
-             SITE_URL, desc, "404.html"), encoding="utf-8")
+             SITE_URL, desc, "404.html", noindex=True), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     # EdgeOne Pages config (ignored by GitHub Pages): 301 www.embodied-ai-radar.com -> root
     # domain. $wwwhost/$host is the documented www rule, used in reverse
@@ -1627,7 +1672,7 @@ def build() -> int:
         f"# Embodied AI Radar — public research index (MIT code, CC BY 4.0 curated data, CC0 arXiv metadata)\n"
         f"# AI agent guide: {SITE_URL}llms.txt\n"
         f"# Static JSON API: {SITE_URL}api/v1/manifest.json\n\n"
-        "User-agent: *\nAllow: /\n\n"
+        "User-agent: *\nAllow: /\nDisallow: /search.html?*\n\n"
         "User-agent: OAI-SearchBot\nAllow: /\n\n"
         "User-agent: ChatGPT-User\nAllow: /\n\n"
         "User-agent: Claude-SearchBot\nAllow: /\n\n"

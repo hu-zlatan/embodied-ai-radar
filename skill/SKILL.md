@@ -19,7 +19,7 @@ Use **Embodied AI Radar** (`https://embodied-ai-radar.com/`) as a fast, verified
 | Best papers & baselines on a topic | `https://embodied-ai-radar.com/topics/<topic>.md` or `/api/v1/topics/<topic>.json` |
 | Accepted papers at a conference (e.g., CoRL 2026) | `https://embodied-ai-radar.com/venues/<slug>.md` or `/api/v1/venues/<slug>.json` |
 | Papers for a robot type (humanoid, hand, legged…) | `https://embodied-ai-radar.com/robots/<robot>.md` |
-| Verify a paper / get code repo & stars by arXiv ID | `https://embodied-ai-radar.com/api/v1/by-arxiv.json` |
+| Verify a paper / get code repo & stars by arXiv ID | `https://embodied-ai-radar.com/api/v1/by-arxiv/<YYMM>.json` (e.g. `2612.json`; bulk map at `/api/v1/by-arxiv.json`) |
 | Discover all available endpoints, topics & venues | `https://embodied-ai-radar.com/llms.txt` or `https://embodied-ai-radar.com/api/v1/manifest.json` |
 | Download BibTeX | `https://embodied-ai-radar.com/picks-latest.bib` or `https://embodied-ai-radar.com/curated.bib` |
 

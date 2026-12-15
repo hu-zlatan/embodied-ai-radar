@@ -1121,3 +1121,38 @@
   tags: [navigation, world-model, generalization, shortcut, aaai]
   takeaway_en: Navigation world models memorize a scene's layout, not action dynamics; absolute pose stays decodable. DS-NWM strips the shortcut with a pose probe and adversarial training, improving unseen-scene prediction.
   takeaway_zh: 导航世界模型在新场景泛化差，原因是冻结特征里仍能读回绝对位姿：模型靠记住训练场景的空间记忆来检索未来画面，而不是学可迁移的动作条件动力学。作者给出下一步观测预测的理论分解与位姿探针证据，提出 DS-NWM 用位姿探针加对抗学习把场景记忆从共享预测骨干中剥离；多个预测时域上未见场景更准，微调新环境时是更好的预训练模型。
+
+- title: 'A Simple Yet Effective Agent for Open-World Aerial Object Search'
+  type: paper
+  arxiv: '2611.34115'
+  year: 2026
+  code: https://github.com/beilu-zhuma/SimpleUAV
+  added: 2026-12-15
+  topics: [navigation]
+  tags: [uav, vlm, training-free, open-world, object-search]
+  takeaway_en: 'SimpleUAV uses a frozen off-the-shelf VLM with local geometry and depth checks—no persistent map or training—reaching 41.61% SR on UAV-ON (vs 23.80%) and +19.66% Full SR on TravelUAV.'
+  takeaway_zh: '免训练、无持久地图的极简无人机搜物智能体 SimpleUAV：用冻结 VLM 结合局部几何与深度避障闭环，UAV-ON 成功率达 41.61%（基线 23.80%），并可迁移至 TravelUAV。'
+
+- title: 'STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory'
+  type: paper
+  arxiv: '2612.11683'
+  year: 2026
+  venue: 'NeurIPS 2026'
+  code: https://github.com/iLearn-Lab/NeurIPS26-STEMFly
+  added: 2026-12-15
+  topics: [navigation]
+  tags: [uav, vln, memory, multimodal, benchmark]
+  takeaway_en: 'Integrates multimodal sensor grounding, diversity-selected temporal sequences, and episodic memory termination checks for outdoor UAV-VLN, beating TravelUAV by +7.89% SR and -9.25 m error on OpenUAV.'
+  takeaway_zh: '融合多模态传感语义对齐、视觉多样性时序采样与情景记忆终止校验的室外无人机 VLN 框架，并修正 OpenUAV 评测协议，在未见目标切分上较 TravelUAV 提升 7.89% SR。'
+
+- title: 'SAFARI: Target-Adaptive Search over Functional Regions for Zero-Shot Object Navigation'
+  type: paper
+  arxiv: '2612.18237'
+  year: 2026
+  venue: 'AAAI 2027'
+  code: https://github.com/Kaibooo/SAFARI
+  added: 2026-12-15
+  topics: [navigation]
+  tags: [objectnav, zero-shot, vlm, active-perception]
+  takeaway_en: 'Groups objects into functional regions and uses VLM Region-Frontier Reasoning to mask low-relevance frontiers and trigger closer re-observation, achieving top SPL across HM3D-OVON, HM3D-v1, and HM3D-v2.'
+  takeaway_zh: '零样本 ObjectNav 框架 SAFARI：增量构建功能区域图，用 VLM 区域-前沿推理屏蔽无关探索边界并对相关物体近距离复检，在 HM3D-OVON/v1/v2 三榜均取得最高 SPL。'

@@ -2,7 +2,7 @@
 
 _足式运动、人形全身控制与跑酷。_
 
-共 230 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/locomotion.yaml`](../data/curated/locomotion.yaml) 生成，请勿直接编辑。
+共 232 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/locomotion.yaml`](../data/curated/locomotion.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/locomotion.html) · [English](locomotion.md)
 
@@ -158,6 +158,7 @@ _足式运动、人形全身控制与跑酷。_
 - **[SWAP: Test-Time Steerable Humanoid Whole-Body Collision Avoidance](https://arxiv.org/abs/2610.25711)** (2026) — 分层框架：感知条件扩散策略生成多模态、考虑碰撞的动作提议，底层全身 RL 控制器负责跟踪与平衡；训练数据靠事后标注获得（只在已执行动作未扫过的空间放置障碍物）。在真实 Unitree G1 上验证，测试时引导使目标奖励平均提升 34%。 · [项目页](https://iscoyizj.github.io/SWAP-steerable-humanoid-oa-website/)
 - **[Safety-Conditioned Motion Tracking for Humanoid Robots](https://arxiv.org/abs/2612.03087)** (2026) — 把安全作为条件训练人形全身运动跟踪：远离障碍时正常跟踪敏捷参考，靠近障碍时只做最小调整以保持安全，不依赖强动力学假设的纯模型安全层；在高度受限场景报告预期约束违反幅度降低 97%，并成功迁移到硬件实现无碰撞跟踪。 · [项目页](https://amazon-far.github.io/safe_motion_tracking)
 - **[SkillX: Unified Multi-Skill Policy Learning for Humanoid Soccer](https://arxiv.org/abs/2609.06718)** (2026) — 单一指令条件策略实现人形足球多种技能（带球、停球、射门），每个技能有独立的运动先验与评论家；部署在真实 Noetix E1 上。 · [项目页](https://yzc0731.github.io/SkillX/)
+- **[SoLO: Single-lookahead Latent Humanoid cOntroller for Robust Trajectory Tracking](https://arxiv.org/abs/2612.14127)** (2026) — 用单一相对前瞻目标点驱动冻结的人形潜空间技能先验，避免密集路点过约束；在 2–5 m/s 赛道完成率 90.6%（对比 PACER 78.9%），并复现 96% 真实篮球轨迹（最高 7 m/s）。 · [项目页](https://yhc-1.github.io/SoLO/)
 - **[Social Humanoid: Socially Responsive Human-Humanoid Interaction](https://arxiv.org/abs/2611.08407)** (2026) — 让人形机器人对人类伙伴做出回应：token 化序列模型以伙伴动作为条件生成 G1 全身动作，再由跟踪控制器执行。并提供 260 小时的人-人形交互基准。 · [项目页](https://von31.github.io/social-humanoid/)
 - **[Solving a Giant Rubik's Cube with a Quadruped Robot](https://arxiv.org/abs/2610.24610)** (2026) — 四足机器人只用脚完成巨型魔方：机载 RGB-D 估计魔方位姿与颜色状态，规划器把解法转成技能序列，强化学习训练的全身技能负责翻转魔方、一脚固定一脚推动转层。报告完成三次完全自主求解。 · [项目页](https://leggedrobotics.github.io/rubik-skills/)
 - **[SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain](https://arxiv.org/abs/2612.03074)** (2026) — 用 3D 高斯泼溅生成照片级 Real2Sim2Real 环境，对基于 RGB 的人形运动策略做测试时训练；报告在多种策略、本体与地形上平均成功率提升 23 个百分点，可泛化到 2.0 m/s 的速度，并在真实人形平台上验证部署。 · [项目页](https://aneeshc12.github.io/SplatSlopes/)
@@ -173,6 +174,7 @@ _足式运动、人形全身控制与跑酷。_
 - **[The Blind Skateboarder: Unlocking Dexterous Robotic Skateboarding via Interactive Perception](https://arxiv.org/abs/2612.11084)** (2026) — 会滑板的人形机器人：上板、蹬地、manual、ollie、shove-it、kickflip 等八个技巧完全盲执行，只用机载本体感觉，不测板姿、不用视觉/动捕/触觉/力矩。funneling 课程让各参考模仿策略从多样初始状态通过接触寻找技巧所需站位；仿真量化四项技能，真机部署全部八项。 · [项目页](https://aditya.bhatts.org/TheBlindSkateboarder)
 - **[Towards Professional Tennis Styles for Humanoid Robots with Adaptive Motion Planning and Tracking](https://arxiv.org/abs/2608.20087)** (2026) — 从比赛转播视频学习职业网球发球与对打风格，采用“规划器+跟踪器”分层结构并加入速度自适应缩小仿真-真机差距。部署在 G1 和 1.7 m 的 Dobot Atom 上，无需动捕即可发球。 · [代码](https://github.com/noitom-robotics/AdaPT) · [项目页](https://humanoidtennis.github.io/AdaPT/)
 - **[Trajectory-Level Automatic Curriculum Learning for Legged Locomotion on Unstructured Terrain](https://arxiv.org/abs/2608.16164)** (2026) — TACL 直接在非结构化地形图上以轨迹任务构建课程：评估器学习当前策略的任务难度，采样器据此提出下一批任务；在最难地形上比人工课程成功率高 18.5%。
+- **[Ukemi-SafeFall: An Ukemi-inspired Injury-Aware Falling and Recovery](https://arxiv.org/abs/2612.08058)** (2026) — 受柔道受身启发的人形机器人防摔减伤与起身恢复框架，通过条件门控翻滚与缓冲奖励在仿真中降低峰值冲击力 32%、危险接触 70%，并成功迁移至实体人形机器人。 · [项目页](https://ukemi-safefall.github.io/)
 - **[Unleashing Infinite Motion: Scaling Expressive Quadrupedal Motion via Generative Video Priors](https://arxiv.org/abs/2606.28237)** (2026) — Uni-Mo 用大语言模型和视频扩散模型生成四足动作，并提升为 3D 参考轨迹训练跟踪策略；Quad-Imaginarium 数据集含 7488 个动作，抽样的 392 个在 Go2 真机上 96.7% 成功执行。
 - **[VLK: Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes](https://arxiv.org/abs/2606.30645)** (2026) — 在 3D 高斯泼溅重建的室内场景中无人工合成 4.8 万条“视觉-语言-运动学”轨迹，训练输出全身运动学轨迹的策略，并通过全身跟踪器在真实 G1 上运行。 · [项目页](https://vision-language-kinematics.github.io/)
 - **[VLM-Guided Contact Retargeting and Generative Partner Modeling for Humanoid-Human Interaction](https://arxiv.org/abs/2610.28523)** (2026) — REACT 从人-人动捕中学习人形与人的接触交互：VLM 引导接触重定向，再蒸馏为只用机载深度的策略，并预测被遮挡伙伴的状态。真实 G1 完成全部五种交互。 · [项目页](https://yutoshibata07.github.io/REACT/)

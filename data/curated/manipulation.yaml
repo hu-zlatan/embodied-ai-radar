@@ -135,6 +135,7 @@
   type: paper
   arxiv: "2610.23479"
   year: 2026
+  project: https://hexafuture.ai/home/
   code: https://github.com/HexaFuture/HexaShell
   added: 2026-10-19
   rating: 1
@@ -1819,6 +1820,7 @@
   type: paper
   arxiv: "2611.16439"
   year: 2026
+  code: https://github.com/robbyant-research/Lingbot-ALOHA
   project: https://robbyant-research.github.io/Lingbot-ALOHA/
   added: 2026-11-13
   topics: [manipulation, datasets]
@@ -2014,6 +2016,8 @@
   type: paper
   arxiv: '2611.26745'
   year: 2026
+  project: https://pku-value-lab.github.io/MomentMem/
+  code: https://github.com/PKU-VaLuE-Lab/MomentMem
   org: Peking University
   added: 2026-11-23
   topics: [manipulation]
@@ -2025,11 +2029,12 @@
   type: paper
   arxiv: '2611.31115'
   year: 2026
+  code: https://github.com/showlab/RUIBench
   org: Show Lab
   project: https://showlab.github.io/RUIBench
   added: 2026-11-25
   topics: [manipulation, datasets]
-  tags: [benchmark, interface, agents]
+  tags: [robot-use, benchmark, interface, agents]
   takeaway_en: 30 tasks across five suites; RUIKit crosses six action abstractions with two interaction forms (13 interfaces). Changing only the interface shifts a frontier agent 45% to 81%; agents often claim success on failures.
   takeaway_zh: 30 个任务、五个套件的人机接口基准；RUIKit 组合六种动作抽象与两种交互形式得到 13 种接口。报告仅更换接口就让前沿智能体成功率从 45% 变到 81%、微调 4B 模型从 13% 到 47%；并发现“验证缺口”——智能体常在明显失败时仍宣称成功。
 
@@ -2070,6 +2075,7 @@
   type: paper
   arxiv: '2611.30495'
   year: 2026
+  code: https://github.com/HaoranZhangumich/DexDuet
   project: https://rcl-robotics.github.io/Dexduet.io/
   added: 2026-11-25
   topics: [manipulation]
@@ -2279,6 +2285,7 @@
   type: paper
   arxiv: '2611.33915'
   year: 2026
+  code: https://github.com/ZeyangGuan/SEEK-Agentic-Robot-Manipulation
   project: https://zeyangguan.github.io/SEEK-Agentic-Robot-Manipulation/
   added: 2026-11-26
   topics: [manipulation]
@@ -2336,6 +2343,7 @@
   type: paper
   arxiv: '2611.36564'
   year: 2026
+  code: https://github.com/WeichenFan/LEAP
   project: https://lean-as-policy.github.io/
   added: 2026-12-01
   topics: [manipulation]
@@ -2807,3 +2815,37 @@
   tags: [harness, code-as-policy, robustness, libero, real]
   takeaway_en: 'RALLY adds a second agent that reads a harness''s code policy and proposes breaking variations or related tasks to refine it on; cross-task success rises from 11.7% to 62.8%, and real-robot trials on new tasks hit 92.5%.'
   takeaway_zh: 'RALLY 把代码策略的打磨变成双人博弈：额外的智能体 Alice 阅读现有 harness（Bob）的策略，作为对手提出视角、物体位置等不改变任务的扰动，或作为合作者提出相关新任务；对抗模式让 ASPIRE、RHO、GaP 零样本成功率提升 13.7–19.9%，合作模式把同套件其他任务成功率从 11.7% 提到 62.8%，真机新任务成功率 92.5%。'
+
+- title: 'DexGS: Learning Dynamic Dexterous Grasping via Large-Scale Reverse Trajectory Pre-Training'
+  type: paper
+  arxiv: '2612.18062'
+  year: 2026
+  venue: 'RA-L 2026'
+  code: https://github.com/wmtlab/DexGS
+  added: 2026-12-15
+  topics: [manipulation, datasets]
+  tags: [dexterous, grasping, pre-training, sim2real, real]
+  takeaway_en: 'Plans backward from verified static grasps to synthesize 5M physically feasible dynamic multi-fingered grasping trajectories; fine-tuning on 25% real data beats training from scratch on 100% RealDex.'
+  takeaway_zh: '从已验证静态抓取逆向规划合成 500 万条物理可行的动态灵巧抓取轨迹；预训练后仅用 25% 人类真机示范微调即超过全量从零训练，并完成桌面抓取与人机交接真机部署。'
+
+- title: 'RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation'
+  type: paper
+  arxiv: '2612.12668'
+  year: 2026
+  venue: 'AAAI 2027'
+  added: 2026-12-15
+  topics: [manipulation, vla]
+  tags: [memory, long-horizon, rl, benchmark]
+  takeaway_en: 'Pairs a semantic keyframe index with RL-learned memory write/evict actions rewarded via hindsight retrieval credit; lifts RoboMemArena TSR to 50.0% (vs 38.5%) and RoboMME to 60.0% (vs 42.4%).'
+  takeaway_zh: '为分层 VLA 引入语义关键帧索引，并用 RL 事后信用分配学习记忆写入与释放策略；在 RoboMemArena、RoboMME 与 RoboCerebra 长时程记忆操作榜上全面大幅超越基线。'
+
+- title: 'Ego2Multi: Zero-Shot Transfer from Human Egocentric Demonstrations to Multi-View Robot Manipulation'
+  type: paper
+  arxiv: '2612.09895'
+  year: 2026
+  code: https://github.com/LogSSim/Ego2Multi
+  added: 2026-12-15
+  topics: [manipulation, sim]
+  tags: [human-video, egocentric, multi-view, zero-shot, real]
+  takeaway_en: 'Replays single-view egocentric human hand demos in MuJoCo to synthesize calibrated side views and trains a dual-view flow-matching policy with zero robot data, reaching 76.7% zero-shot success on xArm/ARX R5.'
+  takeaway_zh: '零机器人数据方案：将单目第一视角人手示范在 MuJoCo 场景回放渲染标定侧视角，微调双视角流匹配策略，在 xArm 与 ARX R5 真机零样本成功率达 76.7%（遮挡下 70.8%）。'

@@ -417,14 +417,33 @@ def write_agent_assets(
         if e.get("hf"):
             row["hf"] = e["hf"]["upvotes"]
         by_arxiv[str(aid)] = row
+    by_arxiv_legend = {
+        "t": "title", "y": "year", "r": "rating(0-3)", "tp": "topics", "en": "takeaway_en",
+        "zh": "takeaway_zh", "p": "page", "c": "code", "s": "github_stars", "v": "venue", "hf": "hf_upvotes",
+    }
     _dump_json(api / "by-arxiv.json", {
         "schema": "embodied-ai-radar.by-arxiv.v1",
         "built": today.isoformat(),
         "count": len(by_arxiv),
-        "legend": {"t": "title", "y": "year", "r": "rating(0-3)", "tp": "topics", "en": "takeaway_en",
-                   "zh": "takeaway_zh", "p": "page", "c": "code", "s": "github_stars", "v": "venue", "hf": "hf_upvotes"},
+        "legend": by_arxiv_legend,
         "papers": by_arxiv,
     })
+    by_arxiv_shards: dict[str, dict[str, dict]] = {}
+    for aid, row in by_arxiv.items():
+        m_ym = re.match(r"^(\d{4})\.", aid)
+        shard_key = m_ym.group(1) if m_ym else "other"
+        by_arxiv_shards.setdefault(shard_key, {})[aid] = row
+    by_arxiv_dir = api / "by-arxiv"
+    by_arxiv_dir.mkdir(exist_ok=True)
+    for ym, rows in sorted(by_arxiv_shards.items()):
+        _dump_json(by_arxiv_dir / f"{ym}.json", {
+            "schema": "embodied-ai-radar.by-arxiv-shard.v1",
+            "built": today.isoformat(),
+            "month": ym,
+            "count": len(rows),
+            "legend": by_arxiv_legend,
+            "papers": rows,
+        })
 
     # ---- 9. /latest.md (one-stop fresh briefing for AI agents)
     picks_7 = [e for e in picks_all if str(e["added"]) >= picks_7_cut][:30]
@@ -489,6 +508,7 @@ def write_agent_assets(
             "venue_json_template": f"{SITE_URL}api/v1/venues/{{venue_slug}}.json",
             "venue_md_template": f"{SITE_URL}venues/{{venue_slug}}.md",
             "robot_md_template": f"{SITE_URL}robots/{{robot_id}}.md",
+            "by_arxiv_month_template": f"{SITE_URL}api/v1/by-arxiv/{{YYMM}}.json",
             "by_arxiv_json": f"{SITE_URL}api/v1/by-arxiv.json",
             "full_curated_json": f"{SITE_URL}curated.json",
             "full_search_index_json": f"{SITE_URL}data/index.json",
@@ -505,6 +525,7 @@ def write_agent_assets(
         "venues": [{"venue": k, "slug": venue_slug_fn(k), "total": len(venues[k]["c"]) + len(venues[k]["f"]),
                     "json": f"{SITE_URL}api/v1/venues/{venue_slug_fn(k)}.json",
                     "md": f"{SITE_URL}venues/{venue_slug_fn(k)}.md"} for k in vkeys[:25]],
+        "by_arxiv_months": sorted(by_arxiv_shards.keys(), reverse=True),
         "recent_feed_days": feed_days_written[:14],
         "recent_digests": [{"week": d.stem, "md": f"{SITE_URL}digest/{d.name}",
                             "html": f"{SITE_URL}digest/{d.stem}.html"} for d in digests[:8]],
@@ -526,7 +547,7 @@ def write_agent_assets(
         f"- [Trending & picks (JSON)]({SITE_URL}api/v1/trending.json): Top HF upvoted, GitHub 7-day rising repos, most-starred repos, and newest curated picks.",
         f"- [Recent picks (JSON)]({SITE_URL}api/v1/picks-recent.json): Newest 80 curated picks with bilingual takeaways and links.",
         f"- [Latest daily arXiv (JSON)]({SITE_URL}api/v1/feed/latest.json): Newest arXiv intake ({latest_date}), code-first; older days at `{SITE_URL}api/v1/feed/YYYY-MM-DD.json`.",
-        f"- [arXiv ID lookup (JSON)]({SITE_URL}api/v1/by-arxiv.json): Compact dictionary mapping arXiv IDs to curated ratings, takeaways, code repos, and stars.",
+        f"- [arXiv ID lookup by month (JSON, lightweight)]({SITE_URL}api/v1/by-arxiv/{{YYMM}}.json): Preferred single-paper verification shard by 4-digit arXiv prefix (e.g., `2612.json`); full bulk map at `{SITE_URL}api/v1/by-arxiv.json`.",
         f"- [Agent Skill (SKILL.md)]({SITE_URL}skill/SKILL.md): Drop-in skill instructions for Claude Code, Cursor, Codex, and Antigravity.",
         f"- [Local MCP Server (Python, stdlib-only)]({SITE_URL}skill/radar_mcp.py): Zero-dependency stdio MCP server & CLI (`radar_search`, `radar_trending`, `radar_paper_detail`, `radar_daily_feed`).",
         "",

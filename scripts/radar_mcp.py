@@ -332,8 +332,17 @@ def tool_trending(args: dict, local_site: Path | None = None) -> dict:
 def tool_paper_detail(args: dict, local_site: Path | None = None) -> dict:
     aid = re.sub(r"^(?:arxiv[:\-]|https?://arxiv\.org/(?:abs|pdf)/)", "", str(args.get("arxiv_id") or "").strip(), flags=re.I)
     aid = re.sub(r"v\d+$", "", aid).replace("-", ".")
-    by_arxiv = _fetch_json("api/v1/by-arxiv.json", local_site=local_site)
-    row = (by_arxiv.get("papers") or {}).get(aid)
+    row = None
+    m_ym = re.match(r"^(\d{4})\.", aid)
+    if m_ym:
+        try:
+            shard = _fetch_json(f"api/v1/by-arxiv/{m_ym.group(1)}.json", local_site=local_site)
+            row = (shard.get("papers") or {}).get(aid)
+        except Exception:
+            row = None
+    if row is None:
+        by_arxiv = _fetch_json("api/v1/by-arxiv.json", local_site=local_site)
+        row = (by_arxiv.get("papers") or {}).get(aid)
     if row:
         return {
             "found": True,
