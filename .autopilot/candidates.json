@@ -2,6 +2,285 @@
  "updated": "2026-12-16",
  "papers": [
   {
+   "id": "2612.24836",
+   "title": "Mind the Cache: Agentic KV Memory Control for World Action Models",
+   "published": "2026-12-16",
+   "topics": [
+    "world-models"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://artificer-ai-lab.github.io/AMiND/"
+   ],
+   "comment": "22 pages, 9 figures (including appendix). Project page: https://artificer-ai-lab.github.io/AMiND/",
+   "authors": [
+    "Junyan Wang",
+    "Zheyuan Liu",
+    "Bo Miao",
+    "Kangyi Ji",
+    "Qi Chen",
+    "Yang Bai",
+    "Bingzhang Hu",
+    "Xinyu Zhang",
+    "Feng Zheng",
+    "Anton van den Hengel",
+    "Dong Gong"
+   ],
+   "abstract": "World action models (WAMs) jointly predict future video and actions. Most WAMs act from the current observation or a short history. In memory-dependent manipulation, the information that a later step depends on disappears from view before it is needed. Memory-augmented WAMs keep a memory of past frames inside the WAM and learn from demonstrations to update and reason over this memory. Agentic approaches instead assign this reasoning to an agent, which instructs a policy through language, points or bounding boxes. However, the policy receives the past only through this instruction, from which it does not reliably recover fine visual details, such as the exact pose that an object held earlier, even when stated precisely. To connect the reasoning and prediction of an agent directly to the execution of the WAM, we propose agentic KV memory control, in which, instead of instructing the policy, a reasoning agent controls the memory of a WAM by writing into and manipulating its native keys and values (KV), the cache that the action expert attends to. In the proposed method, termed AMiND, the agent, a vision-language model, maintains a long-term memory in text, as the task state. It decides what to remember by grounding a task schema in each episode, and when to update this memory by verifying whether a step has succeeded. Before every action chunk, the agent reasons over its long-term memory and writes a working memory for the current step into the native KV in three parts: the progress as KV encoded from text, the keyframes as the WAM's own KV of past frames, and the regions as marks on the current frame's KV. The action expert reads the working memory with its own attention, as it reads the current observation. The agent's reasoning and prediction are thus connected directly to the WAM's execution. AMiND achieves average success rates of 95.8% on RMBench and 92.1% on RoboTwin-MeM.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24835",
+   "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+   "published": "2026-12-16",
+   "topics": [
+    "manipulation",
+    "world-models"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://anneal.dex-gem.com"
+   ],
+   "comment": "25 pages, 8 figures, 7 tables. Technical report. Project page: https://anneal.dex-gem.com",
+   "authors": [
+    "Pingxin Ku",
+    "Runze Lv",
+    "Siyuan Chen",
+    "Jiahong Zhang",
+    "Irvine Lu",
+    "Xinlei Yi"
+   ],
+   "abstract": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24829",
+   "title": "HROD: Hazard-Relevant Out-of-Distribution Detection via Semantic Variable Selection",
+   "published": "2026-12-16",
+   "topics": [],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://hazard-relevant-ood-detection.github.io/"
+   ],
+   "comment": "15 pages, 8 figures, 6 tables. Project page: https://hazard-relevant-ood-detection.github.io/",
+   "authors": [
+    "Ryota Ozaki",
+    "Shreyas Kousik"
+   ],
+   "abstract": "Out-of-distribution (OOD) detection based on safe expert data offers a way to identify potentially unsafe robot states without collecting hazardous demonstrations. However, conventional OOD detectors may respond to any detectable deviation from the expert-data distribution, including deviations unrelated to physical safety, thereby triggering unnecessary interventions. We propose a framework for preferentially detecting hazard-relevant OOD by using a vision-language model (VLM) to identify task-specific hazards and select the small subsets of observation variables needed to monitor them. For each identified hazard, the framework constructs a k-nearest-neighbor OOD detector from safe expert trajectories in the selected observation subspace and calibrates its threshold using conformal prediction. The VLM is used only offline, which avoids online inference latency, while the data-calibrated thresholds come with a statistical guarantee that limits false alarms when the robot operates as in the expert data. We evaluate the framework on simulated bulldozer bulk-pushing, excavator loading, and wheel loader load-carrying tasks. The proposed detectors preferentially detected OOD associated with physical hazards while reducing alarms on OOD confined to hazard-irrelevant variables. Website: https://hazard-relevant-ood-detection.github.io/.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24826",
+   "title": "Plann3r: Predicting Planning Costs Grounded in 3D",
+   "published": "2026-12-16",
+   "topics": [],
+   "venue": "CoRL 2026",
+   "code": [],
+   "project": [
+    "https://plann3r.github.io/"
+   ],
+   "comment": "2026 Conference on Robot Learning (CoRL); 21 pages, 9 figures",
+   "authors": [
+    "Aditya Vadali",
+    "Krish Pandya",
+    "Vansh Garg",
+    "Nishant Chandna",
+    "Dustin Craggs",
+    "Feras Dayoub",
+    "Madhava Krishna",
+    "Sourav Garg"
+   ],
+   "abstract": "Planning paths or trajectories for robot navigation requires understanding scene geometry and traversability. Classic approaches rely on accurate 3D maps to define occupancy based planning costs. Learning-based alternatives predict planning costs either in terms of distance to goal or temporal distance between images. However, the former overfits to the scene layout and the latter lacks geometric understanding. Moreover, most of these methods estimate image-level scalar costs, which are not sufficiently informative to effectively guide the robot. In this paper, we propose Plann3r as a 3D grounded method to predict pixel-level planning costs in terms of geodesic distances for any given set of images with an arbitrary subgoal pixel. We integrate Plann3r within a navigation pipeline, dubbed VGGT-Nav, in two unique ways: the offline mapping cum global planning phase iteratively uses Plann3r to generate subgoals and reference image global costmaps; and in the execution phase Plann3r simultaneously performs localization and planning to generate local costmaps that directly condition a learnt control policy. We show that the proposed Plann3r and VGGT-Nav largely outperform baselines respectively on the planning and navigation tasks on an existing prior-traversal navigation benchmark. We further show real world demonstrations that highlight sim-to-real deployment. The code, models, and demos are publicly available at https://plann3r.github.io/.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24602",
+   "title": "Under Pressure: Characterizing the Reliability of Learned Rewards in Real-World Robot Reinforcement Learning",
+   "published": "2026-12-16",
+   "topics": [
+    "learning"
+   ],
+   "venue": "AAAI 2027",
+   "code": [],
+   "project": [],
+   "comment": "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI 2027). 16 pages, 9 figures, 9 tables, including supplementary material",
+   "authors": [
+    "Zhaolong Shen",
+    "Chenyu Su",
+    "Shijie Lian",
+    "Bin Yu",
+    "Xiaopeng Lin",
+    "Haipeng Cao",
+    "Weiwei Shang",
+    "Zhirui Zhang",
+    "Cong Huang",
+    "Kai Chen",
+    "Quan Quan"
+   ],
+   "abstract": "Real-world robot reinforcement learning (RL) leverages learned rewards to improve sample efficiency under sparse terminal feedback. Yet learned progress (LP) rewards can be incomplete with respect to physical task completion. Policy optimization can amplify this proxy-completion mismatch, yielding policies with high reward but low success. We formalize the weight in LP reward shaping as reward pressure and introduce reward-pressure response to systematically characterize the resulting changes in policy reliability under increasing reward pressure. Building on extensive real-world training and evaluation across 3 structurally distinct manipulation tasks, our evaluation integrates online controlled RL sweeps, static proxy diagnostics, fixed-data offline RL screening, and controlled reward contrasts using privileged diagnostics (PD) reward. We find that acceptable pressure boundaries decrease as ambiguity in completion-critical predicates increases. Retrospectively, offline RL screening can substantially reduce online robot validation workload by pruning invalid pressure configurations. Matched LP-PD recovery profiles further localize plausible LP failure sources, providing actionable insights for completion-aware reward redesign. Our findings demonstrate that learned-reward reliability is not an intrinsic model property, but a task-dependent behavior emerging from the interplay of proxy incompleteness, reward pressure, and task completion structure.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24579",
+   "title": "PHASE: History-Aware Perception for Memory-Dependent Robot Manipulation",
+   "published": "2026-12-16",
+   "topics": [
+    "vla",
+    "manipulation"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://phase-policy.github.io/"
+   ],
+   "comment": "17 pages. Project page: https://phase-policy.github.io/",
+   "authors": [
+    "Zhiwei Yang",
+    "Qingda Hu",
+    "Wanruo Zhang",
+    "Bingqian Wu",
+    "Shanshuai Yuan",
+    "Hanwen Huang",
+    "Bobin Niu",
+    "Zihan Li",
+    "Moyang Liu",
+    "Ziwei He",
+    "Jieru Zhao",
+    "Wenchao Ding"
+   ],
+   "abstract": "In memory-dependent manipulation, the same view can arise at different stages of a task and call for different actions, which vision-language-action (VLA) policies acting on the present observation cannot tell apart. Inspired by one-shot perceptual learning in humans, where a single glimpse of a clear image reshapes how visual cortex represents an ambiguous one, we present PHASE (Perception with History-Aware State Encoding), which treats memory as a context of perception rather than as extra content for a planner or action model. A frozen auxiliary encoder writes the past once into a compact cache, and the current frame reads this history to modulate the policy's own visual tokens, leaving the host architecture intact. The native encoder can thus be fine-tuned or frozen independently of the memory, and training is a single stage with the host's own objective, without annotations or auxiliary losses. PHASE improves all five hosts we test, spanning visuomotor policies, VLAs and a WAM: PHASE-QwenOFT reaches 77.1% average success on RMBench, the state of the art among annotation-free VLA policies, and PHASE raises X-VLA from 12.8% to 58.2% with 0.3% added trainable parameters and OpenWAM from 26.0% to 61.6%. On a real xArm7, PHASE raises X-VLA from 20.0% to 72.5% over four memory-dependent tasks. It also raises X-VLA from 68.0% to 82.8% on the 50 standard RoboTwin 2.0 tasks in clean scenes. The same interface also reads demonstrations: given one RGB-only demonstration, a VLA's success on unseen tasks rises from 15.3% to 66.9%, showing the potential of PHASE for in-context imitation.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24575",
+   "title": "RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures",
+   "published": "2026-12-16",
+   "topics": [
+    "manipulation",
+    "tactile",
+    "datasets"
+   ],
+   "venue": null,
+   "code": [
+    "https://github.com/yanglei18/RoboTouch"
+   ],
+   "project": [
+    "https://yanglei18.github.io/RoboTouch-Project/"
+   ],
+   "comment": "Technical report. 30 pages, 14 figures, 12 tables",
+   "authors": [
+    "Lei Yang",
+    "Ziyang Liu",
+    "Ziying Song",
+    "Lei Ye",
+    "Jiangtao Su",
+    "Zhuoran Xu",
+    "Jian Jin",
+    "Zhengxian Chen",
+    "Shaoqing Xu",
+    "Yulu Gao",
+    "Haibao Yu",
+    "Yuanpei Chen"
+   ],
+   "abstract": "Tactile sensing is essential for precise robotic manipulation, and vision-tactile models have recently made substantial progress on contact-rich tasks. However, tactile sensors operate at the physical contact interface and are prone to wear, contamination, signal delays, and channel misassignment, which often produce no obviously abnormal signals. Existing benchmarks primarily focus on performance under ideal tactile conditions, leaving robustness to tactile failures insufficiently explored. To this end, we introduce RoboTouch, a tactile robustness benchmark for vision-tactile manipulation. Grounded in real sensing and deployment failure mechanisms, RoboTouch defines 14 controlled tactile observation faults spanning four dimensions: Observation Availability, Signal Fidelity, Temporal Integrity, and Contextual Consistency. The faults are injected into the model's tactile input without altering the physical task, and four representative vision-tactile models of different types are evaluated in closed loop under a unified protocol. Across eight manipulation tasks and 406 model-task-fault conditions, tactile faults reduce average success by 8.5-41.2% in relative terms and reveal three key observations: (1) unreliable touch may no longer be beneficial, as two models fall below their no-tactile baselines under faults; (2) sensitivity to fault types varies substantially across models, with the most harmful fault ranging from stream absence to signal saturation to stale frames; (3) degradation concentrates in specific tasks, with one model losing 43% of its success on a lifting task but only 2% on an insertion task. Evaluation under ideal tactile conditions alone therefore cannot reflect model reliability. Interactive examples are available on the project page at https://yanglei18.github.io/RoboTouch-Project/. The open-source code is available at https://github.com/yanglei18/RoboTouch.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24553",
+   "title": "Distillation-Based CTDE for Collaborative Transportation of Unknown Objects Across Team Sizes with Local Collision Avoidance",
+   "published": "2026-12-16",
+   "topics": [
+    "control"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://drive.google.com/file/d/1qXyE1GuVae_YbWmUPaglXLWay1kzT-n2/view?usp=drive_link"
+   ],
+   "comment": "8 pages, 6 figures. Supplementary video: https://drive.google.com/file/d/1qXyE1GuVae_YbWmUPaglXLWay1kzT-n2/view?usp=drive_link",
+   "authors": [
+    "Francesca Bray",
+    "Cesar Cadena",
+    "Marco Hutter"
+   ],
+   "abstract": "Collaborative carrying is a fundamental activity in everyday life and across a wide range of professional settings. Automating this task with coordinated robot teams can reduce human physical effort and exposure to hazardous working conditions. A key challenge is transporting payloads of diverse shapes and sizes with a varying number of agents while avoiding collisions with the surrounding environment. To address generalisation to unseen payloads, scalability in the team size, and collision avoidance, we propose a Centralised Training with Decentralised Execution (CTDE) algorithm based on teacher-student distillation. A centralised teacher with full-system observations is trained in simulation on a set of two-robot systems carrying bars of different lengths to learn coordinated obstacle-aware behaviour. This policy is then frozen and distilled into a single weight-shared ego-agent student that is executed independently on each robot. During deployment, each of the $N\\geq2$ agents relies only on local onboard observations, including the motion and bearing of the object reference point. Simulation experiments demonstrate scalability to teams of up to $N=10$ robots and generalisation to unknown payloads without pre-specified offsets between the agents' mounting points and the object reference point. Hardware experiments with two and three quadrupedal robots in cluttered environments validate transfer to the real world. We compare our method against Multi-Agent PPO (MAPPO) and a fully centralised controller that is restricted to its $N=2$ training configuration. In simulated experiments with $N>2$, we achieve 100% success across all evaluated baseline scenarios, while MAPPO achieves success rates of 76% and 35% in the two $N=3$ scenarios and fails all $N=4$ trials due to collisions with nearby obstacles.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24470",
+   "title": "Knowing Where to Go: Generalizing Mobile Manipulation to Unseen Environments from a Single Video",
+   "published": "2026-12-16",
+   "topics": [
+    "vla",
+    "manipulation",
+    "navigation"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://pairlab.github.io/know-where-to-go"
+   ],
+   "comment": "37 pages including references and appendix. Project page: https://pairlab.github.io/know-where-to-go",
+   "authors": [
+    "Albert Wilcox",
+    "Carl Brander",
+    "Isar Meijer",
+    "Animesh Garg",
+    "Marc Pollefeys",
+    "Oier Mees"
+   ],
+   "abstract": "A key limitation of current vision-language-action models (VLAs) for mobile manipulation is that even policies that reliably perform a task in familiar environments often fail to generalize to unseen multi-room layouts. We find that providing these policies with oracle spatial guidance largely prevents this degradation. Motivated by this observation, we propose a hierarchical approach in which a high-level policy infers spatial guidance from a single video tour of an unfamiliar environment, enabling a frozen VLA to reuse its navigation and manipulation skills in new layouts. Specifically, we systematically study how to represent the video tour to enable a vision-language model to predict subtasks and the relative locations of navigation targets. We find that the spatial representations that yield the most accurate in-distribution predictions transfer poorly to new environments, whereas explicitly predicting the 3D structure of the environment yields the strongest generalization. Across ten simulated mobile manipulation tasks, our approach more than doubles the performance of two state-of-the-art VLAs, $π_{0.5}$ and XR-1, in our most challenging unseen layouts. With XR-1 as the low-level policy, our approach increases the task success rate from 4.0% to 18.5% and the fraction of completed object placements from 19.5% to 49.6%, matching oracle spatial guidance and more than doubling that of a zero-shot GPT-6 Astra planner. Videos are available at https://pairlab.github.io/know-where-to-go.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24290",
+   "title": "Embodied-AD: Industrial Anomaly Detection through Robotic View Acquisition",
+   "published": "2026-12-16",
+   "topics": [],
+   "venue": "AAAI 2027",
+   "code": [],
+   "project": [],
+   "comment": "Accepted to AAAI 2027. 22 pages (9 main + appendix), 11 figures, 17 tables",
+   "authors": [
+    "Xi Jiang",
+    "Zesheng Yang",
+    "Bingzhang Hu",
+    "Feng Zheng"
+   ],
+   "abstract": "Industrial anomaly detection is an important component of industrial automation because it can identify defects after learning only from defect-free products. Most existing methods are nevertheless designed for fixed viewpoints or isolated object scans, which do not reflect how a robot observes products from reachable viewpoints in a cluttered factory scene. We introduce RoboIAD-40, a 40-category simulated benchmark in which a 7-DoF manipulator with a controllable wrist-mounted camera observes industrial objects with subtle defects in a conveyor environment. We further introduce Embodied-AD, a unified framework for passive and active robotic inspection that conditions a 2D feature-reconstruction detector on pose-aligned normal references rendered from 3D Gaussian templates, combining 3D viewpoint consistency with the sensitivity of 2D features to subtle appearance defects. Its passive mode aggregates anomaly evidence across acquired views, while its active mode reuses the same perception stack and additionally selects reachable views through coverage-aware control, pose-conditioned score calibration, and evidence-guided refinement. The passive mode achieves the strongest average performance on four established multi-view benchmarks and leads all evaluated metrics on RoboIAD-40, including 0.899 object AUROC and 0.530 pixel AP, while the active mode reaches 0.919 object AUROC using roughly one third as many views.",
+   "fetched": "2026-12-16"
+  },
+  {
+   "id": "2612.24279",
+   "title": "Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution",
+   "published": "2026-12-16",
+   "topics": [
+    "vla"
+   ],
+   "venue": null,
+   "code": [
+    "https://github.com/Tsinghua-MARS-Lab/AgenticDrive"
+   ],
+   "project": [],
+   "comment": "1st place solution of the nuReasoning Challenge 2026, presented at the NeurIPS 2026 Workshop on World Models in Physical AI. 8 pages, 3 figures. Code: https://github.com/Tsinghua-MARS-Lab/AgenticDrive",
+   "authors": [
+    "Weicheng Zheng",
+    "Qiao Sun",
+    "Bin Zhang",
+    "Baoyun Wang",
+    "Wenbo Wang",
+    "Fei Su",
+    "Yin Zhou",
+    "Hang Zhao"
+   ],
+   "abstract": "Autonomous driving is multimodal, and modern end-to-end planners, including vision-language-action (VLA) models that write plans as text, output trajectory distributions; yet a vehicle executes one plan, so the core problem is extracting the best one. Pointwise averaging is the natural start: the mean minimizes expected squared error, and averaging across diverse models cancels errors that extra samples from one model cannot. When samples split into distinct maneuvers, such as turning left or right, however, the mean is an unsafe compromise. A coding agent with tools judges such scenes well but writes slower, less human-like plans than the VLAs, so we average VLA samples within a mode and let the agent choose across modes: we pool 64 samples from each of five diverse VLA models, and where the mean is far from every sample, the agent investigates the scene via tool calls to pick one maneuver. This lifts test planning from 0.7845 (greedy) to 0.8292; with expanded VQA training (0.8373), our entry ranks 1st at 0.8312.",
+   "fetched": "2026-12-16"
+  },
+  {
    "id": "2612.24127",
    "title": "Realtime-VLA TURBO: Unlocking Faster-than-Demonstration Execution Without Retraining",
    "published": "2026-12-16",
