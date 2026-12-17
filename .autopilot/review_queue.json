@@ -2,41 +2,9 @@
  "updated": "2026-12-17",
  "papers": [
   {
-   "id": "2612.21728",
-   "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-   "upvotes": 49,
-   "hf_date": "2026-12-15",
-   "published": "2026-12-15",
-   "topics": [
-    "manipulation",
-    "world-models"
-   ],
-   "authors": [
-    "ZhiYuan Feng",
-    "Zhenhua Liu",
-    "Yu Deng",
-    "Jianfeng Xiang",
-    "Sicheng Xu",
-    "Qixiu Li",
-    "Sen Ye",
-    "Chengbo Yuan",
-    "Zelong Lv",
-    "Lin Luo",
-    "Jiaolong Yang",
-    "Baining Guo"
-   ],
-   "organization": "Tsinghua University",
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": "16 pages, 9 figures including appendices",
-   "abstract": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a few centimeters can lead to a missed grasp or a misplaced object. Geometry can provide complementary supervision, but studying it through estimated targets can conflate the effect of supervision with reconstruction errors. We build on high-quality geometric supervision to study its contribution to policy learning while limiting the influence of estimation errors. In simulation, we construct these targets from ground-truth depth. Our method, AuxGeoWAM, adds an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on the backbone's visual features. Fixed asymmetric attention allows geometry to read visual features but prevents the policy from reading geometry tokens throughout training. Geometric gradients thereby supervise the backbone without creating a forward dependency on the auxiliary branch. Removing the branch at inference preserves the original inputs and inference architecture, avoiding additional requirements for accurate geometric observations at deployment. AuxGeoWAM achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0. On LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation. With Clean-only training on RoboTwin, the gains over the same baseline are 6.80 points on Random and 6.46 on Clean. Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline. Ablations compare ground-truth XYZ and teacher features under head-only and three-view supervision.",
-   "ai_summary": "AuxGeoWAM uses an auxiliary geometry diffusion transformer to supervise a robotic policy backbone with ground-truth XYZ point maps, improving manipulation success without requiring geometric inputs at inference."
-  },
-  {
    "id": "2612.21936",
    "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
-   "upvotes": 36,
+   "upvotes": 190,
    "hf_date": "2026-12-17",
    "published": "2026-12-15",
    "topics": [
@@ -68,6 +36,38 @@
    "comment": null,
    "abstract": "As Embodied AI advances in perception, prediction, and control, safety evaluation becomes increasingly critical before real-world deployment. Yet existing safety evaluations primarily emphasize machine-centric safety, which focuses on robotic motion and physical constraints while overlooking that physical compliance does not guarantee real-world harmlessness and that safety depends on both the task and the environment. To address these limitations, we advocate an extension toward human-centric safety, which focuses on whether robotic behaviors cause real-world harm to humans and other stakeholders. Building on this, we propose Embodied-SafeWorld, a comprehensive benchmark for human-centric safety in embodied AI. Embodied-SafeWorld first introduces a hazardous world generation pipeline that derives hazard mechanisms from broad safety concepts and leverages them to synthesize diverse hazardous scenarios. Based on this, we construct ESW-Vista for behavior generation and ESW-Arena for simulated execution, comprising 21.6K pairs of hazardous and safe tasks across 9 risk categories and 6 task dimensions. A dynamic self-evolving red teaming module further explores model-specific vulnerabilities through feedback from the target model and accumulated experience. Evaluations of 23 models across 4 model families reveal widespread human-centric safety deficiencies.",
    "ai_summary": null
+  },
+  {
+   "id": "2612.21728",
+   "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+   "upvotes": 49,
+   "hf_date": "2026-12-15",
+   "published": "2026-12-15",
+   "topics": [
+    "manipulation",
+    "world-models"
+   ],
+   "authors": [
+    "ZhiYuan Feng",
+    "Zhenhua Liu",
+    "Yu Deng",
+    "Jianfeng Xiang",
+    "Sicheng Xu",
+    "Qixiu Li",
+    "Sen Ye",
+    "Chengbo Yuan",
+    "Zelong Lv",
+    "Lin Luo",
+    "Jiaolong Yang",
+    "Baining Guo"
+   ],
+   "organization": "Tsinghua University",
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": "16 pages, 9 figures including appendices",
+   "abstract": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a few centimeters can lead to a missed grasp or a misplaced object. Geometry can provide complementary supervision, but studying it through estimated targets can conflate the effect of supervision with reconstruction errors. We build on high-quality geometric supervision to study its contribution to policy learning while limiting the influence of estimation errors. In simulation, we construct these targets from ground-truth depth. Our method, AuxGeoWAM, adds an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on the backbone's visual features. Fixed asymmetric attention allows geometry to read visual features but prevents the policy from reading geometry tokens throughout training. Geometric gradients thereby supervise the backbone without creating a forward dependency on the auxiliary branch. Removing the branch at inference preserves the original inputs and inference architecture, avoiding additional requirements for accurate geometric observations at deployment. AuxGeoWAM achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0. On LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation. With Clean-only training on RoboTwin, the gains over the same baseline are 6.80 points on Random and 6.46 on Clean. Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline. Ablations compare ground-truth XYZ and teacher features under head-only and three-view supervision.",
+   "ai_summary": "AuxGeoWAM uses an auxiliary geometry diffusion transformer to supervise a robotic policy backbone with ground-truth XYZ point maps, improving manipulation success without requiring geometric inputs at inference."
   },
   {
    "id": "2612.22942",
@@ -227,6 +227,31 @@
    "ai_summary": "EE-VLA assigns lightweight visual experts to additional camera views, producing compact tokens for action generation and reducing computation while matching or improving robotic manipulation performance."
   },
   {
+   "id": "2612.23105",
+   "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
+   "upvotes": 16,
+   "hf_date": "2026-12-17",
+   "published": "2026-12-16",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Shuai Liu",
+    "Jiawei Gu",
+    "Li Siyao",
+    "Lingdong Kong",
+    "Jingkang Yang",
+    "Ziwei Liu"
+   ],
+   "organization": null,
+   "github": "https://github.com/choiszt/context-for-vla",
+   "project": "https://choiszt.github.io/context-for-vla/",
+   "arxiv_code": [],
+   "comment": "Project page: https://choiszt.github.io/context-for-vla",
+   "abstract": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only. When only the current subgoal is passed, VLAs trained on ground-truth subgoals also benefit from both planners. These findings suggest passing concise, action-relevant information the policy cannot see or infer and matching training to the context provided at deployment.",
+   "ai_summary": "For vision-language-action models, passing concise, action-relevant information that the policy cannot see or infer and matching training context to deployment context improves robotic task success."
+  },
+  {
    "id": "2612.24999",
    "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
    "upvotes": 16,
@@ -296,31 +321,6 @@
    "ai_summary": null
   },
   {
-   "id": "2612.23105",
-   "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
-   "upvotes": 15,
-   "hf_date": "2026-12-17",
-   "published": "2026-12-16",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Shuai Liu",
-    "Jiawei Gu",
-    "Li Siyao",
-    "Lingdong Kong",
-    "Jingkang Yang",
-    "Ziwei Liu"
-   ],
-   "organization": null,
-   "github": "https://github.com/choiszt/context-for-vla",
-   "project": "https://choiszt.github.io/context-for-vla/",
-   "arxiv_code": [],
-   "comment": "Project page: https://choiszt.github.io/context-for-vla",
-   "abstract": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only. When only the current subgoal is passed, VLAs trained on ground-truth subgoals also benefit from both planners. These findings suggest passing concise, action-relevant information the policy cannot see or infer and matching training to the context provided at deployment.",
-   "ai_summary": "For vision-language-action models, passing concise, action-relevant information that the policy cannot see or infer and matching training context to deployment context improves robotic task success."
-  },
-  {
    "id": "2612.24835",
    "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
    "upvotes": 13,
@@ -349,7 +349,7 @@
   {
    "id": "2612.14252",
    "title": "Follow the BEEP: Belief over Entities for Embodied Spatial Perception",
-   "upvotes": 10,
+   "upvotes": 12,
    "hf_date": "2026-12-16",
    "published": "2026-12-10",
    "topics": [],
@@ -625,6 +625,31 @@
    "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
    "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
    "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
+  },
+  {
+   "id": "2612.19034",
+   "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+   "upvotes": 5,
+   "hf_date": "2026-12-17",
+   "published": "2026-12-14",
+   "topics": [
+    "vla",
+    "manipulation"
+   ],
+   "authors": [
+    "Sara Pieri",
+    "Paul Pacaud",
+    "Josef Sivic",
+    "Shizhe Chen",
+    "Cordelia Schmid"
+   ],
+   "organization": null,
+   "github": "https://github.com/sarapieri/plami",
+   "project": "https://www.di.ens.fr/willow/research/plami/",
+   "arxiv_code": [],
+   "comment": "Project page: https://www.di.ens.fr/willow/research/plami/",
+   "abstract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention.",
+   "ai_summary": "PLAMI is an agentic framework that plans, monitors, and intervenes with a frozen vision-language-action policy to improve long-horizon robot task success while reducing inference cost."
   },
   {
    "id": "2612.18396",
