@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "papers": [
   {
    "id": "2612.28817",
    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-   "upvotes": 80,
+   "upvotes": 83,
    "hf_date": "2026-12-18",
    "published": "2026-12-18",
    "topics": [
@@ -114,7 +114,7 @@
   {
    "id": "2612.29072",
    "title": "PEAR-Go: Learning to Use Robots Efficiently",
-   "upvotes": 43,
+   "upvotes": 47,
    "hf_date": "2026-12-18",
    "published": "2026-12-18",
    "topics": [],
@@ -409,6 +409,31 @@
    "ai_summary": "ActAlign learns action-aware representations by aligning vision-language model representations with action embeddings and sharing an action decoder with a diffusion action head, improving vision-language-action model performance and generalization."
   },
   {
+   "id": "2612.29142",
+   "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
+   "upvotes": 17,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-18",
+   "topics": [
+    "control"
+   ],
+   "authors": [
+    "Advait Gupta",
+    "Hasin Us Sami",
+    "Basak Guler",
+    "Hang Qiu",
+    "Srikanth Krishnamurthy",
+    "Amit Roy-Chowdhury"
+   ],
+   "organization": "UCR Vision and Learning Group",
+   "github": "https://github.com/UCR-Vision-and-Learning-Group/EMCoP",
+   "project": "https://ucr-vision-and-learning-group.github.io/EMCoP/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Cooperative perception helps connected agents understand their surroundings by exchanging information from different viewpoints. Existing cooperative perception methods often optimize sharing for individual perception tasks. However, agents need to run multiple tasks simultaneously to support safety-critical decisions such as path planning and obstacle avoidance. For instance, combining a surrounding object's position, its expected movement and road layout helps an agent plan a feasible path. A naive extension of state-of-the-art frameworks would be to exchange information for all tasks independently, imposing heavy strain on shared bandwidth. However, tasks can provide overlapping information: e.g., detection and segmentation can both indicate that a region is occupied. If either provides enough information to plan around it, sharing additional features from both may improve their separate predictions without improving the path. Motivated by this insight, we introduce EMCoP, an Efficient Multi-task Cooperative Perception framework that trains a single reinforcement-learning policy to consider all tasks together when deciding how much information each task should share in the current scene. By evaluating the decision space through its effect on the agent's planned path, the policy learns which combinations keep path errors and collisions low while minimizing communication. EMCoP further reduces communication by identifying recurring situations where recently received information remains sufficient. We evaluate EMCoP in cooperative driving on V2X-Sim. Extensive experiments demonstrate that EMCoP is able to reduce communication volume by up to 73% relative to full sharing, where every agent broadcasts all task information without selection.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.24999",
    "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
    "upvotes": 17,
@@ -451,28 +476,28 @@
    "ai_summary": "Dexterous manipulation systems can be organized into task decision-making, motion generation, and contact execution layers, with contact execution and contact data emerging as the key bottleneck for future progress."
   },
   {
-   "id": "2612.29142",
-   "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
+   "id": "2612.25719",
+   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
    "upvotes": 16,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-18",
+   "hf_date": "2026-12-17",
+   "published": "2026-12-17",
    "topics": [
-    "control"
+    "perception"
    ],
    "authors": [
-    "Advait Gupta",
-    "Hasin Us Sami",
-    "Basak Guler",
-    "Hang Qiu",
-    "Srikanth Krishnamurthy",
-    "Amit Roy-Chowdhury"
+    "Guohao Huo",
+    "Zeyu Zhang",
+    "Jia Li",
+    "Hao Tang"
    ],
-   "organization": "UCR Vision and Learning Group",
-   "github": "https://github.com/UCR-Vision-and-Learning-Group/EMCoP",
-   "project": "https://ucr-vision-and-learning-group.github.io/EMCoP/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Cooperative perception helps connected agents understand their surroundings by exchanging information from different viewpoints. Existing cooperative perception methods often optimize sharing for individual perception tasks. However, agents need to run multiple tasks simultaneously to support safety-critical decisions such as path planning and obstacle avoidance. For instance, combining a surrounding object's position, its expected movement and road layout helps an agent plan a feasible path. A naive extension of state-of-the-art frameworks would be to exchange information for all tasks independently, imposing heavy strain on shared bandwidth. However, tasks can provide overlapping information: e.g., detection and segmentation can both indicate that a region is occupied. If either provides enough information to plan around it, sharing additional features from both may improve their separate predictions without improving the path. Motivated by this insight, we introduce EMCoP, an Efficient Multi-task Cooperative Perception framework that trains a single reinforcement-learning policy to consider all tasks together when deciding how much information each task should share in the current scene. By evaluating the decision space through its effect on the agent's planned path, the policy learns which combinations keep path errors and collisions low while minimizing communication. EMCoP further reduces communication by identifying recurring situations where recently received information remains sufficient. We evaluate EMCoP in cooperative driving on V2X-Sim. Extensive experiments demonstrate that EMCoP is able to reduce communication volume by up to 73% relative to full sharing, where every agent broadcasts all task information without selection.",
+   "organization": null,
+   "github": null,
+   "project": "https://aigeeksgroup.github.io/SurgKit",
+   "arxiv_code": [
+    "https://github.com/AIGeeksGroup/SurgKit"
+   ],
+   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
+   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
    "ai_summary": null
   },
   {
@@ -531,60 +556,9 @@
    "ai_summary": null
   },
   {
-   "id": "2612.25719",
-   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
-   "upvotes": 15,
-   "hf_date": "2026-12-17",
-   "published": "2026-12-17",
-   "topics": [
-    "perception"
-   ],
-   "authors": [
-    "Guohao Huo",
-    "Zeyu Zhang",
-    "Jia Li",
-    "Hao Tang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://aigeeksgroup.github.io/SurgKit",
-   "arxiv_code": [
-    "https://github.com/AIGeeksGroup/SurgKit"
-   ],
-   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
-   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.24835",
-   "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
-   "upvotes": 14,
-   "hf_date": "2026-12-16",
-   "published": "2026-12-16",
-   "topics": [
-    "manipulation",
-    "world-models"
-   ],
-   "authors": [
-    "Pingxin Ku",
-    "Runze Lv",
-    "Siyuan Chen",
-    "Jiahong Zhang",
-    "Irvine Lu",
-    "Xinlei Yi"
-   ],
-   "organization": "DexGEM Lab",
-   "github": null,
-   "project": "https://anneal.dex-gem.com",
-   "arxiv_code": [],
-   "comment": "25 pages, 8 figures, 7 tables. Technical report. Project page: https://anneal.dex-gem.com",
-   "abstract": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.28983",
    "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
-   "upvotes": 13,
+   "upvotes": 14,
    "hf_date": "2026-12-18",
    "published": "2026-12-18",
    "topics": [
@@ -617,6 +591,32 @@
    "comment": "Project page: https://zoushilong1024.github.io/Pelican-Sim2.0/",
    "abstract": "Scaling embodied intelligence requires extensive interaction with the physical world, yet collecting robot experiences and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, but extending them from localized manipulation to open-world settings requires composable control, learning from heterogeneous supervision, and persistent scene context. We introduce Pelican-Sim 2.0, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation. We represent global movement and local manipulation as composable visual action videos and model their coupled consequences with a three-stream diffusion transformer. A three-stage training strategy progressively adapts visual dynamics to general and embodied videos, learns factorized controls through cross-domain multi-task supervision, and models their coupled effects using jointly annotated mobile-manipulation trajectories. Our Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to guide generation beyond the recent observation window. Benefiting from these designs, Pelican-Sim 2.0 ranks first among the compared models on WorldOracle (SV Score on Core, Policy, and Long), WorldSimProbe (RMFA on RoboTwin T2 and T3), and HTEWorld (EWMScore), and leads the official TriWorldBench rankings for tri-view consistency (87.68) and task alignment (87.65). Its SV Score exceeds that of the best listed baseline by 5.53 to 10.53 points across the five WorldOracle settings. Its EWMScore of 64.50 surpasses WEM (Wan2.2) by 3.02 points. We will release our training code and model weights.",
    "ai_summary": "Pelican-Sim 2.0 is a unified world model simulator that predicts visual outcomes of actions or instructions across navigation, driving, manipulation, and mobile manipulation using composable action videos, a three-stream diffusion transformer, staged training, and keyframe memory to achieve top benchmark results."
+  },
+  {
+   "id": "2612.24835",
+   "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+   "upvotes": 14,
+   "hf_date": "2026-12-16",
+   "published": "2026-12-16",
+   "topics": [
+    "manipulation",
+    "world-models"
+   ],
+   "authors": [
+    "Pingxin Ku",
+    "Runze Lv",
+    "Siyuan Chen",
+    "Jiahong Zhang",
+    "Irvine Lu",
+    "Xinlei Yi"
+   ],
+   "organization": "DexGEM Lab",
+   "github": null,
+   "project": "https://anneal.dex-gem.com",
+   "arxiv_code": [],
+   "comment": "25 pages, 8 figures, 7 tables. Technical report. Project page: https://anneal.dex-gem.com",
+   "abstract": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
+   "ai_summary": null
   },
   {
    "id": "2612.24235",
@@ -867,6 +867,33 @@
    "ai_summary": "Self-Shot enables a robot-use agent to build and refine its own in-context demonstrations from deployment experience, improving task progress without expert data, rewards, success signals, simulator state, or weight updates."
   },
   {
+   "id": "2612.28528",
+   "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+   "upvotes": 7,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-18",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Jin Li",
+    "Yijun Shen",
+    "Mingxi Huang",
+    "Boyao Yang",
+    "Jingheng Ma",
+    "Zhiwei Yu",
+    "Sen Cui",
+    "Changshui Zhang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://jinnnn.dev/a2-jepa/",
+   "arxiv_code": [],
+   "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
+   "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
+   "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
+  },
+  {
    "id": "2612.15111",
    "title": "AGX Cave: A Physics-Based Learning Framework for Autonomous Heavy Machinery and Mobile Robots",
    "upvotes": 7,
@@ -892,33 +919,6 @@
    "comment": "21 pages, 16 figures. Code: https://github.com/Algoryx/agxcave",
    "abstract": "Robot learning for machines operating in complex physical environments requires simulation of coupled dynamics, contact, and material deformation. Integrating such models into learning environments, however, demands expertise in both computational physics and robotics. AGX Cave is a framework that connects physics-based simulation with configurable robot-learning environments. Built on AGX Dynamics and OpenPLX, it separates reusable physical models and robot assets from scene composition, task definitions, and learning workflows. The framework supports articulated machines interacting with objects and deformable terrain, as illustrated through RL and imitation learning in applications ranging from robotic manipulation and locomotion to forestry, space robotics, and excavation. In simulation, excavation experiments show how soil properties affect learned bucket-filling behaviour and rock-capturing success. For repeated truck loading, a high-level policy selects among independently trained RL policies to solve a long-horizon task in which each scoop reshapes the pile for the next. For humanoid locomotion, training on yielding ground produces a gait better adapted to changes in support as the foot deforms the ground. AGX Cave thus provides a common framework for investigating robot learning in settings where physical interactions are central to the task.\n  AGX Cave is open source on GitHub: https://github.com/Algoryx/agxcave",
    "ai_summary": null
-  },
-  {
-   "id": "2612.28528",
-   "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
-   "upvotes": 6,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-18",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Jin Li",
-    "Yijun Shen",
-    "Mingxi Huang",
-    "Boyao Yang",
-    "Jingheng Ma",
-    "Zhiwei Yu",
-    "Sen Cui",
-    "Changshui Zhang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://jinnnn.dev/a2-jepa/",
-   "arxiv_code": [],
-   "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
-   "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
-   "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
   },
   {
    "id": "2612.18396",
@@ -979,6 +979,37 @@
    "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
    "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
    "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
+  },
+  {
+   "id": "2612.29367",
+   "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+   "upvotes": 5,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-18",
+   "topics": [
+    "world-models",
+    "control"
+   ],
+   "authors": [
+    "Shuhong Zheng",
+    "Sushant Veer",
+    "Thomas Tian",
+    "Han Qi",
+    "Yulong Cao",
+    "Chaowei Xiao",
+    "Yan Wang",
+    "Igor Gilitschenski",
+    "Boris Ivanovic",
+    "Marco Pavone",
+    "Xinshuo Weng"
+   ],
+   "organization": "NVIDIA",
+   "github": null,
+   "project": "https://zsh2000.github.io/dangerworld/",
+   "arxiv_code": [],
+   "comment": "32 pages, 17 figures, Project Page: https://zsh2000.github.io/dangerworld/",
+   "abstract": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at https://zsh2000.github.io/dangerworld/.",
+   "ai_summary": "A controllable safety-critical world model generates safe and unsafe driving futures from visual history, ego meta-action, and safety labels, enabling safety benchmarking and policy fine-tuning that reduces unsafe behaviors."
   },
   {
    "id": "2612.17766",
