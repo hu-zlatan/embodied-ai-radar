@@ -75,9 +75,9 @@ _视觉-语言-动作模型与通用机器人策略。_ [在网站上查看与�
 - ⭐ **[A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation](https://arxiv.org/abs/2611.29338)** (2026) — nanoAstra 用可复用参数化原语表示机器人行为为语义步骤，并以机器人专用系统提示约束输出到结构化动作空间（能力保持 SFT）；在 5000 多小时机器人数据与通用 VQA 上训练。报告 RoboTwin 2.0 随机基准零样本 17.8%（显著超过先进 VLA/WAM 与同规模 VLM），单卡推理快于动作执行、流水线使机器人闲置时间从 35.0% 降到 6.9%。 · [代码](https://github.com/Hugo-AGI/nanoAstra) · [项目页](https://nanoastra.github.io)
 - ⭐ **[Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization](https://arxiv.org/abs/2601.12993)** (2026) — CoRL 2026 Oral。跨形态 VLA，把人类交互轨迹当作通用“母语”，在 UniHand-2.0 上预训练：超过 3.5 万小时多模态数据，覆盖 30 种机器人形态。 · [代码](https://github.com/BeingBeyond/Being-H) · [项目页](https://research.beingbeyond.com/being-h05)
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight。分析 VLA 模型为何难以完成接触丰富的操作任务，并区分两类失败模式：难以输出接触时所需微小修正动作的精度失败，以及力失败。
-- ⭐ **[EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference](https://arxiv.org/abs/2607.12659)** (2026) — EagleVLA：面向 Jetson Orin 等低功耗机载设备的 VLA 异步推理方法，针对异步执行带来的感知-执行错位与反应慢两个问题；CoRL 2026 Spotlight，曾用名 Jetson-PI。 · [代码](https://github.com/PKU-SEC-Lab/EagleVLA)
+- ⭐ **[DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037)** (2026) — 让 VLA/WAM 动作专家直接从零嵌入一步预测动作块，省去多步去噪迭代；动作专家提速 7.7–9.5 倍，在 LIBERO、RoboTwin 及四项真机 Franka 任务上与十步 Flow Matching 持平。 · [代码](https://github.com/iPPLab/DirectAct)
 
-**[查看全部 402 条 →](lists/vla.zh-CN.md)**
+**[查看全部 404 条 →](lists/vla.zh-CN.md)**
 
 <a id="manipulation"></a>
 ### 操作与灵巧手
@@ -106,7 +106,8 @@ _触觉传感器、触觉表征与接触丰富的控制。_ [在网站上查看�
 
 - ⭐⭐⭐ **[DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation](https://arxiv.org/abs/2005.14679)** (2020) — 低成本、紧凑的 GelSight 式指尖传感器，让视触觉传感器得以普及。 · [代码](https://github.com/facebookresearch/digit-interface)
 - ⭐ **[Learning Heterogeneous Tactile Representation for General Dexterous Manipulation](https://arxiv.org/abs/2611.12806)** (2026) — LingBot-Touch 为压阻式、磁式和视触觉等不同触觉传感器学习统一表征，且易于扩展到新传感器。其触觉 token 可即插即用地接入扩散策略和 VLA（π0.5、LingBot-VLA），报告在仿真和多种真实平台上提升灵巧操作。 · [代码](https://github.com/Robbyant/lingbot-touch) · [项目页](https://technology.robbyant.com/lingbot-touch)
-- ⭐ **[Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532)** (2026) — TouchCompass 在三个时间尺度闭合触觉回路：慢速视触觉世界动作模型联合预测未来画面、触觉与动作；快速模块用实时触觉纠正当前动作；中间模块把实时触觉与纠正聚合成交互状态、调制下一动作块的去噪。配套 TouchAtlas 数据集含 32,081 条轨迹、105 个任务、26 类接触行为；真机平均任务分 73.75，比最强基线高 23 分，加入 TouchAtlas 预训练后 79.75。 · [项目页](https://bl9cksheep.github.io/touch-in-the-loop/)
+- ⭐ **[RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures](https://arxiv.org/abs/2612.24575)** (2026) — 基于 UniVTAC 构建的视触觉操作鲁棒性基准，系统评测触觉传感器失效与异常观测下的策略退化，附 30 页技术报告、交互式演示页与完整开源代码。 · [代码](https://github.com/yanglei18/RoboTouch) · [项目页](https://yanglei18.github.io/RoboTouch-Project/)
+- ⭐ **[Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532)** (2026) — TouchCompass 在三个时间尺度闭合触觉回路：慢速视触觉世界动作模型联合预测未来画面、触觉与动作；快速模块用实时触觉纠正当前动作；中间模块把实时触觉与纠正聚合成交互状态、调制下一动作块的去噪。配套 TouchAtlas 数据集含 32,081 条轨迹、105 个任务、26 类接触行为；真机平均任务分 73.75，比最强基线高 23 分，加入 TouchAtlas 预训练后 79.75。 · [代码](https://github.com/bl9cksheep/touch-in-the-loop-code) · [项目页](https://bl9cksheep.github.io/touch-in-the-loop/)
 - ⭐ **[Visible Touch: Rendering Contact for Visuomotor Policies](https://arxiv.org/abs/2609.14156)** (2026) — CoRL 2026 Spotlight。通过渲染接触信息把触觉带入基于图像的视觉运动策略，针对现有方法需要专用触觉硬件、独立触觉编码器或非图像主干，难以与预训练 2D 视觉表征策略兼容的问题。 · [代码](https://github.com/qaz1678249/visibletouch) · [项目页](https://visibletouch.github.io/)
 - **[DexFIT: Force Informed Transfer for Dexterous Manipulation using Kinematically Isomorphic Tactile Glove](https://arxiv.org/abs/2612.10136)** (2026) — 16 自由度运动学同构触觉手套免重定向实时传递人手指尖力；结合自适应力控与无视觉 Diffusion Policy，在真机拧灯泡任务实现 100% 完成率且耗时降 36.8%。 · [项目页](https://jaylee00.github.io/Dex-FIT/)
 - **[SHEAR: Shaping Contact-Rich Assembly Policies with 1-DOF Compressive Force Feedback at Demonstration Time](https://arxiv.org/abs/2612.16675)** (2026) — SpaceMouse 没有力反馈，演示因此抓不住力调节行为。SHEAR 用一个开源、约 50 美元的单自由度压缩力旋钮扩展它：把接触力投影到指令运动方向、以阻力形式反馈，同时旋钮决定推进量，闭合成动觉回路。在紧配合高摩擦的轴孔插入中，用 10 分钟采集的 30 条 SHEAR 演示微调仿真策略，成功率比 SpaceMouse 演示高 25% 且接触力更低，跨未见尺寸与截面接触状态仍有效；策略停滞率降 40%。 · [项目页](https://jdi-5701.github.io/SHEAR)
@@ -115,9 +116,8 @@ _触觉传感器、触觉表征与接触丰富的控制。_ [在网站上查看�
 - **[TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining](https://arxiv.org/abs/2612.07347)** (2026) — 无需成对接触数据的触觉重定向：把人类手套与机械手的传感器布局配准到同一 MANO 曲面，用自监督的传感器内 Transformer 锐化接触足迹，再用单调校准器对齐响应量级；冻结的模型即可把人类触觉迁移到未见过的异构电子皮肤，恢复细粒度接触并抑制跨指串扰，少示教下也能改善闭环操作。 · [项目页](https://touchhub2027.github.io/)
 - **[Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632)** (2026) — 以单条人类 RGB-D 示范与触觉监督为代码即策略智能体提供物理落地：先从示范恢复操作阶段与关键接触关系，再以触觉模式为先验合成阶段监督器并编译成本地程序；执行时把触觉编码为接触模式，监测接触、有界调整并触发阶段切换，无需再调用基础模型。报告在 6 个真机与 20 个仿真任务上平均成功率超过所有基线。 · [项目页](https://iairplane.github.io/tactile_agent_page/)
 - **[Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086)** (2026) — 10.5B 的世界动作模型同时预测未来外观、3D 几何、语义特征、触觉与动作：触觉专家经混合 Transformer 接入且触觉为可选输入，ODE 解码器单次前向生成动作块。报告 UniVTAC 90.3%、OpenViTac 77.1%；真机 USB 与网线插入成功率 90%/80%，π0.5 仅 23%/13%，去掉触觉降到 30%/27%。 · [项目页](https://roboforce-ai.github.io/contact-wam/)
-- **[HapTwin: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction](https://arxiv.org/abs/2611.41593)** (2026) — 只用一次自然手部交互（RGB-D 加指尖力传感器）重建带力学的铰接物体数字孪生：实测力、接触与逐帧位姿共同拟合物体专属关节阻力规律，涵盖摩擦、卡扣与弹簧。在四个真实物体的九次交互中接触力 RMSE 平均降低约 66%。 · [项目页](https://tt-232.github.io/HapTwin/)
 
-**[查看全部 95 条 →](lists/tactile.zh-CN.md)**
+**[查看全部 96 条 →](lists/tactile.zh-CN.md)**
 
 <a id="locomotion"></a>
 ### 运动控制与人形机器人
@@ -157,7 +157,7 @@ _学习的动力学模型、视频世界模型、世界动作模型（WAM）与�
 - ⭐ **[Chunk-wise Model-based Policy Optimization](https://arxiv.org/abs/2610.14564)** (2026) — CoRL 2026 Spotlight。将分块世界模型用作训练期可微评估器的模型式强化学习，针对累积误差、推理延迟与 BPTT 不稳定问题。 · [代码](https://github.com/song-wx/CMPO) · [项目页](https://song-wx.github.io/cmpo.github.io/)
 - ⭐ **[DreamX: Video Diffusion Model is a Universal Latent Action Learner](https://arxiv.org/abs/2611.05377)** (2026) — 复用预训练视频扩散模型提取紧凑潜动作（每帧 1,200 压到 4 个 token），作为人、机器人和不同环境之间的共享接口，并支持零示教动作迁移。 · [代码](https://github.com/cvlab-kaist/DreamX) · [项目页](https://cvlab-kaist.github.io/DreamX/)
 
-**[查看全部 230 条 →](lists/world-models.zh-CN.md)**
+**[查看全部 232 条 →](lists/world-models.zh-CN.md)**
 
 <a id="navigation"></a>
 ### 导航与具身智能体
@@ -270,14 +270,14 @@ _大规模机器人数据集、第一视角数据与评测基准。_ [在网站�
 - ⭐ **[AIRIS: Benchmarking Social Embodied Intelligence in Egocentric Streaming Videos](https://arxiv.org/abs/2611.34347)** (2026) — 因果流式社交具身基准：357 段第一视角视频上 8,000 个专家标注问题，按“注意-意图-反应-交互”时间锚定，每个查询只给当时可用的观测前缀，决策感知指标奖励恰当的等待与完整反应、惩罚过早表态。评测 45 个模型发现能力碎片化且时间校准差：模型常在证据不足时猜意图，也难以在同一回合内对齐介入时机、动作域与具体执行。 · [代码](https://github.com/AIRIS-bench/AIRIS) · [项目页](https://airis-bench.github.io/)
 - ⭐ **[BEAKER: An Expert-Curated Benchmark for Embodied Brains in Self-Driving Chemical Laboratories](https://arxiv.org/abs/2611.06911)** (2026) — 1000 道专家整理的题目、11 种图像和视频任务，检验多模态大模型能否担任自动化化学实验室的“大脑”：可供性、轨迹、仪器搭建、安全与步骤推理。
 - ⭐ **[Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners](https://arxiv.org/abs/2612.17541)** (2026) — CollaParte 基准评测非受控搭档停顿/变速下的策略鲁棒性，定位 π0.5 成功率暴跌源于 action chunking 动作泄漏；提出 Fermata 三种修复方案将真机 8s 停顿成功率从 22% 提至 50%。 · [代码](https://github.com/worv-ai/collaparte) · [项目页](https://worv-ai.github.io/collaparte/)
+- ⭐ **[Flint: Benchmarking Embodied Fluid Intelligence](https://arxiv.org/abs/2612.29393)** (2026) — Apple 与 Stanford 推出的具身流体智力基准，含 283 个第一视角 3D 物理谜题；前沿模型 6 个月内解题率从 25.6% 跃升至 98.1%（人类平均 92.9%），开源环境与评测代码。 · [代码](https://github.com/apple-aiml-research/ml-flint) · [项目页](https://apple-aiml-research.github.io/ml-flint/)
 - ⭐ **[Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation](https://arxiv.org/abs/2611.26444)** (2026) — 30 个仿真操作任务、三档难度、Clean/Random 两种场景（180 配置），分为 Mind（决策）、Act（执行）与 Mind2Act（闭环组合）三个视角，并带失败归因诊断。最强 agent 的 Mind 52.7%、Act 39.0%，但 Mind2Act 仅 12.0%——推理与执行的组合是核心开放问题。 · [代码](https://github.com/Mind2Act/Mind2Act_World) · [项目页](https://mind2act-world.com/)
 - ⭐ **[PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities](https://arxiv.org/abs/2611.39720)** (2026) — 来自 40 名志愿者、8 类日常活动场景的五模态同步数据集：全身动捕（含手指关节）、表面肌电、双目眼动、可穿戴 IMU 与指端压力阵列，统一以 100 Hz 对齐，含 7,300 余个标注动作片段，并提供跨模态基准任务。 · [项目页](https://scut-hai.github.io/PULSE/)
 - ⭐ **[PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://arxiv.org/abs/2612.00725)** (2026) — 面向多模态大模型的 3D 密室逃脱交互基准（94 关、六类能力、四档难度）：线索集中时前沿模型逃脱率可达 81.8%，一旦需要大规模探索并在复杂谜题间切换就跌到 9.1%，而人类全部通关。轨迹诊断显示模型常看不出动作在物理上失败、难以维持多阶段计划；作者提出的 CoordMem 只重新呈现任务相关证据，使逃脱率提升 4.2%，而全量记忆无增益。 · [代码](https://github.com/r1234chen/PuzzleMixEscape) · [项目页](https://r1234chen.github.io/PuzzleMixEscape/)
 - ⭐ **[What Are We Actually Benchmarking in Robot Manipulation?](https://arxiv.org/abs/2606.04233)** (2026) — CoRL 2026 Oral。用捷径可解、统计不显著、渐进过拟合、数据来源依赖四种失效模式审计 LIBERO、CALVIN、SimplerEnv、RoboCasa 和 RoboTwin 2.0；其中 LIBERO 与 CALVIN 未通过多项诊断。 · [代码](https://github.com/ripl/ManipulationBenchmarkAudit) · [项目页](https://ripl.github.io/manipulation_benchmark_audit/)
 - ⭐ **[Who Moved the Robot? Humanoid Datasets Remember Their Operators](https://arxiv.org/abs/2612.08583)** (2026) — 把人动作重定向到人形机器人未必能匿名化操作者：在 BONES-SEED（522 名操作者、14.2 万条序列）上，重定向后的 Unitree G1 轨迹可 96.0% 判断性别、97.2% Top-1 重识别操作者；未见过的操作者上性别仍有 83.4%，年龄/身高/体重回归中位误差 2.1 岁、3.9 cm、5.3 kg。作者提出 UNVEIL 图网络度量并解释这种泄漏，指出其源于关节速度与活动范围等个体运动动力学。 · [项目页](https://unveil-humanoid-operators.github.io/)
-- ⭐ **[WireCraft: A Simulation Benchmark for Industrial DLO Manipulation](https://arxiv.org/abs/2606.18097)** (2026) — CoRL 2026 Spotlight。面向工业装配中线缆等可变形线状物体（DLO）的仿真基准，针对现有基准绑定特定硬件、缺少模块化可定制任务资产等问题。
 
-**[查看全部 183 条 →](lists/datasets.zh-CN.md)**
+**[查看全部 184 条 →](lists/datasets.zh-CN.md)**
 
 <a id="hardware"></a>
 ### 硬件与开源机器人
