@@ -28,6 +28,29 @@
 | 精选索引（见下方与网站）· 从每日论文中挑选的精选（[Atom 订阅](https://embodied-ai-radar.com/picks.xml)，每天几篇，中英双语） | 每周多次 |
 | [每周精选](digest/) | 每周 |
 
+## AI Agent 与 MCP 接入
+
+具身智能雷达内置**零依赖 stdio MCP Server**（`scripts/radar_mcp.py`，仅需 Python 3.10+ 标准库），并提供 [`llms.txt`](https://embodied-ai-radar.com/llms.txt)、[`latest.md`](https://embodied-ai-radar.com/latest.md)、[按月分片 JSON API](https://embodied-ai-radar.com/api/v1/manifest.json) 与 [`skill/SKILL.md`](skill/SKILL.md)，已收录于 [Glama MCP 目录](https://glama.ai/mcp/servers/hu-zlatan/embodied-ai-radar)。
+
+- **内置 4 个工具**：`radar_search`（中英双语检索 2,000+ 精选与每日 arXiv 论文）、`radar_trending`（最新精选、HF 热门论文与飙升代码仓）、`radar_paper_detail`（按月分片秒查单篇论文详情）、`radar_daily_feed`（每日 arXiv `cs.RO` 新论文流）。
+
+**Claude Desktop / Cursor / Claude Code 配置（本地零依赖运行）：**
+```json
+{
+  "mcpServers": {
+    "embodied-ai-radar": {
+      "command": "python3",
+      "args": ["/path/to/embodied-ai-radar/scripts/radar_mcp.py"]
+    }
+  }
+}
+```
+
+**或通过 Gemini CLI 扩展一键安装：**
+```bash
+gemini extensions install https://github.com/hu-zlatan/embodied-ai-radar
+```
+
 ## 精选索引
 
 **推荐星级：** ⭐⭐⭐ 必读（每个主题最多一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐 · 无星 = 值得了解。每个主题先列出有星条目，再列最新精选，点击“查看全部”打开完整列表。由 [`data/curated/`](data/curated) 自动生成——请修改 YAML，而不是这些列表。

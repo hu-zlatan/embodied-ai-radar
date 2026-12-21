@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.hu-zlatan/embodied-ai-radar -->
 # Embodied AI Radar · 具身智能雷达
 
 **A bilingual (English / [中文](README.zh-CN.md)), always-fresh map of embodied AI and robot learning.**
@@ -6,6 +7,7 @@ Hand-verified papers, code, datasets, simulators and hardware with one-line take
 ### 🌐 [Open the website → embodied-ai-radar.com](https://embodied-ai-radar.com/)
 
 [![Website](https://img.shields.io/badge/website-live-0f6fde)](https://embodied-ai-radar.com/)
+[![Glama MCP Server](https://img.shields.io/badge/MCP-Glama-10b981)](https://glama.ai/mcp/servers/hu-zlatan/embodied-ai-radar)
 [![Daily arXiv intake](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/intake.yml/badge.svg)](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/intake.yml)
 [![Verified links](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/verify.yml/badge.svg)](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/verify.yml)
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey)](LICENSE-DATA.md)
@@ -32,6 +34,33 @@ Hand-verified papers, code, datasets, simulators and hardware with one-line take
 | Daily arXiv feed ([site](https://embodied-ai-radar.com/feed.html) · [Atom](https://embodied-ai-radar.com/feed.xml); one Atom feed per topic, e.g. [VLA](https://embodied-ai-radar.com/topics/vla.xml)) | every day, automatically |
 | Curated index (below and on the site) · agent picks from the daily feed ([Atom](https://embodied-ai-radar.com/picks.xml), a few a day, bilingual) | several times a week |
 | [Weekly digest](digest/) | weekly |
+
+## AI Agents & MCP Server
+
+Embodied AI Radar ships a **zero-dependency stdio MCP server** (`scripts/radar_mcp.py`, Python 3.10+ stdlib only) alongside [`llms.txt`](https://embodied-ai-radar.com/llms.txt), [`latest.md`](https://embodied-ai-radar.com/latest.md), [sharded JSON API](https://embodied-ai-radar.com/api/v1/manifest.json), and [`skill/SKILL.md`](skill/SKILL.md). Listed on [Glama MCP Directory](https://glama.ai/mcp/servers/hu-zlatan/embodied-ai-radar).
+
+- **Tools**: `radar_search` (bilingual EN/ZH search across 2,000+ curated & daily arXiv papers), `radar_trending` (latest picks, HF Daily Papers & rising repos), `radar_paper_detail` (fast lookup via monthly `/api/v1/by-arxiv/<YYMM>.json` shards), and `radar_daily_feed` (daily arXiv `cs.RO` intake).
+
+**Claude Desktop / Cursor / Claude Code (`mcp.json`) — local script (zero install):**
+```json
+{
+  "mcpServers": {
+    "embodied-ai-radar": {
+      "command": "python3",
+      "args": ["/path/to/embodied-ai-radar/scripts/radar_mcp.py"]
+    }
+  }
+}
+```
+
+**Or via `uvx` (once published to PyPI) / Gemini CLI extension:**
+```bash
+# Run via uvx
+uvx embodied-ai-radar-mcp
+
+# Install as a Gemini CLI extension
+gemini extensions install https://github.com/hu-zlatan/embodied-ai-radar
+```
 
 ## Topics
 

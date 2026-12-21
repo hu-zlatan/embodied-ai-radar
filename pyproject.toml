@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodied-ai-radar-mcp"
+version = "1.0.0"
+description = "Zero-dependency stdio MCP server & CLI for Embodied AI Radar (2,000+ curated robotics/VLA papers & daily arXiv cs.RO feed)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "hu-zlatan" }]
+keywords = ["mcp", "embodied-ai", "robotics", "vla", "arxiv", "ai-agent"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://embodied-ai-radar.com/"
+Repository = "https://github.com/hu-zlatan/embodied-ai-radar"
+Documentation = "https://embodied-ai-radar.com/llms.txt"
+
+[project.scripts]
+embodied-ai-radar-mcp = "radar_mcp:main"
+
+[tool.setuptools]
+py-modules = ["radar_mcp"]
+
+[tool.setuptools.package-dir]
+"" = "scripts"
