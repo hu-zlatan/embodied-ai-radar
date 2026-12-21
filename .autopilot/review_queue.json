@@ -4,7 +4,7 @@
   {
    "id": "2612.21936",
    "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
-   "upvotes": 113,
+   "upvotes": 117,
    "hf_date": "2026-12-17",
    "published": "2026-12-15",
    "topics": [
@@ -380,6 +380,31 @@
    "ai_summary": null
   },
   {
+   "id": "2612.25719",
+   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
+   "upvotes": 17,
+   "hf_date": "2026-12-17",
+   "published": "2026-12-17",
+   "topics": [
+    "perception"
+   ],
+   "authors": [
+    "Guohao Huo",
+    "Zeyu Zhang",
+    "Jia Li",
+    "Hao Tang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://aigeeksgroup.github.io/SurgKit",
+   "arxiv_code": [
+    "https://github.com/AIGeeksGroup/SurgKit"
+   ],
+   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
+   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.24999",
    "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
    "upvotes": 17,
@@ -420,31 +445,6 @@
    "comment": "https://sage-physicalai.github.io/dexmanip_survey.github.io/",
    "abstract": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and existing surveys have rarely examined them from a system perspective. This survey divides a dexterous manipulation system into System~2 for task decision-making, System~1 for motion generation, and System~0 for contact execution. We review representative methods at each layer and the interfaces linking adjacent layers, then examine how task annotations, motion trajectories and contact data support training at each layer. On this basis, we put forward three views: a dexterous manipulation system should be layered by responsibility and feedback-loop structure, with System~1 and System~0 separated by the interaction-feedback loop and System~2 and System~1 separated by responsibility; the capability bottleneck of dexterous manipulation is moving down from task understanding at the upper layers to contact execution at the lowest layer; and contact data will become the key resource constraining further progress. Finally, we discuss the construction of a reusable contact-execution layer and the corresponding data and evaluation infrastructure, with the aim of informing future research.",
    "ai_summary": "Dexterous manipulation systems can be organized into task decision-making, motion generation, and contact execution layers, with contact execution and contact data emerging as the key bottleneck for future progress."
-  },
-  {
-   "id": "2612.25719",
-   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
-   "upvotes": 16,
-   "hf_date": "2026-12-17",
-   "published": "2026-12-17",
-   "topics": [
-    "perception"
-   ],
-   "authors": [
-    "Guohao Huo",
-    "Zeyu Zhang",
-    "Jia Li",
-    "Hao Tang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://aigeeksgroup.github.io/SurgKit",
-   "arxiv_code": [
-    "https://github.com/AIGeeksGroup/SurgKit"
-   ],
-   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
-   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
-   "ai_summary": null
   },
   {
    "id": "2612.14252",
@@ -550,6 +550,47 @@
    "comment": "7 pages including the appendix, 4 figures, 2 tables",
    "abstract": "Recent agentic manipulation systems pair pretrained robot policies with vision-language models (VLMs) for high-level planning and failure recovery. However, even with accurate planning, execution remains bottlenecked by imprecise action proposals causing irreversible failures beyond post-hoc intervention. In this work, we propose ARISE (Action Rehearsal with Iterative Stage-wise Evolution), in which a VLM inspects each proposed tool-center-point (TCP) trajectory before execution. Using images and on-demand 3D point queries, the VLM assesses the trajectory's expected physical consequences and decides whether to execute it unchanged or revise it. To guide rehearsal, we organize natural-language instructions into a stage-structured skill tree that shares physical stage modules across tasks, specifying what to check, how to revise proposed motions, and when each stage is complete. ARISE automatically builds and evolves this tree from logged rollouts via offline recursive self-improvement (RSI), attributing failures to their causal stages, consolidating recurring corrections into shared modules, and selectively validating revisions before retaining them. After three RSI rounds, ARISE improves frozen π_{0.5} on RoboTwin 2.0 Hard to 94.2% (+17.4 pp) and InternW0-Δ on RoboDojo to 58.1% (+34.1 pp), while maintaining a skill tree with only 42% of the words in equivalent flat per-task prompts. The evolved skill tree also transfers zero-shot to unseen action sources, lifting LingBot-VLA2 to 96.0% on RoboTwin and even a frontier VLM (GPT-6.2) from 3/10 under direct control to 10/10 when rehearsing its own action proposals on a physical Franka FR3.",
    "ai_summary": "ARISE uses a vision-language model to rehearse and revise tool-center-point trajectories through a stage-structured skill tree evolved by offline recursive self-improvement, improving robot manipulation success and enabling zero-shot transfer to unseen action sources."
+  },
+  {
+   "id": "2612.28879",
+   "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+   "upvotes": 12,
+   "hf_date": "2026-12-21",
+   "published": "2026-12-18",
+   "topics": [
+    "vla",
+    "manipulation",
+    "world-models"
+   ],
+   "authors": [
+    "Zidong Wang",
+    "Bolun Wang",
+    "Zile Wang",
+    "Runjia Qian",
+    "Guanjie Chen",
+    "Fan Xie",
+    "Xiaoyang Tang",
+    "Yaokun Li",
+    "Yuhan Zhou",
+    "Xingyu Lai",
+    "Zeyu Lu",
+    "Xiangyuan Xue",
+    "Fan Wu",
+    "Yunyi Li",
+    "Zexiang Liu",
+    "Fei Kang",
+    "Mengyin An",
+    "Yaohui Wang",
+    "Wanli Ouyang",
+    "Yang Liu"
+   ],
+   "organization": "Riemann Dynamics",
+   "github": "https://github.com/WZDTHU/NativeRUA",
+   "project": "https://wzdthu.github.io/NativeRUA/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present Native-RUA, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\\% success on RoboDojo, 55.6\\% on randomized RoboTwin~2.0 scenes after clean-only training, and 84.4\\% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware.\n  Keywords: Robot-use-agent, Agentic embodied intelligence.",
+   "ai_summary": null
   },
   {
    "id": "2612.24998",
