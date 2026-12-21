@@ -4,7 +4,7 @@
   {
    "id": "2612.21936",
    "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
-   "upvotes": 117,
+   "upvotes": 130,
    "hf_date": "2026-12-17",
    "published": "2026-12-15",
    "topics": [
@@ -272,6 +272,47 @@
    "comment": "Project page: https://youngbeomyoo.github.io/LiveSpace/",
    "abstract": "Wearable assistants and embodied robots must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each query is impractical, while uniform frame sampling may miss relevant observations. Moreover, retrieving visual evidence alone may not provide the persistent spatial information needed to reason across time and changing viewpoints. We present LiveSpace, a training-free framework that combines online spatial memory construction with query-aware reasoning. As video arrives, LiveSpace uses monocular geometry and object detection to incrementally build a spatial memory of persistent 3D object instances, their spatial histories, and camera trajectories, alongside a temporal index of scene observations. At query time, a plan-retrieve-answer procedure identifies the evidence required by each question, retrieves relevant temporal windows and spatial memory readouts, and assembles them into a compact context for a frozen MLLM under a bounded answering-input budget. Experiments on UCS-Bench and OVO-S-Bench show that LiveSpace improves accuracy over uniform frame sampling with the same frozen MLLM, while supporting online memory construction at the incoming stream rate and low-latency responses. Further analyses show that temporal evidence retrieval and persistent spatial memory provide complementary benefits for spatial reasoning.",
    "ai_summary": "LiveSpace is a training-free framework that incrementally builds online spatial memory from continuous video and uses query-aware plan-retrieve-answer with a frozen MLLM to answer spatial questions accurately and with low latency."
+  },
+  {
+   "id": "2612.28879",
+   "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+   "upvotes": 20,
+   "hf_date": "2026-12-21",
+   "published": "2026-12-18",
+   "topics": [
+    "vla",
+    "manipulation",
+    "world-models"
+   ],
+   "authors": [
+    "Zidong Wang",
+    "Bolun Wang",
+    "Zile Wang",
+    "Runjia Qian",
+    "Guanjie Chen",
+    "Fan Xie",
+    "Xiaoyang Tang",
+    "Yaokun Li",
+    "Yuhan Zhou",
+    "Xingyu Lai",
+    "Zeyu Lu",
+    "Xiangyuan Xue",
+    "Fan Wu",
+    "Yunyi Li",
+    "Zexiang Liu",
+    "Fei Kang",
+    "Mengyin An",
+    "Yaohui Wang",
+    "Wanli Ouyang",
+    "Yang Liu"
+   ],
+   "organization": "Riemann Dynamics",
+   "github": "https://github.com/WZDTHU/NativeRUA",
+   "project": "https://wzdthu.github.io/NativeRUA/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present Native-RUA, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\\% success on RoboDojo, 55.6\\% on randomized RoboTwin~2.0 scenes after clean-only training, and 84.4\\% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware.\n  Keywords: Robot-use-agent, Agentic embodied intelligence.",
+   "ai_summary": null
   },
   {
    "id": "2612.23105",
@@ -550,47 +591,6 @@
    "comment": "7 pages including the appendix, 4 figures, 2 tables",
    "abstract": "Recent agentic manipulation systems pair pretrained robot policies with vision-language models (VLMs) for high-level planning and failure recovery. However, even with accurate planning, execution remains bottlenecked by imprecise action proposals causing irreversible failures beyond post-hoc intervention. In this work, we propose ARISE (Action Rehearsal with Iterative Stage-wise Evolution), in which a VLM inspects each proposed tool-center-point (TCP) trajectory before execution. Using images and on-demand 3D point queries, the VLM assesses the trajectory's expected physical consequences and decides whether to execute it unchanged or revise it. To guide rehearsal, we organize natural-language instructions into a stage-structured skill tree that shares physical stage modules across tasks, specifying what to check, how to revise proposed motions, and when each stage is complete. ARISE automatically builds and evolves this tree from logged rollouts via offline recursive self-improvement (RSI), attributing failures to their causal stages, consolidating recurring corrections into shared modules, and selectively validating revisions before retaining them. After three RSI rounds, ARISE improves frozen π_{0.5} on RoboTwin 2.0 Hard to 94.2% (+17.4 pp) and InternW0-Δ on RoboDojo to 58.1% (+34.1 pp), while maintaining a skill tree with only 42% of the words in equivalent flat per-task prompts. The evolved skill tree also transfers zero-shot to unseen action sources, lifting LingBot-VLA2 to 96.0% on RoboTwin and even a frontier VLM (GPT-6.2) from 3/10 under direct control to 10/10 when rehearsing its own action proposals on a physical Franka FR3.",
    "ai_summary": "ARISE uses a vision-language model to rehearse and revise tool-center-point trajectories through a stage-structured skill tree evolved by offline recursive self-improvement, improving robot manipulation success and enabling zero-shot transfer to unseen action sources."
-  },
-  {
-   "id": "2612.28879",
-   "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
-   "upvotes": 12,
-   "hf_date": "2026-12-21",
-   "published": "2026-12-18",
-   "topics": [
-    "vla",
-    "manipulation",
-    "world-models"
-   ],
-   "authors": [
-    "Zidong Wang",
-    "Bolun Wang",
-    "Zile Wang",
-    "Runjia Qian",
-    "Guanjie Chen",
-    "Fan Xie",
-    "Xiaoyang Tang",
-    "Yaokun Li",
-    "Yuhan Zhou",
-    "Xingyu Lai",
-    "Zeyu Lu",
-    "Xiangyuan Xue",
-    "Fan Wu",
-    "Yunyi Li",
-    "Zexiang Liu",
-    "Fei Kang",
-    "Mengyin An",
-    "Yaohui Wang",
-    "Wanli Ouyang",
-    "Yang Liu"
-   ],
-   "organization": "Riemann Dynamics",
-   "github": "https://github.com/WZDTHU/NativeRUA",
-   "project": "https://wzdthu.github.io/NativeRUA/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present Native-RUA, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\\% success on RoboDojo, 55.6\\% on randomized RoboTwin~2.0 scenes after clean-only training, and 84.4\\% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware.\n  Keywords: Robot-use-agent, Agentic embodied intelligence.",
-   "ai_summary": null
   },
   {
    "id": "2612.24998",
