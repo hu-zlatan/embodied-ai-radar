@@ -2,7 +2,7 @@
 
 _视觉-语言-动作模型与通用机器人策略。_
 
-共 404 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/vla.yaml`](../data/curated/vla.yaml) 生成，请勿直接编辑。
+共 406 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/vla.yaml`](../data/curated/vla.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/vla.html) · [English](vla.md)
 
@@ -17,6 +17,7 @@ _视觉-语言-动作模型与通用机器人策略。_
 - ⭐⭐ **[OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246)** (2024) — 基于 Llama 2 与 DINOv2/SigLIP 的 7B 开源 VLA，是 VLA 研究与 LoRA 微调的事实开源基线。 · [代码](https://github.com/openvla/openvla)
 - ⭐⭐ **[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://arxiv.org/abs/2307.15818)** (2023) — 提出 "VLA" 概念：把网络规模的视觉语言模型联合微调为输出动作 token，把语义知识迁移到机器人控制。 · [项目页](https://robotics-transformer2.github.io/)
 - ⭐ **[A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation](https://arxiv.org/abs/2611.29338)** (2026) — nanoAstra 用可复用参数化原语表示机器人行为为语义步骤，并以机器人专用系统提示约束输出到结构化动作空间（能力保持 SFT）；在 5000 多小时机器人数据与通用 VQA 上训练。报告 RoboTwin 2.0 随机基准零样本 17.8%（显著超过先进 VLA/WAM 与同规模 VLM），单卡推理快于动作执行、流水线使机器人闲置时间从 35.0% 降到 6.9%。 · [代码](https://github.com/Hugo-AGI/nanoAstra) · [项目页](https://nanoastra.github.io)
+- ⭐ **[AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning](https://arxiv.org/abs/2612.31345)** (2026) — 开源 27B RUA 训练方案：以互补工具集搭配反思微调（ReF2T）从失败节点定点回放纠错，LIBERO-PRO 达 80.9%、单轮 3.1s（提速 5–50 倍），并零样本迁移至真机 AgileX Piper 单/双臂。 · [项目页](https://auro-rua.github.io/)
 - ⭐ **[Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization](https://arxiv.org/abs/2601.12993)** (2026) — CoRL 2026 Oral。跨形态 VLA，把人类交互轨迹当作通用“母语”，在 UniHand-2.0 上预训练：超过 3.5 万小时多模态数据，覆盖 30 种机器人形态。 · [代码](https://github.com/BeingBeyond/Being-H) · [项目页](https://research.beingbeyond.com/being-h05)
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight。分析 VLA 模型为何难以完成接触丰富的操作任务，并区分两类失败模式：难以输出接触时所需微小修正动作的精度失败，以及力失败。
 - ⭐ **[DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037)** (2026) — 让 VLA/WAM 动作专家直接从零嵌入一步预测动作块，省去多步去噪迭代；动作专家提速 7.7–9.5 倍，在 LIBERO、RoboTwin 及四项真机 Franka 任务上与十步 Flow Matching 持平。 · [代码](https://github.com/iPPLab/DirectAct)
@@ -29,6 +30,7 @@ _视觉-语言-动作模型与通用机器人策略。_
 - ⭐ **[Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)** (2026) — 可商用的 30 亿参数人形 VLA：Cosmos-Reason2 主干负责推理规划，扩散 Transformer 输出电机指令。NVIDIA 称用约 20,854 小时人类第一视角视频训练。 · [项目页](https://huggingface.co/blog/nvidia/gr00t-n1-7)
 - ⭐ **[JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control](https://arxiv.org/abs/2612.10944)** (2026) — 联合嵌入预测式动作模型：每个观测编码为单一状态 token，同一个因果预测器既预测下一状态、又按语言生成动作块；部署时 0.09B 策略仅用 RGB 与语言、无需本体感觉，LIBERO 平均成功率 98.4%，比 π0.5 与 Fast-WAM 快 10.1 与 20.1 倍，0.37B 变体在 RoboTwin 2.0 达 84.64%。 · [代码](https://github.com/Mengmouxu/JAM) · [项目页](https://mengmouxu.github.io/Jam/)
 - ⭐ **[Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://arxiv.org/abs/2612.18627)** (2026) — 基于 Qwen3.8-27B 的开源实时 RUA：提出极简完备接口 Min ARI，仅靠 6.6k 仿真闭环 SFT 即可零样本迁移至 3 款真机，端到端延迟 0.89s（快于 GPT-6 Astra 10 倍以上）。 · [项目页](https://lento-1.github.io)
+- ⭐ **[Native-RUA: Learning to Use Robots Beyond Action Policies](https://arxiv.org/abs/2612.28879)** (2026) — 9B 原生 Robot-Use Agent：融合解耦 3D 空间定位、事件边界执行与在线 RL，在 RoboDojo 达 51.3%、随机化 RoboTwin 2.0 达 55.6%、LIBERO 系列均分 84.4%，并在天机双臂真机验证亚秒级闭环。 · [代码](https://github.com/WZDTHU/NativeRUA)
 - ⭐ **[Never Too Late for Force: Accelerating VLA Post-Training with Reactive Force Injection](https://arxiv.org/abs/2607.14236)** (2026) — LIFT：在以视觉为主的预训练 VLA 旁接入由力觉驱动的反应式动作专家，初始化时保持原策略输出不变，使后训练获得接触反应能力，应对遮挡、深度歧义等接触阶段难题；CoRL 2026 Spotlight。 · [代码](https://github.com/y-wng/lift) · [项目页](https://lift-policy.github.io/)
 - ⭐ **[On Agentic Manipulation Policies](https://arxiv.org/abs/2611.09892)** (2026) — 让通用 AI 模型通过参考框架 AMP1 直接指挥机械臂，无需示教，也不预置抓取技能；在 RoboLab-120 上零样本成功率 85.6%（最佳 VLA 为 49.2%），真机 108 次试验成功 104 次。 · [代码](https://github.com/apple-aiml-research/ml-amp) · [项目页](https://apple-aiml-research.github.io/ml-amp/)
 - ⭐ **[PDRVLA: A Vision-Language-Action Model with Physical Dynamics Representations](https://arxiv.org/abs/2610.37381)** (2026) — 轻量物理动力学模块从视觉-语言特征中提取“物理 token”，通过预测未来 RGB、深度和光流特征（并辅以冻结视频世界模型监督）来学习，推理时无需在线生成视频；仅用公开数据训练，报告 LIBERO 99.3%、RoboTwin 2.0 93.6%。

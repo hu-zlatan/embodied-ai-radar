@@ -441,8 +441,8 @@ def program_page(prog: dict, extra: dict, cur_by_id: dict, rec_by_id: dict, tby:
         rows = "".join(f'<li><a href="{esc(w["url"])}" rel="noopener">{esc(w["title"])}</a></li>' for w in extra["workshops"])
         parts.append(f'<h2 id="workshops">{bi(f"Workshops, Thursday, November 12 ({len(extra["workshops"])})", f"研讨会，11 月 12 日周四（{len(extra["workshops"])} 场）")}</h2>'
                      f'<p class="muted">{bi("From the", "来自")} <a href="https://www.corl.org/program/workshops" rel="noopener">{bi("official workshop page", "官方研讨会页面")}</a>. {bi("Rooms and times are on each workshop site.", "地点与时间见各研讨会网站。")}</p><ul class="tlist">{rows}</ul>')
-    return page(f"{name} program guide: sessions, posters, all {len(papers)} papers · Embodied AI Radar", "".join(parts), "../",
-                f"All {len(papers)} papers accepted at {name} by session and poster number, with arXiv, code and topic links, in English and Chinese.",
+    return page(f"{name} Accepted Papers & Code ({len(papers)} Papers) · Embodied AI Radar", "".join(parts), "../",
+                f"Browse all {len(papers)} {name} accepted papers with GitHub code, arXiv PDFs, sessions, posters, and topic tags (EN/ZH).",
                 f"venues/{PROGRAM}-program.html")
 
 
@@ -1295,7 +1295,7 @@ def build() -> int:
                    f'<a href="topics/index.html">{bi("all topics →", "全部主题 →")}</a></p></div>')
     (OUT / "search.html").write_text(page("Search · Embodied AI Radar", search_page, "",
                                           "Search every curated embodied AI entry and every new arXiv robotics paper, in English or Chinese, with filters by topic, robot type, venue and code.",
-                                          "search.html"), encoding="utf-8")
+                                          "search.html", noindex=True), encoding="utf-8")
 
     # ---- topics
     tlist = "".join(f'<li><a href="{t["id"]}.html">{bi(t["en"], t["zh"])}</a> <span class="muted">({len(by_topic[t["id"]])})</span></li>' for t in topics)
@@ -1543,13 +1543,14 @@ def build() -> int:
             parts.append(f'<h2>{bi("Curated", "精选")} ({len(cur)})</h2><div class="cards">{"".join(curated_card(e, tby, "../") for e in cur)}</div>')
         if fp:
             parts.append(f'<h2>{bi("From arXiv", "来自 arXiv")} ({len(fp)})</h2><div class="cards">{"".join(feed_card(p, tby, "../") for p in fp)}</div>')
-        vdesc = f"{len(cur) + len(fp)} embodied AI and robotics papers accepted at {k}, with code links, topics and BibTeX; updated daily from arXiv."
+        n_total = len(cur) + len(fp)
+        vdesc = f"Browse {n_total} {k} accepted papers in embodied AI & robotics with GitHub code, arXiv links, topics, and BibTeX (updated daily)."
         v_items = [(e["title"], f"{SITE_URL}e/{entry_slug(e['id'])}.html") for e in cur[:20]] + [
             (p["title"], f"https://arxiv.org/abs/{p['id']}") for p in fp[:max(0, 20 - len(cur))]
         ]
-        vld = collection_ld(f"{k} papers", f"{SITE_URL}venues/{venue_slug(k)}.html", vdesc, v_items)
+        vld = collection_ld(f"{k} Accepted Papers", f"{SITE_URL}venues/{venue_slug(k)}.html", vdesc, v_items)
         (OUT / "venues" / f"{venue_slug(k)}.html").write_text(
-            page(f"{k} papers: embodied AI & robotics · Embodied AI Radar", "".join(parts) + vld, "../",
+            page(f"{k} Accepted Papers with Code ({n_total}) · Embodied AI Radar", "".join(parts) + vld, "../",
                  vdesc, f"venues/{venue_slug(k)}.html", md_alt=f"venues/{venue_slug(k)}.md"), encoding="utf-8")
     if prog:
         cur_by_id = {str(e["arxiv"]): e for e in entries if e.get("arxiv")}
@@ -1716,7 +1717,6 @@ def build() -> int:
     site_fresh = cap_date(max_date([str(e["added"]) for e in entries if e.get("added")] + ([latest_date] if latest_date else []), today.isoformat()), today)
     url_dates: list[tuple[str, str]] = [
         ("", site_fresh),
-        ("search.html", site_fresh),
         ("feed.html", cap_date(latest_date, today)),
         ("topics/index.html", site_fresh),
         ("digest/index.html", max_date([digest_lastmod(d.stem) for d in digests], site_fresh)),

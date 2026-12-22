@@ -2,7 +2,7 @@
 
 _足式运动、人形全身控制与跑酷。_
 
-共 232 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/locomotion.yaml`](../data/curated/locomotion.yaml) 生成，请勿直接编辑。
+共 233 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/locomotion.yaml`](../data/curated/locomotion.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/locomotion.html) · [English](locomotion.md)
 
@@ -17,6 +17,7 @@ _足式运动、人形全身控制与跑酷。_
 - ⭐ **[CMP: Robust Whole-Body Tracking for Loco-Manipulation via Competence Manifold Projection](https://arxiv.org/abs/2604.07457)** (2026) — CoRL 2026 Spotlight。提升足式移动操作臂全身末端跟踪对分布外输入（传感器噪声、不可行指令）的鲁棒性：用逐帧安全方案把无限时域安全约束转化为计算高效的单步流形约束。 · [项目页](https://shepherd1226.github.io/CMP)
 - ⭐ **[GRAIL: Generating Humanoid Loco-Manipulation from World Models](https://arxiv.org/abs/2606.05160)** (2026) — CoRL 2026 Oral。全虚拟的人形移动操作数据管线：把视频世界模型落到 3D 资产与可仿真场景中，无需遥操作或搭建实体环境。 · [代码](https://github.com/NVlabs/GRAIL) · [项目页](https://research.nvidia.com/labs/dair/grail/)
 - ⭐ **[LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247)** (2026) — 一个策略、一个训练阶段同时学步态、导航与注视，不用人类动作参考、教师策略或预训练模块：用稠密稳定通道与稀疏导航通道各自带评论家分离时间尺度，导航只给目标奖励、不规定路径，注视作为动作的一部分由事后自监督先验引导（奖励看向机器人随后走到的地方），深度帧重投影为随头部移动保持对齐的机器人中心高度图。仿真中障碍/迷宫地形到达 80.9% 目标（同奖励共享时间尺度至多 20.2%），真机可上楼梯、绕障并到达 20 米外目标。
+- ⭐ **[Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis](https://arxiv.org/abs/2612.31359)** (2026) — CMU 提出无需参考动作模仿的人形移动操作 RL 框架 ResetBot：用编码智能体合成有力中间重置状态并结合冻结 BFM 跟踪器，五项任务训练成功率均超 97%，并完成真机人形 Sim-to-Real 验证。
 - ⭐ **[Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control](https://arxiv.org/abs/2611.29897)** (2026) — 基于 Mamba 的根-体扩散运动生成：可恢复循环状态与持久内容记忆把压缩运动历史转为局部注意力可访问的内容槽，支持长程可控生成。报告 HiPHI 上最长 39.52 秒 rollout 的精确末端控制，优化后中位延迟 1685→276 ms（6.14 倍）；G1 真机实现文本引导动作组合与键鼠交互移动。 · [代码](https://github.com/AIGeeksGroup/MotionMamba2.0) · [项目页](https://aigeeksgroup.github.io/MotionMamba2.0)
 - ⭐ **[SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control](https://arxiv.org/abs/2612.09664)** (2026) — 许多移动操作任务只依赖六个语义关键点（双手、骨盆、躯干朝向、双脚）沿可行 3D 曲线运动并保持五指接触。SParseToBody 用一个智能体在领域语言里规划关键点曲线，编译成四类异构人形的 C² 李群轨迹，平衡交给冻结的 50 Hz 稀疏全身控制器，去掉手臂/腿部 IK；MuJoCo 4.0 中 22 个任务、四个机器人 52/52 成功，双人形交接与最多 12 台协同均无摔倒。 · [项目页](https://chongyang-99.github.io/SparseToBody/)
 - ⭐ **[SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model](https://arxiv.org/abs/2610.28480)** (2026) — SuperMimic 不再蒸馏逐动作专家或用大算力硬训单一 RL 策略，而是把人形机器人动作跟踪策略与一个从仿真日志拟合的、共享动力学的可微世界模型联合训练（CoRL 2026 口头报告）。 · [项目页](https://supermimic.github.io)
