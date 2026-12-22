@@ -73,6 +73,28 @@
    "ai_summary": "AuxGeoWAM uses an auxiliary geometry diffusion transformer to supervise a robotic policy backbone with ground-truth XYZ point maps, improving manipulation success without requiring geometric inputs at inference."
   },
   {
+   "id": "2612.35234",
+   "title": "Keep Moving, Robot",
+   "upvotes": 39,
+   "hf_date": "2026-12-22",
+   "published": "2026-12-22",
+   "topics": [],
+   "authors": [
+    "Shihua Zhang",
+    "Zhenxiong Tan",
+    "Shizun Wang",
+    "Qiuhong Shen",
+    "Xinchao Wang"
+   ],
+   "organization": "National University of Singapore",
+   "github": "https://github.com/SuhZhang/AsyncRUA",
+   "project": "https://suhzhang.github.io/AsyncRUA/",
+   "arxiv_code": [],
+   "comment": "20 pages, 7 figures, 9 tables",
+   "abstract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and waits for the VLM to decode the next command, disrupting motion continuity. Even if the VLM responds instantly, conventional controllers may still require the robot to stop at intermediate targets, compromising motion smoothness. To keep the robot moving, we propose AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes the current one. The robot can thus start executing the forecast command while the VLM processes the new observation, reducing or even eliminating the wait between motions. Since the forecast may be misaligned with the required command, Command Correction uses the new observation to revise the forecast as needed. Reusing the forecast as a draft for speculative decoding accelerates this correction. Furthermore, Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, these three components of AsyncRUA turn a native RUA's synchronous loop into an asynchronous one. Experiments on LIBERO, LIBERO-Plus, and LIBERO-PRO show that AsyncRUA enables faster and smoother robot execution while maintaining comparable success rates. The project page is available at https://suhzhang.github.io/AsyncRUA/.",
+   "ai_summary": "AsyncRUA is an asynchronous framework for vision-language robot-use agents that uses speculative forecasting, command correction, and motion blending to improve motion continuity and smoothness while maintaining comparable success rates."
+  },
+  {
    "id": "2612.23913",
    "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
    "upvotes": 38,
@@ -101,28 +123,6 @@
    "comment": "Project page: https://zyshan0929.github.io/Cosmos-Latent-Policy/",
    "abstract": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference with iterative future synthesis. Our key insight is that the latent states that condition the generator of a video world model carry the motion priors it needs from the prompt, so a policy can exploit these states without generating videos. We therefore present Cosmos-Latent-Policy, an efficient two-stage framework that trains a lightweight latent gateway through the generator of the world model and learns to act through it, saving training resources while remaining competitive with WAMs. First, learnable queries with only about 1M parameters form the sole conditioning interface between the frozen vision-language reasoner and video generator of Cosmos3-Nano. Trained with the generator's native denoising objective on curated web, egocentric, and robot videos, this gateway matches the original model in video quality and caption following. Second, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to the text, and is midtrained across embodiments with action supervision alone. As a result, Cosmos-Latent-Policy is the most robust to perturbed robot initial states on LIBERO-Plus (88.1%), surpasses all compared WAMs on SimplerEnv, and is on par with the best on LIBERO (99.1%) and RoboTwin 2.0 (90.8%). It also outperforms its 16B base WAM with 9B parameters, 2.7x/1.9x fewer post-training FLOPs/GPU-hours at matched SimplerEnv success, and up to 5x lower action-chunk latency. On five real-world tasks, it reaches 81.0% average success versus 54.5% for the best baseline.",
    "ai_summary": "Cosmos-Latent-Policy uses a lightweight latent gateway and action expert within a frozen video world model to enable efficient robotic control without video generation, achieving strong simulated and real-world performance."
-  },
-  {
-   "id": "2612.35234",
-   "title": "Keep Moving, Robot",
-   "upvotes": 37,
-   "hf_date": "2026-12-22",
-   "published": "2026-12-22",
-   "topics": [],
-   "authors": [
-    "Shihua Zhang",
-    "Zhenxiong Tan",
-    "Shizun Wang",
-    "Qiuhong Shen",
-    "Xinchao Wang"
-   ],
-   "organization": "National University of Singapore",
-   "github": "https://github.com/SuhZhang/AsyncRUA",
-   "project": "https://suhzhang.github.io/AsyncRUA/",
-   "arxiv_code": [],
-   "comment": "20 pages, 7 figures, 9 tables",
-   "abstract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and waits for the VLM to decode the next command, disrupting motion continuity. Even if the VLM responds instantly, conventional controllers may still require the robot to stop at intermediate targets, compromising motion smoothness. To keep the robot moving, we propose AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes the current one. The robot can thus start executing the forecast command while the VLM processes the new observation, reducing or even eliminating the wait between motions. Since the forecast may be misaligned with the required command, Command Correction uses the new observation to revise the forecast as needed. Reusing the forecast as a draft for speculative decoding accelerates this correction. Furthermore, Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, these three components of AsyncRUA turn a native RUA's synchronous loop into an asynchronous one. Experiments on LIBERO, LIBERO-Plus, and LIBERO-PRO show that AsyncRUA enables faster and smoother robot execution while maintaining comparable success rates. The project page is available at https://suhzhang.github.io/AsyncRUA/.",
-   "ai_summary": "AsyncRUA is an asynchronous framework for vision-language robot-use agents that uses speculative forecasting, command correction, and motion blending to improve motion continuity and smoothness while maintaining comparable success rates."
   },
   {
    "id": "2612.34071",
@@ -477,7 +477,7 @@
   {
    "id": "2612.35146",
    "title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
-   "upvotes": 14,
+   "upvotes": 15,
    "hf_date": "2026-12-22",
    "published": "2026-12-22",
    "topics": [
@@ -664,6 +664,36 @@
    "ai_summary": "DRAWAM uses learnable action queries to match latent action targets from a pretrained Unified Latent Action Model, separating physical dynamics from visual appearance and improving robot manipulation under distribution shifts."
   },
   {
+   "id": "2612.33569",
+   "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+   "upvotes": 8,
+   "hf_date": "2026-12-22",
+   "published": "2026-12-22",
+   "topics": [
+    "datasets"
+   ],
+   "authors": [
+    "Shuai Yang",
+    "Tianyu Wang",
+    "Jiuxiang Gu",
+    "Shaoteng Liu",
+    "Hanwen Jiang",
+    "Haodong Li",
+    "Xiangyan Liu",
+    "Tong Wu",
+    "Chongjian Ge"
+   ],
+   "organization": "Adobe",
+   "github": "https://github.com/YS-IMTech/EmbodiedStudio",
+   "project": "https://ys-imtech.github.io/projects/EmbodiedStudio/",
+   "arxiv_code": [
+    "https://github.com/YS-IMTech/EmbodiedStudio"
+   ],
+   "comment": "Project page: https://ys-imtech.github.io/projects/EmbodiedStudio/, Code: https://github.com/YS-IMTech/EmbodiedStudio",
+   "abstract": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support. We present Embodied Studio, an agent-driven platform that turns task descriptions, written as text, images, and scoring rules, into executable simulated tasks. For each task, the agent implements the required scene, physics, and scoring code, refines it with feedback from independent critics, and can later edit it into harder variants. Using Embodied Studio, we construct RoboCha-40, a benchmark of 40 tasks at three difficulty levels that tests reasoning and precision as well as dynamic manipulation and heterogeneous multi-robot cooperation, two capabilities seldom found in prior benchmarks. We evaluate 10 configurations from five MLLM families on a public leaderboard, where the strongest succeeds in only 55.0% of episodes overall and 30.0% on cooperation tasks. Together, Embodied Studio and RoboCha-40 provide a benchmark that can grow alongside the policies it evaluates.",
+   "ai_summary": "An agent-driven platform converts multimodal task descriptions into executable simulated tasks, enabling a 40-task benchmark that evaluates multimodal large language models as robot-use agents on reasoning, precision, dynamic manipulation, and heterogeneous multi-robot cooperation."
+  },
+  {
    "id": "2612.28528",
    "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
    "upvotes": 8,
@@ -776,36 +806,9 @@
    "ai_summary": "Self-Shot enables a robot-use agent to build and refine its own in-context demonstrations from deployment experience, improving task progress without expert data, rewards, success signals, simulator state, or weight updates."
   },
   {
-   "id": "2612.15111",
-   "title": "AGX Cave: A Physics-Based Learning Framework for Autonomous Heavy Machinery and Mobile Robots",
-   "upvotes": 7,
-   "hf_date": "2026-12-16",
-   "published": "2026-12-10",
-   "topics": [],
-   "authors": [
-    "Karam Daaboul",
-    "Viktor Wiberg",
-    "Erik Wallin",
-    "Daniel Lindmark",
-    "Anna Johansson",
-    "Nikolaos Iakovidis",
-    "Gerhard Neumann",
-    "Martin Servin"
-   ],
-   "organization": null,
-   "github": "https://github.com/Algoryx/agxcave",
-   "project": null,
-   "arxiv_code": [
-    "https://github.com/Algoryx/agxcave"
-   ],
-   "comment": "21 pages, 16 figures. Code: https://github.com/Algoryx/agxcave",
-   "abstract": "Robot learning for machines operating in complex physical environments requires simulation of coupled dynamics, contact, and material deformation. Integrating such models into learning environments, however, demands expertise in both computational physics and robotics. AGX Cave is a framework that connects physics-based simulation with configurable robot-learning environments. Built on AGX Dynamics and OpenPLX, it separates reusable physical models and robot assets from scene composition, task definitions, and learning workflows. The framework supports articulated machines interacting with objects and deformable terrain, as illustrated through RL and imitation learning in applications ranging from robotic manipulation and locomotion to forestry, space robotics, and excavation. In simulation, excavation experiments show how soil properties affect learned bucket-filling behaviour and rock-capturing success. For repeated truck loading, a high-level policy selects among independently trained RL policies to solve a long-horizon task in which each scoop reshapes the pile for the next. For humanoid locomotion, training on yielding ground produces a gait better adapted to changes in support as the foot deforms the ground. AGX Cave thus provides a common framework for investigating robot learning in settings where physical interactions are central to the task.\n  AGX Cave is open source on GitHub: https://github.com/Algoryx/agxcave",
-   "ai_summary": null
-  },
-  {
    "id": "2612.35038",
    "title": "Measuring progress in embodied AI for autonomous scientific experimentation",
-   "upvotes": 6,
+   "upvotes": 7,
    "hf_date": "2026-12-22",
    "published": "2026-12-22",
    "topics": [],
@@ -830,6 +833,33 @@
    "arxiv_code": [],
    "comment": null,
    "abstract": "Artificial intelligence advances scientific discovery along two disconnected tracks: computational AI scientists reasoning over literature and code, and self-driving laboratories built on bespoke automation. Can embodied agents execute a prescribed experiment and produce the evidence needed to answer its scientific question? Here we introduce LabAtlas, a physics-grounded benchmark of 45 reproducible simulated experiments across eight disciplines, pairing functional instruments, physical-chemical process models and diverse robots with independent verification. Evaluating eight frontier coding agents reveals a clear execution-evidence gap. The leading system completes 57.8% of protocols (26 of 45). On protocols requiring observations, 29.6% of trials meeting all object-handling and apparatus-control criteria lack at least one required observation. The gap persists in 20.0% of trials that also meet all applicable sample-processing criteria. Even trials with identical partial scores can differ in whether they yield the measurements needed to answer the scientific question. Pooling successes across all eight agents increases coverage from 26 to 29 protocols. Evaluating autonomous experimentation therefore requires tracking both the steps agents complete and the evidence their actions produce.",
+   "ai_summary": null
+  },
+  {
+   "id": "2612.15111",
+   "title": "AGX Cave: A Physics-Based Learning Framework for Autonomous Heavy Machinery and Mobile Robots",
+   "upvotes": 7,
+   "hf_date": "2026-12-16",
+   "published": "2026-12-10",
+   "topics": [],
+   "authors": [
+    "Karam Daaboul",
+    "Viktor Wiberg",
+    "Erik Wallin",
+    "Daniel Lindmark",
+    "Anna Johansson",
+    "Nikolaos Iakovidis",
+    "Gerhard Neumann",
+    "Martin Servin"
+   ],
+   "organization": null,
+   "github": "https://github.com/Algoryx/agxcave",
+   "project": null,
+   "arxiv_code": [
+    "https://github.com/Algoryx/agxcave"
+   ],
+   "comment": "21 pages, 16 figures. Code: https://github.com/Algoryx/agxcave",
+   "abstract": "Robot learning for machines operating in complex physical environments requires simulation of coupled dynamics, contact, and material deformation. Integrating such models into learning environments, however, demands expertise in both computational physics and robotics. AGX Cave is a framework that connects physics-based simulation with configurable robot-learning environments. Built on AGX Dynamics and OpenPLX, it separates reusable physical models and robot assets from scene composition, task definitions, and learning workflows. The framework supports articulated machines interacting with objects and deformable terrain, as illustrated through RL and imitation learning in applications ranging from robotic manipulation and locomotion to forestry, space robotics, and excavation. In simulation, excavation experiments show how soil properties affect learned bucket-filling behaviour and rock-capturing success. For repeated truck loading, a high-level policy selects among independently trained RL policies to solve a long-horizon task in which each scoop reshapes the pile for the next. For humanoid locomotion, training on yielding ground produces a gait better adapted to changes in support as the foot deforms the ground. AGX Cave thus provides a common framework for investigating robot learning in settings where physical interactions are central to the task.\n  AGX Cave is open source on GitHub: https://github.com/Algoryx/agxcave",
    "ai_summary": null
   },
   {
@@ -974,36 +1004,6 @@
    "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
    "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
    "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
-  },
-  {
-   "id": "2612.33569",
-   "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
-   "upvotes": 5,
-   "hf_date": "2026-12-22",
-   "published": "2026-12-22",
-   "topics": [
-    "datasets"
-   ],
-   "authors": [
-    "Shuai Yang",
-    "Tianyu Wang",
-    "Jiuxiang Gu",
-    "Shaoteng Liu",
-    "Hanwen Jiang",
-    "Haodong Li",
-    "Xiangyan Liu",
-    "Tong Wu",
-    "Chongjian Ge"
-   ],
-   "organization": "Adobe",
-   "github": "https://github.com/YS-IMTech/EmbodiedStudio",
-   "project": "https://ys-imtech.github.io/projects/EmbodiedStudio/",
-   "arxiv_code": [
-    "https://github.com/YS-IMTech/EmbodiedStudio"
-   ],
-   "comment": "Project page: https://ys-imtech.github.io/projects/EmbodiedStudio/, Code: https://github.com/YS-IMTech/EmbodiedStudio",
-   "abstract": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support. We present Embodied Studio, an agent-driven platform that turns task descriptions, written as text, images, and scoring rules, into executable simulated tasks. For each task, the agent implements the required scene, physics, and scoring code, refines it with feedback from independent critics, and can later edit it into harder variants. Using Embodied Studio, we construct RoboCha-40, a benchmark of 40 tasks at three difficulty levels that tests reasoning and precision as well as dynamic manipulation and heterogeneous multi-robot cooperation, two capabilities seldom found in prior benchmarks. We evaluate 10 configurations from five MLLM families on a public leaderboard, where the strongest succeeds in only 55.0% of episodes overall and 30.0% on cooperation tasks. Together, Embodied Studio and RoboCha-40 provide a benchmark that can grow alongside the policies it evaluates.",
-   "ai_summary": "An agent-driven platform converts multimodal task descriptions into executable simulated tasks, enabling a 40-task benchmark that evaluates multimodal large language models as robot-use agents on reasoning, precision, dynamic manipulation, and heterogeneous multi-robot cooperation."
   },
   {
    "id": "2612.29367",
