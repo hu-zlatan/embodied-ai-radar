@@ -1216,16 +1216,20 @@ def build() -> int:
     trend_cols = "".join(f'<div class="tcol k-{k}">{h}</div>' for k, h in (("hf", hf_html), ("rise", rising_html), ("pop", popular_html)) if h)
     trend = f'<div class="trend">{trend_cols}</div>' if trend_cols else ""
     confb = conf_banner(confs, venues)
-    desc = (f"Bilingual (EN/中文) radar of embodied AI & robot learning: {len(entries)} verified papers on VLA, manipulation, tactile, humanoids, world models, sim-to-real, datasets, hardware. Daily.")
+    desc = (
+        f"Embodied AI & robot learning radar: {len(entries)}+ curated papers, GitHub code, datasets & daily arXiv "
+        f"(VLA, humanoids, world models, sim-to-real). 具身智能论文、开源代码与顶会追踪，每日更新。"
+    )
     home_ld = ld_script({
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "WebSite",
                 "name": "Embodied AI Radar",
-                "alternateName": "具身智能雷达",
+                "alternateName": ["具身智能雷达", "具身雷达", "具身智能论文导航"],
                 "url": SITE_URL,
                 "description": desc,
+                "keywords": "Embodied AI, 具身智能, Robot Learning, VLA, Humanoid Robots, World Models, Sim-to-Real, Robotics Papers",
                 "inLanguage": ["en", "zh-CN"],
                 "potentialAction": {
                     "@type": "SearchAction",
@@ -1262,6 +1266,14 @@ def build() -> int:
             },
         ],
     })
+    home_about = (
+        f'<section class="home-about">'
+        f'<h2>{bi("About Embodied AI & this radar", "关于具身智能与本站")}</h2>'
+        f'<p>{bi("Embodied AI (embodied artificial intelligence) studies intelligent agents that perceive, reason, and act inside physical robots—spanning vision-language-action (VLA) models, dexterous manipulation, humanoid locomotion, world models, tactile sensing, and sim-to-real transfer.", "具身智能（Embodied AI）研究具备物理实体、能够在真实环境中完成感知—推理—行动闭环交互的智能机器人系统，涵盖视觉-语言-动作（VLA）模型、灵巧操作、人形运动控制、世界模型、触觉感知与 Sim-to-Real 迁移。")}</p>'
+        f'<p class="muted">{bi(f"Embodied AI Radar tracks {len(entries)}+ curated papers with verified GitHub code, datasets, benchmarks, and daily arXiv updates across 12 topics and major robotics conferences (CoRL, RSS, ICRA, IROS, NeurIPS, CVPR). ", f"具身智能雷达持续追踪 {len(entries)}+ 篇带开源代码、数据集与评测基准的精选论文及每日 arXiv 更新，覆盖 12 大核心方向与 CoRL、RSS、ICRA、IROS、NeurIPS、CVPR 等顶会。")}'
+        f'<a href="start.html">{bi("What is Embodied AI? Read the 2026 guide & reading path →", "什么是具身智能？阅读 2026 全景指南与入门路线 →")}</a></p>'
+        f'</section>'
+    )
     body = f"""<h1 class="sr-only">{bi("Embodied AI Radar: the map of embodied AI & robot learning", "具身智能雷达：具身智能与机器人学习全景图")}</h1>
 {confb}
 <div class="toprow">{prog_row}{stats}</div>
@@ -1278,11 +1290,14 @@ def build() -> int:
 <h2>{bi("Fresh from arXiv", "arXiv 最新")}</h2>
 <div class="cards">{fresh or '<p class="muted">' + bi("The daily feed starts with the first scheduled intake.", "每日论文将在首次定时收录后出现。") + '</p>'}</div>
 <p><a class="more" href="feed.html">{bi("See the full daily feed →", "查看完整每日论文 →")}</a></p>
+{home_about}
 </div>
 {home_ld}"""
-    (OUT / "index.html").write_text(page("Embodied AI Radar · 具身智能雷达", body, "", desc, "",
-                                         alt='\n<link rel="alternate" type="application/atom+xml" title="Agent picks · Embodied AI Radar" href="picks.xml">',
-                                         md_alt="latest.md"), encoding="utf-8")
+    (OUT / "index.html").write_text(page(
+        f"Embodied AI Radar · 具身智能雷达 — {len(entries)}+ Papers, Code & Daily arXiv",
+        body, "", desc, "",
+        alt='\n<link rel="alternate" type="application/atom+xml" title="Agent picks · Embodied AI Radar" href="picks.xml">',
+        md_alt="latest.md"), encoding="utf-8")
     # topic tiles under the search box: shown until the visitor searches or filters (app.js hides #home-static)
     search_grid = "".join(
         f'<a class="tile t-{t["id"]}" href="search.html?topic={t["id"]}"><h3>{bi(t["en"], t["zh"])}</h3>'
@@ -1317,7 +1332,7 @@ def build() -> int:
             f'<a href="../search.html?topic={t["id"]}&amp;robot={m["id"]}">{bi(m["en"], m["zh"])}</a> <span class="muted">({n})</span>'
             for m in embs if (n := sum(1 for x in in_topic if m["id"] in x.get("emb", []))))
         robot_row = f'<p class="muted">{bi("Search this topic by robot type:", "按机器人形态搜索本主题：")} {robot_links}</p>' if robot_links else ""
-        tdesc = f"{t['desc_en']} Curated papers, code and datasets plus daily arXiv updates."
+        tdesc = f"{len(cur)} curated {t['en']} papers, code & datasets (updated daily). {t['desc_zh']}（具身智能精选论文与代码）"
         tld = collection_ld(f"{t['en']} · {t['zh']}", f"{SITE_URL}topics/{t['id']}.html", tdesc,
                             [(e["title"], f"{SITE_URL}e/{entry_slug(e['id'])}.html") for e in cur[:20]])
         body = f"""<h1>{bi(t["en"], t["zh"])}</h1>
@@ -1328,7 +1343,7 @@ def build() -> int:
 <h2>{bi("Recent arXiv papers", "近期 arXiv 论文")} <span class="muted">({bi("auto-tagged", "自动标注")} · <a href="{t['id']}.xml">{bi("Atom feed", "Atom 订阅")}</a>)</span></h2>
 <div class="cards">{''.join(feed_card(p, tby, '../') for p in recent) or '<p class="muted">—</p>'}</div>{tld}"""
         (OUT / "topics" / f"{t['id']}.html").write_text(
-            page(f"{t['en']} · {t['zh']} · Embodied AI Radar", body, "../",
+            page(f"{t['en']} ({len(cur)} Papers) · 具身智能 {t['zh']} · Embodied AI Radar", body, "../",
                  tdesc, f"topics/{t['id']}.html",
                  alt=f'\n<link rel="alternate" type="application/atom+xml" title="{esc(t["en"])} · Embodied AI Radar" href="{t["id"]}.xml">',
                  md_alt=f"topics/{t['id']}.md"),
@@ -1462,15 +1477,89 @@ def build() -> int:
                 f'<span class="muted">· {esc(str(eby[i]["year"]))}{" · " + esc(eby[i]["org"]) if eby[i].get("org") else ""}</span>'
                 f'<br><span class="take">{bi(eby[i]["takeaway_en"], eby[i]["takeaway_zh"])}</span></li>'
                 for i in st["entries"])
-            sh.append(f'<h2>{bi(st["en"], st["zh"])}</h2><p class="muted">{bi(st["why_en"], st["why_zh"])}</p>'
+            sh.append(f'<h3>{bi(st["en"], st["zh"])}</h3><p class="muted">{bi(st["why_en"], st["why_zh"])}</p>'
                       f'<ol class="tlist path">{rows}</ol>')
-        body = (f'<h1>{bi("Start here: a reading path", "入门路线：从这里开始读")}</h1>'
-                f'<p class="lead">{bi(f"{len(steps)} steps, {n_items} papers, code bases and robots, picked from the curated index for newcomers. Each links to a page with the bilingual takeaway, code, BibTeX and related work. Skip any step you already know.", f"为新手从精选库中挑选的 {len(steps)} 个阶段、{n_items} 篇论文/代码/硬件。每一项都链接到详情页（中英文要点、代码、BibTeX 与相关工作）。已经熟悉的部分可以跳过。")}</p>'
-                + "".join(sh)
-                + f'<p class="muted">{bi("Courses and other lists: ", "课程与其他资源列表：")}<a href="resources.html">{bi("Learning resources", "学习资源")}</a> · '
-                f'<a href="{REPO_URL}/issues/new">{bi("Suggest a change to this path", "对路线提建议")}</a></p>')
-        (OUT / "start.html").write_text(page("Start here: embodied AI reading path · Embodied AI Radar", body, "",
-            "A bilingual (EN/中文) reading path into embodied AI and robot learning: RL and imitation, visuomotor policies, VLA, simulation, locomotion, world models, perception and hardware.",
+        topic_map = " · ".join(
+            f'<a href="topics/{t["id"]}.html">{bi(t["en"], t["zh"])}</a> <span class="muted">({len(by_topic[t["id"]])})</span>'
+            for t in topics
+        )
+        intro_html = (
+            f'<section class="prose">'
+            f'<h2>{bi("What is Embodied AI?", "什么是具身智能（Embodied AI）？")}</h2>'
+            f'<p>{bi("Embodied AI refers to artificial intelligence grounded in a physical body—such as a robot arm, dexterous hand, quadruped, humanoid, or mobile robot—that perceives its environment through cameras, depth, proprioception, and tactile sensors, reasons about tasks, and executes closed-loop physical actions.", "具身智能（Embodied AI）指拥有物理载体（如机械臂、灵巧手、四足机器人、人形机器人或移动机器人）的人工智能系统：通过视觉、深度、本体感觉与触觉传感器感知真实环境，进行任务规划与推理，并通过执行器完成闭环物理动作与持续学习。")}</p>'
+            f'<p>{bi("Unlike purely digital LLMs that learn from text alone or traditional industrial robots programmed for rigid workcells, embodied AI aims to generalize across unstructured, real-world environments by combining foundation models (VLAs), world models, reinforcement and imitation learning, and GPU-parallel simulation.", "与仅在数字世界处理文本的大语言模型（LLM）以及只能在固定工位重复预设程序的传统工业机器人不同，具身智能结合基础模型（VLA）、世界模型、强化学习/模仿学习与大规模物理仿真，目标是在开放、非结构化的真实环境中实现泛化操作与自主决策。")}</p>'
+            f'<p class="muted">{bi("Core research areas in this radar: ", "本站覆盖的 12 个具身智能核心方向：")}{topic_map}</p>'
+            f'</section>'
+        )
+        faq_items = [
+            (
+                "What is Embodied AI?",
+                "什么是具身智能（Embodied AI）？",
+                "Embodied AI is artificial intelligence embedded in physical robots that learns and operates through a continuous perception-reasoning-action loop in the real world, rather than purely processing digital text or images.",
+                "具身智能是嵌入物理机器人中的人工智能系统，通过在真实环境中持续执行“感知—推理—行动”闭环交互来学习和完成物理任务，而不只是停留在屏幕内的文本或图像推理。",
+            ),
+            (
+                "How is Embodied AI different from LLMs and traditional industrial robots?",
+                "具身智能与大语言模型（LLM）、传统工业机器人有什么区别？",
+                "LLMs reason over digital text without physical actuation, while traditional industrial robots execute fixed scripts in structured cages. Embodied AI bridges both: it connects multimodal reasoning to motor control so robots can adapt to unstructured environments.",
+                "大语言模型擅长数字推理但没有物理执行能力；传统工业机器人依赖人工编程，环境一变就失效。具身智能把多模态理解与底层运动控制结合，让机器人能在复杂、动态的真实环境中自适应工作。",
+            ),
+            (
+                "What are the main research directions in Embodied AI in 2026?",
+                "2026 年具身智能最核心的研究方向有哪些？",
+                "Key 2026 frontiers include Vision-Language-Action (VLA) foundation models, robot-use agents, world-action models (WAM), dexterous and bimanual manipulation, humanoid whole-body loco-manipulation, visuotactile sensing, and scalable sim-to-real transfer.",
+                "2026 年最核心的前沿包括：视觉-语言-动作（VLA）基础模型、Robot-Use Agent、世界动作模型（WAM）、双臂与灵巧手操作、人形全身移动操作（Loco-Manipulation）、视触觉感知以及高保真 Sim-to-Real 迁移。",
+            ),
+            (
+                "Do I need physical robot hardware to get started with Embodied AI?",
+                "入门和研究具身智能必须要有实体机器人硬件吗？",
+                "No. Most newcomers start with open-source GPU simulators (Isaac Lab, MuJoCo, ManiSkill, Genesis) and public robot datasets (Open X-Embodiment, LeRobot, AgiBot World) before moving to low-cost arms or real-robot evaluation.",
+                "不需要。大多数研究者和初学者都是先从开源物理仿真器（Isaac Lab、MuJoCo、ManiSkill、Genesis）与公开数据集（Open X-Embodiment、LeRobot、AgiBot World）入手，再逐步过渡到低成本开源机械臂或真机部署。",
+            ),
+            (
+                "How can I track daily Embodied AI papers, benchmarks, and open-source code?",
+                "如何高效追踪最新的具身智能论文、顶会与开源代码？",
+                f"Embodied AI Radar curates {len(entries)}+ verified papers with GitHub code, datasets, and BibTeX across 12 topics, tracks major conferences (CoRL, RSS, ICRA, IROS, NeurIPS, CVPR), and updates daily from arXiv with RSS/Atom feeds and an MCP server.",
+                f"具身智能雷达（Embodied AI Radar）持续维护 {len(entries)}+ 篇经核验的精选论文、开源代码、数据集与 BibTeX，按 12 大方向和 CoRL/RSS/ICRA/IROS/NeurIPS/CVPR 顶会归档，并每日同步 arXiv 最新论文（支持 Atom 订阅与 MCP 接入）。",
+            ),
+        ]
+        faq_html = (
+            f'<section class="faq">'
+            f'<h2>{bi("Frequently Asked Questions", "具身智能常见问题（FAQ）")}</h2>'
+            + "".join(
+                f'<details{" open" if idx == 0 else ""}><summary>{bi(q_en, q_zh)}</summary>'
+                f'<p>{bi(a_en, a_zh)}</p></details>'
+                for idx, (q_en, q_zh, a_en, a_zh) in enumerate(faq_items)
+            )
+            + "</section>"
+        )
+        faq_ld = ld_script({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": f"{q_en} / {q_zh}",
+                    "acceptedAnswer": {"@type": "Answer", "text": f"{a_en} {a_zh}"},
+                }
+                for q_en, q_zh, a_en, a_zh in faq_items
+            ],
+        })
+        body = (
+            f'<h1>{bi("What is Embodied AI? 2026 Guide & Reading Path", "什么是具身智能（Embodied AI）？2026 全景指南与入门路线")}</h1>'
+            f'<p class="lead">{bi(f"A bilingual introduction to embodied AI plus a {len(steps)}-step, {n_items}-item reading path picked from {len(entries)}+ curated papers, code bases and robots. Skip any step you already know.", f"中英双语具身智能全景导读 + 从 {len(entries)}+ 篇精选库中挑选的 {len(steps)} 阶段、{n_items} 篇必读论文/代码/硬件路线。熟悉的部分可直接跳过。")}</p>'
+            + intro_html
+            + f'<h2>{bi("Structured reading path", "结构化论文入门路线")}</h2>'
+            + "".join(sh)
+            + faq_html
+            + f'<p class="muted">{bi("Courses and other lists: ", "课程与其他资源列表：")}<a href="resources.html">{bi("Learning resources", "学习资源")}</a> · '
+            f'<a href="{REPO_URL}/issues/new">{bi("Suggest a change to this path", "对路线提建议")}</a></p>'
+            + faq_ld
+        )
+        (OUT / "start.html").write_text(page(
+            "What is Embodied AI? 2026 Guide & Path · 具身智能入门路线 | Embodied AI Radar",
+            body, "",
+            "What is Embodied AI (具身智能)? A bilingual 2026 guide & reading path covering VLA, manipulation, humanoids, world models, sim-to-real, and curated papers with code. 什么是具身智能？2026 具身智能核心方向、入门路线、必读论文与开源代码全景。",
             "start.html"), encoding="utf-8")
 
     # ---- one .bib with every curated arXiv paper we have metadata for
