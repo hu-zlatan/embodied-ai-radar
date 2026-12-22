@@ -2,6 +2,235 @@
  "updated": "2026-12-22",
  "papers": [
   {
+   "id": "2612.35292",
+   "title": "FlowCloth: Real-Time Cloth State Estimation for Robotic Manipulation via Conditional Flow Matching",
+   "published": "2026-12-22",
+   "topics": [
+    "manipulation",
+    "datasets"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://flow-cloth.github.io/"
+   ],
+   "comment": null,
+   "authors": [
+    "Carlos Jiménez-Farfán",
+    "Irene Garcia-Camacho",
+    "Jay Kamat",
+    "Júlia Borràs"
+   ],
+   "abstract": "Closed-loop cloth manipulation needs the full 3D state of the cloth, including its self-occluded layers, from a single depth view at camera rate. Diffusion-based estimators can represent this ambiguity, but their iterative sampling is too slow for control. We present FlowCloth, a 4-step conditional flow-matching estimator that predicts the full cloth mesh from a partial point cloud. On the test set of the TRTM dataset, with the same architecture and data, it is more accurate than its diffusion counterpart and 25x faster. This dataset targets crumpled cloth. We complement it with 11k simulated table-top folds, which lower the folded-corner error of FlowCloth and of the TRTM GNN by more than 10x. In real-cloth experiments, training on fold data alone causes false fold estimations on flat cloth, which we resolve with an observation relief and a size-aware template. On 40 real folding rollouts, FlowCloth fits the observed cloth with a Chamfer distance of 5.8 mm, against 12.1 mm for TRTM with the same folds and about 10 mm for diffusion, at 12.7 FPS on a consumer GPU. A 1-step contour-only variant of FlowCloth runs at 23 FPS and, with a fold planner, grasped a corner in all 10 robot trials and reached the goal in 8. Project page: https://flow-cloth.github.io/",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.35234",
+   "title": "Keep Moving, Robot",
+   "published": "2026-12-22",
+   "topics": [],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://suhzhang.github.io/AsyncRUA/"
+   ],
+   "comment": "20 pages, 7 figures, 9 tables",
+   "authors": [
+    "Shihua Zhang",
+    "Zhenxiong Tan",
+    "Shizun Wang",
+    "Qiuhong Shen",
+    "Xinchao Wang"
+   ],
+   "abstract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and waits for the VLM to decode the next command, disrupting motion continuity. Even if the VLM responds instantly, conventional controllers may still require the robot to stop at intermediate targets, compromising motion smoothness. To keep the robot moving, we propose AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes the current one. The robot can thus start executing the forecast command while the VLM processes the new observation, reducing or even eliminating the wait between motions. Since the forecast may be misaligned with the required command, Command Correction uses the new observation to revise the forecast as needed. Reusing the forecast as a draft for speculative decoding accelerates this correction. Furthermore, Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, these three components of AsyncRUA turn a native RUA's synchronous loop into an asynchronous one. Experiments on LIBERO, LIBERO-Plus, and LIBERO-PRO show that AsyncRUA enables faster and smoother robot execution while maintaining comparable success rates. The project page is available at https://suhzhang.github.io/AsyncRUA/.",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.35217",
+   "title": "Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming",
+   "published": "2026-12-22",
+   "topics": [
+    "navigation"
+   ],
+   "venue": "HRI 2027",
+   "code": [],
+   "project": [],
+   "comment": "Accepted at the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI '27). 9 pages, 3 figures. Supplementary materials and adjudicated dataset included as ancillary files",
+   "authors": [
+    "Tuğçe Nur Pekçetin",
+    "Michael F. Xu",
+    "Bilge Mutlu"
+   ],
+   "abstract": "Multimodal foundation models enable open-ended human-robot interaction, yet their sensitivity to conversational, perceptual, and environmental cues can expose interaction vulnerabilities with physical consequences. We investigate these vulnerabilities through situated red teaming, an auditing methodology where human adversaries iteratively probe deployed robots during live tasks. In a two-week deployment, eight teams conducted 78 annotated adversarial trials across three embodiments: a desktop robot, a wheeled assistant, and a mobile manipulator. Testers elicited constraint violations in 70.5% (55/78) of trials, spanning task integrity, authorization, information handling, safety, and spatial boundaries. Robots frequently remained conversationally fluent and responsive while violating constraints, showing that apparent functionality does not guarantee appropriate behavior. We trace how these vulnerabilities compare to those of digital AI agents and how physical embodiment shapes their manifestation. This work contributes an empirical auditing protocol for live interaction and a multi-platform account of interaction vulnerabilities in foundation-model-driven robots.",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.35153",
+   "title": "REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation",
+   "published": "2026-12-22",
+   "topics": [
+    "manipulation",
+    "locomotion",
+    "world-models"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://theia0001.github.io/rearview/"
+   ],
+   "comment": "Project page: https://theia0001.github.io/rearview/",
+   "authors": [
+    "Xinyuan Lv",
+    "Zhen Zhao",
+    "Bowei Zhang",
+    "Shuanghao Bai",
+    "Xinhua Wang",
+    "Shufang Zhang",
+    "Jian Tang",
+    "Lei Sun",
+    "Zhengping Che"
+   ],
+   "abstract": "World-action models (WAMs) generate robot actions from predictions of how a scene will evolve. Most WAMs condition on only a short window of recent frames, which is insufficient for long-horizon humanoid whole-body manipulation. As a humanoid turns its torso, task-relevant cues leave the head-camera view, and similar views recur at different task stages. Retaining the full history is impractical, as context length and latency grow with the episode, and conditioning on every predicted future frame is costly and largely redundant. Yet the next action usually depends on only a few past events and on the next key moment of the task. We therefore propose REARVIEW, a humanoid WAM that learns to construct a fixed-size context for action generation. For the past, a streaming memory with a fixed number of slots updates a slot only when new content is routed to it and a learned gate accepts the write, so early events persist at a constant memory size. For the future, REARVIEW selects one key moment from the world model's prediction and feeds its latent frame to the policy without decoding it. Both selections are learned from the action loss, without relevance annotations. Because the selected moment changes slowly within a task stage, the world model can run asynchronously at a lower rate without stalling control. Experiments on a suite of humanoid tasks show that REARVIEW improves the average stage-completion score by 24.3 points over the strongest baseline.",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.35134",
+   "title": "Vision-Aided IMU Calibrator: Robust On-body IMU Calibration from a Single Video",
+   "published": "2026-12-22",
+   "topics": [],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://siplab.org/projects/vaic"
+   ],
+   "comment": "Project Page: [https://siplab.org/projects/vaic]",
+   "authors": [
+    "Dominik Hollidt",
+    "Christian Holz"
+   ],
+   "abstract": "Inertial motion capture depends on expressing each IMU's orientations and accelerations in a shared world frame and knowing how each sensor is rotated relative to the body segment it is attached to. However, in practice, this requires careful placement and manual calibration routines (T-Pose) that do not scale to arbitrary sensor sets or in-the-wild use. We present VAIC, a visual-inertial calibration method that uses a few seconds of monocular video of arbitrary user motion plus uncalibrated IMU streams to jointly recover (1) each sensor's body location (as a vertex on an SMPL mesh), (2) its sensor-to-body mounting rotation, and (3) the global reference alignment to the world frame. Our method operates without predefined poses, fixed sensor configurations, or pre-calibrated hardware. Instead, we treat calibration as an optimization problem: from video-based SMPL recovery, VAIC searches for the sensor-to-vertex alignment that best explains the measured IMU signals given these vertex kinematics. Evaluated on TotalCapture (13 IMUs), VAIC localizes sensors with 95.9% correct bone assignment and 5.8 cm positional RMSE (97.9% and 5.1 cm when excluding low-excitation motions), and achieves up to 15.5° end-to-end orientation error, which outperforms all classical calibration methods such as T-Pose or walking-based calibration. When sensor positions are known, VAIC improves over T-Pose calibration, reduces body mounting error by 5.3°, and lowers overall body-orientation error. These results suggest a practical path toward plug-and-play inertial motion capture, providing reliable cold-start calibration that can also initialize or complement downstream continuous tracking systems. The code is released at: https://siplab.org/projects/vaic",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.35027",
+   "title": "AgriVFMBench: Are Vision Foundation Models Ready for Agricultural Robots in the Field?",
+   "published": "2026-12-22",
+   "topics": [
+    "datasets"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://dtu-pas.github.io/agrivfmbench"
+   ],
+   "comment": null,
+   "authors": [
+    "Vasileios Tzouras",
+    "Paraskevas Pegios",
+    "Lazaros Nalpantidis"
+   ],
+   "abstract": "Agricultural robots need perception that works in the field, runs onboard with limited compute and energy, and learns from few labels. General-purpose vision foundation models (VFMs) transfer well, and agricultural VFMs have recently emerged, but each is evaluated under its own protocol and rarely on embedded hardware. We introduce AgriVFMBench, an open benchmark of five in-field tasks on nine datasets from ground robots, unmanned aerial vehicles (UAVs), and handheld and fixed cameras. We evaluate 17 backbones spanning general-purpose VFMs, agricultural VFMs, and ImageNet-pretrained models under a common protocol that addresses the perception and deployment requirements of agricultural robots. Our results show that general-purpose VFMs remain strong candidates for agricultural perception, although their suitability depends on the task and deployment constraints. Compact models such as ConvNeXt-T offer a favourable accuracy-efficiency trade-off for onboard deployment. Based on our findings, we provide practical guidelines for backbone selection and identify directions for future agricultural VFMs development. We release the benchmark for future research on agricultural VFMs at https://dtu-pas.github.io/agrivfmbench.",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.34907",
+   "title": "ConfluxNav: Unifying RL Specialists via On-Policy Distillation for Generalist Embodied Navigation",
+   "published": "2026-12-22",
+   "topics": [
+    "navigation",
+    "learning"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://luoac.github.io/ConfluxNav-web/"
+   ],
+   "comment": "18 pages, 10 figures, 9 tables. Aocheng Luo and Shaoan Wang contributed equally. Shaoan Wang led the project. Tingxiang Fan and Junzhi Yu are the corresponding authors. Project page at https://luoac.g",
+   "authors": [
+    "Aocheng Luo",
+    "Shaoan Wang",
+    "Shihan Kong",
+    "Xiheng Yu",
+    "Yifei Wang",
+    "Xingyu Chen",
+    "Dongyue Li",
+    "Weixin Wang",
+    "Tingxiang Fan",
+    "Junzhi Yu"
+   ],
+   "abstract": "Online reinforcement learning (RL) has emerged as an effective approach to improving vision-and-language navigation beyond imitation learning. However, extending RL to multiple navigation tasks can undermine the performance of individual tasks. Empirically, a policy trained jointly on instruction following, object goal navigation and embodied visual tracking underperforms its single-task counterparts. To address this, we present ConfluxNav, a framework that decouples task specialization from policy unification. We first train a dedicated RL specialist for each task family and subsequently distill their expertise into a single generalist through multi-teacher on-policy distillation (MOPD). Each specialist provides supervision on trajectories generated by the student itself. Across three representative benchmarks (R2R, MP3D, and EVT-Bench DT), RL lifts mean success rate from 63.3% under supervised fine-tuning to 76.0% for the specialists, and the 4B generalist retains 75.8%, 1.6 points above multi-task RL. With panoramic RGB input, it achieves state-of-the-art success rates on eight of ten public benchmarks. The 2B and 0.8B students gain 13.6 and 11.7 points over supervised fine-tuning and 1.1 and 3.1 points over multi-task RL. Real-world experiments demonstrate transfer across quadruped and humanoid robots. These results highlight specialization followed by distillation as an effective strategy for learning generalist navigation policies across model scales.",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.34851",
+   "title": "ANCHOR: Adaptive Non-parametric Continual Hyperspherical Open-set Recognition for Home-Robot Object Recognition",
+   "published": "2026-12-22",
+   "topics": [],
+   "venue": "WACV 2027",
+   "code": [],
+   "project": [],
+   "comment": "Accepted at WACV 2027",
+   "authors": [
+    "Rishav Kumar",
+    "Darshita Jain",
+    "Anima Majumder"
+   ],
+   "abstract": "Continual open-set domain adaptation requires a system to adapt across a domain shift, reject unknown objects, and learn new classes without forgetting. The standard approach of aligning target features to the source pulls unknown objects into the known region and compromises the open-set boundary; updating the network online further causes catastrophic forgetting of earlier classes. On the COSDA-HR benchmark, even a carefully tuned gradient-trained pipeline reaches only $17\\%$ known-class accuracy once $90\\%$ of unknowns must be rejected. We propose ANCHOR to resolve both conflicts without updating the network: on a frozen backbone, it decouples classification and open-set rejection into separate feature spaces, classifying in a domain-aligned space to bridge the domain gap while scoring rejection in the raw feature space so the source-calibrated boundary is never corrupted by alignment. Evaluated on COSDA-HR with a DINOv2-B backbone, ANCHOR reaches an H-Score of $63.58$, outperforming all baselines, and is the only method to achieve positive backward transfer, doing so across both self-supervised transformer and supervised CNN backbones. On a constructed CORe50 protocol it again leads on H-Score, with positive backward transfer on the same backbone. The framework requires no backpropagation on the target stream.",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.34831",
+   "title": "RF-DROPO: Data-Efficient Adaptive Domain Randomization for Zero-Shot Sim-to-Real Transfer of Soft Robot Control Policies",
+   "published": "2026-12-22",
+   "topics": [
+    "learning",
+    "sim",
+    "hardware"
+   ],
+   "venue": "IJRR",
+   "code": [],
+   "project": [
+    "https://andreaprotopapa.github.io/rfdropo"
+   ],
+   "comment": "28 pages, 27 figures. Accepted for publication in The International Journal of Robotics Research (IJRR). Project page: https://andreaprotopapa.github.io/rfdropo",
+   "authors": [
+    "Andrea Protopapa",
+    "Gabriele Tiboni",
+    "Julien Vandaele",
+    "Tatiana Tommasi",
+    "Raffaello Camoriano",
+    "Christian Duriez",
+    "Giuseppe Averta"
+   ],
+   "abstract": "Soft robots offer many advantages over their rigid counterparts, including safer interaction, better adaptability to the environment, and greater resilience to deformation. However, a major challenge limiting their wide applicability is the difficulty of providing accurate modeling of their infinite-DoFs dynamics. This is a problem not only for purely model-based control, which suffers from the lack of explicit closed-form representations, but also for learning-based approaches, which need to learn from experience using accurate simulators. This challenge makes Reinforcement Learning (RL) particularly ineffective when used to train policies for soft robot control, because of the large domain gap between what can be simulated during training and the real world. This paper proposes RF-DROPO, the first Adaptive Domain Randomization technique specifically designed for Sim-to-Real transfer in soft robotics under partial observability. RF-DROPO employs a significantly small amount of data collected in the real world (as few as a single trajectory) to infer a posterior distribution over the robot's dynamics parameters then used as Domain Randomization distribution for RL policy training in simulation. We demonstrate its effectiveness through extensive evaluations in simulation and the real world, including zero-shot transfer of policies to a physical soft robot. Results show that RF-DROPO is accurate, data-efficient, and robust to real-world deployment with high reliability, opening interesting perspectives for future research on RL for closed-loop soft robot control. With this paper, we also fully release our code, as well as the first soft robotics simulator interface supporting Domain Randomization. Project page available at https://andreaprotopapa.github.io/rfdropo.",
+   "fetched": "2026-12-22"
+  },
+  {
+   "id": "2612.34811",
+   "title": "LiveRUA: Towards Real-Time, Physically Interactive Robot-Use Agents",
+   "published": "2026-12-22",
+   "topics": [
+    "vla"
+   ],
+   "venue": null,
+   "code": [
+    "https://github.com/boss-server-ops/LiveRUA"
+   ],
+   "project": [
+    "https://huggingface.co/heart666888/LiveRUA-JoyAI-VL-8B-LoRA"
+   ],
+   "comment": "14 pages (8 pages main text + references and appendix), 5 figures, 12 tables. Code and real-robot demo videos: https://github.com/boss-server-ops/LiveRUA ; Model weights: https://huggingface.co/heart6",
+   "authors": [
+    "Yixiang Zhu",
+    "Chenxi Xu",
+    "Jiangtao Xu",
+    "Yusong Hu",
+    "Xinyu Chen"
+   ],
+   "abstract": "Robot-use agents (RUAs) use vision-language models (VLMs) to write manipulation code, but run open-loop once motion starts, leaving robots blind to disturbances and deaf to speech. Existing work leaves this gap open: faster planners stay open-loop, prior monitors emit bare stops or couple to VLAs, and reactive policies need end-to-end retraining instead of wrapping modular planners. Making unmodified RUAs live is hard: VLMs up to 32B miss over half of stops, unified 7B-27B models hit a capacity-latency-precision trade-off while tested 7B-9B checkpoints fail at goal switching without replanning data, and decoupled monitors face ego-motion, rate shift, overfitting, and slow braking. We present LiveRUA, an asynchronous three-loop framework pairing any frozen planner with a 0.99% frozen-vision LoRA telemetry monitor and a 20-30 Hz first-trigger soft-settle harness with variable-preserving unwind. On 40 LIBERO-Live tasks across 3 seeds, LiveRUA holds 0.0% false-positive rate (FPR) and scales zero-retraining from 9B to 27B to 54.2% shift and 55.8% 3D goal-switch success, +17.5 pp over transcript-forwarding binary stopping. Trained on simulation alone, it transfers zero-shot to 42 RoboDojo tasks at 0.70% FPR and 90 trials across three 6-DoF real-robot tasks at 100% interrupt success, 0.0% false stops, and 156.8-229 ms preemption triggers before ~200 ms soft-settle braking, while an offline 16 kHz audio branch hits 98.11% accuracy (77.7% stop recall).",
+   "fetched": "2026-12-22"
+  },
+  {
    "id": "2612.34701",
    "title": "Fairness-Auditable Lightweight Emotion GraphNet for Real-Time Affective Human-Robot Interaction",
    "published": "2026-12-22",
