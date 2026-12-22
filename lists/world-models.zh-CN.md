@@ -2,7 +2,7 @@
 
 _学习的动力学模型、视频世界模型、世界动作模型（WAM）与基于模型的强化学习。_
 
-共 233 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/world-models.yaml`](../data/curated/world-models.yaml) 生成，请勿直接编辑。
+共 234 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/world-models.yaml`](../data/curated/world-models.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/world-models.html) · [English](world-models.md)
 
@@ -31,10 +31,11 @@ _学习的动力学模型、视频世界模型、世界动作模型（WAM）与�
 - ⭐ **[Rollback: Experience Backtracking in World Models for Policy Improvement](https://arxiv.org/abs/2610.36068)** (2026) — 把动作条件世界模型当作反事实引擎：回到关键决策点尝试其他动作并对比结果，得到动作级监督而无需单独的价值模型；真机经验再通过 LoRA 持续修正世界模型。报告在 3 个真实任务上比最强基线高 10.7–11.9 个百分点。 · [项目页](https://rollback-wm.github.io/)
 - ⭐ **[Ropedia W0: Scaling Loco-Manipulation World Models across Embodiments with Human Experience](https://arxiv.org/abs/2610.26855)** (2026) — 同时覆盖移动与操作的第一人称世界模型，在约 1 万小时人类视频和约 3 千小时机器人数据上训练，用统一的运动学表示描述不同本体的动作。 · [代码](https://github.com/Ropedia/ropedia-w0) · [项目页](https://ropedia.github.io/ropedia-w0/)
 - ⭐ **[Targeting World Models to Compromise Robot Learning Pipelines](https://arxiv.org/abs/2606.09499)** (2026) — CoRL 2026 Spotlight。展示世界模型可成为隐蔽的数据投毒入口：即使真实训练数据看似安全，部署的策略仍可能被破坏。
-- ⭐ **[TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://arxiv.org/abs/2612.09653)** (2026) — 统一的触觉数据格式换来规模：TouchWAM 把触觉图像、形变图与力信号统一到共享区域的触觉潜变量，统一不同机械手与手臂坐标系，并从无传感器人类视频估计掌心接触。模型在 8,048 小时数据上预训练，加入触觉流与触觉反射；HandsOn Core-50 43.0%（最强基线 29.1%），真机十项任务 60.1%（45.8%），并开源数据、权重与格式规范。
+- ⭐ **[TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://arxiv.org/abs/2612.09653)** (2026) — 统一的触觉数据格式换来规模：TouchWAM 把触觉图像、形变图与力信号统一到共享区域的触觉潜变量，统一不同机械手与手臂坐标系，并从无传感器人类视频估计掌心接触。模型在 8,048 小时数据上预训练，加入触觉流与触觉反射；HandsOn Core-50 43.0%（最强基线 29.1%），真机十项任务 60.1%（45.8%），并开源数据、权重与格式规范。 · [项目页](https://huggingface.co/collections/PHANES-AI/touchwam-models)
 - ⭐ **[WALL-WM: Carving World Action Modeling at the Event Joints](https://arxiv.org/abs/2606.01955)** (2026) — 用语义完整的动作事件代替固定长度动作块作为学习单元，以解决语言、视觉和控制之间的时间尺度不匹配。 · [代码](https://github.com/X-Square-Robot/wall-x) · [项目页](https://x2robot.com/pages/wm)
 - ⭐ **[WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention](https://arxiv.org/abs/2612.10741)** (2026) — 16B 人形世界-动作基础模型：用最多 1 万小时第一视角人类视频做潜动作预训练，并以路由注意力支持不生成未来视频的动作推理；作者建立九项长程家务的室内真机基准，G1 单一通才策略在分布内、新位置/物体/背景与未见技能组合上分别领先最强基线 42.2、51.7、65.0 个百分点。 · [代码](https://github.com/YueWangWE/WE-Dream) · [项目页](https://yuewangwe.github.io/WE-Dream/)
 - ⭐ **[World Action Models are Zero-shot Policies](https://arxiv.org/abs/2602.15922)** (2026) — CoRL 2026 Oral。DreamZero：基于预训练视频扩散骨干的世界动作模型，联合预测视频与动作，可从异构机器人数据学习技能，无需重复示范。 · [代码](https://github.com/dreamzero0/dreamzero) · [项目页](https://dreamzero0.github.io/)
+- ⭐ **[WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence](https://arxiv.org/abs/2612.29238)** (2026) — 面向世界智能的统一世界生成基准（10,000 实例）：跨视频、3D、4D 与交互式世界模型评测渲染质量、时空状态一致性、物理演化、动作可控性与 30s/60s 闭环记忆能力。 · [代码](https://github.com/OpenEnvision/WorldAtlas)
 - ⭐ **[World Simulation with Video Foundation Models for Physical AI](https://arxiv.org/abs/2511.00062)** (2025) — 基于流的世界基础模型，统一 Text2World、Image2World 和 Video2World，发布 2B 和 14B 两种规模，并配有用于 Sim2Real 转换的 Cosmos-Transfer2.5。 · [代码](https://github.com/nvidia-cosmos/cosmos-predict2.5)
 - ⭐ **[WorldVLA: Towards Autoregressive Action World Model](https://arxiv.org/abs/2506.21539)** (2025) — 单个自回归模型同时充当 VLA 策略与预测未来图像的世界模型，二者在 LIBERO 上相互促进；论文还发现自回归生成动作块会累积误差，用屏蔽先前动作的注意力掩码可以缓解。 · [代码](https://github.com/alibaba-damo-academy/WorldVLA)
 - ⭐ **[Mastering Atari with Discrete World Models](https://arxiv.org/abs/2010.02193)** (2021) — DreamerV2：把 Dreamer 的潜变量改为离散类别分布，仅在世界模型的想象中学习 Atari 策略，达到人类水平。 · [代码](https://github.com/danijar/dreamerv2)

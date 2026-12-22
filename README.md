@@ -92,7 +92,7 @@ _Vision-language-action models and generalist robot policies._ [Browse with the 
 - ⭐ **[Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization](https://arxiv.org/abs/2601.12993)** (2026) — CoRL 2026 Oral. Cross-embodiment VLA that treats human interaction traces as a shared language, pre-trained on UniHand-2.0: over 35,000 hours of multimodal data across 30 robot embodiments. · [code](https://github.com/BeingBeyond/Being-H) · [project](https://research.beingbeyond.com/being-h05)
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight. Studies why VLA models struggle in contact-rich manipulation and separates two failure modes: precision failures, where policies struggle to produce small corrective actions, and force failures.
 
-**[All 406 entries →](lists/vla.md)**
+**[All 407 entries →](lists/vla.md)**
 
 <a id="manipulation"></a>
 ### Manipulation & Dexterous Hands
@@ -172,7 +172,7 @@ _Learned dynamics, video world models, world action models (WAM) and model-based
 - ⭐ **[Chunk-wise Model-based Policy Optimization](https://arxiv.org/abs/2610.14564)** (2026) — CoRL 2026 Spotlight. Model-based RL that uses a chunk world model as a differentiable training-time evaluator, targeting compounding error, inference latency and BPTT instability. · [code](https://github.com/song-wx/CMPO) · [project](https://song-wx.github.io/cmpo.github.io/)
 - ⭐ **[DreamX: Video Diffusion Model is a Universal Latent Action Learner](https://arxiv.org/abs/2611.05377)** (2026) — Reuses a pretrained video diffusion model to extract compact latent actions (1,200 to 4 tokens per frame) that act as a shared interface across humans, robots and environments, including zero-shot action transfer. · [code](https://github.com/cvlab-kaist/DreamX) · [project](https://cvlab-kaist.github.io/DreamX/)
 
-**[All 233 entries →](lists/world-models.md)**
+**[All 234 entries →](lists/world-models.md)**
 
 <a id="navigation"></a>
 ### Navigation & Embodied Agents
@@ -201,6 +201,8 @@ _Visual / LiDAR SLAM and odometry, 3D reconstruction, object pose, depth and ope
 
 - ⭐⭐⭐ **[ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM](https://arxiv.org/abs/2007.11898)** (2020) — The go-to feature-based SLAM library — monocular, stereo and RGB-D, with IMU fusion and multi-map relocalization. · [code](https://github.com/UZ-SLAMLab/ORB_SLAM3)
 - ⭐⭐ **[Segment Anything](https://arxiv.org/abs/2304.02643)** (2023) — SAM — a promptable segmentation model (points, boxes, masks) trained on 1B+ masks; a standard building block for object masks in robot perception pipelines. · [code](https://github.com/facebookresearch/segment-anything)
+- ⭐ **[Delta3R: Delta Memory for Streaming 3D Reconstruction](https://arxiv.org/abs/2612.31363)** (2026) — Streaming 3D reconstruction via Frame-wise Delta Attention and anchored sliding-window memory; caps peak memory at 11.9 GiB up to 10k frames and lifts SpatialBench Dense AUC@30 (+2.6), depth (+9.7), and F-Score (+4.6). · [code](https://github.com/Wang-pengfei/WorldMirror-3) · [project](https://dekuliutesla.github.io/delta3r.github.io/)
+- ⭐ **[Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](https://arxiv.org/abs/2612.31362)** (2026) — 662-page spatial intelligence handbook (3,026 citations, 574 datasets/benchmarks) synthesizing 2D/3D/4D representations, perception-to-generation pipelines, world models, and embodied AI applications. · [project](https://spatial-agi.github.io/)
 - ⭐ **[FoundationStereo: Zero-Shot Stereo Matching](https://arxiv.org/abs/2501.09898)** (2025) — Stereo depth model trained on large synthetic data that reports strong zero-shot accuracy on real scenes — a drop-in depth source for stereo-camera robots. · [code](https://github.com/NVlabs/FoundationStereo)
 - ⭐ **[SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719)** (2025) — Segments and tracks every instance of a concept given a short noun phrase or image exemplar, in images and video; trained with a data engine covering 4M concept labels, with open weights and the SA-Co benchmark. · [code](https://github.com/facebookresearch/sam3)
 - ⭐ **[VGGT: Visual Geometry Grounded Transformer](https://arxiv.org/abs/2503.11651)** (2025) — One feed-forward transformer predicts cameras, depth, point maps and tracks for many views at once, in about a second. · [code](https://github.com/facebookresearch/vggt)
@@ -209,10 +211,8 @@ _Visual / LiDAR SLAM and odometry, 3D reconstruction, object pose, depth and ope
 - ⭐ **[FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry](https://arxiv.org/abs/2408.14035)** (2024) — FAST-LIVO2 — fuses LiDAR, camera and IMU in one filter with direct (feature-free) updates for both sensors, sharing a single voxel map where image patches are attached to LiDAR points. · [code](https://github.com/hku-mars/FAST-LIVO2)
 - ⭐ **[Grounding Image Matching in 3D with MASt3R](https://arxiv.org/abs/2406.09756)** (2024) — Extends DUSt3R with a dense local-feature head, so one network gives both 3D pointmaps and accurate pixel matches between views — useful for calibration-free reconstruction and localization. · [code](https://github.com/naver/mast3r)
 - ⭐ **[SAM 2: Segment Anything in Images and Videos](https://arxiv.org/abs/2408.00714)** (2024) — Extends SAM to video with a streaming memory, so a mask prompted once is tracked across frames — handy for following objects during manipulation. · [code](https://github.com/facebookresearch/sam2)
-- ⭐ **[BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects](https://arxiv.org/abs/2303.14158)** (2023) — Tracks the 6-DoF pose of a never-seen object in RGB-D video while building its neural 3D model online, with no CAD model needed; useful for manipulating novel objects. · [code](https://github.com/NVlabs/BundleSDF)
-- ⭐ **[CoTracker: It is Better to Track Together](https://arxiv.org/abs/2307.07635)** (2023) — Transformer that tracks many video points jointly rather than one at a time, staying robust through occlusions; widely used to extract motion tracks from human or robot videos for policy learning. · [code](https://github.com/facebookresearch/co-tracker)
 
-**[All 75 entries →](lists/perception.md)**
+**[All 77 entries →](lists/perception.md)**
 
 <a id="control"></a>
 ### Planning, Control & Safety
@@ -286,13 +286,13 @@ _Large robot datasets, egocentric data and evaluation suites._ [Browse with the 
 - ⭐ **[BEAKER: An Expert-Curated Benchmark for Embodied Brains in Self-Driving Chemical Laboratories](https://arxiv.org/abs/2611.06911)** (2026) — 1,000 expert-curated questions over 11 image and video task types test multimodal LLMs as the brain of a self-driving chemistry lab: affordances, trajectories, apparatus setup, safety and step reasoning.
 - ⭐ **[Benchmarking Embodied Fluid Intelligence](https://arxiv.org/abs/2612.29393)** (2026) — Apple & Stanford benchmark of 283 unfamiliar 3D physical puzzles testing embodied fluid intelligence from first-person vision; frontier agents rose from 25.6% to 98.1% in six months vs 92.9% for humans. · [code](https://github.com/apple-aiml-research/ml-flint) · [project](https://apple-aiml-research.github.io/ml-flint/)
 - ⭐ **[Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners](https://arxiv.org/abs/2612.17541)** (2026) — CollaParte benchmarks policies under uncontrolled partner pauses/speed shifts, tracing pi0.5's 46%->10% drop to action-chunking departure leakage; Fermata fixes lift real 8s-pause success from 22% to 50%. · [code](https://github.com/worv-ai/collaparte) · [project](https://worv-ai.github.io/collaparte/)
-- ⭐ **[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](https://arxiv.org/abs/2612.21936)** (2026) — Human-centric embodied safety benchmark (ESW-Vista & ESW-Arena) with 21.6K paired hazardous/safe tasks across 9 risk categories and self-evolving red teaming; audits 23 models across 4 families and exposes wide gaps.
+- ⭐ **[COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks](https://arxiv.org/abs/2612.27404)** (2026) — Long-horizon human-robot collaboration kitchen benchmark with an adaptive VLM human partner; shows frontier agents and VLAs underperform solo humans in sim and real due to compounding latency and manipulation errors. · [code](https://github.com/worv-ai/COOK-E) · [project](https://worv-ai.github.io/COOK-E/)
+- ⭐ **[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](https://arxiv.org/abs/2612.21936)** (2026) — Human-centric embodied safety benchmark (ESW-Vista & ESW-Arena) with 21.6K paired hazardous/safe tasks across 9 risk categories and self-evolving red teaming; audits 23 models across 4 families and exposes wide gaps. · [project](https://safeai-lab-x.github.io/embodied-safeworld)
 - ⭐ **[Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation](https://arxiv.org/abs/2611.26444)** (2026) — 30 tasks x 3 difficulties x 2 settings (180 configs) split into Mind, Act and Mind2Act views plus failure diagnosis. Strongest agent: 52.7% Mind, 39.0% Act, 12.0% Mind2Act - composition is the open problem. · [code](https://github.com/Mind2Act/Mind2Act_World) · [project](https://mind2act-world.com/)
 - ⭐ **[PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities](https://arxiv.org/abs/2611.39720)** (2026) — Five-modality 100 Hz dataset from 40 volunteers over 8 daily-activity scenarios: mocap with finger articulation, EMG, eye tracking, IMU and finger pressure; 7,300+ annotated segments with cross-modal benchmarks. · [project](https://scut-hai.github.io/PULSE/)
 - ⭐ **[PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://arxiv.org/abs/2612.00725)** (2026) — A 94-level 3D escape-room benchmark for MLLMs: models escape 81.8% when clues are localized but fall to 9.1% when puzzles need extensive exploration, while humans clear every level; failed actions often go unseen. · [code](https://github.com/r1234chen/PuzzleMixEscape) · [project](https://r1234chen.github.io/PuzzleMixEscape/)
-- ⭐ **[What Are We Actually Benchmarking in Robot Manipulation?](https://arxiv.org/abs/2606.04233)** (2026) — CoRL 2026 Oral. Audits LIBERO, CALVIN, SimplerEnv, RoboCasa and RoboTwin 2.0 against four failure modes, from shortcut solvability to creeping overfitting. LIBERO and CALVIN fail several diagnostics. · [code](https://github.com/ripl/ManipulationBenchmarkAudit) · [project](https://ripl.github.io/manipulation_benchmark_audit/)
 
-**[All 185 entries →](lists/datasets.md)**
+**[All 186 entries →](lists/datasets.md)**
 
 <a id="hardware"></a>
 ### Hardware & Open-Source Robots

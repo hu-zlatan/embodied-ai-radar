@@ -77,7 +77,7 @@ _视觉-语言-动作模型与通用机器人策略。_ [在网站上查看与�
 - ⭐ **[Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization](https://arxiv.org/abs/2601.12993)** (2026) — CoRL 2026 Oral。跨形态 VLA，把人类交互轨迹当作通用“母语”，在 UniHand-2.0 上预训练：超过 3.5 万小时多模态数据，覆盖 30 种机器人形态。 · [代码](https://github.com/BeingBeyond/Being-H) · [项目页](https://research.beingbeyond.com/being-h05)
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight。分析 VLA 模型为何难以完成接触丰富的操作任务，并区分两类失败模式：难以输出接触时所需微小修正动作的精度失败，以及力失败。
 
-**[查看全部 406 条 →](lists/vla.zh-CN.md)**
+**[查看全部 407 条 →](lists/vla.zh-CN.md)**
 
 <a id="manipulation"></a>
 ### 操作与灵巧手
@@ -157,7 +157,7 @@ _学习的动力学模型、视频世界模型、世界动作模型（WAM）与�
 - ⭐ **[Chunk-wise Model-based Policy Optimization](https://arxiv.org/abs/2610.14564)** (2026) — CoRL 2026 Spotlight。将分块世界模型用作训练期可微评估器的模型式强化学习，针对累积误差、推理延迟与 BPTT 不稳定问题。 · [代码](https://github.com/song-wx/CMPO) · [项目页](https://song-wx.github.io/cmpo.github.io/)
 - ⭐ **[DreamX: Video Diffusion Model is a Universal Latent Action Learner](https://arxiv.org/abs/2611.05377)** (2026) — 复用预训练视频扩散模型提取紧凑潜动作（每帧 1,200 压到 4 个 token），作为人、机器人和不同环境之间的共享接口，并支持零示教动作迁移。 · [代码](https://github.com/cvlab-kaist/DreamX) · [项目页](https://cvlab-kaist.github.io/DreamX/)
 
-**[查看全部 233 条 →](lists/world-models.zh-CN.md)**
+**[查看全部 234 条 →](lists/world-models.zh-CN.md)**
 
 <a id="navigation"></a>
 ### 导航与具身智能体
@@ -186,6 +186,8 @@ _视觉/激光 SLAM 与里程计、三维重建、物体位姿、深度估计与
 
 - ⭐⭐⭐ **[ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM](https://arxiv.org/abs/2007.11898)** (2020) — 最常用的特征点 SLAM 库：支持单目、双目与 RGB-D，可融合 IMU，并支持多地图重定位。 · [代码](https://github.com/UZ-SLAMLab/ORB_SLAM3)
 - ⭐⭐ **[Segment Anything](https://arxiv.org/abs/2304.02643)** (2023) — SAM：可用点、框、掩码提示的分割模型，在 10 亿级掩码上训练；已成为机器人感知流程中获取物体掩码的常用基础组件。 · [代码](https://github.com/facebookresearch/segment-anything)
+- ⭐ **[Delta3R: Delta Memory for Streaming 3D Reconstruction](https://arxiv.org/abs/2612.31363)** (2026) — 基于帧级 Delta 注意力（FDA）与锚定滑窗的流式 3D 重建模型：万帧序列显存稳定在 11.9 GiB（较逐 Token KDA 降约 40%），在 119 场景 SpatialBench Dense 上位姿、深度与点云 F-Score 全面领先。 · [代码](https://github.com/Wang-pengfei/WorldMirror-3) · [项目页](https://dekuliutesla.github.io/delta3r.github.io/)
+- ⭐ **[Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](https://arxiv.org/abs/2612.31362)** (2026) — 662 页空间智能全景手册（汇总 3,026 篇文献与 574 个基准）：系统梳理 2D/3D/4D 空间表征、感知到生成管线、世界模型与具身智能应用，附在线交互式文献与数据集检索站。 · [项目页](https://spatial-agi.github.io/)
 - ⭐ **[FoundationStereo: Zero-Shot Stereo Matching](https://arxiv.org/abs/2501.09898)** (2025) — 在大规模合成数据上训练的双目深度模型，报告称在真实场景上零样本精度很强；可直接作为双目相机机器人的深度来源。 · [代码](https://github.com/NVlabs/FoundationStereo)
 - ⭐ **[SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719)** (2025) — 给定短名词短语或示例图像，即可在图像和视频中分割并跟踪某一概念的所有实例；数据引擎覆盖 400 万个概念标签，开放权重与 SA-Co 基准，可直接用作机器人开放词汇感知模块。 · [代码](https://github.com/facebookresearch/sam3)
 - ⭐ **[VGGT: Visual Geometry Grounded Transformer](https://arxiv.org/abs/2503.11651)** (2025) — 单个前馈 Transformer 一次性为多视角图像预测相机参数、深度、点图与跟踪，约一秒完成。 · [代码](https://github.com/facebookresearch/vggt)
@@ -194,10 +196,8 @@ _视觉/激光 SLAM 与里程计、三维重建、物体位姿、深度估计与
 - ⭐ **[FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry](https://arxiv.org/abs/2408.14035)** (2024) — FAST-LIVO2：在同一滤波器中融合激光雷达、相机与 IMU，两种传感器都采用直接法（无需提取特征）更新，并共用一张体素地图，图像块挂载在激光点上。 · [代码](https://github.com/hku-mars/FAST-LIVO2)
 - ⭐ **[Grounding Image Matching in 3D with MASt3R](https://arxiv.org/abs/2406.09756)** (2024) — 在 DUSt3R 基础上加入稠密局部特征头，同一网络既输出三维点图又给出视角间精确的像素匹配，适用于免标定的三维重建与定位。 · [代码](https://github.com/naver/mast3r)
 - ⭐ **[SAM 2: Segment Anything in Images and Videos](https://arxiv.org/abs/2408.00714)** (2024) — 用流式记忆把 SAM 扩展到视频：一次提示得到的掩码可在后续帧中持续跟踪，适合在操作过程中跟随目标物体。 · [代码](https://github.com/facebookresearch/sam2)
-- ⭐ **[BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects](https://arxiv.org/abs/2303.14158)** (2023) — 在 RGB-D 视频中跟踪从未见过物体的六自由度位姿，同时在线构建其神经三维模型，无需 CAD 模型；适用于操作新物体。 · [代码](https://github.com/NVlabs/BundleSDF)
-- ⭐ **[CoTracker: It is Better to Track Together](https://arxiv.org/abs/2307.07635)** (2023) — 联合跟踪视频中大量点（而非逐点独立跟踪）的 Transformer，遮挡下依然稳健；常用于从人类或机器人视频中提取运动轨迹来学习策略。 · [代码](https://github.com/facebookresearch/co-tracker)
 
-**[查看全部 75 条 →](lists/perception.zh-CN.md)**
+**[查看全部 77 条 →](lists/perception.zh-CN.md)**
 
 <a id="control"></a>
 ### 规划、控制与安全
@@ -271,13 +271,13 @@ _大规模机器人数据集、第一视角数据与评测基准。_ [在网站�
 - ⭐ **[BEAKER: An Expert-Curated Benchmark for Embodied Brains in Self-Driving Chemical Laboratories](https://arxiv.org/abs/2611.06911)** (2026) — 1000 道专家整理的题目、11 种图像和视频任务，检验多模态大模型能否担任自动化化学实验室的“大脑”：可供性、轨迹、仪器搭建、安全与步骤推理。
 - ⭐ **[Benchmarking Embodied Fluid Intelligence](https://arxiv.org/abs/2612.29393)** (2026) — Apple 与 Stanford 推出的具身流体智力基准，含 283 个第一视角 3D 物理谜题；前沿模型 6 个月内解题率从 25.6% 跃升至 98.1%（人类平均 92.9%），开源环境与评测代码。 · [代码](https://github.com/apple-aiml-research/ml-flint) · [项目页](https://apple-aiml-research.github.io/ml-flint/)
 - ⭐ **[Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners](https://arxiv.org/abs/2612.17541)** (2026) — CollaParte 基准评测非受控搭档停顿/变速下的策略鲁棒性，定位 π0.5 成功率暴跌源于 action chunking 动作泄漏；提出 Fermata 三种修复方案将真机 8s 停顿成功率从 22% 提至 50%。 · [代码](https://github.com/worv-ai/collaparte) · [项目页](https://worv-ai.github.io/collaparte/)
-- ⭐ **[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](https://arxiv.org/abs/2612.21936)** (2026) — 智源研究院推出的以人为中心具身安全基准（ESW-Vista 与 ESW-Arena），含 9 类风险 2.16 万对危险/安全任务与自演化红队模块，评测 4 大类 23 个模型并揭示普遍安全短板。
+- ⭐ **[COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks](https://arxiv.org/abs/2612.27404)** (2026) — 面向长程人机协作厨房任务的基准 COOK-E（含自适应 VLM 人类伙伴）：评测前沿具身智能体与 VLA，发现在仿真与真机中因操作误差、规划不足与推理延迟叠加，人机协作整体仍弱于人类单人完成。 · [代码](https://github.com/worv-ai/COOK-E) · [项目页](https://worv-ai.github.io/COOK-E/)
+- ⭐ **[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](https://arxiv.org/abs/2612.21936)** (2026) — 智源研究院推出的以人为中心具身安全基准（ESW-Vista 与 ESW-Arena），含 9 类风险 2.16 万对危险/安全任务与自演化红队模块，评测 4 大类 23 个模型并揭示普遍安全短板。 · [项目页](https://safeai-lab-x.github.io/embodied-safeworld)
 - ⭐ **[Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation](https://arxiv.org/abs/2611.26444)** (2026) — 30 个仿真操作任务、三档难度、Clean/Random 两种场景（180 配置），分为 Mind（决策）、Act（执行）与 Mind2Act（闭环组合）三个视角，并带失败归因诊断。最强 agent 的 Mind 52.7%、Act 39.0%，但 Mind2Act 仅 12.0%——推理与执行的组合是核心开放问题。 · [代码](https://github.com/Mind2Act/Mind2Act_World) · [项目页](https://mind2act-world.com/)
 - ⭐ **[PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities](https://arxiv.org/abs/2611.39720)** (2026) — 来自 40 名志愿者、8 类日常活动场景的五模态同步数据集：全身动捕（含手指关节）、表面肌电、双目眼动、可穿戴 IMU 与指端压力阵列，统一以 100 Hz 对齐，含 7,300 余个标注动作片段，并提供跨模态基准任务。 · [项目页](https://scut-hai.github.io/PULSE/)
 - ⭐ **[PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://arxiv.org/abs/2612.00725)** (2026) — 面向多模态大模型的 3D 密室逃脱交互基准（94 关、六类能力、四档难度）：线索集中时前沿模型逃脱率可达 81.8%，一旦需要大规模探索并在复杂谜题间切换就跌到 9.1%，而人类全部通关。轨迹诊断显示模型常看不出动作在物理上失败、难以维持多阶段计划；作者提出的 CoordMem 只重新呈现任务相关证据，使逃脱率提升 4.2%，而全量记忆无增益。 · [代码](https://github.com/r1234chen/PuzzleMixEscape) · [项目页](https://r1234chen.github.io/PuzzleMixEscape/)
-- ⭐ **[What Are We Actually Benchmarking in Robot Manipulation?](https://arxiv.org/abs/2606.04233)** (2026) — CoRL 2026 Oral。用捷径可解、统计不显著、渐进过拟合、数据来源依赖四种失效模式审计 LIBERO、CALVIN、SimplerEnv、RoboCasa 和 RoboTwin 2.0；其中 LIBERO 与 CALVIN 未通过多项诊断。 · [代码](https://github.com/ripl/ManipulationBenchmarkAudit) · [项目页](https://ripl.github.io/manipulation_benchmark_audit/)
 
-**[查看全部 185 条 →](lists/datasets.zh-CN.md)**
+**[查看全部 186 条 →](lists/datasets.zh-CN.md)**
 
 <a id="hardware"></a>
 ### 硬件与开源机器人

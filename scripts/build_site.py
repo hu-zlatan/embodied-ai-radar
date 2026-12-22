@@ -1217,8 +1217,8 @@ def build() -> int:
     trend = f'<div class="trend">{trend_cols}</div>' if trend_cols else ""
     confb = conf_banner(confs, venues)
     desc = (
-        f"Embodied AI & robot learning radar: {len(entries)}+ curated papers, GitHub code, datasets & daily arXiv "
-        f"(VLA, humanoids, world models, sim-to-real). 具身智能论文、开源代码与顶会追踪，每日更新。"
+        f"Embodied AI & robot learning radar: {len(entries)}+ papers, code & daily arXiv "
+        f"(VLA, humanoids, world models). 具身智能论文、开源代码与顶会追踪，每日更新。"
     )
     home_ld = ld_script({
         "@context": "https://schema.org",
@@ -1559,7 +1559,7 @@ def build() -> int:
         (OUT / "start.html").write_text(page(
             "What is Embodied AI? 2026 Guide & Path · 具身智能入门路线 | Embodied AI Radar",
             body, "",
-            "What is Embodied AI (具身智能)? A bilingual 2026 guide & reading path covering VLA, manipulation, humanoids, world models, sim-to-real, and curated papers with code. 什么是具身智能？2026 具身智能核心方向、入门路线、必读论文与开源代码全景。",
+            "What is Embodied AI (具身智能)? 2026 guide & reading path on VLA, humanoids, world models & sim-to-real. 什么是具身智能？2026 入门路线与必读论文。",
             "start.html"), encoding="utf-8")
 
     # ---- one .bib with every curated arXiv paper we have metadata for
