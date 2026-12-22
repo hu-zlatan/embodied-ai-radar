@@ -4,7 +4,7 @@
   {
    "id": "2612.28817",
    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-   "upvotes": 89,
+   "upvotes": 90,
    "hf_date": "2026-12-18",
    "published": "2026-12-18",
    "topics": [
@@ -38,45 +38,6 @@
    "arxiv_code": [],
    "comment": "35 pages, 12 figures, 12 tables. Project page: https://www.cardinal-agi.com/benchmark/arc-agi-3d",
    "abstract": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.27404",
-   "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
-   "upvotes": 51,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-18",
-   "topics": [
-    "datasets"
-   ],
-   "authors": [
-    "Jin Hyeon Kim",
-    "Seonghu Jeon",
-    "Hyunkoo Lee",
-    "Tongmin Kim",
-    "Junsu Kim",
-    "MinSeo Kim",
-    "Jiwon Kang",
-    "Junhyeok Choi",
-    "Suhwan Choi",
-    "Jaeyoon Jung",
-    "Woojin Cheong",
-    "Jaeeun Lee",
-    "Kyochul Jang",
-    "Jisang Han",
-    "Hyeongmin Lee",
-    "Yuke Zhu",
-    "Danfei Xu",
-    "Jiajun Wu",
-    "Marc Pollefeys",
-    "Sunghwan Hong"
-   ],
-   "organization": "maum-ai",
-   "github": "https://github.com/worv-ai/COOK-E",
-   "project": "https://worv-ai.github.io/COOK-E/",
-   "arxiv_code": [],
-   "comment": "34 pages, 21 figures. Project page: https://worv-ai.github.io/COOK-E/",
-   "abstract": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. We develop an adaptive human partner that integrates a vision-language model (VLM) with a custom-built state engine to facilitate dynamic collaboration. Evaluations of frontier generalist embodied agents, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, as well as vision-language-action (VLA) models, show that, on average, human-robot teams perform worse than humans working alone in both simulation and the real world. These robot failures do not arise from a single capability bottleneck but rather from the compounding effects of imprecise manipulation, insufficient planning, and high inference latency, which collectively obstruct shared workspaces and require human recovery. Our metrics capture episode completion, team efficiency, human burden, human delayed time, robot contribution, and robot response, providing a comprehensive assessment of collaborative performance.",
    "ai_summary": null
   },
   {
@@ -212,6 +173,31 @@
    "ai_summary": "LiveSpace is a training-free framework that incrementally builds online spatial memory from continuous video and uses query-aware plan-retrieve-answer with a frozen MLLM to answer spatial questions accurately and with low latency."
   },
   {
+   "id": "2612.21677",
+   "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
+   "upvotes": 20,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-15",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Yiyuan Yang",
+    "Guodong Long",
+    "Xiangpeng Yang",
+    "Dikai Liu",
+    "Qinghua Lu",
+    "Jing Jiang"
+   ],
+   "organization": "University of Technology Sydney",
+   "github": "https://github.com/Lydia-yang/ActAlign",
+   "project": "https://lydia-yang.github.io/ActAlign/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Inspired by the success of vision-language models (VLMs), vision-language-action models (VLAs) have been proposed to extend pretrained VLMs to embodied decision-making with action prediction heads by training on robot data. However, generalization remains a key challenge for VLAs, particularly under out-of-domain distribution shifts. Existing methods mainly exploit the inherited visual-language understanding ability of VLMs for object- or semantic-level generalization, but often struggle with action-related generalization, such as variations in robot initial states and camera views. We attribute this limitation to the representation gap between VLM pretraining and VLA requirements: VLMs learn object- and semantic-centric representations, while VLA tasks require action-aware representations that capture discriminative action-related information. To bridge this gap, we propose ActAlign, a method for learning action-aware representations without additional annotations. First, ActAlign leverages action embeddings as dense supervision to explicitly align VLM representations with action-aware structures through a decoder-based reconstruction objective. Second, it shares the action decoder between the alignment module and the diffusion action head, combining representation alignment and action generation within a unified action-aware latent space for better generation. Extensive experiments on simulation and real-robot benchmarks show that ActAlign improves VLA performance and generalization.",
+   "ai_summary": "ActAlign learns action-aware representations by aligning vision-language model representations with action embeddings and sharing an action decoder with a diffusion action head, improving vision-language-action model performance and generalization."
+  },
+  {
    "id": "2612.23105",
    "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
    "upvotes": 20,
@@ -266,31 +252,6 @@
    "comment": null,
    "abstract": "Vision-Language-Action (VLA) models benefit from complementary camera views that mitigate occlusions and limited visibility in robotic manipulation. However, conventional multi-view processing increases visual encoding costs and introduces numerous visual tokens into the large Vision-Language Model (VLM), substantially increasing computation during training and inference. We propose Edge-Expert VLA (EE-VLA), an efficient and scalable framework that preserves the host VLA's original vision--language pathway while assigning lightweight visual experts to additional cameras. Each expert extracts a single compact token that directly conditions action generation, reducing visual encoding and action-side costs while bypassing the large VLM. These decoupled experts can operate in parallel with the host VLA's vision--language processing or be deployed near their respective cameras to further reduce central computational load. Across three manipulation benchmarks using GR00T N1.7 and π_{0.5} models, EE-VLA achieves comparable or improved performance over conventional full multi-view processing. On RoboCasa-GR1-Tabletop-Tasks, five-camera EE-VLA achieves 66.3\\% success rate with GR00T N1.7, compared with 66.1\\% for conventional processing and 51.2\\% for the single-camera baseline. With π_{0.5}, EE-VLA achieves 59.2\\% versus 45.2\\% for conventional processing. Scaling from one to five cameras increases inference FLOPs by only 25.0\\% with EE-VLA, compared with 214.5\\% conventionally, while also reducing training costs and inference latency. Further analyses reveal how complementary viewpoints improve robustness to camera disruptions and policy learning efficiency, and characterize the contribution of individual views to action prediction. Overall, EE-VLA provides a scalable approach to leveraging multi-view perception in VLA models with substantially reduced computational overhead.",
    "ai_summary": "EE-VLA assigns lightweight visual experts to additional camera views, producing compact tokens for action generation and reducing computation while matching or improving robotic manipulation performance."
-  },
-  {
-   "id": "2612.21677",
-   "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
-   "upvotes": 19,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-15",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Yiyuan Yang",
-    "Guodong Long",
-    "Xiangpeng Yang",
-    "Dikai Liu",
-    "Qinghua Lu",
-    "Jing Jiang"
-   ],
-   "organization": "University of Technology Sydney",
-   "github": "https://github.com/Lydia-yang/ActAlign",
-   "project": "https://lydia-yang.github.io/ActAlign/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Inspired by the success of vision-language models (VLMs), vision-language-action models (VLAs) have been proposed to extend pretrained VLMs to embodied decision-making with action prediction heads by training on robot data. However, generalization remains a key challenge for VLAs, particularly under out-of-domain distribution shifts. Existing methods mainly exploit the inherited visual-language understanding ability of VLMs for object- or semantic-level generalization, but often struggle with action-related generalization, such as variations in robot initial states and camera views. We attribute this limitation to the representation gap between VLM pretraining and VLA requirements: VLMs learn object- and semantic-centric representations, while VLA tasks require action-aware representations that capture discriminative action-related information. To bridge this gap, we propose ActAlign, a method for learning action-aware representations without additional annotations. First, ActAlign leverages action embeddings as dense supervision to explicitly align VLM representations with action-aware structures through a decoder-based reconstruction objective. Second, it shares the action decoder between the alignment module and the diffusion action head, combining representation alignment and action generation within a unified action-aware latent space for better generation. Extensive experiments on simulation and real-robot benchmarks show that ActAlign improves VLA performance and generalization.",
-   "ai_summary": "ActAlign learns action-aware representations by aligning vision-language model representations with action embeddings and sharing an action decoder with a diffusion action head, improving vision-language-action model performance and generalization."
   },
   {
    "id": "2612.29142",
@@ -910,9 +871,9 @@
  ],
  "curated_link_updates": [
   {
-   "id": "2612.28879",
-   "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
-   "project": "https://wzdthu.github.io/NativeRUA/"
+   "id": "2610.40799",
+   "title": "CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic",
+   "project": "https://waltstephen.github.io/captain/"
   },
   {
    "id": "2611.38268",
@@ -920,9 +881,9 @@
    "project": "https://ifm.ai/pan/"
   },
   {
-   "id": "2612.21936",
-   "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
-   "project": "https://safeai-lab-x.github.io/embodied-safeworld"
+   "id": "2612.29238",
+   "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+   "project": "https://openenvision.org/WorldAtlas"
   }
  ]
 }
