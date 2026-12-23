@@ -2,7 +2,7 @@
 
 _视觉-语言-动作模型与通用机器人策略。_
 
-共 407 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/vla.yaml`](../data/curated/vla.yaml) 生成，请勿直接编辑。
+共 409 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/vla.yaml`](../data/curated/vla.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/vla.html) · [English](vla.md)
 
@@ -19,6 +19,7 @@ _视觉-语言-动作模型与通用机器人策略。_
 - ⭐ **[A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation](https://arxiv.org/abs/2611.29338)** (2026) — nanoAstra 用可复用参数化原语表示机器人行为为语义步骤，并以机器人专用系统提示约束输出到结构化动作空间（能力保持 SFT）；在 5000 多小时机器人数据与通用 VQA 上训练。报告 RoboTwin 2.0 随机基准零样本 17.8%（显著超过先进 VLA/WAM 与同规模 VLM），单卡推理快于动作执行、流水线使机器人闲置时间从 35.0% 降到 6.9%。 · [代码](https://github.com/Hugo-AGI/nanoAstra) · [项目页](https://nanoastra.github.io)
 - ⭐ **[AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning](https://arxiv.org/abs/2612.31345)** (2026) — 开源 27B RUA 训练方案：以互补工具集搭配反思微调（ReF2T）从失败节点定点回放纠错，LIBERO-PRO 达 80.9%、单轮 3.1s（提速 5–50 倍），并零样本迁移至真机 AgileX Piper 单/双臂。 · [项目页](https://auro-rua.github.io/)
 - ⭐ **[Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization](https://arxiv.org/abs/2601.12993)** (2026) — CoRL 2026 Oral。跨形态 VLA，把人类交互轨迹当作通用“母语”，在 UniHand-2.0 上预训练：超过 3.5 万小时多模态数据，覆盖 30 种机器人形态。 · [代码](https://github.com/BeingBeyond/Being-H) · [项目页](https://research.beingbeyond.com/being-h05)
+- ⭐ **[Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents](https://arxiv.org/abs/2612.35146)** (2026) — 简洁强基线原生 Robot-Use Agent 后训练方案：仅在仿真 Franka 训练的 Datum-4B 零样本迁移至异构真机达 15/20 成功，经 40 轮 RL 更新后 LIBERO 达 80.6%，开源 SFT 与 SFT+RL 权重。
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight。分析 VLA 模型为何难以完成接触丰富的操作任务，并区分两类失败模式：难以输出接触时所需微小修正动作的精度失败，以及力失败。
 - ⭐ **[DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037)** (2026) — 让 VLA/WAM 动作专家直接从零嵌入一步预测动作块，省去多步去噪迭代；动作专家提速 7.7–9.5 倍，在 LIBERO、RoboTwin 及四项真机 Franka 任务上与十步 Flow Matching 持平。 · [代码](https://github.com/iPPLab/DirectAct)
 - ⭐ **[EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference](https://arxiv.org/abs/2607.12659)** (2026) — EagleVLA：面向 Jetson Orin 等低功耗机载设备的 VLA 异步推理方法，针对异步执行带来的感知-执行错位与反应慢两个问题；CoRL 2026 Spotlight，曾用名 Jetson-PI。 · [代码](https://github.com/PKU-SEC-Lab/EagleVLA)
@@ -26,6 +27,7 @@ _视觉-语言-动作模型与通用机器人策略。_
 - ⭐ **[Envisioning Agentic Robotics: A New Era of Robotic Systems](https://arxiv.org/abs/2611.18359)** (2026) — 关于智能体式机器人（agentic robotics）的路线图文章：提出由前沿模型加具身框架构成的“具身系统 2”作为决策核心，给出兼顾模型能力与闭环表现的评测框架，并规划从执行单个原语到持续自主工作的路径。 · [项目页](https://grid-robotics-official.github.io/agentic-robotics-roadmap)
 - ⭐ **[GigaBrain-0.5M\*: a VLA That Learns From World Model-Based Reinforcement Learning](https://arxiv.org/abs/2602.12099)** (2026) — 在 GigaBrain-0.5（预训练于 1 万多小时机器人操作数据）基础上，用以视频世界模型预测为条件的强化学习（RAMP）做后训练；论文报告在叠衣服、装箱和制作浓缩咖啡等难任务上比 RECAP 基线提升约 30%。 · [代码](https://github.com/open-gigaai/giga-brain-0) · [项目页](https://gigabrain05m.github.io)
 - ⭐ **[Has GPT-6-Astra Achieved Embodied Intelligence?](https://arxiv.org/abs/2610.22471)** (2026) — 用冻结的前沿大模型加上下文“知识包”直接控制机器人，覆盖 12 个仿真基准和 8 台真机；报告在 12 个基准中的 9 个超过此前最好结果，但真机表现较弱——结论是具备了具身“能力”，尚未达到具身“智能”。 · [代码](https://github.com/OpenSenseNova/SenseNova-RoboRSI) · [项目页](https://github.com/OpenSenseNova/SenseNova-RoboRSI)
+- ⭐ **[HoloAgent-1 Technical Report](https://arxiv.org/abs/2612.35204)** (2026) — 统一导航与操作的双层 Robot-Use Agent 框架（主代理 DAG 调度 + 子代理执行与记忆）：RoboDojo 210 回合子集进度分 60.18 / 成功率 53.33%，真机协同 3 类共 5 台异构机器人完成 15 个洗衣子任务。
 - ⭐ **[Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs](https://arxiv.org/abs/2611.04391)** (2026) — H2RB 用非配对的人类与机器人示教微调预训练 VLA：按几何对齐观测，并共享动作潜变量；报告真机任务的物体迁移得分从 8.0 升至 51.8。 · [代码](https://github.com/jun-brro/h2rb-code) · [项目页](https://junhyeong-park.me/h2rb/)
 - ⭐ **[Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)** (2026) — 可商用的 30 亿参数人形 VLA：Cosmos-Reason2 主干负责推理规划，扩散 Transformer 输出电机指令。NVIDIA 称用约 20,854 小时人类第一视角视频训练。 · [项目页](https://huggingface.co/blog/nvidia/gr00t-n1-7)
 - ⭐ **[JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control](https://arxiv.org/abs/2612.10944)** (2026) — 联合嵌入预测式动作模型：每个观测编码为单一状态 token，同一个因果预测器既预测下一状态、又按语言生成动作块；部署时 0.09B 策略仅用 RGB 与语言、无需本体感觉，LIBERO 平均成功率 98.4%，比 π0.5 与 Fast-WAM 快 10.1 与 20.1 倍，0.37B 变体在 RoboTwin 2.0 达 84.64%。 · [代码](https://github.com/Mengmouxu/JAM) · [项目页](https://mengmouxu.github.io/Jam/)

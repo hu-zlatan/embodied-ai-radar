@@ -75,9 +75,9 @@ _视觉-语言-动作模型与通用机器人策略。_ [在网站上查看与�
 - ⭐ **[A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation](https://arxiv.org/abs/2611.29338)** (2026) — nanoAstra 用可复用参数化原语表示机器人行为为语义步骤，并以机器人专用系统提示约束输出到结构化动作空间（能力保持 SFT）；在 5000 多小时机器人数据与通用 VQA 上训练。报告 RoboTwin 2.0 随机基准零样本 17.8%（显著超过先进 VLA/WAM 与同规模 VLM），单卡推理快于动作执行、流水线使机器人闲置时间从 35.0% 降到 6.9%。 · [代码](https://github.com/Hugo-AGI/nanoAstra) · [项目页](https://nanoastra.github.io)
 - ⭐ **[AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning](https://arxiv.org/abs/2612.31345)** (2026) — 开源 27B RUA 训练方案：以互补工具集搭配反思微调（ReF2T）从失败节点定点回放纠错，LIBERO-PRO 达 80.9%、单轮 3.1s（提速 5–50 倍），并零样本迁移至真机 AgileX Piper 单/双臂。 · [项目页](https://auro-rua.github.io/)
 - ⭐ **[Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization](https://arxiv.org/abs/2601.12993)** (2026) — CoRL 2026 Oral。跨形态 VLA，把人类交互轨迹当作通用“母语”，在 UniHand-2.0 上预训练：超过 3.5 万小时多模态数据，覆盖 30 种机器人形态。 · [代码](https://github.com/BeingBeyond/Being-H) · [项目页](https://research.beingbeyond.com/being-h05)
-- ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight。分析 VLA 模型为何难以完成接触丰富的操作任务，并区分两类失败模式：难以输出接触时所需微小修正动作的精度失败，以及力失败。
+- ⭐ **[Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents](https://arxiv.org/abs/2612.35146)** (2026) — 简洁强基线原生 Robot-Use Agent 后训练方案：仅在仿真 Franka 训练的 Datum-4B 零样本迁移至异构真机达 15/20 成功，经 40 轮 RL 更新后 LIBERO 达 80.6%，开源 SFT 与 SFT+RL 权重。
 
-**[查看全部 407 条 →](lists/vla.zh-CN.md)**
+**[查看全部 409 条 →](lists/vla.zh-CN.md)**
 
 <a id="manipulation"></a>
 ### 操作与灵巧手
@@ -97,7 +97,7 @@ _模仿学习、扩散策略、抓取、双臂与灵巧操作。_ [在网站上�
 - ⭐ **[Noise-Invariant Spatial Encoding for 3D Manipulation Policies under Depth Corruption](https://arxiv.org/abs/2610.24674)** (2026) — NISE 针对 3D 策略在真实深度噪声下的急剧失效，把位置不确定性带入注意力计算；在透明和反光物体上用普通 RGB-D 相机测试。
 - ⭐ **[Play2Perfect: What Matters in Dexterous Play Pretraining for Precise Assembly?](https://arxiv.org/abs/2606.26428)** (2026) — CoRL 2026 Oral。探究灵巧“玩耍”预训练究竟需要什么，才能胜任精密装配这类富接触、稀疏奖励、模仿与直接 RL 都难以解决的任务。 · [代码](https://github.com/kushal2000/play2perfect) · [项目页](https://play2perfect.github.io)
 
-**[查看全部 273 条 →](lists/manipulation.zh-CN.md)**
+**[查看全部 274 条 →](lists/manipulation.zh-CN.md)**
 
 <a id="tactile"></a>
 ### 触觉与视触觉感知
@@ -107,6 +107,7 @@ _触觉传感器、触觉表征与接触丰富的控制。_ [在网站上查看�
 - ⭐⭐⭐ **[DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation](https://arxiv.org/abs/2005.14679)** (2020) — 低成本、紧凑的 GelSight 式指尖传感器，让视触觉传感器得以普及。 · [代码](https://github.com/facebookresearch/digit-interface)
 - ⭐ **[Learning Heterogeneous Tactile Representation for General Dexterous Manipulation](https://arxiv.org/abs/2611.12806)** (2026) — LingBot-Touch 为压阻式、磁式和视触觉等不同触觉传感器学习统一表征，且易于扩展到新传感器。其触觉 token 可即插即用地接入扩散策略和 VLA（π0.5、LingBot-VLA），报告在仿真和多种真实平台上提升灵巧操作。 · [代码](https://github.com/Robbyant/lingbot-touch) · [项目页](https://technology.robbyant.com/lingbot-touch)
 - ⭐ **[RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures](https://arxiv.org/abs/2612.24575)** (2026) — 基于 UniVTAC 构建的视触觉操作鲁棒性基准，系统评测触觉传感器失效与异常观测下的策略退化，附 30 页技术报告、交互式演示页与完整开源代码。 · [代码](https://github.com/yanglei18/RoboTouch) · [项目页](https://yanglei18.github.io/RoboTouch-Project/)
+- ⭐ **[TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control](https://arxiv.org/abs/2612.30622)** (2026) — 面向灵巧手-物追踪控制的触觉感知世界模型：显著提升单步运动预测与动作雅可比估计精度；零样本部署至 Wuji Hand 2 真机，无需测试时触觉反馈即可连续完成 23 圈旋转。
 - ⭐ **[Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532)** (2026) — TouchCompass 在三个时间尺度闭合触觉回路：慢速视触觉世界动作模型联合预测未来画面、触觉与动作；快速模块用实时触觉纠正当前动作；中间模块把实时触觉与纠正聚合成交互状态、调制下一动作块的去噪。配套 TouchAtlas 数据集含 32,081 条轨迹、105 个任务、26 类接触行为；真机平均任务分 73.75，比最强基线高 23 分，加入 TouchAtlas 预训练后 79.75。 · [代码](https://github.com/bl9cksheep/touch-in-the-loop-code) · [项目页](https://bl9cksheep.github.io/touch-in-the-loop/)
 - ⭐ **[Visible Touch: Rendering Contact for Visuomotor Policies](https://arxiv.org/abs/2609.14156)** (2026) — CoRL 2026 Spotlight。通过渲染接触信息把触觉带入基于图像的视觉运动策略，针对现有方法需要专用触觉硬件、独立触觉编码器或非图像主干，难以与预训练 2D 视觉表征策略兼容的问题。 · [代码](https://github.com/qaz1678249/visibletouch) · [项目页](https://visibletouch.github.io/)
 - **[DexFIT: Force Informed Transfer for Dexterous Manipulation using Kinematically Isomorphic Tactile Glove](https://arxiv.org/abs/2612.10136)** (2026) — 16 自由度运动学同构触觉手套免重定向实时传递人手指尖力；结合自适应力控与无视觉 Diffusion Policy，在真机拧灯泡任务实现 100% 完成率且耗时降 36.8%。 · [项目页](https://jaylee00.github.io/Dex-FIT/)
@@ -115,9 +116,8 @@ _触觉传感器、触觉表征与接触丰富的控制。_ [在网站上查看�
 - **[ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation](https://arxiv.org/abs/2612.12760)** (2026) — 视触觉手中重定向：把重定向表述为目标条件的轴角旋转任务，用教师-学生两阶段把仿真策略蒸馏到视觉、触觉与本体感觉三种真实模态，并用遮挡感知的位姿跟踪与触觉感知模型支撑部署；仿真中优于单模态基线且在视觉严重退化时仍稳健，真机 Allegro 手零样本迁移到多种未见物体。 · [项目页](https://he-relier.github.io/ViTacDex/)
 - **[TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining](https://arxiv.org/abs/2612.07347)** (2026) — 无需成对接触数据的触觉重定向：把人类手套与机械手的传感器布局配准到同一 MANO 曲面，用自监督的传感器内 Transformer 锐化接触足迹，再用单调校准器对齐响应量级；冻结的模型即可把人类触觉迁移到未见过的异构电子皮肤，恢复细粒度接触并抑制跨指串扰，少示教下也能改善闭环操作。 · [项目页](https://touchhub2027.github.io/)
 - **[Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632)** (2026) — 以单条人类 RGB-D 示范与触觉监督为代码即策略智能体提供物理落地：先从示范恢复操作阶段与关键接触关系，再以触觉模式为先验合成阶段监督器并编译成本地程序；执行时把触觉编码为接触模式，监测接触、有界调整并触发阶段切换，无需再调用基础模型。报告在 6 个真机与 20 个仿真任务上平均成功率超过所有基线。 · [项目页](https://iairplane.github.io/tactile_agent_page/)
-- **[Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086)** (2026) — 10.5B 的世界动作模型同时预测未来外观、3D 几何、语义特征、触觉与动作：触觉专家经混合 Transformer 接入且触觉为可选输入，ODE 解码器单次前向生成动作块。报告 UniVTAC 90.3%、OpenViTac 77.1%；真机 USB 与网线插入成功率 90%/80%，π0.5 仅 23%/13%，去掉触觉降到 30%/27%。 · [项目页](https://roboforce-ai.github.io/contact-wam/)
 
-**[查看全部 96 条 →](lists/tactile.zh-CN.md)**
+**[查看全部 97 条 →](lists/tactile.zh-CN.md)**
 
 <a id="locomotion"></a>
 ### 运动控制与人形机器人
@@ -131,13 +131,13 @@ _足式运动、人形全身控制与跑酷。_ [在网站上查看与最新论�
 - ⭐⭐ **[Real-World Humanoid Locomotion with Reinforcement Learning](https://arxiv.org/abs/2303.03381)** (2023) — 在仿真中训练的因果 Transformer 策略零样本驱动全尺寸人形机器人在户外行走。
 - ⭐⭐ **[DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills](https://arxiv.org/abs/1804.02717)** (2018) — 证明强化学习能模仿包括空翻在内的大量动作片段并保持鲁棒，是后续人形动作模仿工作的基本范式。 · [代码](https://github.com/xbpeng/DeepMimic)
 - ⭐ **[CMP: Robust Whole-Body Tracking for Loco-Manipulation via Competence Manifold Projection](https://arxiv.org/abs/2604.07457)** (2026) — CoRL 2026 Spotlight。提升足式移动操作臂全身末端跟踪对分布外输入（传感器噪声、不可行指令）的鲁棒性：用逐帧安全方案把无限时域安全约束转化为计算高效的单步流形约束。 · [项目页](https://shepherd1226.github.io/CMP)
+- ⭐ **[Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots](https://arxiv.org/abs/2612.35514)** (2026) — 智能体从零编写 50 Hz 人形全身运动程序并经物理验证与 HERO-S 世界系跟踪：单会话解 98.4%（1,856 场景，8 并发 100%），编译为零 LLM 的 SIMON-Gen（SIMPLE 89/90），真机 G1 达 88.3%（53/60）。 · [项目页](https://simon-agentic-humanoid.github.io/)
 - ⭐ **[GRAIL: Generating Humanoid Loco-Manipulation from World Models](https://arxiv.org/abs/2606.05160)** (2026) — CoRL 2026 Oral。全虚拟的人形移动操作数据管线：把视频世界模型落到 3D 资产与可仿真场景中，无需遥操作或搭建实体环境。 · [代码](https://github.com/NVlabs/GRAIL) · [项目页](https://research.nvidia.com/labs/dair/grail/)
 - ⭐ **[LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247)** (2026) — 一个策略、一个训练阶段同时学步态、导航与注视，不用人类动作参考、教师策略或预训练模块：用稠密稳定通道与稀疏导航通道各自带评论家分离时间尺度，导航只给目标奖励、不规定路径，注视作为动作的一部分由事后自监督先验引导（奖励看向机器人随后走到的地方），深度帧重投影为随头部移动保持对齐的机器人中心高度图。仿真中障碍/迷宫地形到达 80.9% 目标（同奖励共享时间尺度至多 20.2%），真机可上楼梯、绕障并到达 20 米外目标。
 - ⭐ **[Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis](https://arxiv.org/abs/2612.31359)** (2026) — CMU 提出无需参考动作模仿的人形移动操作 RL 框架 ResetBot：用编码智能体合成有力中间重置状态并结合冻结 BFM 跟踪器，五项任务训练成功率均超 97%，并完成真机人形 Sim-to-Real 验证。
 - ⭐ **[Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control](https://arxiv.org/abs/2611.29897)** (2026) — 基于 Mamba 的根-体扩散运动生成：可恢复循环状态与持久内容记忆把压缩运动历史转为局部注意力可访问的内容槽，支持长程可控生成。报告 HiPHI 上最长 39.52 秒 rollout 的精确末端控制，优化后中位延迟 1685→276 ms（6.14 倍）；G1 真机实现文本引导动作组合与键鼠交互移动。 · [代码](https://github.com/AIGeeksGroup/MotionMamba2.0) · [项目页](https://aigeeksgroup.github.io/MotionMamba2.0)
-- ⭐ **[SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control](https://arxiv.org/abs/2612.09664)** (2026) — 许多移动操作任务只依赖六个语义关键点（双手、骨盆、躯干朝向、双脚）沿可行 3D 曲线运动并保持五指接触。SParseToBody 用一个智能体在领域语言里规划关键点曲线，编译成四类异构人形的 C² 李群轨迹，平衡交给冻结的 50 Hz 稀疏全身控制器，去掉手臂/腿部 IK；MuJoCo 4.0 中 22 个任务、四个机器人 52/52 成功，双人形交接与最多 12 台协同均无摔倒。 · [项目页](https://chongyang-99.github.io/SparseToBody/)
 
-**[查看全部 233 条 →](lists/locomotion.zh-CN.md)**
+**[查看全部 235 条 →](lists/locomotion.zh-CN.md)**
 
 <a id="world-models"></a>
 ### 世界模型
@@ -151,13 +151,13 @@ _学习的动力学模型、视频世界模型、世界动作模型（WAM）与�
 - ⭐⭐ **[RoboJEPA: Scaling Robotic Latent World Models](https://arxiv.org/abs/2610.10515)** (2026) — 跨 12 种机器人形态训练的 JEPA 世界模型；其想象误差随算力服从幂律，因此可以预测超出拟合规模时的模型质量。 · [代码](https://github.com/facebookresearch/robo_jepa) · [项目页](https://robojepa.github.io/)
 - ⭐⭐ **[World Action Models: A Survey](https://arxiv.org/abs/2606.20781)** (2026) — 厘清 WAM 与世界模型、视频生成模型、VLA 的区别，并按生成内容（渲染、潜空间或不生成）和架构分类；结论是领域正走向少生成未来，只保留控制所需。 · [项目页](https://world-action-models.github.io/)
 - ⭐ **[A Simple World Action Model](https://arxiv.org/abs/2612.07966)** (2026) — 回归即世界动作模型：FAR 冻结视觉主干，仅用 L1 损失从特征直接回归动作块，不做未来想象、不微调编码器。报告 LIBERO 98.5%、RoboTwin 2.0 93.0%；真机传送带抓取在 6 cm/s 下成功率 60%（FastWAM 与 π0.5 为 0%）；H100 上中位延迟约 5.7 ms。 · [代码](https://github.com/adobe-research/ASimpleWAM) · [项目页](https://haodong2000.github.io/FAR/)
+- ⭐ **[Act by Drawing: Robot Actions as Pixels for World Action Models](https://arxiv.org/abs/2612.32223)** (2026) — 将机器人动作直接绘制为像素面板并引入分频带注意力融入世界动作模型；在 FLUX 3 留出技能实验中，闭环成功率较同数据训练的原生动作 Token 提升近一倍。
 - ⭐ **[Action-Conditioned Video World Model as a Generalist Robotic Data Platform](https://arxiv.org/abs/2612.18985)** (2026) — Echo-RoboWorld 将动作条件视频世界模型适配至头部视角并投影双臂端效器目标，作为带动作溯源的机器人数据平台；ERWBench 达 75.32（对比 DreamDojo 58.79），助力 RoboTwin 提分。 · [代码](https://github.com/WayneJin0918/Echo-RoboWorld) · [项目页](https://waynejin0918.github.io/echo-roboworld-page/)
 - ⭐ **[Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures](https://arxiv.org/abs/2611.33925)** (2026) — 指出在抓取错位、时机偏差、推偏滑落等“快乐路径”之外，五个预训练动作条件世界模型的物体运动误差最多只比静态基线低 10.4%（两个更差）；用 62k 条扰动参考抓取的仿真失败轨迹，以交互对齐与表面对应两种训练信号改进，报告物体轨迹误差整体降 28.2%、未见物体降 35.0%，动作对比误差降 43.3%。 · [代码](https://github.com/aim-uofa/WorldReforge) · [项目页](https://aim-uofa.github.io/WorldReforge/)
 - ⭐ **[Causal World Modeling for Robot Control](https://arxiv.org/abs/2601.21998)** (2026) — LingBot-VA：同时学习帧预测和策略的自回归扩散框架，具有视频动作共享潜空间、闭环推演和异步推理。 · [代码](https://github.com/Robbyant/lingbot-va) · [项目页](https://technology.robbyant.com/lingbot-va)
 - ⭐ **[Chunk-wise Model-based Policy Optimization](https://arxiv.org/abs/2610.14564)** (2026) — CoRL 2026 Spotlight。将分块世界模型用作训练期可微评估器的模型式强化学习，针对累积误差、推理延迟与 BPTT 不稳定问题。 · [代码](https://github.com/song-wx/CMPO) · [项目页](https://song-wx.github.io/cmpo.github.io/)
-- ⭐ **[DreamX: Video Diffusion Model is a Universal Latent Action Learner](https://arxiv.org/abs/2611.05377)** (2026) — 复用预训练视频扩散模型提取紧凑潜动作（每帧 1,200 压到 4 个 token），作为人、机器人和不同环境之间的共享接口，并支持零示教动作迁移。 · [代码](https://github.com/cvlab-kaist/DreamX) · [项目页](https://cvlab-kaist.github.io/DreamX/)
 
-**[查看全部 234 条 →](lists/world-models.zh-CN.md)**
+**[查看全部 236 条 →](lists/world-models.zh-CN.md)**
 
 <a id="navigation"></a>
 ### 导航与具身智能体
@@ -187,7 +187,7 @@ _视觉/激光 SLAM 与里程计、三维重建、物体位姿、深度估计与
 - ⭐⭐⭐ **[ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM](https://arxiv.org/abs/2007.11898)** (2020) — 最常用的特征点 SLAM 库：支持单目、双目与 RGB-D，可融合 IMU，并支持多地图重定位。 · [代码](https://github.com/UZ-SLAMLab/ORB_SLAM3)
 - ⭐⭐ **[Segment Anything](https://arxiv.org/abs/2304.02643)** (2023) — SAM：可用点、框、掩码提示的分割模型，在 10 亿级掩码上训练；已成为机器人感知流程中获取物体掩码的常用基础组件。 · [代码](https://github.com/facebookresearch/segment-anything)
 - ⭐ **[Delta3R: Delta Memory for Streaming 3D Reconstruction](https://arxiv.org/abs/2612.31363)** (2026) — 基于帧级 Delta 注意力（FDA）与锚定滑窗的流式 3D 重建模型：万帧序列显存稳定在 11.9 GiB（较逐 Token KDA 降约 40%），在 119 场景 SpatialBench Dense 上位姿、深度与点云 F-Score 全面领先。 · [代码](https://github.com/Wang-pengfei/WorldMirror-3) · [项目页](https://dekuliutesla.github.io/delta3r.github.io/)
-- ⭐ **[Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](https://arxiv.org/abs/2612.31362)** (2026) — 662 页空间智能全景手册（汇总 3,026 篇文献与 574 个基准）：系统梳理 2D/3D/4D 空间表征、感知到生成管线、世界模型与具身智能应用，附在线交互式文献与数据集检索站。 · [项目页](https://spatial-agi.github.io/)
+- ⭐ **[Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](https://arxiv.org/abs/2612.31362)** (2026) — 662 页空间智能全景手册（汇总 3,026 篇文献与 574 个基准）：系统梳理 2D/3D/4D 空间表征、感知到生成管线、世界模型与具身智能应用，附在线交互式文献与数据集检索站。 · [代码](https://github.com/spatial-agi/awesome-spatial-intelligence) · [项目页](https://spatial-agi.github.io/)
 - ⭐ **[FoundationStereo: Zero-Shot Stereo Matching](https://arxiv.org/abs/2501.09898)** (2025) — 在大规模合成数据上训练的双目深度模型，报告称在真实场景上零样本精度很强；可直接作为双目相机机器人的深度来源。 · [代码](https://github.com/NVlabs/FoundationStereo)
 - ⭐ **[SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719)** (2025) — 给定短名词短语或示例图像，即可在图像和视频中分割并跟踪某一概念的所有实例；数据引擎覆盖 400 万个概念标签，开放权重与 SA-Co 基准，可直接用作机器人开放词汇感知模块。 · [代码](https://github.com/facebookresearch/sam3)
 - ⭐ **[VGGT: Visual Geometry Grounded Transformer](https://arxiv.org/abs/2503.11651)** (2025) — 单个前馈 Transformer 一次性为多视角图像预测相机参数、深度、点图与跟踪，约一秒完成。 · [代码](https://github.com/facebookresearch/vggt)
