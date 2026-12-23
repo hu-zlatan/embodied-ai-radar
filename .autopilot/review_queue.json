@@ -75,7 +75,7 @@
   {
    "id": "2612.35234",
    "title": "Keep Moving, Robot",
-   "upvotes": 41,
+   "upvotes": 43,
    "hf_date": "2026-12-22",
    "published": "2026-12-22",
    "topics": [],
@@ -93,29 +93,6 @@
    "comment": "20 pages, 7 figures, 9 tables",
    "abstract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and waits for the VLM to decode the next command, disrupting motion continuity. Even if the VLM responds instantly, conventional controllers may still require the robot to stop at intermediate targets, compromising motion smoothness. To keep the robot moving, we propose AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes the current one. The robot can thus start executing the forecast command while the VLM processes the new observation, reducing or even eliminating the wait between motions. Since the forecast may be misaligned with the required command, Command Correction uses the new observation to revise the forecast as needed. Reusing the forecast as a draft for speculative decoding accelerates this correction. Furthermore, Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, these three components of AsyncRUA turn a native RUA's synchronous loop into an asynchronous one. Experiments on LIBERO, LIBERO-Plus, and LIBERO-PRO show that AsyncRUA enables faster and smoother robot execution while maintaining comparable success rates. The project page is available at https://suhzhang.github.io/AsyncRUA/.",
    "ai_summary": "AsyncRUA is an asynchronous framework for vision-language robot-use agents that uses speculative forecasting, command correction, and motion blending to improve motion continuity and smoothness while maintaining comparable success rates."
-  },
-  {
-   "id": "2612.35514",
-   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
-   "upvotes": 39,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-22",
-   "topics": [
-    "locomotion"
-   ],
-   "authors": [
-    "Runpei Dong",
-    "Xialin He",
-    "Saurabh Gupta",
-    "C. Karen Liu"
-   ],
-   "organization": "Amazon Frontier AI & Robotics",
-   "github": null,
-   "project": "https://simon-agentic-humanoid.github.io/",
-   "arxiv_code": [],
-   "comment": "Project page: https://simon-agentic-humanoid.github.io/",
-   "abstract": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning. Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (2) comparing kinematic references with physical execution reveals kinematic-dynamic mismatches, and (3) language-only recursive self-improvement distills verified reflections, tools, and skills into transferable context without weight updates. We present SIMON, built on code as self-improving motion synthesis: it writes 50 Hz whole-body motion programs, executes them via a physical verifier (our odometry-aware global tracker HERO-S), diagnoses failures, and distills skills. From scratch, with language specifications and no motion priors or walking policy, SIMON solves 98.4% of 1,856 simulated scenes in one session/group (100.0% across eight), beating a learned-walking agent (76.5%) and a local tracker (56.6%). Transferred context lifts first-attempt manipulation success from 34.7% to 77.3% (vs. 20.7% isolated). On public benchmarks with onboard vision, zero demos, and zero weight updates, SIMON solves 89/90 SIMPLE layouts agent-free over HERO-S (90/90 online, vs. 87/90 ATLAS, 84/90 best 100-demo policy) and reaches 48.3% on 40-task HumanoidDojo under disclosed low-level control (vs. 30.8% best 50-demo policy; 48.8% vs. 4.8% GPT-6-Astra on default starts). Beyond simulation, SIMON enables three applications: compiling skills into an agent-free generator yields ~600K episodes for agentic sim-to-real (53/60 real trials); running on hardware without simulation enables test-time RGB-D learning across six two-stage tasks (60.0% over 10 trials/task; 54.0% on five unseen tasks without task priors); and rollout revision improves agentic motion retargeting by +2.1% to +4.8%.",
-   "ai_summary": null
   },
   {
    "id": "2612.34071",
@@ -195,34 +172,6 @@
    "ai_summary": "A pretrained video-diffusion 3D point tracker is repurposed as a manipulation policy that forecasts dense 3D scene motion and predicts robot actions, enabling zero-shot real-world transfer and adaptation from few demonstrations."
   },
   {
-   "id": "2612.29342",
-   "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
-   "upvotes": 35,
-   "hf_date": "2026-12-22",
-   "published": "2026-12-18",
-   "topics": [
-    "manipulation",
-    "world-models"
-   ],
-   "authors": [
-    "Hao Chen",
-    "Guodong Lv",
-    "Kewei Zhang",
-    "Wenbo Huang",
-    "Yintianrun Zhang",
-    "Daquan Zhou"
-   ],
-   "organization": "DAGroup-PKU",
-   "github": "https://github.com/DAGroup-PKU/SwiftWAM",
-   "project": "https://dagroup-pku.github.io/SwiftWAM/",
-   "arxiv_code": [
-    "https://github.com/DAGroup-PKU/SwiftWAM"
-   ],
-   "comment": "23 pages, 8 figures, 10 tables. Project page: https://dagroup-pku.github.io/SwiftWAM/; Code: https://github.com/DAGroup-PKU/SwiftWAM",
-   "abstract": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances dense near-term and sparse far-horizon slots with a single rolling denoising step and passes only the near-term plan to a language-blind inverse dynamics model (IDM), while natively supporting feature canonicalization and full-episode memory. On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered protocols, reaching 78.7% average and surpassing several multi-billion pretrained models (including π_{0.5} fine-tuned on the same 3D re-rendered data). Across the LIBERO family, a 0.85B SwiftWAM outperforms all standard-trained pretrained models on natural-language paraphrasing without paraphrase augmentation (80.7%), matches or surpasses the 12.4B Fast-WAM across visual perturbation, relayout, and paraphrase suites, and reaches 97.1% on LIBERO-Para with SwiftWAM-Async. With full-episode history, a 55M-WM SwiftWAM reaches 66.4% on MIKASA-Robo-VLA hidden-cue tasks, outperforming the memory-augmented MME-VLA baseline (21.0%). Deployed on a single RTX 4090, a 0.63B SwiftWAM-Async runs closed-loop at 15-30 Hz, smoothly completing long-horizon manipulation tasks.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.18192",
    "title": "CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks",
    "upvotes": 29,
@@ -246,6 +195,68 @@
    "comment": null,
    "abstract": "To solve long-horizon tasks, agentic approaches often leverage a high-level planner powered by a large pretrained model. The planner decomposes a task into skills and invokes low-level controllers to execute them. These controllers can be specialized deep models, code programs, or tools. However, the planner's skill decomposition may not match the capabilities of its controllers. Coarse skills can be difficult to learn, while overly fine skills increase planning difficulty. To this end, we introduce CoGrow, a self-evolving framework that collaboratively evolves the planner and controller through closed-loop task execution. Specifically, the planner is formulated as an executable harness that uses a large pretrained model to organize skills, while the controller is an action policy that follows skill instructions generated by the planner. CoGrow leverages execution feedback to identify bottleneck stages and improves the controllers through targeted online reinforcement learning. When local learning plateaus and failures persist, the planner's harness is refined, and the affected controllers learn the new skills. This process allows the planner and the controller to adapt to each other and collaboratively evolve. Across long-horizon tasks on a wide spectrum of environments including Minecraft, Craftax, and RoboCasa, CoGrow achieves relative gains of 9.3%, 76.9%, and 21.4%, respectively, against the strongest baselines. We hope that our work can provide a solid step towards agentic solutions where coding agents evolve together with parametric network learning. The project page is available at https://github.com/PKU-VaLuE-Lab/CoGrow",
    "ai_summary": "CoGrow is a self-evolving framework that jointly refines a high-level planner and low-level controllers through execution feedback and online reinforcement learning, improving long-horizon task performance across several environments."
+  },
+  {
+   "id": "2612.30173",
+   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+   "upvotes": 22,
+   "hf_date": "2026-12-23",
+   "published": "2026-12-21",
+   "topics": [],
+   "authors": [
+    "Wei Wang",
+    "Xinchen Yu",
+    "Junchen Zhu",
+    "Chunze Lin",
+    "Qing Luan",
+    "Li Yi"
+   ],
+   "organization": "galbot",
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go. Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions. We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously. The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement. We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance. Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction.",
+   "ai_summary": null
+  },
+  {
+   "id": "2612.33998",
+   "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses",
+   "upvotes": 22,
+   "hf_date": "2026-12-22",
+   "published": "2026-12-22",
+   "topics": [
+    "navigation"
+   ],
+   "authors": [
+    "Runyang Xia",
+    "Ziyi Zhang",
+    "Zihan Zhang",
+    "Linan Yue",
+    "Huirui Xu",
+    "Can Xie",
+    "Yizhi Wang",
+    "Yichen Xiao",
+    "Weibo Gao",
+    "Qisheng Su",
+    "Dongnan Gui",
+    "Zubin Zheng",
+    "Chenlong Yin",
+    "Shijie Lian",
+    "Bin Yu",
+    "Yao Zhang",
+    "Haishan Liu",
+    "Junli Ren",
+    "Shuo Tao",
+    "Yun Lin"
+   ],
+   "organization": "DeepCybo",
+   "github": "https://github.com/xiarunyang/awesome-Rua-Harness",
+   "project": null,
+   "arxiv_code": [],
+   "comment": "71 pages, 7 figures, 3 tables",
+   "abstract": "Foundation models, including language, vision-language, visuomotor, and world-action models, have substantially expanded the capabilities of robotic systems. However, translating conditional model predictions into reliable physical operation depends on the surrounding runtime system, which we refer to as the embodied agent harness. Unlike purely digital agent harnesses in discrete, largely reversible software environments, embodied harnesses mediate interaction with the physical world under continuous dynamics, partial observability, embodiment heterogeneity, and irreversible risks. Yet the runtime mechanisms that support embodied agents remain fragmented across robotic pipelines and implementation appendices, without a unified architectural perspective. This work establishes the embodied agent harness as a first-class architectural research object and develops a closed-loop analytical framework linking deliberative reasoning with low-level control. Building on this framework, we decompose the design space around three fundamental gaps: the grounding, continuity, and experience gaps. We examine how harnesses bind model intent to action--perception contracts across sim--real backends, sustain stateful multi-timescale execution with failure recovery, and turn episodic memory into runtime adaptation and continual data flywheels. We further synthesize multidimensional evaluation metrics and examine existing benchmark coverage, identifying persistent limitations in disentangling model and harness contributions to closed-loop performance. Even as foundation models advance, moving generalist robots from resettable laboratory trials to dependable long-term deployment remains a system-level challenge that depends on model--harness co-evolution with verifiable safety and evidence-grounded adaptation.",
+   "ai_summary": "Embodied agent harnesses are essential runtime systems that connect foundation-model predictions to reliable robotic action, requiring closed-loop design across grounding, continuity, and experience gaps and evaluation that separates model from harness contributions."
   },
   {
    "id": "2612.18693",
@@ -498,56 +509,6 @@
    "ai_summary": null
   },
   {
-   "id": "2612.35146",
-   "title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
-   "upvotes": 15,
-   "hf_date": "2026-12-22",
-   "published": "2026-12-22",
-   "topics": [
-    "learning"
-   ],
-   "authors": [
-    "Chubin Zhang",
-    "Zhibin Wang",
-    "He Zhu",
-    "Xingrui Yu",
-    "Yikai Zhao",
-    "Yuhan Chen",
-    "Bo An",
-    "Lingkai Kong"
-   ],
-   "organization": "The University of Hong Kong",
-   "github": "https://github.com/bennidict23/Datum-4B",
-   "project": "https://bennidict23.github.io/Datum-4B/",
-   "arxiv_code": [],
-   "comment": "22 pages, 10 figures, 13 tables",
-   "abstract": "We study how to post-train open-weight vision-language models as native robot-use agents (RUAs) that generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision-language model using online reinforcement learning (RL) in simulation and demonstrated zero-shot transfer to real robots. However, when we applied the same approach to Qwen3.5-4B on LIBERO, the model succeeded in only 4 of 1,952 attempts, too few for a single policy update. To address this cold-start problem, we introduce Datum, a simple approach to supervised fine-tuning (SFT) that requires neither human demonstrations nor a stronger teacher model. Datum uses simulator state to generate scripted demonstrations that provide supervision for both reasoning and actions. We augment these demonstrations to help the agent generalize across action representations and recover from execution errors. Surprisingly, SFT alone enabled Datum-4B to match PEAR-27B on LIBERO (74.3% vs. 74.4% success) using about 1/880 of PEAR's estimated training compute on this benchmark. Datum-4B also transferred zero-shot to a real robot while largely retaining its general capabilities. Further online RL raised LIBERO success to 80.6%, with the largest gains on multi-stage tasks that combined familiar skills. Our findings suggest that online RL can improve the reliability of skills learned from demonstrations, while acquiring new skills from task rewards alone remains challenging.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.30173",
-   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
-   "upvotes": 14,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-21",
-   "topics": [],
-   "authors": [
-    "Wei Wang",
-    "Xinchen Yu",
-    "Junchen Zhu",
-    "Chunze Lin",
-    "Qing Luan",
-    "Li Yi"
-   ],
-   "organization": "galbot",
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go. Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions. We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously. The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement. We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance. Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.24835",
    "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
    "upvotes": 14,
@@ -652,45 +613,6 @@
    "comment": "Project page: https://phai-lab.github.io/ViewNext/",
    "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
    "ai_summary": "A video diffusion model adapted for novel view synthesis preserves the frozen backbone’s strengths while adding precise camera control, enabling both sparse-view and continuous-trajectory generation with high perceptual quality and low training cost."
-  },
-  {
-   "id": "2612.33998",
-   "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses",
-   "upvotes": 9,
-   "hf_date": "2026-12-22",
-   "published": "2026-12-22",
-   "topics": [
-    "navigation"
-   ],
-   "authors": [
-    "Runyang Xia",
-    "Ziyi Zhang",
-    "Zihan Zhang",
-    "Linan Yue",
-    "Huirui Xu",
-    "Can Xie",
-    "Yizhi Wang",
-    "Yichen Xiao",
-    "Weibo Gao",
-    "Qisheng Su",
-    "Dongnan Gui",
-    "Zubin Zheng",
-    "Chenlong Yin",
-    "Shijie Lian",
-    "Bin Yu",
-    "Yao Zhang",
-    "Haishan Liu",
-    "Junli Ren",
-    "Shuo Tao",
-    "Yun Lin"
-   ],
-   "organization": "DeepCybo",
-   "github": "https://github.com/xiarunyang/awesome-Rua-Harness",
-   "project": null,
-   "arxiv_code": [],
-   "comment": "71 pages, 7 figures, 3 tables",
-   "abstract": "Foundation models, including language, vision-language, visuomotor, and world-action models, have substantially expanded the capabilities of robotic systems. However, translating conditional model predictions into reliable physical operation depends on the surrounding runtime system, which we refer to as the embodied agent harness. Unlike purely digital agent harnesses in discrete, largely reversible software environments, embodied harnesses mediate interaction with the physical world under continuous dynamics, partial observability, embodiment heterogeneity, and irreversible risks. Yet the runtime mechanisms that support embodied agents remain fragmented across robotic pipelines and implementation appendices, without a unified architectural perspective. This work establishes the embodied agent harness as a first-class architectural research object and develops a closed-loop analytical framework linking deliberative reasoning with low-level control. Building on this framework, we decompose the design space around three fundamental gaps: the grounding, continuity, and experience gaps. We examine how harnesses bind model intent to action--perception contracts across sim--real backends, sustain stateful multi-timescale execution with failure recovery, and turn episodic memory into runtime adaptation and continual data flywheels. We further synthesize multidimensional evaluation metrics and examine existing benchmark coverage, identifying persistent limitations in disentangling model and harness contributions to closed-loop performance. Even as foundation models advance, moving generalist robots from resettable laboratory trials to dependable long-term deployment remains a system-level challenge that depends on model--harness co-evolution with verifiable safety and evidence-grounded adaptation.",
-   "ai_summary": "Embodied agent harnesses are essential runtime systems that connect foundation-model predictions to reliable robotic action, requiring closed-loop design across grounding, continuity, and experience gaps and evaluation that separates model from harness contributions."
   },
   {
    "id": "2612.35038",
@@ -924,6 +846,33 @@
    "ai_summary": null
   },
   {
+   "id": "2612.36781",
+   "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+   "upvotes": 6,
+   "hf_date": "2026-12-23",
+   "published": "2026-12-23",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Zeyuan He",
+    "Tianjia Liu",
+    "Yang-Tian Sun",
+    "Zehuan Huang",
+    "Rui Wang",
+    "Yan-Pei Cao",
+    "Li Jiang",
+    "Xiaojuan Qi"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://vast-eden.ai/?p=mira-action",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.30215",
    "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
    "upvotes": 6,
@@ -1067,33 +1016,6 @@
    "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
   },
   {
-   "id": "2612.36781",
-   "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
-   "upvotes": 5,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-23",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Zeyuan He",
-    "Tianjia Liu",
-    "Yang-Tian Sun",
-    "Zehuan Huang",
-    "Rui Wang",
-    "Yan-Pei Cao",
-    "Li Jiang",
-    "Xiaojuan Qi"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://vast-eden.ai/?p=mira-action",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.29367",
    "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
    "upvotes": 5,
@@ -1123,6 +1045,30 @@
    "comment": "32 pages, 17 figures, Project Page: https://zsh2000.github.io/dangerworld/",
    "abstract": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at https://zsh2000.github.io/dangerworld/.",
    "ai_summary": "A controllable safety-critical world model generates safe and unsafe driving futures from visual history, ego meta-action, and safety labels, enabling safety benchmarking and policy fine-tuning that reduces unsafe behaviors."
+  },
+  {
+   "id": "2612.17766",
+   "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+   "upvotes": 5,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-14",
+   "topics": [
+    "learning"
+   ],
+   "authors": [
+    "Zeeshan Khan",
+    "Javier Alejandro Lopetegui Gonzalez",
+    "Paul Pacaud",
+    "Shizhe Chen",
+    "Cordelia Schmid"
+   ],
+   "organization": "Institut National de Recherche en Informatique et en Automatique",
+   "github": "https://github.com/zeeshank95/PACE-GRPO",
+   "project": "https://zeeshank95.github.io/pacegrpo/",
+   "arxiv_code": [],
+   "comment": "19 pages including the appendix. Project page: https://zeeshank95.github.io/pacegrpo/",
+   "abstract": "Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Action perturbations for Concentrated Exploration), a GRPO-based framework that structures exploration along three dimensions. Output-space perturbation injects noise into the final action output while keeping denoising deterministic. Temporally coherent perturbation applies one action offset to all the actions of a chunk and carries it over to the following chunks. Windowed exploration confines perturbations to a short interval within each episode. We evaluate PACE-GRPO with both a world action model and a vision-language-action model. It outperforms state-of-the-art methods across three simulation benchmarks (RoboCasa, LIBERO-Plus, and DexSuite) and on a real robot, with evaluations spanning grippers and dexterous hands. Ablations show contributions from each exploration component. Compared with prior RL methods, PACE-GRPO achieves larger gains over imitation learning baselines.",
+   "ai_summary": null
   }
  ],
  "curated_link_updates": [
@@ -1132,19 +1078,20 @@
    "project": "https://waltstephen.github.io/captain/"
   },
   {
+   "id": "2612.31345",
+   "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+   "code": "https://github.com/ruili3/auro-rua"
+  },
+  {
+   "id": "2612.35146",
+   "title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
+   "code": "https://github.com/bennidict23/Datum-4B",
+   "project": "https://bennidict23.github.io/Datum-4B/"
+  },
+  {
    "id": "2611.38268",
    "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
    "project": "https://ifm.ai/pan/"
-  },
-  {
-   "id": "2612.29238",
-   "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
-   "project": "https://openenvision.org/WorldAtlas"
-  },
-  {
-   "id": "2612.31362",
-   "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
-   "code": "https://github.com/spatial-agi/awesome-spatial-intelligence"
   }
  ]
 }
