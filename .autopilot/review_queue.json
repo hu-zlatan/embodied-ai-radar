@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "papers": [
   {
    "id": "2612.28817",
@@ -43,7 +43,7 @@
   {
    "id": "2612.30173",
    "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
-   "upvotes": 55,
+   "upvotes": 56,
    "hf_date": "2026-12-23",
    "published": "2026-12-21",
    "topics": [],
@@ -362,6 +362,42 @@
    "ai_summary": "EE-VLA assigns lightweight visual experts to additional camera views, producing compact tokens for action generation and reducing computation while matching or improving robotic manipulation performance."
   },
   {
+   "id": "2612.37522",
+   "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
+   "upvotes": 19,
+   "hf_date": "2026-12-23",
+   "published": "2026-12-23",
+   "topics": [
+    "manipulation",
+    "navigation"
+   ],
+   "authors": [
+    "Douyu Wu",
+    "Yinghua Hong",
+    "Gengxiong Zhuang",
+    "Zhixu Yue",
+    "Zhiyuan Zhu",
+    "Hong-Wei Ding",
+    "Ji Wu",
+    "Xirui Li",
+    "Shu Han",
+    "Fengyuan Yang",
+    "Jinli Liao",
+    "Luying Huang",
+    "Qingqiu Huang",
+    "Tong Wu",
+    "Gui-Song Xia",
+    "Xiaoqing Ye"
+   ],
+   "organization": "Wuhan Univeristy",
+   "github": "https://github.com/captain-robotics/mobile-manipulation-survey",
+   "project": "https://captain-robotics.github.io/mobile-manipulation-survey",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "We focus on whole-body coordination, a central problem in mobile manipulation. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. That comparison is pressing as module boundaries blur: robot-use agents issue motion commands via tools or code, learned policies assist task planning, and whole-body controllers handle more coordinated motion. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. This division shapes what a policy must learn: depending on what the controller handles, it may jointly predict base and arm motions or simply output hand targets. We also examine how robots learn coordination across embodiments from real and simulated sources, from human videos to robot data, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. Assessing these choices requires more than task success, which rarely reveals whether a robot relied on a good starting stance, active body adjustment, or low-level control, or whether it can recover from disturbances. Comparing benchmarks with real-world applications, we analyze when whole-body coordination is needed, its practical gains, and the open challenges limiting its reliability. We hope this survey encourages researchers across robotics to recognize shared coordination problems and explore new solutions.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.29142",
    "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
    "upvotes": 17,
@@ -480,42 +516,6 @@
    "comment": "https://sage-physicalai.github.io/dexmanip_survey.github.io/",
    "abstract": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and existing surveys have rarely examined them from a system perspective. This survey divides a dexterous manipulation system into System~2 for task decision-making, System~1 for motion generation, and System~0 for contact execution. We review representative methods at each layer and the interfaces linking adjacent layers, then examine how task annotations, motion trajectories and contact data support training at each layer. On this basis, we put forward three views: a dexterous manipulation system should be layered by responsibility and feedback-loop structure, with System~1 and System~0 separated by the interaction-feedback loop and System~2 and System~1 separated by responsibility; the capability bottleneck of dexterous manipulation is moving down from task understanding at the upper layers to contact execution at the lowest layer; and contact data will become the key resource constraining further progress. Finally, we discuss the construction of a reusable contact-execution layer and the corresponding data and evaluation infrastructure, with the aim of informing future research.",
    "ai_summary": "Dexterous manipulation systems can be organized into task decision-making, motion generation, and contact execution layers, with contact execution and contact data emerging as the key bottleneck for future progress."
-  },
-  {
-   "id": "2612.37522",
-   "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
-   "upvotes": 16,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-23",
-   "topics": [
-    "manipulation",
-    "navigation"
-   ],
-   "authors": [
-    "Douyu Wu",
-    "Yinghua Hong",
-    "Gengxiong Zhuang",
-    "Zhixu Yue",
-    "Zhiyuan Zhu",
-    "Hong-Wei Ding",
-    "Ji Wu",
-    "Xirui Li",
-    "Shu Han",
-    "Fengyuan Yang",
-    "Jinli Liao",
-    "Luying Huang",
-    "Qingqiu Huang",
-    "Tong Wu",
-    "Gui-Song Xia",
-    "Xiaoqing Ye"
-   ],
-   "organization": "Wuhan Univeristy",
-   "github": "https://github.com/captain-robotics/mobile-manipulation-survey",
-   "project": "https://captain-robotics.github.io/mobile-manipulation-survey",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "We focus on whole-body coordination, a central problem in mobile manipulation. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. That comparison is pressing as module boundaries blur: robot-use agents issue motion commands via tools or code, learned policies assist task planning, and whole-body controllers handle more coordinated motion. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. This division shapes what a policy must learn: depending on what the controller handles, it may jointly predict base and arm motions or simply output hand targets. We also examine how robots learn coordination across embodiments from real and simulated sources, from human videos to robot data, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. Assessing these choices requires more than task success, which rarely reveals whether a robot relied on a good starting stance, active body adjustment, or low-level control, or whether it can recover from disturbances. Comparing benchmarks with real-world applications, we analyze when whole-body coordination is needed, its practical gains, and the open challenges limiting its reliability. We hope this survey encourages researchers across robotics to recognize shared coordination problems and explore new solutions.",
-   "ai_summary": null
   },
   {
    "id": "2612.17324",
@@ -738,6 +738,34 @@
    "comment": "17 pages",
    "abstract": "World-Action Models (WAMs) adapt pretrained video generators for robot manipulation, but pixel-level future prediction entangles action-induced visual changes with scene appearances unrelated to the action, making control brittle under visual distribution shifts. Aligning policies with future static representation, such as semantic or geometric features, offers an alternative source of supervision, but these representations may still retain irrelevant background information. We propose DRAWAM, which disentangles physical dynamics from visual appearance through Dynamic Representation Alignment. DRAWAM uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM). UniLAM integrates semantic and geometric transitions into a single latent action space for alignment, providing the policy with comprehensive and robust dynamic guidance. Experiments show that DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot OOD generalization on LIBERO-Plus and real-world robot deployments. In particular, DRAWAM attains an 83.7% average success rate on LIBERO-Plus, improving over the Fast-WAM-Joint baseline by 9.7%. Code will be released.",
    "ai_summary": "DRAWAM uses learnable action queries to match latent action targets from a pretrained Unified Latent Action Model, separating physical dynamics from visual appearance and improving robot manipulation under distribution shifts."
+  },
+  {
+   "id": "2612.37079",
+   "title": "Parallelizing Flows for One-Pass Action Generation",
+   "upvotes": 8,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-23",
+   "topics": [
+    "learning"
+   ],
+   "authors": [
+    "Kangye Ji",
+    "Yanze Zou",
+    "Hanyun Cui",
+    "Zhijian Fang",
+    "Yuzhi Huang",
+    "Jingyan Jiang",
+    "Chenglei Wu",
+    "Yuan Meng",
+    "Zhi Wang"
+   ],
+   "organization": "Tsinghua University",
+   "github": "https://github.com/ky-ji/OneFlow",
+   "project": "https://ky-ji.github.io/oneflow/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+   "ai_summary": null
   },
   {
    "id": "2612.33569",
@@ -1048,63 +1076,54 @@
    "ai_summary": null
   },
   {
-   "id": "2612.02878",
-   "title": "Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation",
-   "upvotes": 6,
-   "hf_date": "2026-12-03",
-   "published": "2026-12-03",
+   "id": "2612.20083",
+   "title": "Understanding Active Perception in MLLM-Based Robot Policies",
+   "upvotes": 5,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-15",
    "topics": [
-    "control"
+    "manipulation",
+    "learning"
    ],
    "authors": [
-    "Yuan Gao",
-    "Chen Li",
-    "Lim Yung Loon",
-    "Finn Rasmus Schäfer",
-    "Felix Jahncke",
-    "Mattia Piccinini",
-    "Qunying Song",
-    "Sebastian Schmidt",
-    "Johannes Betz"
+    "Sohyun An",
+    "Tong Xie",
+    "Cho-Jui Hsieh"
    ],
-   "organization": "TUM - Professorship of Autonomous Vehicle Systems",
+   "organization": null,
    "github": null,
-   "project": "https://tum-avs.github.io/Loop2Scenic/",
+   "project": null,
    "arxiv_code": [],
-   "comment": "35 pages, 16 figures, 29 tables (including appendix). Project page: https://tum-avs.github.io/Loop2Scenic/",
-   "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
-   "ai_summary": "Loop2Scenic is a self-refining multimodal agent that generates and repairs Scenic driving scenarios using retrieval-augmented generation and vision-language feedback, improving scenario validity and criticality over baselines."
+   "comment": null,
+   "abstract": "General-purpose multimodal large language models (MLLMs) have emerged as promising robot policies, yet their ability to perform reliable robotic manipulation remains limited. Despite evolving visual information needs during manipulation, existing MLLM-based robot policies predominantly rely on predefined viewpoints. In this work, we explore active perception as part of the MLLM's decision-making process, allowing the model itself to determine whether and from which viewpoints to acquire additional observations, without additional policy training. Assuming access to the complete environment state for view generation, active perception improves task success rates from 22.4\\% to 56.5\\% on 17 RoboLab tasks and from 26.7\\% to 51.7\\% on 6 Ditto-Bench Hard tasks. Without access to the complete environment state, as is typical in real-world settings, RGB-D-based view generation retains much of the improvement (49.4\\% on RoboLab). We find that the policy identifies context-dependent visual information needs and selects viewpoints accordingly, with approximately 80\\% of requested views adequately revealing the intended targets and 15\\% partially revealing them. Beyond target visibility, 88\\% of requested views provide visual information complementary to existing observations. The policy leverages acquired visual evidence in action decisions, with active perception improving action success across manipulation phases and enabling more effective failure recovery. Nevertheless, failure cases reveal persistent limitations in visual interpretation, embodiment-aware planning, and reasoning about manipulation affordances.",
+   "ai_summary": "Multimodal large language models can improve robotic manipulation by actively choosing when and where to gather additional visual observations, increasing success without extra policy training."
   },
   {
-   "id": "2612.29367",
-   "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+   "id": "2612.37754",
+   "title": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
    "upvotes": 5,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-18",
+   "hf_date": "2026-12-23",
+   "published": "2026-12-23",
    "topics": [
-    "world-models",
-    "control"
+    "world-models"
    ],
    "authors": [
-    "Shuhong Zheng",
-    "Sushant Veer",
-    "Thomas Tian",
-    "Han Qi",
-    "Yulong Cao",
-    "Chaowei Xiao",
-    "Yan Wang",
-    "Igor Gilitschenski",
-    "Boris Ivanovic",
-    "Marco Pavone",
-    "Xinshuo Weng"
+    "Kyungwon Cho",
+    "Byungjun Kim",
+    "Shengze Wang",
+    "Taeksoo Kim",
+    "Hyunsoo Cha",
+    "Alex Trevithick",
+    "Shalini De Mello",
+    "Hanbyul Joo"
    ],
-   "organization": "NVIDIA",
-   "github": null,
-   "project": "https://zsh2000.github.io/dangerworld/",
+   "organization": null,
+   "github": "https://github.com/KyungWonCho/EgoUniVerse",
+   "project": "https://kyungwoncho.github.io/EgoUniVerse/",
    "arxiv_code": [],
-   "comment": "32 pages, 17 figures, Project Page: https://zsh2000.github.io/dangerworld/",
-   "abstract": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at https://zsh2000.github.io/dangerworld/.",
-   "ai_summary": "A controllable safety-critical world model generates safe and unsafe driving futures from visual history, ego meta-action, and safety labels, enabling safety benchmarking and policy fine-tuning that reduces unsafe behaviors."
+   "comment": "Project Page: https://kyungwoncho.github.io/EgoUniVerse/",
+   "abstract": "In an egocentric video, the wearer's motion shapes both the camera trajectory and the visual observations, inherently coupling video, camera, and full-body motion. We present EgoUniVerse, a unified egocentric world model that jointly models video, metric head-camera trajectory, and gravity-aligned full-body motion. A single model handles three tasks: it generates all three signals from only a first frame and a text prompt, recovers camera and body motion from a video alone, and synthesizes video that follows a given camera and body motion. Our key idea is to represent camera and body pose as video-like 2D maps. We introduce a canonical body map that stores the full body, including the parts outside the view, and process the maps with an embodied tower coupled to a pretrained video transformer to leverage its strong priors. We further apply flow matching on the manifold of camera and body poses, tightly coupling the three signals through these maps. On NymeriaPlus and Ego-Exo4D, EgoUniVerse outperforms specialized estimators and video generators in reconstruction and simulation and generates consistent video, camera, and body motion.",
+   "ai_summary": "A unified egocentric world model jointly generates and reconstructs video, camera trajectory, and full-body motion by representing poses as 2D maps and coupling an embodied tower with a pretrained video transformer."
   }
  ],
  "curated_link_updates": [
