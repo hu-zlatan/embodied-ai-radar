@@ -281,6 +281,70 @@
    "ai_summary": "LiveSpace is a training-free framework that incrementally builds online spatial memory from continuous video and uses query-aware plan-retrieve-answer with a frozen MLLM to answer spatial questions accurately and with low latency."
   },
   {
+   "id": "2612.37079",
+   "title": "Parallelizing Flows for One-Pass Action Generation",
+   "upvotes": 21,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-23",
+   "topics": [
+    "learning"
+   ],
+   "authors": [
+    "Kangye Ji",
+    "Yanze Zou",
+    "Hanyun Cui",
+    "Zhijian Fang",
+    "Yuzhi Huang",
+    "Jingyan Jiang",
+    "Chenglei Wu",
+    "Yuan Meng",
+    "Zhi Wang"
+   ],
+   "organization": "Tsinghua University",
+   "github": "https://github.com/ky-ji/OneFlow",
+   "project": "https://ky-ji.github.io/oneflow/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+   "ai_summary": null
+  },
+  {
+   "id": "2612.37522",
+   "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
+   "upvotes": 20,
+   "hf_date": "2026-12-23",
+   "published": "2026-12-23",
+   "topics": [
+    "manipulation",
+    "navigation"
+   ],
+   "authors": [
+    "Douyu Wu",
+    "Yinghua Hong",
+    "Gengxiong Zhuang",
+    "Zhixu Yue",
+    "Zhiyuan Zhu",
+    "Hong-Wei Ding",
+    "Ji Wu",
+    "Xirui Li",
+    "Shu Han",
+    "Fengyuan Yang",
+    "Jinli Liao",
+    "Luying Huang",
+    "Qingqiu Huang",
+    "Tong Wu",
+    "Gui-Song Xia",
+    "Xiaoqing Ye"
+   ],
+   "organization": "Wuhan Univeristy",
+   "github": "https://github.com/captain-robotics/mobile-manipulation-survey",
+   "project": "https://captain-robotics.github.io/mobile-manipulation-survey",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "We focus on whole-body coordination, a central problem in mobile manipulation. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. That comparison is pressing as module boundaries blur: robot-use agents issue motion commands via tools or code, learned policies assist task planning, and whole-body controllers handle more coordinated motion. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. This division shapes what a policy must learn: depending on what the controller handles, it may jointly predict base and arm motions or simply output hand targets. We also examine how robots learn coordination across embodiments from real and simulated sources, from human videos to robot data, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. Assessing these choices requires more than task success, which rarely reveals whether a robot relied on a good starting stance, active body adjustment, or low-level control, or whether it can recover from disturbances. Comparing benchmarks with real-world applications, we analyze when whole-body coordination is needed, its practical gains, and the open challenges limiting its reliability. We hope this survey encourages researchers across robotics to recognize shared coordination problems and explore new solutions.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.21677",
    "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
    "upvotes": 20,
@@ -362,40 +426,31 @@
    "ai_summary": "EE-VLA assigns lightweight visual experts to additional camera views, producing compact tokens for action generation and reducing computation while matching or improving robotic manipulation performance."
   },
   {
-   "id": "2612.37522",
-   "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
-   "upvotes": 19,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-23",
+   "id": "2612.38306",
+   "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+   "upvotes": 17,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-24",
    "topics": [
-    "manipulation",
-    "navigation"
+    "world-models"
    ],
    "authors": [
-    "Douyu Wu",
-    "Yinghua Hong",
-    "Gengxiong Zhuang",
-    "Zhixu Yue",
-    "Zhiyuan Zhu",
-    "Hong-Wei Ding",
-    "Ji Wu",
-    "Xirui Li",
-    "Shu Han",
-    "Fengyuan Yang",
-    "Jinli Liao",
-    "Luying Huang",
-    "Qingqiu Huang",
-    "Tong Wu",
-    "Gui-Song Xia",
-    "Xiaoqing Ye"
+    "Guangyang Wu",
+    "Zhibin Qin",
+    "Wenting Luan",
+    "Xiufeng Song",
+    "Wenzhen Li",
+    "Xinchao Wang",
+    "Yongbin Zheng",
+    "Xiaohong Liu"
    ],
-   "organization": "Wuhan Univeristy",
-   "github": "https://github.com/captain-robotics/mobile-manipulation-survey",
-   "project": "https://captain-robotics.github.io/mobile-manipulation-survey",
+   "organization": "Shanghai Jiao Tong University",
+   "github": "https://github.com/WURO-AI/WorldRUA",
+   "project": "https://wuro-ai.github.io/WorldRUA/",
    "arxiv_code": [],
-   "comment": null,
-   "abstract": "We focus on whole-body coordination, a central problem in mobile manipulation. Body motion shapes what the hands can reach and exert, while physical interaction constrains how the body can move. For example, a good position for reaching a door handle may leave little room to pull it open, so the robot must start off to one side or move back as it pulls. Prior surveys largely study mobile manipulation by embodiment, planning method, or learning paradigm in isolation rather than comparing how systems coordinate. That comparison is pressing as module boundaries blur: robot-use agents issue motion commands via tools or code, learned policies assist task planning, and whole-body controllers handle more coordinated motion. Reviewing wheeled, legged, and hybrid robots, we ask how coordination responsibilities should be distributed across a system, distinguishing the functions of Planning, Acting, and Controlling (PAC) from the modules performing them. This division shapes what a policy must learn: depending on what the controller handles, it may jointly predict base and arm motions or simply output hand targets. We also examine how robots learn coordination across embodiments from real and simulated sources, from human videos to robot data, and compare how observation representations and action spaces capture body-hand and mobility-manipulation coupling. Assessing these choices requires more than task success, which rarely reveals whether a robot relied on a good starting stance, active body adjustment, or low-level control, or whether it can recover from disturbances. Comparing benchmarks with real-world applications, we analyze when whole-body coordination is needed, its practical gains, and the open challenges limiting its reliability. We hope this survey encourages researchers across robotics to recognize shared coordination problems and explore new solutions.",
-   "ai_summary": null
+   "comment": "Project page: https://wuro-ai.github.io/WorldRUA/",
+   "abstract": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every task. We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe. Growing the model raises three questions. How much to model: only enough to decide the next step, a criterion we call plan sufficiency, which yields a foveated model, coarse everywhere and precise where the next contact depends on it. When to look: only when a step cannot be certified; the model then names what is in doubt, and the agent actively moves a camera to find out. What to keep: the model itself, which is persistent and stays with the scene, so later tasks start from what is already known. On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0% for the strongest robot-use agent with the same agent model, and takes 37% less time per episode. The gain holds with a weaker open-weights agent model, with which WorldRUA takes 58% fewer environment steps than the same baseline on LIBERO-PRO. Relative to the stronger model, the weaker one doubles the model calls but adds only a tenth more environment steps: its extra trial and error stays in the world model, off the robot. On a real dual-arm robot, the same system completes 8 of 12 trials across three multi-stage tasks without human intervention, against 5 for the best prior robot-use agent, and scene memory makes later tasks in a familiar scene 1.7x faster.",
+   "ai_summary": "WorldRUA lets a language-model agent operate a robot by growing a persistent, foveated world model that rehearses actions and certifies safe steps, improving success and efficiency in simulated and real tasks."
   },
   {
    "id": "2612.29142",
@@ -595,6 +650,31 @@
    "ai_summary": "ARISE uses a vision-language model to rehearse and revise tool-center-point trajectories through a stage-structured skill tree evolved by offline recursive self-improvement, improving robot manipulation success and enabling zero-shot transfer to unseen action sources."
   },
   {
+   "id": "2612.38446",
+   "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+   "upvotes": 11,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-24",
+   "topics": [],
+   "authors": [
+    "Tianshan Zhang",
+    "Arsh Chawla",
+    "Akira Zhao",
+    "Yue Yang",
+    "Hao Tang",
+    "Zeyu Zhang"
+   ],
+   "organization": "Maincode",
+   "github": "https://github.com/AIGeeksGroup/JevBot",
+   "project": "https://aigeeksgroup.github.io/JevBot/",
+   "arxiv_code": [
+    "https://github.com/AIGeeksGroup/JevBot"
+   ],
+   "comment": "Website: https://aigeeksgroup.github.io/JevBot/, Code: https://github.com/AIGeeksGroup/JevBot",
+   "abstract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on keyframes from demonstrations, the model learns from its own rollouts in simulation with a binary task reward. On RLBench-18, JevBot reaches 59.1% success at 0.331 s per round on one A800, and on a real robot it succeeds in 100 of 120 trials without any real-robot data.",
+   "ai_summary": "A robot-use agent achieves fast, text-free control by having a decision model answer eight multiple-choice questions about the next arm keyframe in one forward pass, with training via supervised learning and robot-use reinforcement learning."
+  },
+  {
    "id": "2612.24998",
    "title": "Grounding Dexterous World Action Models in Physical Representations",
    "upvotes": 11,
@@ -740,31 +820,30 @@
    "ai_summary": "DRAWAM uses learnable action queries to match latent action targets from a pretrained Unified Latent Action Model, separating physical dynamics from visual appearance and improving robot manipulation under distribution shifts."
   },
   {
-   "id": "2612.37079",
-   "title": "Parallelizing Flows for One-Pass Action Generation",
+   "id": "2612.36781",
+   "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
    "upvotes": 8,
-   "hf_date": "2026-12-24",
+   "hf_date": "2026-12-23",
    "published": "2026-12-23",
    "topics": [
-    "learning"
+    "world-models"
    ],
    "authors": [
-    "Kangye Ji",
-    "Yanze Zou",
-    "Hanyun Cui",
-    "Zhijian Fang",
-    "Yuzhi Huang",
-    "Jingyan Jiang",
-    "Chenglei Wu",
-    "Yuan Meng",
-    "Zhi Wang"
+    "Zeyuan He",
+    "Tianjia Liu",
+    "Yang-Tian Sun",
+    "Zehuan Huang",
+    "Rui Wang",
+    "Yan-Pei Cao",
+    "Li Jiang",
+    "Xiaojuan Qi"
    ],
-   "organization": "Tsinghua University",
-   "github": "https://github.com/ky-ji/OneFlow",
-   "project": "https://ky-ji.github.io/oneflow/",
+   "organization": null,
+   "github": null,
+   "project": "https://vast-eden.ai/?p=mira-action",
    "arxiv_code": [],
    "comment": null,
-   "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+   "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
    "ai_summary": null
   },
   {
@@ -881,33 +960,6 @@
    "comment": "17 pages, 4 figures, 7 tables",
    "abstract": "General-purpose foundation models can act as robot-use agents that control robots through in-context demonstrations without task-specific training. However, expert demonstrations must be collected for each task and robot, limiting their use when such data are unavailable. We propose self-shot in-context learning, in which a robot-use agent builds its own demonstration from experience during deployment. We introduce Self-Shot, which starts without a demonstration and alternates between execution and review. After each episode, it segments the trajectory into gripper interactions and uses before-and-after images to identify completed steps. It then composes these interactions with their executed actions into a demonstration, which it updates or retires based on subsequent experience. In this way, even failed episodes can provide useful examples for later attempts, without expert data, reward, environment-provided success signals, simulator state, or weight updates. We evaluate Self-Shot in a streaming setting where every episode, including those before a demonstration is available, contributes to the reported score. With GPT-6.2 Astra (medium), on all 42 RoboDojo tasks, Self-Shot raises the mean progress score of zero-shot RoboICL from 40.9 to 53.8 and improves every task category, with the largest gain on Memory tasks (44.4 to 71.8). On the 34 tasks that have expert demonstrations, it reaches 51.0 without expert data, between zero-shot RoboICL (36.0) and one-shot RoboICL (56.4). With GPT-6 Astra (xhigh), it raises zero-shot RoboICL from 73.0 to 85.4 on six tasks without expert demonstrations and approaches one-shot RoboICL on 17 tasks with demonstrations (62.8 versus 63.6). Project page is available at https://ai-nuts.github.io/self-shot/",
    "ai_summary": "Self-Shot enables a robot-use agent to build and refine its own in-context demonstrations from deployment experience, improving task progress without expert data, rewards, success signals, simulator state, or weight updates."
-  },
-  {
-   "id": "2612.36781",
-   "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
-   "upvotes": 7,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-23",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Zeyuan He",
-    "Tianjia Liu",
-    "Yang-Tian Sun",
-    "Zehuan Huang",
-    "Rui Wang",
-    "Yan-Pei Cao",
-    "Li Jiang",
-    "Xiaojuan Qi"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://vast-eden.ai/?p=mira-action",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
-   "ai_summary": null
   },
   {
    "id": "2612.19034",
@@ -1074,56 +1126,6 @@
    "comment": "13 pages, 4 figures, 3 tables. Project page: https://shengyin1224.github.io/sigma0-humanoid/",
    "abstract": "Humanoid demonstrations now come from diverse sources, including teleoperation through different whole-body controllers, wearable human motion capture, and public online datasets. However, existing interfaces tie each demonstration to how it was collected: hardware-matched geometric interfaces such as UMI transfer across robots only when the capture gripper and wrist camera are replicated on the robot, while controller-native interfaces such as SONIC's motion tokens are tied to their source robot-controller configuration and require frequent re-adaptation as that configuration changes. This limits direct pooling of demonstrations across systems. To address this limitation, we present Σ-0, which learns from achieved geometry: head, root, and wrist poses and ten fingertip positions, computed from measured states by forward kinematics or from human motion tracking. Each source provides these labels without matching hardware or converting data into a controller's action space. To make such lossy labels sufficient, Σ-0 supervises fingertips where they act in the scene and executes predicted chunks continuously under inference and tracking delays, using one whole-body controller fixed across all tasks and sources. On three local G1 tasks, adding human demonstrations and a second teleoperation source raises mean success from 53.3% to 83.3% in distribution and from 8.3% to 61.7% on objects unseen in the initial teleoperation pool. Policies trained entirely on public demonstrations achieve 65-100% success across five evaluated tasks, including the first stage of a longer sorting sequence. These results show that dexterous whole-body demonstrations can be reused across collection systems without matching hardware or controllers.",
    "ai_summary": null
-  },
-  {
-   "id": "2612.20083",
-   "title": "Understanding Active Perception in MLLM-Based Robot Policies",
-   "upvotes": 5,
-   "hf_date": "2026-12-24",
-   "published": "2026-12-15",
-   "topics": [
-    "manipulation",
-    "learning"
-   ],
-   "authors": [
-    "Sohyun An",
-    "Tong Xie",
-    "Cho-Jui Hsieh"
-   ],
-   "organization": null,
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "General-purpose multimodal large language models (MLLMs) have emerged as promising robot policies, yet their ability to perform reliable robotic manipulation remains limited. Despite evolving visual information needs during manipulation, existing MLLM-based robot policies predominantly rely on predefined viewpoints. In this work, we explore active perception as part of the MLLM's decision-making process, allowing the model itself to determine whether and from which viewpoints to acquire additional observations, without additional policy training. Assuming access to the complete environment state for view generation, active perception improves task success rates from 22.4\\% to 56.5\\% on 17 RoboLab tasks and from 26.7\\% to 51.7\\% on 6 Ditto-Bench Hard tasks. Without access to the complete environment state, as is typical in real-world settings, RGB-D-based view generation retains much of the improvement (49.4\\% on RoboLab). We find that the policy identifies context-dependent visual information needs and selects viewpoints accordingly, with approximately 80\\% of requested views adequately revealing the intended targets and 15\\% partially revealing them. Beyond target visibility, 88\\% of requested views provide visual information complementary to existing observations. The policy leverages acquired visual evidence in action decisions, with active perception improving action success across manipulation phases and enabling more effective failure recovery. Nevertheless, failure cases reveal persistent limitations in visual interpretation, embodiment-aware planning, and reasoning about manipulation affordances.",
-   "ai_summary": "Multimodal large language models can improve robotic manipulation by actively choosing when and where to gather additional visual observations, increasing success without extra policy training."
-  },
-  {
-   "id": "2612.37754",
-   "title": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
-   "upvotes": 5,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-23",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Kyungwon Cho",
-    "Byungjun Kim",
-    "Shengze Wang",
-    "Taeksoo Kim",
-    "Hyunsoo Cha",
-    "Alex Trevithick",
-    "Shalini De Mello",
-    "Hanbyul Joo"
-   ],
-   "organization": null,
-   "github": "https://github.com/KyungWonCho/EgoUniVerse",
-   "project": "https://kyungwoncho.github.io/EgoUniVerse/",
-   "arxiv_code": [],
-   "comment": "Project Page: https://kyungwoncho.github.io/EgoUniVerse/",
-   "abstract": "In an egocentric video, the wearer's motion shapes both the camera trajectory and the visual observations, inherently coupling video, camera, and full-body motion. We present EgoUniVerse, a unified egocentric world model that jointly models video, metric head-camera trajectory, and gravity-aligned full-body motion. A single model handles three tasks: it generates all three signals from only a first frame and a text prompt, recovers camera and body motion from a video alone, and synthesizes video that follows a given camera and body motion. Our key idea is to represent camera and body pose as video-like 2D maps. We introduce a canonical body map that stores the full body, including the parts outside the view, and process the maps with an embodied tower coupled to a pretrained video transformer to leverage its strong priors. We further apply flow matching on the manifold of camera and body poses, tightly coupling the three signals through these maps. On NymeriaPlus and Ego-Exo4D, EgoUniVerse outperforms specialized estimators and video generators in reconstruction and simulation and generates consistent video, camera, and body motion.",
-   "ai_summary": "A unified egocentric world model jointly generates and reconstructs video, camera trajectory, and full-body motion by representing poses as 2D maps and coupling an embodied tower with a pretrained video transformer."
   }
  ],
  "curated_link_updates": [
