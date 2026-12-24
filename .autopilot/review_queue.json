@@ -2,9 +2,37 @@
  "updated": "2026-12-24",
  "papers": [
   {
+   "id": "2612.37079",
+   "title": "Parallelizing Flows for One-Pass Action Generation",
+   "upvotes": 76,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-23",
+   "topics": [
+    "learning"
+   ],
+   "authors": [
+    "Kangye Ji",
+    "Yanze Zou",
+    "Hanyun Cui",
+    "Zhijian Fang",
+    "Yuzhi Huang",
+    "Jingyan Jiang",
+    "Chenglei Wu",
+    "Yuan Meng",
+    "Zhi Wang"
+   ],
+   "organization": "Tsinghua University",
+   "github": "https://github.com/ky-ji/OneFlow",
+   "project": "https://ky-ji.github.io/oneflow/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.28817",
    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-   "upvotes": 90,
+   "upvotes": 70,
    "hf_date": "2026-12-18",
    "published": "2026-12-18",
    "topics": [
@@ -41,60 +69,9 @@
    "ai_summary": null
   },
   {
-   "id": "2612.37079",
-   "title": "Parallelizing Flows for One-Pass Action Generation",
-   "upvotes": 80,
-   "hf_date": "2026-12-24",
-   "published": "2026-12-23",
-   "topics": [
-    "learning"
-   ],
-   "authors": [
-    "Kangye Ji",
-    "Yanze Zou",
-    "Hanyun Cui",
-    "Zhijian Fang",
-    "Yuzhi Huang",
-    "Jingyan Jiang",
-    "Chenglei Wu",
-    "Yuan Meng",
-    "Zhi Wang"
-   ],
-   "organization": "Tsinghua University",
-   "github": "https://github.com/ky-ji/OneFlow",
-   "project": "https://ky-ji.github.io/oneflow/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.30173",
-   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
-   "upvotes": 56,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-21",
-   "topics": [],
-   "authors": [
-    "Wei Wang",
-    "Xinchen Yu",
-    "Junchen Zhu",
-    "Chunze Lin",
-    "Qing Luan",
-    "Li Yi"
-   ],
-   "organization": "galbot",
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go. Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions. We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously. The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement. We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance. Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.21728",
    "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-   "upvotes": 48,
+   "upvotes": 47,
    "hf_date": "2026-12-15",
    "published": "2026-12-15",
    "topics": [
@@ -124,9 +101,32 @@
    "ai_summary": "AuxGeoWAM uses an auxiliary geometry diffusion transformer to supervise a robotic policy backbone with ground-truth XYZ point maps, improving manipulation success without requiring geometric inputs at inference."
   },
   {
+   "id": "2612.30173",
+   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+   "upvotes": 45,
+   "hf_date": "2026-12-23",
+   "published": "2026-12-21",
+   "topics": [],
+   "authors": [
+    "Wei Wang",
+    "Xinchen Yu",
+    "Junchen Zhu",
+    "Chunze Lin",
+    "Qing Luan",
+    "Li Yi"
+   ],
+   "organization": "galbot",
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go. Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions. We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously. The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement. We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance. Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.35234",
    "title": "Keep Moving, Robot",
-   "upvotes": 44,
+   "upvotes": 39,
    "hf_date": "2026-12-22",
    "published": "2026-12-22",
    "topics": [],
@@ -148,7 +148,7 @@
   {
    "id": "2612.34071",
    "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
-   "upvotes": 40,
+   "upvotes": 39,
    "hf_date": "2026-12-22",
    "published": "2026-12-22",
    "topics": [
@@ -223,9 +223,40 @@
    "ai_summary": "A pretrained video-diffusion 3D point tracker is repurposed as a manipulation policy that forecasts dense 3D scene motion and predicts robot actions, enabling zero-shot real-world transfer and adaptation from few demonstrations."
   },
   {
+   "id": "2612.34004",
+   "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+   "upvotes": 33,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-22",
+   "topics": [
+    "datasets"
+   ],
+   "authors": [
+    "Heqing Yang",
+    "Yang Yi",
+    "Zitong Bai",
+    "Xuanyu Yin",
+    "Fengjiao Chen",
+    "Zhe Tang",
+    "Qi Lv",
+    "Minzhe Niu",
+    "Ziwen Wang",
+    "Xuezhi Cao",
+    "Linjiang Huang",
+    "Si Liu"
+   ],
+   "organization": "LongCat",
+   "github": "https://github.com/meituan-longcat/EmbodiGrade",
+   "project": "https://meituan-longcat.github.io/EmbodiGrade/",
+   "arxiv_code": [],
+   "comment": "41 pages, including supplementary material",
+   "abstract": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). EmbodiGrade includes 568 laboratory tasks (EmbodiGrade-Lab) and 50 real-world work tasks (EmbodiGrade-Real), 95 of them demonstrated, spanning 45 actions over 416 objects, derived from real human activities to help embodied intelligence transfer from the laboratory to the real-world works. In the few-shot track, we fine-tune models on 10 human demonstrations for each of 95 tasks. The zero-shot track provides no demonstrations. In the ICL track, the model observes one human or robot demonstration at test time without updating its parameters. Beyond success rate, EmbodiGrade measures safety score, execution quality, latency, and Inertia-Weighted Displacement Error (IWDE), an open-loop metric that matches closed-loop model rankings with a Pearson correlation of above 0.90 on both simulation and real-robot datasets. Evaluating 21 models in controlled generalization settings, EmbodiGrade-Lab identifies new object positions and actions as the most challenging dimensions, whereas background, camera, and embodiment perturbations are handled comparatively well. EmbodiGrade-Real shows that real-world tasks remain demanding for VLM agents in terms of completion, safety and efficiency. Further, we verify the validity of human-data scaling, whose gains come from visual supervision together with data curation to enlarge the data pool from lower-quality data.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.38306",
    "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
-   "upvotes": 29,
+   "upvotes": 30,
    "hf_date": "2026-12-24",
    "published": "2026-12-24",
    "topics": [
@@ -252,7 +283,7 @@
   {
    "id": "2612.18192",
    "title": "CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks",
-   "upvotes": 29,
+   "upvotes": 28,
    "hf_date": "2026-12-15",
    "published": "2026-12-14",
    "topics": [],
@@ -277,7 +308,7 @@
   {
    "id": "2612.33998",
    "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses",
-   "upvotes": 26,
+   "upvotes": 25,
    "hf_date": "2026-12-22",
    "published": "2026-12-22",
    "topics": [
@@ -338,7 +369,7 @@
   {
    "id": "2612.37522",
    "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
-   "upvotes": 21,
+   "upvotes": 20,
    "hf_date": "2026-12-23",
    "published": "2026-12-23",
    "topics": [
@@ -372,62 +403,6 @@
    "ai_summary": null
   },
   {
-   "id": "2612.34004",
-   "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
-   "upvotes": 20,
-   "hf_date": "2026-12-24",
-   "published": "2026-12-22",
-   "topics": [
-    "datasets"
-   ],
-   "authors": [
-    "Heqing Yang",
-    "Yang Yi",
-    "Zitong Bai",
-    "Xuanyu Yin",
-    "Fengjiao Chen",
-    "Zhe Tang",
-    "Qi Lv",
-    "Minzhe Niu",
-    "Ziwen Wang",
-    "Xuezhi Cao",
-    "Linjiang Huang",
-    "Si Liu"
-   ],
-   "organization": "LongCat",
-   "github": "https://github.com/meituan-longcat/EmbodiGrade",
-   "project": "https://meituan-longcat.github.io/EmbodiGrade/",
-   "arxiv_code": [],
-   "comment": "41 pages, including supplementary material",
-   "abstract": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). EmbodiGrade includes 568 laboratory tasks (EmbodiGrade-Lab) and 50 real-world work tasks (EmbodiGrade-Real), 95 of them demonstrated, spanning 45 actions over 416 objects, derived from real human activities to help embodied intelligence transfer from the laboratory to the real-world works. In the few-shot track, we fine-tune models on 10 human demonstrations for each of 95 tasks. The zero-shot track provides no demonstrations. In the ICL track, the model observes one human or robot demonstration at test time without updating its parameters. Beyond success rate, EmbodiGrade measures safety score, execution quality, latency, and Inertia-Weighted Displacement Error (IWDE), an open-loop metric that matches closed-loop model rankings with a Pearson correlation of above 0.90 on both simulation and real-robot datasets. Evaluating 21 models in controlled generalization settings, EmbodiGrade-Lab identifies new object positions and actions as the most challenging dimensions, whereas background, camera, and embodiment perturbations are handled comparatively well. EmbodiGrade-Real shows that real-world tasks remain demanding for VLM agents in terms of completion, safety and efficiency. Further, we verify the validity of human-data scaling, whose gains come from visual supervision together with data curation to enlarge the data pool from lower-quality data.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.21677",
-   "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
-   "upvotes": 20,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-15",
-   "topics": [
-    "vla"
-   ],
-   "authors": [
-    "Yiyuan Yang",
-    "Guodong Long",
-    "Xiangpeng Yang",
-    "Dikai Liu",
-    "Qinghua Lu",
-    "Jing Jiang"
-   ],
-   "organization": "University of Technology Sydney",
-   "github": "https://github.com/Lydia-yang/ActAlign",
-   "project": "https://lydia-yang.github.io/ActAlign/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Inspired by the success of vision-language models (VLMs), vision-language-action models (VLAs) have been proposed to extend pretrained VLMs to embodied decision-making with action prediction heads by training on robot data. However, generalization remains a key challenge for VLAs, particularly under out-of-domain distribution shifts. Existing methods mainly exploit the inherited visual-language understanding ability of VLMs for object- or semantic-level generalization, but often struggle with action-related generalization, such as variations in robot initial states and camera views. We attribute this limitation to the representation gap between VLM pretraining and VLA requirements: VLMs learn object- and semantic-centric representations, while VLA tasks require action-aware representations that capture discriminative action-related information. To bridge this gap, we propose ActAlign, a method for learning action-aware representations without additional annotations. First, ActAlign leverages action embeddings as dense supervision to explicitly align VLM representations with action-aware structures through a decoder-based reconstruction objective. Second, it shares the action decoder between the alignment module and the diffusion action head, combining representation alignment and action generation within a unified action-aware latent space for better generation. Extensive experiments on simulation and real-robot benchmarks show that ActAlign improves VLA performance and generalization.",
-   "ai_summary": "ActAlign learns action-aware representations by aligning vision-language model representations with action embeddings and sharing an action decoder with a diffusion action head, improving vision-language-action model performance and generalization."
-  },
-  {
    "id": "2612.23105",
    "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
    "upvotes": 20,
@@ -453,9 +428,34 @@
    "ai_summary": "For vision-language-action models, passing concise, action-relevant information that the policy cannot see or infer and matching training context to deployment context improves robotic task success."
   },
   {
+   "id": "2612.21677",
+   "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
+   "upvotes": 19,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-15",
+   "topics": [
+    "vla"
+   ],
+   "authors": [
+    "Yiyuan Yang",
+    "Guodong Long",
+    "Xiangpeng Yang",
+    "Dikai Liu",
+    "Qinghua Lu",
+    "Jing Jiang"
+   ],
+   "organization": "University of Technology Sydney",
+   "github": "https://github.com/Lydia-yang/ActAlign",
+   "project": "https://lydia-yang.github.io/ActAlign/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Inspired by the success of vision-language models (VLMs), vision-language-action models (VLAs) have been proposed to extend pretrained VLMs to embodied decision-making with action prediction heads by training on robot data. However, generalization remains a key challenge for VLAs, particularly under out-of-domain distribution shifts. Existing methods mainly exploit the inherited visual-language understanding ability of VLMs for object- or semantic-level generalization, but often struggle with action-related generalization, such as variations in robot initial states and camera views. We attribute this limitation to the representation gap between VLM pretraining and VLA requirements: VLMs learn object- and semantic-centric representations, while VLA tasks require action-aware representations that capture discriminative action-related information. To bridge this gap, we propose ActAlign, a method for learning action-aware representations without additional annotations. First, ActAlign leverages action embeddings as dense supervision to explicitly align VLM representations with action-aware structures through a decoder-based reconstruction objective. Second, it shares the action decoder between the alignment module and the diffusion action head, combining representation alignment and action generation within a unified action-aware latent space for better generation. Extensive experiments on simulation and real-robot benchmarks show that ActAlign improves VLA performance and generalization.",
+   "ai_summary": "ActAlign learns action-aware representations by aligning vision-language model representations with action embeddings and sharing an action decoder with a diffusion action head, improving vision-language-action model performance and generalization."
+  },
+  {
    "id": "2612.15996",
    "title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
-   "upvotes": 20,
+   "upvotes": 19,
    "hf_date": "2026-12-16",
    "published": "2026-12-11",
    "topics": [
@@ -506,31 +506,6 @@
    "arxiv_code": [],
    "comment": null,
    "abstract": "Cooperative perception helps connected agents understand their surroundings by exchanging information from different viewpoints. Existing cooperative perception methods often optimize sharing for individual perception tasks. However, agents need to run multiple tasks simultaneously to support safety-critical decisions such as path planning and obstacle avoidance. For instance, combining a surrounding object's position, its expected movement and road layout helps an agent plan a feasible path. A naive extension of state-of-the-art frameworks would be to exchange information for all tasks independently, imposing heavy strain on shared bandwidth. However, tasks can provide overlapping information: e.g., detection and segmentation can both indicate that a region is occupied. If either provides enough information to plan around it, sharing additional features from both may improve their separate predictions without improving the path. Motivated by this insight, we introduce EMCoP, an Efficient Multi-task Cooperative Perception framework that trains a single reinforcement-learning policy to consider all tasks together when deciding how much information each task should share in the current scene. By evaluating the decision space through its effect on the agent's planned path, the policy learns which combinations keep path errors and collisions low while minimizing communication. EMCoP further reduces communication by identifying recurring situations where recently received information remains sufficient. We evaluate EMCoP in cooperative driving on V2X-Sim. Extensive experiments demonstrate that EMCoP is able to reduce communication volume by up to 73% relative to full sharing, where every agent broadcasts all task information without selection.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.25719",
-   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
-   "upvotes": 17,
-   "hf_date": "2026-12-17",
-   "published": "2026-12-17",
-   "topics": [
-    "perception"
-   ],
-   "authors": [
-    "Guohao Huo",
-    "Zeyu Zhang",
-    "Jia Li",
-    "Hao Tang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://aigeeksgroup.github.io/SurgKit",
-   "arxiv_code": [
-    "https://github.com/AIGeeksGroup/SurgKit"
-   ],
-   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
-   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
    "ai_summary": null
   },
   {
@@ -604,9 +579,34 @@
    "ai_summary": "Dexterous manipulation systems can be organized into task decision-making, motion generation, and contact execution layers, with contact execution and contact data emerging as the key bottleneck for future progress."
   },
   {
+   "id": "2612.25719",
+   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
+   "upvotes": 16,
+   "hf_date": "2026-12-17",
+   "published": "2026-12-17",
+   "topics": [
+    "perception"
+   ],
+   "authors": [
+    "Guohao Huo",
+    "Zeyu Zhang",
+    "Jia Li",
+    "Hao Tang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://aigeeksgroup.github.io/SurgKit",
+   "arxiv_code": [
+    "https://github.com/AIGeeksGroup/SurgKit"
+   ],
+   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
+   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.17324",
    "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
-   "upvotes": 16,
+   "upvotes": 15,
    "hf_date": "2026-12-15",
    "published": "2026-12-11",
    "topics": [],
@@ -657,6 +657,31 @@
    "ai_summary": null
   },
   {
+   "id": "2612.38446",
+   "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+   "upvotes": 13,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-24",
+   "topics": [],
+   "authors": [
+    "Tianshan Zhang",
+    "Arsh Chawla",
+    "Akira Zhao",
+    "Yue Yang",
+    "Hao Tang",
+    "Zeyu Zhang"
+   ],
+   "organization": "Maincode",
+   "github": "https://github.com/AIGeeksGroup/JevBot",
+   "project": "https://aigeeksgroup.github.io/JevBot/",
+   "arxiv_code": [
+    "https://github.com/AIGeeksGroup/JevBot"
+   ],
+   "comment": "Website: https://aigeeksgroup.github.io/JevBot/, Code: https://github.com/AIGeeksGroup/JevBot",
+   "abstract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on keyframes from demonstrations, the model learns from its own rollouts in simulation with a binary task reward. On RLBench-18, JevBot reaches 59.1% success at 0.331 s per round on one A800, and on a real robot it succeeds in 100 of 120 trials without any real-robot data.",
+   "ai_summary": "A robot-use agent achieves fast, text-free control by having a decision model answer eight multiple-choice questions about the next arm keyframe in one forward pass, with training via supervised learning and robot-use reinforcement learning."
+  },
+  {
    "id": "2612.24235",
    "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
    "upvotes": 13,
@@ -681,34 +706,36 @@
    "ai_summary": "ARISE uses a vision-language model to rehearse and revise tool-center-point trajectories through a stage-structured skill tree evolved by offline recursive self-improvement, improving robot manipulation success and enabling zero-shot transfer to unseen action sources."
   },
   {
-   "id": "2612.38446",
-   "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
-   "upvotes": 12,
-   "hf_date": "2026-12-24",
-   "published": "2026-12-24",
-   "topics": [],
+   "id": "2612.28528",
+   "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+   "upvotes": 10,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-18",
+   "topics": [
+    "world-models"
+   ],
    "authors": [
-    "Tianshan Zhang",
-    "Arsh Chawla",
-    "Akira Zhao",
-    "Yue Yang",
-    "Hao Tang",
-    "Zeyu Zhang"
+    "Jin Li",
+    "Yijun Shen",
+    "Mingxi Huang",
+    "Boyao Yang",
+    "Jingheng Ma",
+    "Zhiwei Yu",
+    "Sen Cui",
+    "Changshui Zhang"
    ],
-   "organization": "Maincode",
-   "github": "https://github.com/AIGeeksGroup/JevBot",
-   "project": "https://aigeeksgroup.github.io/JevBot/",
-   "arxiv_code": [
-    "https://github.com/AIGeeksGroup/JevBot"
-   ],
-   "comment": "Website: https://aigeeksgroup.github.io/JevBot/, Code: https://github.com/AIGeeksGroup/JevBot",
-   "abstract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on keyframes from demonstrations, the model learns from its own rollouts in simulation with a binary task reward. On RLBench-18, JevBot reaches 59.1% success at 0.331 s per round on one A800, and on a real robot it succeeds in 100 of 120 trials without any real-robot data.",
-   "ai_summary": "A robot-use agent achieves fast, text-free control by having a decision model answer eight multiple-choice questions about the next arm keyframe in one forward pass, with training via supervised learning and robot-use reinforcement learning."
+   "organization": null,
+   "github": "https://github.com/lijin686686/a2-jepa",
+   "project": "https://jinnnn.dev/a2-jepa/",
+   "arxiv_code": [],
+   "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
+   "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
+   "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
   },
   {
    "id": "2612.24998",
    "title": "Grounding Dexterous World Action Models in Physical Representations",
-   "upvotes": 11,
+   "upvotes": 10,
    "hf_date": "2026-12-17",
    "published": "2026-12-16",
    "topics": [
@@ -736,30 +763,31 @@
    "ai_summary": "Sage-DexMan is a physically grounded world action model that jointly predicts video, 3D point flow, hand topology, and actions to improve dexterous manipulation by enforcing physical constraints between hand-object interaction and finger articulation."
   },
   {
-   "id": "2612.06207",
-   "title": "Diffusion-Based View Synthesis Revisited",
-   "upvotes": 10,
-   "hf_date": "2026-12-04",
-   "published": "2026-12-04",
-   "topics": [],
-   "authors": [
-    "Jian Zhang",
-    "Bangya Liu",
-    "Nuo Chen",
-    "Hao Wang",
-    "Sisong Bei",
-    "Xinyu Gong",
-    "Gordon Wetzstein",
-    "Yipeng Wang",
-    "Zhiwen Fan"
+   "id": "2612.36781",
+   "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+   "upvotes": 9,
+   "hf_date": "2026-12-23",
+   "published": "2026-12-23",
+   "topics": [
+    "world-models"
    ],
-   "organization": "Physical Automation Intelligence Lab",
-   "github": "https://github.com/phai-lab/ViewNext",
-   "project": "https://phai-lab.github.io/ViewNext/",
+   "authors": [
+    "Zeyuan He",
+    "Tianjia Liu",
+    "Yang-Tian Sun",
+    "Zehuan Huang",
+    "Rui Wang",
+    "Yan-Pei Cao",
+    "Li Jiang",
+    "Xiaojuan Qi"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://vast-eden.ai/?p=mira-action",
    "arxiv_code": [],
-   "comment": "Project page: https://phai-lab.github.io/ViewNext/",
-   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
-   "ai_summary": "A video diffusion model adapted for novel view synthesis preserves the frozen backbone’s strengths while adding precise camera control, enabling both sparse-view and continuous-trajectory generation with high perceptual quality and low training cost."
+   "comment": null,
+   "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
+   "ai_summary": null
   },
   {
    "id": "2612.35038",
@@ -792,90 +820,30 @@
    "ai_summary": null
   },
   {
-   "id": "2612.28528",
-   "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+   "id": "2612.06207",
+   "title": "Diffusion-Based View Synthesis Revisited",
    "upvotes": 9,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-18",
-   "topics": [
-    "world-models"
-   ],
+   "hf_date": "2026-12-04",
+   "published": "2026-12-04",
+   "topics": [],
    "authors": [
-    "Jin Li",
-    "Yijun Shen",
-    "Mingxi Huang",
-    "Boyao Yang",
-    "Jingheng Ma",
-    "Zhiwei Yu",
-    "Sen Cui",
-    "Changshui Zhang"
+    "Jian Zhang",
+    "Bangya Liu",
+    "Nuo Chen",
+    "Hao Wang",
+    "Sisong Bei",
+    "Xinyu Gong",
+    "Gordon Wetzstein",
+    "Yipeng Wang",
+    "Zhiwen Fan"
    ],
-   "organization": null,
-   "github": "https://github.com/lijin686686/a2-jepa",
-   "project": "https://jinnnn.dev/a2-jepa/",
+   "organization": "Physical Automation Intelligence Lab",
+   "github": "https://github.com/phai-lab/ViewNext",
+   "project": "https://phai-lab.github.io/ViewNext/",
    "arxiv_code": [],
-   "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
-   "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
-   "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
-  },
-  {
-   "id": "2612.24271",
-   "title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models",
-   "upvotes": 9,
-   "hf_date": "2026-12-16",
-   "published": "2026-12-16",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Zhihao Xie",
-    "Yuanhao Wang",
-    "Jingxin Wang",
-    "Yuxin Cheng",
-    "Ziyang Ye",
-    "Haobo Li",
-    "Yanzhe Wu",
-    "Boyao Han",
-    "Evelyn Zhang",
-    "Junchao Huang",
-    "Junfeng Wu",
-    "Xinting Hu",
-    "Li Jiang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://zhxie0117.github.io/drawam/",
-   "arxiv_code": [],
-   "comment": "17 pages",
-   "abstract": "World-Action Models (WAMs) adapt pretrained video generators for robot manipulation, but pixel-level future prediction entangles action-induced visual changes with scene appearances unrelated to the action, making control brittle under visual distribution shifts. Aligning policies with future static representation, such as semantic or geometric features, offers an alternative source of supervision, but these representations may still retain irrelevant background information. We propose DRAWAM, which disentangles physical dynamics from visual appearance through Dynamic Representation Alignment. DRAWAM uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM). UniLAM integrates semantic and geometric transitions into a single latent action space for alignment, providing the policy with comprehensive and robust dynamic guidance. Experiments show that DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot OOD generalization on LIBERO-Plus and real-world robot deployments. In particular, DRAWAM attains an 83.7% average success rate on LIBERO-Plus, improving over the Fast-WAM-Joint baseline by 9.7%. Code will be released.",
-   "ai_summary": "DRAWAM uses learnable action queries to match latent action targets from a pretrained Unified Latent Action Model, separating physical dynamics from visual appearance and improving robot manipulation under distribution shifts."
-  },
-  {
-   "id": "2612.36781",
-   "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
-   "upvotes": 8,
-   "hf_date": "2026-12-23",
-   "published": "2026-12-23",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Zeyuan He",
-    "Tianjia Liu",
-    "Yang-Tian Sun",
-    "Zehuan Huang",
-    "Rui Wang",
-    "Yan-Pei Cao",
-    "Li Jiang",
-    "Xiaojuan Qi"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://vast-eden.ai/?p=mira-action",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
-   "ai_summary": null
+   "comment": "Project page: https://phai-lab.github.io/ViewNext/",
+   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+   "ai_summary": "A video diffusion model adapted for novel view synthesis preserves the frozen backbone’s strengths while adding precise camera control, enabling both sparse-view and continuous-trajectory generation with high perceptual quality and low training cost."
   },
   {
    "id": "2612.33569",
@@ -906,6 +874,38 @@
    "comment": "Project page: https://ys-imtech.github.io/projects/EmbodiedStudio/, Code: https://github.com/YS-IMTech/EmbodiedStudio",
    "abstract": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support. We present Embodied Studio, an agent-driven platform that turns task descriptions, written as text, images, and scoring rules, into executable simulated tasks. For each task, the agent implements the required scene, physics, and scoring code, refines it with feedback from independent critics, and can later edit it into harder variants. Using Embodied Studio, we construct RoboCha-40, a benchmark of 40 tasks at three difficulty levels that tests reasoning and precision as well as dynamic manipulation and heterogeneous multi-robot cooperation, two capabilities seldom found in prior benchmarks. We evaluate 10 configurations from five MLLM families on a public leaderboard, where the strongest succeeds in only 55.0% of episodes overall and 30.0% on cooperation tasks. Together, Embodied Studio and RoboCha-40 provide a benchmark that can grow alongside the policies it evaluates.",
    "ai_summary": "An agent-driven platform converts multimodal task descriptions into executable simulated tasks, enabling a 40-task benchmark that evaluates multimodal large language models as robot-use agents on reasoning, precision, dynamic manipulation, and heterogeneous multi-robot cooperation."
+  },
+  {
+   "id": "2612.24271",
+   "title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models",
+   "upvotes": 8,
+   "hf_date": "2026-12-16",
+   "published": "2026-12-16",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Zhihao Xie",
+    "Yuanhao Wang",
+    "Jingxin Wang",
+    "Yuxin Cheng",
+    "Ziyang Ye",
+    "Haobo Li",
+    "Yanzhe Wu",
+    "Boyao Han",
+    "Evelyn Zhang",
+    "Junchao Huang",
+    "Junfeng Wu",
+    "Xinting Hu",
+    "Li Jiang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://zhxie0117.github.io/drawam/",
+   "arxiv_code": [],
+   "comment": "17 pages",
+   "abstract": "World-Action Models (WAMs) adapt pretrained video generators for robot manipulation, but pixel-level future prediction entangles action-induced visual changes with scene appearances unrelated to the action, making control brittle under visual distribution shifts. Aligning policies with future static representation, such as semantic or geometric features, offers an alternative source of supervision, but these representations may still retain irrelevant background information. We propose DRAWAM, which disentangles physical dynamics from visual appearance through Dynamic Representation Alignment. DRAWAM uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM). UniLAM integrates semantic and geometric transitions into a single latent action space for alignment, providing the policy with comprehensive and robust dynamic guidance. Experiments show that DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot OOD generalization on LIBERO-Plus and real-world robot deployments. In particular, DRAWAM attains an 83.7% average success rate on LIBERO-Plus, improving over the Fast-WAM-Joint baseline by 9.7%. Code will be released.",
+   "ai_summary": "DRAWAM uses learnable action queries to match latent action targets from a pretrained Unified Latent Action Model, separating physical dynamics from visual appearance and improving robot manipulation under distribution shifts."
   },
   {
    "id": "2612.22746",
@@ -993,6 +993,43 @@
    "ai_summary": "Self-Shot enables a robot-use agent to build and refine its own in-context demonstrations from deployment experience, improving task progress without expert data, rewards, success signals, simulator state, or weight updates."
   },
   {
+   "id": "2612.38632",
+   "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+   "upvotes": 7,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-24",
+   "topics": [],
+   "authors": [
+    "Nikhil Keetha",
+    "Yuchen Zhang",
+    "Johannes Schönberger",
+    "Duncan Zauss",
+    "Manuel Lopez-Antequera",
+    "Mehar Khurana",
+    "Darshil Jariwala",
+    "Minsik Jeon",
+    "Saksham Sharma",
+    "Jay Karhade",
+    "Omar Alama",
+    "Lorenzo Bertoni",
+    "Linfei Pan",
+    "Kevin Sheridan",
+    "Khiem Vuong",
+    "Jensen Zhou",
+    "Christian Richardt",
+    "Peter Hedman",
+    "Samuel Rota Bulò",
+    "Shubham Tulsiani"
+   ],
+   "organization": "Meta",
+   "github": "https://github.com/facebookresearch/memor",
+   "project": "https://facebookresearch.github.io/memor/",
+   "arxiv_code": [],
+   "comment": "21 pages, 10 figures, 10 tables. Project page, interactive supplement, code and models: https://facebookresearch.github.io/memor/",
+   "abstract": "Models for spatial intelligence are largely built per task, yet they share one computation: they encode images into a latent scene memory and read it out. Since many of these tasks depend on camera motion and metric 3D structure, we ask: can pose and geometry pretraining alone produce one memory that serves them all? We answer with Memor, in which any task can read the same memory with its own queries, ranging from 3D points and camera rays to language and noisy tokens for generation. The same weights build the memory offline over all views or online as views arrive. Memor keeps improving with model and data scale: at 6B parameters it is the most accurate feed-forward reconstruction model offline and online and, without bundle adjustment, matches or outperforms SfM on up to 2,048 views. We freeze the backbone and train only the task decoders, using a small fraction of the pretraining GPU-hours. They rival or outperform specialized methods in 4D tracking, 3D language grounding, robot navigation, and static plus dynamic novel view synthesis. All four tasks improve as the backbone sees more images during pretraining. We will release the model, benchmarks, and training recipe.",
+   "ai_summary": "A single pose-and-geometry-pretrained latent scene memory, Memor, can be queried by task-specific decoders to perform 3D reconstruction, tracking, language grounding, navigation, and view synthesis, improving with scale."
+  },
+  {
    "id": "2612.30215",
    "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
    "upvotes": 7,
@@ -1074,43 +1111,6 @@
    "comment": "21 pages, 16 figures. Code: https://github.com/Algoryx/agxcave",
    "abstract": "Robot learning for machines operating in complex physical environments requires simulation of coupled dynamics, contact, and material deformation. Integrating such models into learning environments, however, demands expertise in both computational physics and robotics. AGX Cave is a framework that connects physics-based simulation with configurable robot-learning environments. Built on AGX Dynamics and OpenPLX, it separates reusable physical models and robot assets from scene composition, task definitions, and learning workflows. The framework supports articulated machines interacting with objects and deformable terrain, as illustrated through RL and imitation learning in applications ranging from robotic manipulation and locomotion to forestry, space robotics, and excavation. In simulation, excavation experiments show how soil properties affect learned bucket-filling behaviour and rock-capturing success. For repeated truck loading, a high-level policy selects among independently trained RL policies to solve a long-horizon task in which each scoop reshapes the pile for the next. For humanoid locomotion, training on yielding ground produces a gait better adapted to changes in support as the foot deforms the ground. AGX Cave thus provides a common framework for investigating robot learning in settings where physical interactions are central to the task.\n  AGX Cave is open source on GitHub: https://github.com/Algoryx/agxcave",
    "ai_summary": null
-  },
-  {
-   "id": "2612.38632",
-   "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
-   "upvotes": 6,
-   "hf_date": "2026-12-24",
-   "published": "2026-12-24",
-   "topics": [],
-   "authors": [
-    "Nikhil Keetha",
-    "Yuchen Zhang",
-    "Johannes Schönberger",
-    "Duncan Zauss",
-    "Manuel Lopez-Antequera",
-    "Mehar Khurana",
-    "Darshil Jariwala",
-    "Minsik Jeon",
-    "Saksham Sharma",
-    "Jay Karhade",
-    "Omar Alama",
-    "Lorenzo Bertoni",
-    "Linfei Pan",
-    "Kevin Sheridan",
-    "Khiem Vuong",
-    "Jensen Zhou",
-    "Christian Richardt",
-    "Peter Hedman",
-    "Samuel Rota Bulò",
-    "Shubham Tulsiani"
-   ],
-   "organization": "Meta",
-   "github": "https://github.com/facebookresearch/memor",
-   "project": "https://facebookresearch.github.io/memor/",
-   "arxiv_code": [],
-   "comment": "21 pages, 10 figures, 10 tables. Project page, interactive supplement, code and models: https://facebookresearch.github.io/memor/",
-   "abstract": "Models for spatial intelligence are largely built per task, yet they share one computation: they encode images into a latent scene memory and read it out. Since many of these tasks depend on camera motion and metric 3D structure, we ask: can pose and geometry pretraining alone produce one memory that serves them all? We answer with Memor, in which any task can read the same memory with its own queries, ranging from 3D points and camera rays to language and noisy tokens for generation. The same weights build the memory offline over all views or online as views arrive. Memor keeps improving with model and data scale: at 6B parameters it is the most accurate feed-forward reconstruction model offline and online and, without bundle adjustment, matches or outperforms SfM on up to 2,048 views. We freeze the backbone and train only the task decoders, using a small fraction of the pretraining GPU-hours. They rival or outperform specialized methods in 4D tracking, 3D language grounding, robot navigation, and static plus dynamic novel view synthesis. All four tasks improve as the backbone sees more images during pretraining. We will release the model, benchmarks, and training recipe.",
-   "ai_summary": "A single pose-and-geometry-pretrained latent scene memory, Memor, can be queried by task-specific decoders to perform 3D reconstruction, tracking, language grounding, navigation, and view synthesis, improving with scale."
   },
   {
    "id": "2612.20083",
