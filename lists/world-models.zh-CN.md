@@ -2,7 +2,7 @@
 
 _学习的动力学模型、视频世界模型、世界动作模型（WAM）与基于模型的强化学习。_
 
-共 236 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/world-models.yaml`](../data/curated/world-models.yaml) 生成，请勿直接编辑。
+共 237 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/world-models.yaml`](../data/curated/world-models.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/world-models.html) · [English](world-models.md)
 
@@ -14,6 +14,7 @@ _学习的动力学模型、视频世界模型、世界动作模型（WAM）与�
 - ⭐⭐ **[OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining](https://arxiv.org/abs/2609.07398)** (2026) — 开放研究栈，把世界动作模型拆成可组合模块，并通过对照实验研究该从视频先验继承什么、世界学习与动作学习如何相互作用。 · [代码](https://github.com/OpenWAM-Official/OpenWAM) · [项目页](https://openwam-official.github.io/)
 - ⭐⭐ **[RoboJEPA: Scaling Robotic Latent World Models](https://arxiv.org/abs/2610.10515)** (2026) — 跨 12 种机器人形态训练的 JEPA 世界模型；其想象误差随算力服从幂律，因此可以预测超出拟合规模时的模型质量。 · [代码](https://github.com/facebookresearch/robo_jepa) · [项目页](https://robojepa.github.io/)
 - ⭐⭐ **[World Action Models: A Survey](https://arxiv.org/abs/2606.20781)** (2026) — 厘清 WAM 与世界模型、视频生成模型、VLA 的区别，并按生成内容（渲染、潜空间或不生成）和架构分类；结论是领域正走向少生成未来，只保留控制所需。 · [项目页](https://world-action-models.github.io/)
+- ⭐⭐ **[World Representation Policy: Predictive World Modeling for Scalable Robot Learning Beyond Visual Reconstruction](https://arxiv.org/abs/2612.36783)** (2026) — 将 Wan2.2-TI2V-5B 与 DiT 动作专家结合为 MoT 架构，预测未来 DINO、V-JEPA 与 3D 点图替代 RGB 像素重建，支持后训练流丢弃与真机部署。
 - ⭐ **[A Simple World Action Model](https://arxiv.org/abs/2612.07966)** (2026) — 回归即世界动作模型：FAR 冻结视觉主干，仅用 L1 损失从特征直接回归动作块，不做未来想象、不微调编码器。报告 LIBERO 98.5%、RoboTwin 2.0 93.0%；真机传送带抓取在 6 cm/s 下成功率 60%（FastWAM 与 π0.5 为 0%）；H100 上中位延迟约 5.7 ms。 · [代码](https://github.com/adobe-research/ASimpleWAM) · [项目页](https://haodong2000.github.io/FAR/)
 - ⭐ **[Act by Drawing: Robot Actions as Pixels for World Action Models](https://arxiv.org/abs/2612.32223)** (2026) — 将机器人动作直接绘制为像素面板并引入分频带注意力融入世界动作模型；在 FLUX 3 留出技能实验中，闭环成功率较同数据训练的原生动作 Token 提升近一倍。
 - ⭐ **[Action-Conditioned Video World Model as a Generalist Robotic Data Platform](https://arxiv.org/abs/2612.18985)** (2026) — Echo-RoboWorld 将动作条件视频世界模型适配至头部视角并投影双臂端效器目标，作为带动作溯源的机器人数据平台；ERWBench 达 75.32（对比 DreamDojo 58.79），助力 RoboTwin 提分。 · [代码](https://github.com/WayneJin0918/Echo-RoboWorld) · [项目页](https://waynejin0918.github.io/echo-roboworld-page/)
