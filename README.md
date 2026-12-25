@@ -12,7 +12,13 @@ Hand-verified papers, code, datasets, simulators and hardware with one-line take
 [![Verified links](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/verify.yml/badge.svg)](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/verify.yml)
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey)](LICENSE-DATA.md)
 
-![Screenshot of the Embodied AI Radar website](docs/screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.png">
+  <img alt="Screenshot of the Embodied AI Radar website" src="docs/screenshot.png">
+</picture>
+
+**Live scale:** 2,070+ curated entries across 12 topics, 5,890+ recent arXiv papers, 890+ tracked open-source repositories, 33 venues, and 44 research labs — updated daily.
 
 **CoRL 2026 (Nov 9–12, Austin):** the [program guide](https://embodied-ai-radar.com/venues/corl-2026-program.html) lists all 687 accepted papers by session and poster number, with filters and arXiv/code links, plus the 32 workshops.
 
@@ -22,12 +28,13 @@ Hand-verified papers, code, datasets, simulators and hardware with one-line take
 
 - **Verified.** Every curated arXiv ID is checked against arXiv and every link is checked by CI, weekly.
 - **Fresh.** A GitHub Action pulls new cs.RO papers (plus robotics papers from cs.CV / cs.LG / cs.AI / cs.CL) every day and tags them by topic — they appear on the site without anyone touching the repo.
+- **Fast & ergonomic UI.** Press `⌘K` / `Ctrl+K` / `/` from any page for instant global search, switch between manual light & dark themes, toggle **Cards / Compact** high-density browsing, read papers in a two-column workbench, and copy BibTeX or Markdown in one click — all zero-dependency static HTML/CSS/JS.
 - **Searchable.** Instant search and filters (topic · robot type: arm, hand, humanoid, legged, drone… · accepted venue such as CoRL, NeurIPS, IROS · curated vs. daily · has code) on a fast static site that works on phones. Papers accepted at a venue also get a page per conference, e.g. [CoRL 2026](https://embodied-ai-radar.com/venues/corl-2026.html) ([all venues](https://embodied-ai-radar.com/venues/index.html)), and every robot type has its own page and Atom feed, e.g. [humanoid](https://embodied-ai-radar.com/robots/humanoid.html) · [dexterous hand](https://embodied-ai-radar.com/robots/hand.html) · [quadruped](https://embodied-ai-radar.com/robots/legged.html). You can also browse by lab or company, e.g. [NVIDIA](https://embodied-ai-radar.com/labs/nvidia.html) · [Stanford](https://embodied-ai-radar.com/labs/stanford.html) · [Shanghai AI Lab](https://embodied-ai-radar.com/labs/shanghai-ai-lab.html) ([all labs](https://embodied-ai-radar.com/labs/index.html)).
-- **Signal, not just volume.** Each paper shows the GitHub stars of its code and, when it made [Hugging Face Daily Papers](https://huggingface.co/papers), its community upvotes (▲) — sort search by either, or see the most-upvoted robotics papers of the last two weeks on the home page.
+- **Signal, not just volume.** Each paper shows the GitHub stars of its code and, when it made [Hugging Face Daily Papers](https://huggingface.co/papers), its community upvotes (▲) — sort search by either, or browse the segmented trending shelf (HF Upvoted · Rising 7d · Most Starred) right on the home page.
 - **Code tracker.** [Every curated repo](https://embodied-ai-radar.com/code.html) on one page: GitHub stars, stars gained this week, last update and detected license, with filters by topic and license.
 - **Reusable & Agent-ready.** Download the full curated index as [`curated.json`](https://embodied-ai-radar.com/curated.json) or [`curated.csv`](https://embodied-ai-radar.com/curated.csv) (CC BY 4.0). For AI coding and research agents: [`llms.txt`](https://embodied-ai-radar.com/llms.txt) · [`latest.md`](https://embodied-ai-radar.com/latest.md) · [sharded JSON API](https://embodied-ai-radar.com/api/v1/manifest.json) · [Agent Skill (`SKILL.md`)](skill/SKILL.md) · [zero-dependency MCP server](scripts/radar_mcp.py).
 - **Bilingual.** Every curated entry has a one-line takeaway in English and Chinese; the site has an EN / 中文 toggle.
-- **Citable.** Every arXiv paper on the site has a one-click BibTeX, and [`curated.bib`](https://embodied-ai-radar.com/curated.bib) bundles all curated papers (built from arXiv metadata). Every curated entry also has its own shareable page, e.g. [LEAP Hand](https://embodied-ai-radar.com/e/arxiv-2309-06440.html).
+- **Citable.** Every arXiv paper on the site supports one-click BibTeX and Markdown copy, and [`curated.bib`](https://embodied-ai-radar.com/curated.bib) bundles all curated papers (built from arXiv metadata). Every curated entry also has its own two-column shareable workbench page, e.g. [LEAP Hand](https://embodied-ai-radar.com/e/arxiv-2309-06440.html).
 
 | What | How often |
 |---|---|
