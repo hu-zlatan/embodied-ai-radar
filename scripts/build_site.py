@@ -45,6 +45,18 @@ GH_MARK = ('<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><
 # Douyin button in the starbar (owner request, 2026-11-23): musical-note glyph, tinted with the Douyin red
 DY_URL = "https://v.douyin.com/d3vP8UFIO6U/"
 DY_ICON = ('<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>')
+RADAR_MARK = (
+    '<svg class="bmark" viewBox="0 0 24 24" aria-hidden="true">'
+    '<circle cx="12" cy="12" r="9" opacity=".3"/>'
+    '<path d="M12 6.5A5.5 5.5 0 0 1 17.5 12M12 12l5-5"/>'
+    '<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>'
+)
+FAVICON_URI = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' "
+    "stroke='%233867d6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9' "
+    "opacity='.35'/%3E%3Cpath d='M12 6.5A5.5 5.5 0 0 1 17.5 12M12 12l5-5'/%3E"
+    "%3Ccircle cx='12' cy='12' r='2' fill='%233867d6' stroke='none'/%3E%3C/svg%3E"
+)
 
 
 def _asset_version() -> str:
@@ -154,7 +166,7 @@ def emb_chips(ids: list[str]) -> str:
 def bi(en: str, zh: str, tag: str = "span") -> str:
     """Bilingual text: both versions rendered, CSS shows the active one.
     A CSS-hidden separator prevents search snippets and text-only agents from fusing EN+ZH tokens."""
-    return f'<{tag} lang="en">{esc(en)}</{tag}><span class="bi-sep" aria-hidden="true"> · </span><{tag} lang="zh">{esc(zh)}</{tag}>'
+    return f'<{tag} lang="en">{esc(en)}</{tag}><i class="bi-sep"> · </i><{tag} lang="zh">{esc(zh)}</{tag}>'
 
 
 def entry_href(eid: str, root: str = "") -> str:
@@ -524,23 +536,66 @@ def similar_entries(entries: list[dict], n: int = 6, min_score: float = 0.12) ->
 
 def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[str],
                published: str | None = None, abstract: str = "") -> str:
-    """Body of e/<slug>.html: one curated entry with its takeaway, links, BibTeX and related entries."""
+    """Body of e/<slug>.html: two-column entry workbench with takeaway callout, action bar, BibTeX and sticky sidebar."""
     t0 = topics_by_id[e["topics"][0]]
-    crumbs = (f'<p class="muted"><a href="../topics/index.html">{bi("Topics", "主题")}</a> › '
-              f'<a href="../topics/{t0["id"]}.html">{bi(t0["en"], t0["zh"])}</a></p>')
+    slug = entry_slug(e["id"])
+    title_plain = plain_title(e["title"])
+    links = links_of(e)
+    main = links[0][2]
+    en_type, zh_type = TYPE_LABEL[e["type"]]
+    st = repo_stat(e)
+
+    crumbs = (
+        f'<nav class="crumb" aria-label="Breadcrumb"><ol>'
+        f'<li><a href="../">{bi("Home", "首页")}</a></li>'
+        f'<li><a href="../topics/index.html">{bi("Topics", "主题")}</a></li>'
+        f'<li><a href="../topics/{t0["id"]}.html">{bi(t0["en"], t0["zh"])}</a></li>'
+        f'<li aria-current="page">{esc(title_plain[:64])}</li></ol></nav>'
+    )
+
+    star = rating_badge(e.get("rating", 0))
+    if e.get("added"):
+        star += f' <span class="badge new">{bi("new", "新")} {esc(str(e["added"]))}</span>'
+    meta_bits = " · ".join(x for x in [esc(str(e["year"])), esc(e.get("org", ""))] if x)
+    if e.get("venue"):
+        meta_bits += " " + venue_badge(str(e["venue"]), "../")
+    if e.get("honor"):
+        meta_bits += f' <span class="badge venue">{esc(e["honor"])}</span>'
+
+    callout = (
+        f'<section class="take-callout"><div class="take-lbl">{bi("Key Takeaway", "核心要点")}</div>'
+        f'<p class="take">{bi(e["takeaway_en"], e["takeaway_zh"])}</p></section>'
+    )
+
+    acts = []
+    if e.get("arxiv"):
+        acts.append(f'<a class="abtn primary" href="https://arxiv.org/pdf/{esc(e["arxiv"])}" rel="noopener">PDF</a>')
+    if e.get("code"):
+        star_s = f' ★ {fmt_stars(st["stars"])}' if st else ""
+        acts.append(f'<a class="abtn code" href="{esc(e["code"])}" rel="noopener">{bi("Code", "代码")}{star_s}</a>')
+    if e.get("project"):
+        acts.append(f'<a class="abtn" href="{esc(e["project"])}" rel="noopener">{bi("Project", "项目页")}</a>')
+    if e.get("arxiv"):
+        acts.append(f'<a class="abtn" href="https://arxiv.org/abs/{esc(e["arxiv"])}" rel="noopener">arXiv</a>')
+    elif e.get("url"):
+        acts.append(f'<a class="abtn primary" href="{esc(e["url"])}" rel="noopener">{bi("Website", "官网")}</a>')
+    if e.get("hf") and e.get("arxiv"):
+        acts.append(f'<a class="abtn hf" href="https://huggingface.co/papers/{esc(str(e["arxiv"]))}" rel="noopener">▲ {int(e["hf"]["upvotes"])} HF</a>')
+    if e.get("bib"):
+        acts.append(f'<button type="button" class="abtn" data-act="copy-bib">{bi("Copy BibTeX", "复制 BibTeX")}</button>')
+    acts.append(f'<button type="button" class="abtn" data-act="copy-md" data-url="{SITE_URL}e/{slug}.html" data-title="{esc(title_plain)}">{bi("Copy MD", "复制 Markdown")}</button>')
+    act_bar = f'<div class="act-bar">{"".join(acts)}</div>'
+
     au = ""
     if authors:
         au = f'<p class="authors">{bi("Authors (from arXiv): ", "作者（来自 arXiv）：")}{esc(", ".join(authors[:8]))}{" et al." if len(authors) > 8 else ""}</p>'
-    labs = [LAB_PAGES[i] for i in e.get("labs", []) if i in LAB_PAGES]
-    if labs:
-        au += (f'<p class="muted">{bi("More from: ", "同机构更多条目：")}'
-               + " · ".join(f'<a href="../labs/{lab["id"]}.html">{bi(lab["en"], lab["zh"])}</a>' for lab in labs) + "</p>")
-    lic = (repo_stat(e) or {}).get("license")
-    if lic is not None:
-        au += f'<p class="muted"><a href="../code.html">{bi("Code license", "代码许可证")}</a> {bi("(detected by GitHub): ", "（GitHub 检测）：")}{license_label(lic)}</p>'
     abs_html = ""
     if abstract:
         abs_html = f'<details class="abs" open><summary>{bi("Abstract (arXiv)", "论文摘要（arXiv）")}</summary><p>{esc(abstract)}</p></details>'
+    bib_html = ""
+    if e.get("bib"):
+        bib_html = (f'<details class="bib" id="entry-bib"><summary>BibTeX</summary><pre>{esc(e["bib"])}</pre>'
+                    f'<button type="button" class="copy">{bi("Copy", "复制")}</button></details>')
     rel = ""
     if related:
         rel = (f'<h2>{bi("Similar entries", "相似条目")}</h2><ul class="tlist">'
@@ -548,15 +603,51 @@ def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[s
                          f'<span class="muted">· {esc(str(r["year"]))}{" · " + esc(r["org"]) if r.get("org") else ""}</span></li>'
                          for r in related)
                + f'</ul><p><a class="more" href="../topics/{t0["id"]}.html">{bi("All " + t0["en"] + " entries →", "查看全部" + t0["zh"] + "条目 →")}</a></p>')
-    slug = entry_slug(e["id"])
-    title_plain = plain_title(e["title"])
+
+    chips = "".join(
+        f'<a class="chip topic t-{t}" href="../topics/{t}.html">{bi(topics_by_id[t]["en"], topics_by_id[t]["zh"])}</a>'
+        for t in e["topics"])
+    tags = emb_chips(e.get("emb", [])) + "".join(f'<span class="chip">{esc(t)}</span>' for t in (e.get("tags") or []))
+    dl_rows = [f'<dt>{bi("Year & Type", "年份与类型")}</dt><dd>{esc(str(e["year"]))} · {bi(en_type, zh_type)}</dd>']
+    if e.get("venue"):
+        hon = f' · {esc(e["honor"])}' if e.get("honor") else ""
+        dl_rows.append(f'<dt>{bi("Venue", "会议/期刊")}</dt><dd>{venue_badge(str(e["venue"]), "../")}{hon}</dd>')
+    labs = [LAB_PAGES[i] for i in e.get("labs", []) if i in LAB_PAGES]
+    if labs:
+        lab_links = " · ".join(f'<a href="../labs/{lab["id"]}.html">{bi(lab["en"], lab["zh"])}</a>' for lab in labs)
+        dl_rows.append(f'<dt>{bi("Affiliation", "机构")}</dt><dd>{lab_links}</dd>')
+    elif e.get("org"):
+        dl_rows.append(f'<dt>{bi("Affiliation", "机构")}</dt><dd>{esc(e["org"])}</dd>')
+    lic = (st or {}).get("license")
+    if lic is not None:
+        dl_rows.append(f'<dt><a href="../code.html">{bi("Code license", "代码许可证")}</a></dt><dd>{license_label(lic)}</dd>')
+    if st and st.get("archived"):
+        dl_rows.append(f'<dt>{bi("Repository", "仓库状态")}</dt><dd><span class="badge">{bi("archived", "已归档")}</span></dd>')
+    side_card = f'<div class="side-card"><dl class="side-dl">{"".join(dl_rows)}</dl><div class="chips">{chips}{tags}</div></div>'
+
+    aid = str(e.get("arxiv") or "")
+    m_ym = re.match(r"^(\d{4})\.", aid)
+    if aid:
+        shard_key = m_ym.group(1) if m_ym else "other"
+        api_link = f'<a href="../api/v1/by-arxiv/{shard_key}.json">api/v1/by-arxiv/{shard_key}.json</a>'
+    else:
+        api_link = '<a href="../curated.json">curated.json</a>'
+    dev_drawer = (
+        f'<details class="dev-drawer"><summary>{bi("Developer & Agent API", "开发者与 Agent 接口")}</summary>'
+        f'<p class="muted">{bi("Static JSON shard:", "静态 JSON 分片：")} {api_link}</p>'
+        f'<p class="muted">{bi("API catalog:", "接口清单：")} <a href="../api/v1/manifest.json">manifest.json</a> · <a href="../skill/SKILL.md">SKILL.md</a></p>'
+        f'<div class="cmd-row"><code>uvx embodied-ai-radar-mcp</code>'
+        f'<button type="button" class="cite-btn" data-copy="uvx embodied-ai-radar-mcp">{bi("Copy", "复制")}</button></div>'
+        f'</details>'
+    )
+
     article_ld = {
         "@type": SCHEMA_TYPE.get(e["type"], "CreativeWork"),
         "name": title_plain,
         "headline": title_plain,
         "url": f"{SITE_URL}e/{slug}.html",
         "description": f"{e['takeaway_en']} / {e['takeaway_zh']}",
-        "sameAs": [u for _, _, u in links_of(e)],
+        "sameAs": [u for _, _, u in links],
         "dateCreated": str(e["year"]),
         "datePublished": str(published or e.get("added") or e["year"]),
         "about": [topics_by_id[t]["en"] for t in e["topics"]],
@@ -581,11 +672,18 @@ def entry_page(e: dict, topics_by_id: dict, related: list[dict], authors: list[s
         ],
     }
     ld = {"@context": "https://schema.org", "@graph": [article_ld, crumb_ld]}
-    return (crumbs + f'<div class="cards single">{curated_card(e, topics_by_id, "../", detail=True)}</div>'
-            + au + abs_html + rel + "\n" + ld_script(ld))
+    main_col = (
+        f'<div class="entry-main">'
+        f'<div class="meta"><span class="badge">{bi(en_type, zh_type)}</span> {meta_bits} {star}</div>'
+        f'<h1><a href="{esc(main)}" rel="noopener">{title_html(e["title"])}</a></h1>'
+        f'{callout}{act_bar}{au}{abs_html}{bib_html}{rel}'
+        f'</div>'
+    )
+    side_col = f'<aside class="entry-side">{side_card}{dev_drawer}</aside>'
+    return crumbs + f'<div class="entry-grid">{main_col}{side_col}</div>\n' + ld_script(ld)
 
 
-def curated_card(e: dict, topics_by_id: dict, root: str, detail: bool = False) -> str:
+def curated_card(e: dict, topics_by_id: dict, root: str, detail: bool = False, include_bib: bool = False) -> str:
     links = links_of(e)
     main = links[0][2]
     en, zh = TYPE_LABEL[e["type"]]
@@ -605,23 +703,26 @@ def curated_card(e: dict, topics_by_id: dict, root: str, detail: bool = False) -
         if st.get("archived"):
             linkrow += f' <span class="badge">{bi("archived", "已归档")}</span>'
     linkrow += hf_link(e.get("arxiv"), e.get("hf"))
+    show_bib = detail or include_bib
+    if not show_bib and e.get("bib"):
+        linkrow += ' · <button type="button" class="cite-btn">BibTeX</button>'
+    bib_html = f"\n{bib_block(e.get('bib'))}" if show_bib and e.get("bib") else ""
     meta = " · ".join(x for x in [esc(str(e["year"])), esc(e.get("org", ""))] if x)
     h = "h1" if detail else "h3"
     if e.get("venue"):
         meta += " " + venue_badge(str(e["venue"]), root)
     if e.get("honor"):
         meta += f' <span class="badge venue">{e["honor"]}</span>'
-    return f"""<article class="card" id="{esc(e['id'])}" data-t="{esc(' '.join(e['topics']))}"{' data-c="1"' if e.get('code') else ''}{' data-h="1"' if e.get('honor') else ''}>
+    return f"""<article class="card" id="{esc(e['id'])}" data-t="{esc(' '.join(e['topics']))}" data-r="{e.get('rating', 0)}" data-y="{esc(str(e['year']))}"{' data-c="1"' if e.get('code') else ''}{' data-h="1"' if e.get('honor') else ''}>
 <div class="meta"><span class="badge">{bi(en, zh)}</span> {meta} {star}</div>
 <{h}><a href="{esc(main)}" rel="noopener">{title_html(e['title'])}</a></{h}>
 <p class="take">{bi(e['takeaway_en'], e['takeaway_zh'])}</p>
-<div class="links">{linkrow}</div>
-{bib_block(e.get("bib"))}
+<div class="links">{linkrow}</div>{bib_html}
 <div class="chips">{chips}{tags}</div>
 </article>"""
 
 
-def feed_card(p: dict, topics_by_id: dict, root: str) -> str:
+def feed_card(p: dict, topics_by_id: dict, root: str, include_bib: bool = False) -> str:
     authors = ", ".join(p.get("authors", [])[:4])
     if len(p.get("authors", [])) > 4:
         authors += " et al."
@@ -642,13 +743,15 @@ def feed_card(p: dict, topics_by_id: dict, root: str) -> str:
     honor = paper_honor(p)
     if honor:
         has_code += f' <span class="badge venue">{honor}</span>'
-    return f"""<article class="card feed" id="arxiv-{esc(p['id'])}" data-t="{esc(' '.join(p.get('topics', [])))}"{' data-c="1"' if p.get('code') else ''}{' data-h="1"' if honor else ''}>
+    cite_btn = "" if include_bib else ' · <button type="button" class="cite-btn">BibTeX</button>'
+    bib_html = (f'\n{bib_block(bibtex(p["id"], p["title"], p.get("authors", []), p.get("published", ""), p.get("primary", "")))}'
+                if include_bib else "")
+    return f"""<article class="card feed" id="arxiv-{esc(p['id'])}" data-aid="{esc(p['id'])}" data-pc="{esc(p.get('primary', ''))}" data-pub="{esc(p.get('published', ''))}" data-t="{esc(' '.join(p.get('topics', [])))}"{' data-c="1"' if p.get('code') else ''}{' data-h="1"' if honor else ''}>
 <div class="meta"><span class="badge">arXiv {esc(p.get('primary', ''))}</span> {esc(p.get('published', ''))} {has_code}</div>
 <h3><a href="https://arxiv.org/abs/{esc(p['id'])}" rel="noopener">{esc(p['title'])}</a></h3>
 <p class="authors">{esc(authors)}</p>
 <details><summary>{bi("Abstract", "摘要")}</summary><p>{esc(p.get('abstract', ''))}</p></details>
-<div class="links"><a href="https://arxiv.org/abs/{esc(p['id'])}" rel="noopener">arXiv</a> · <a href="https://arxiv.org/pdf/{esc(p['id'])}" rel="noopener">PDF</a>{code}{proj}{hf_link(p['id'], p.get('hf'))}</div>
-{bib_block(bibtex(p["id"], p["title"], p.get("authors", []), p.get("published", ""), p.get("primary", "")))}
+<div class="links"><a href="https://arxiv.org/abs/{esc(p['id'])}" rel="noopener">arXiv</a> · <a href="https://arxiv.org/pdf/{esc(p['id'])}" rel="noopener">PDF</a>{code}{proj}{hf_link(p['id'], p.get('hf'))}{cite_btn}</div>{bib_html}
 <div class="chips">{chips}</div>
 </article>"""
 
@@ -777,7 +880,7 @@ def conf_banner(confs: list[dict], venues: dict) -> str:
     head = ("On now:", "正在进行：") if ongoing else ("Next up:", "即将举行：")
     tail = (f" — {total} accepted papers in the radar" if total else "",
             f"——本站已收录 {total} 篇录用论文" if total else "")
-    return (f'<a class="confb" href="conferences.html"><b>{bi(*head)}</b> {bi(en, zh)}{bi(*tail)} '
+    return (f'<a class="confb" href="conferences.html"><span class="confb-txt"><b>{bi(*head)}</b> {bi(en, zh)}{bi(*tail)}</span>'
             f'<span class="more">{bi("Conference calendar →", "会议日历 →")}</span></a>')
 
 
@@ -802,7 +905,9 @@ def collection_ld(name: str, url: str, desc: str, items: list[tuple[str, str]]) 
 
 def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", md_alt: str = "",
          noindex: bool = False, og_type: str = "website") -> str:
-    # nav tab of the section this page belongs to gets a highlighted box
+    def _bi_nav(en: str, zh: str) -> str:
+        return f'<span lang="en">{esc(en)}</span><span lang="zh">{esc(zh)}</span>'
+
     home_href = root or "./"
     sections = [("", "Home", "首页", lambda p: p in ("", "index.html")),
                 ("search.html", "Search", "搜索", lambda p: p == "search.html"),
@@ -813,22 +918,27 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", 
                 ("resources.html", "Learn", "资源", lambda p: p in ("resources.html", "start.html"))]
     on = ' class="on" aria-current="page"'
     nav = "".join(
-        f'<a href="{home_href if href == "" else root + href}"{on if hit(path) else ""}>{bi(en, zh)}</a>'
+        f'<a href="{home_href if href == "" else root + href}"{on if hit(path) else ""}>{_bi_nav(en, zh)}</a>'
         for href, en, zh, hit in sections
     )
     own = STATS.get(OWN_REPO, {}).get("stars")
-    star_n = (f'<a class="ghb-n" href="{REPO_URL}/stargazers" rel="noopener" aria-label="{own} stargazers on GitHub">{fmt_stars(own)}</a>'
-              if isinstance(own, int) and own > 0 else "")
-    star_btn = (f'<span class="ghb"><a class="ghb-btn" href="{REPO_URL}" rel="noopener" title="Star hu-zlatan/embodied-ai-radar on GitHub">'
-                f'{GH_MARK}{GH_STAR}<span>Star</span></a>{star_n}</span>')
-    dy_btn = (f'<a class="dybtn" href="{DY_URL}" rel="noopener" title="抖音 @kian0711">'
-              f'{DY_ICON}<span>抖音@kian0711</span></a>')
-    hsearch = (f'<form class="hsearch" action="{root}search.html" role="search">'
-               f'<input name="q" type="search" placeholder="Search / 搜索…" aria-label="Search papers, code, datasets / 搜索论文、代码、数据集" autocomplete="off"></form>')
+    star_txt = f"★ {fmt_stars(own)}" if isinstance(own, int) and own > 0 else "★ GitHub"
+    header_html = (
+        f'<header class="top"><div class="wrap">'
+        f'<a class="brand" href="{home_href}">{RADAR_MARK}{_bi_nav("Embodied AI Radar", "具身智能雷达")}</a>'
+        f'<nav aria-label="Primary">{nav}</nav>'
+        f'<div class="hact">'
+        f'<a id="cmdk-btn" class="hb hs" href="{root}search.html" aria-label="Search"><i class="iq" aria-hidden="true"></i><kbd>⌘K</kbd></a>'
+        f'<a class="hb hgh" href="{REPO_URL}" rel="noopener" aria-label="GitHub">{star_txt}</a>'
+        f'<button id="theme" class="hb" type="button" aria-label="Theme"><i class="ith" aria-hidden="true"></i></button>'
+        f'<button id="lang" class="hb lang" type="button" aria-label="Language"><span lang="en">中文</span><span lang="zh">EN</span></button>'
+        f'<button id="nav-open" class="hb hmenu" type="button" aria-label="Menu"><i class="im" aria-hidden="true"></i></button>'
+        f'</div></div></header>'
+    )
     md_tag = f'\n<link rel="alternate" type="text/markdown" title="Markdown" href="{SITE_URL}{esc(md_alt)}">' if md_alt else ""
     robots_tag = '<meta name="robots" content="noindex, follow">' if noindex else f'<link rel="canonical" href="{SITE_URL}{path}">'
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en" class="no-js" data-root="{esc(root)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -845,30 +955,18 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", 
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📡%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="{FAVICON_URI}">
 <link rel="stylesheet" href="{root}assets/style.css?v={ASSET_V}">
-<script>try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||((navigator.language||'').startsWith('zh')?'zh':'en');if(l==='zh')document.documentElement.classList.add('zh');if(localStorage.getItem('starbar')==='off')document.documentElement.classList.add('nostar');document.documentElement.lang=l==='zh'?'zh-CN':'en'}}catch(e){{}}</script>
+<script>try{{var r=document.documentElement,l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||((navigator.language||'').startsWith('zh')?'zh':'en'),t=localStorage.getItem('theme'),v=localStorage.getItem('view');r.classList.remove('no-js');if(l==='zh')r.classList.add('zh');if(localStorage.getItem('starbar')==='off')r.classList.add('nostar');if(t==='dark'||t==='light')r.dataset.theme=t;if(v==='compact')r.dataset.view=v;r.lang=l==='zh'?'zh-CN':'en'}}catch(e){{}}</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="{home_href}">📡 {bi("Embodied AI Radar", "具身智能雷达")}</a>
-<nav>{nav}</nav>
-{hsearch}
-{dy_btn}
-{star_btn}
-<button id="lang" class="lang" type="button" aria-label="Switch language / 切换语言"><span lang="en">中文</span><span class="bi-sep" aria-hidden="true"> / </span><span lang="zh">EN</span></button>
-</div>
-<div class="starbar" id="starbar"><div class="wrap">
-<p>{bi("Most of this project is curated by Claude. Drop a star to cheer Claude on!", "本项目大量由 Claude 整理维护，点个 Star 给克劳德大小姐鼓励一下！")}</p>
-<a class="ghstar" id="starbar-go" href="{REPO_URL}" rel="noopener"><span class="s">★</span> {bi("Feed a star", "投喂 Star")}</a>
-<button type="button" class="sb-x" id="starbar-x" title="Close / 关闭">{bi("No thanks ✕", "拒绝投喂，换蓝色大肥鲸 ✕")}</button>
-</div></div>
-</header>
-<main class="wrap">
+<a class="skip" href="#main">{_bi_nav("Skip to content", "跳至正文")}</a>
+{header_html}
+<main id="main" class="wrap">
 {body}
 </main>
 <footer class="wrap foot">
-<p><a href="{REPO_URL}/issues/new">{bi("Suggest a paper or report a problem", "推荐论文或反馈问题")}</a> · <span class="muted">{bi("For AI agents:", "AI Agent 入口：")}</span> <a href="{root}llms.txt">llms.txt</a> · <a href="{root}latest.md">latest.md</a> · <a href="{root}api/v1/manifest.json">JSON API</a> · <a href="{root}skill/SKILL.md">Skill / MCP</a></p>
+<p><a href="{REPO_URL}/issues/new">{bi("Suggest a paper or report a problem", "推荐论文或反馈问题")}</a> · <a class="dy-foot" href="{DY_URL}" rel="noopener">抖音@kian0711</a> · <span class="muted">{bi("For AI agents:", "AI Agent 入口：")}</span> <a href="{root}llms.txt">llms.txt</a> · <a href="{root}latest.md">latest.md</a> · <a href="{root}api/v1/manifest.json">JSON API</a> · <a href="{root}skill/SKILL.md">Skill / MCP</a></p>
 </footer>
 <script src="{root}assets/app.js?v={ASSET_V}" defer></script>
 </body>
@@ -1133,7 +1231,7 @@ def build() -> int:
                         f'title="BibTeX for Zotero / EndNote / Mendeley: File → Import">⬇ {bi(f"Picks of {last_day} ({n_pack}), BibTeX", f"下载 {last_day} 精选（{n_pack} 篇）BibTeX")}</a>')
     if recent_picks:
         picks_html = (f'<div class="sec-head"><h2>{bi("Newly added picks", "最新精选")} <span class="muted">(<a href="picks.xml">{bi("Atom feed", "Atom 订阅")}</a>)</span>{pack_btn}</h2>{quick}</div>'
-                      f'<div class="cards">{"".join(curated_card(e, tby, "") for e in recent_picks)}</div>')
+                      f'<div class="cards picks-grid">{"".join(curated_card(e, tby, "") for e in recent_picks)}</div>')
     by_repo: dict[str, dict] = {}  # one row per repo; prefer the non-paper entry (e.g. "LeRobot" over a paper using it)
     for e in entries:
         k = repo_key(e.get("code"))
@@ -1213,8 +1311,29 @@ def build() -> int:
     venue_row = (f'<p class="muted">{bi("Accepted at:", "会议/期刊录用：")} '
                  + " · ".join(f'<a href="venues/{venue_slug(k)}.html">{esc(k)}</a> ({len(venues[k]["c"]) + len(venues[k]["f"])})' for k in cur_v)
                  + f' · <a href="venues/index.html">{bi("All venues →", "全部 →")}</a></p>') if cur_v else ""
-    trend_cols = "".join(f'<div class="tcol k-{k}">{h}</div>' for k, h in (("hf", hf_html), ("rise", rising_html), ("pop", popular_html)) if h)
-    trend = f'<div class="trend">{trend_cols}</div>' if trend_cols else ""
+    tabs = [(k, lbl_en, lbl_zh, h) for k, lbl_en, lbl_zh, h in (
+        ("hf", "▲ HF Upvoted", "▲ HF 热议", hf_html),
+        ("rise", "↗ Rising 7d", "↗ 本周升温", rising_html),
+        ("pop", "★ Most Starred", "★ 开源星标榜", popular_html),
+    ) if h]
+    if tabs:
+        tab_btns = "".join(
+            f'<button type="button" class="tseg{" is-on" if i == 0 else ""}" role="tab" '
+            f'aria-selected="{"true" if i == 0 else "false"}" data-tk="{k}">{bi(en, zh)}</button>'
+            for i, (k, en, zh, _) in enumerate(tabs)
+        )
+        trend_cols = "".join(
+            f'<div class="tcol k-{k}{" is-on" if i == 0 else ""}" role="tabpanel" data-tk="{k}">{h}</div>'
+            for i, (k, _, _, h) in enumerate(tabs)
+        )
+        trend = (
+            f'<section class="trend-box" aria-label="Trending">'
+            f'<div class="trend-bar"><div class="tseg-track" role="tablist">{tab_btns}</div>'
+            f'<a class="tmore" href="code.html">{bi("All repos →", "全部开源榜 →")}</a></div>'
+            f'<div class="trend">{trend_cols}</div></section>'
+        )
+    else:
+        trend = ""
     confb = conf_banner(confs, venues)
     desc = (
         f"Embodied AI & robot learning radar: {len(entries)}+ papers, code & daily arXiv "

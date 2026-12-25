@@ -14,6 +14,191 @@
   if (btn) btn.addEventListener('click', function () { setLang(lang() === 'zh' ? 'en' : 'zh'); });
   setLang(lang());
 
+  // Theme toggle (U-01)
+  var mqDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  function currentTheme() {
+    var t = root.dataset.theme;
+    return (t === 'dark' || t === 'light') ? t : (mqDark && mqDark.matches ? 'dark' : 'light');
+  }
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    document.querySelectorAll('#theme,[data-act="theme"]').forEach(function (el) {
+      el.setAttribute('aria-pressed', String(t === 'dark'));
+      el.title = t === 'dark' ? (lang() === 'zh' ? '切换浅色模式' : 'Switch to light mode') : (lang() === 'zh' ? '切换深色模式' : 'Switch to dark mode');
+    });
+  }
+  var thBtn = document.getElementById('theme');
+  if (thBtn) {
+    thBtn.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
+    thBtn.addEventListener('click', function () { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'); });
+  }
+
+  // Unified polite toast + clipboard helper (U-03 / U-05)
+  var toastEl = null, toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.id = 'ear-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      toastEl.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+  function fallbackCopy(txt, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    showToast(okMsg);
+    return true;
+  }
+  function copyText(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); return true; }).catch(function () { return fallbackCopy(txt, okMsg); });
+    }
+    return Promise.resolve(fallbackCopy(txt, okMsg));
+  }
+
+  // Mobile native <dialog id="nav-drawer"> (U-02 + Patch P-2)
+  var navBtn = document.getElementById('nav-open');
+  var navDlg = null;
+  function closeDlg(dlg, trigger) {
+    if (!dlg || !dlg.open) return;
+    dlg.close();
+    root.classList.remove('dlg-open');
+    if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); }
+  }
+  function openNavDrawer() {
+    if (!navDlg) {
+      navDlg = document.createElement('dialog');
+      navDlg.id = 'nav-drawer';
+      navDlg.className = 'ear-dlg';
+      navDlg.setAttribute('aria-label', 'Navigation');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.top nav a')).map(function (a) { return a.outerHTML; }).join('');
+      var ghEl = document.querySelector('.top .hgh');
+      var dyEl = document.querySelector('.dy-foot');
+      navDlg.innerHTML =
+        '<div class="dr-head"><strong><span lang="en">Menu</span><span lang="zh">导航</span></strong>' +
+        '<button type="button" class="hb" data-dr-close aria-label="Close">✕</button></div>' +
+        '<div class="dr-links">' + navLinks + '</div>' +
+        '<div class="dr-foot">' +
+        '<button type="button" class="hb" data-dr-lang><span lang="en">中文</span><span lang="zh">EN</span></button>' +
+        (ghEl ? '<a class="hb" href="' + ghEl.href + '" rel="noopener">' + ghEl.textContent + '</a>' : '') +
+        (dyEl ? '<a class="hb" href="' + dyEl.href + '" rel="noopener">' + dyEl.textContent + '</a>' : '') +
+        '</div>';
+      document.body.appendChild(navDlg);
+      navDlg.addEventListener('click', function (ev) {
+        if (ev.target === navDlg || ev.target.closest('[data-dr-close]')) { closeDlg(navDlg, navBtn); return; }
+        if (ev.target.closest('[data-dr-lang]')) setLang(lang() === 'zh' ? 'en' : 'zh');
+      });
+      navDlg.addEventListener('close', function () {
+        root.classList.remove('dlg-open');
+        if (navBtn) navBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+    navBtn.setAttribute('aria-controls', 'nav-drawer');
+    navBtn.setAttribute('aria-expanded', 'true');
+    root.classList.add('dlg-open');
+    navDlg.showModal();
+  }
+  if (navBtn) navBtn.addEventListener('click', openNavDrawer);
+
+  // Home trending segmented Shelf switch (U-04)
+  document.addEventListener('click', function (ev) {
+    var seg = ev.target.closest && ev.target.closest('.tseg[data-tk]');
+    if (!seg) return;
+    var box = seg.closest('.trend-box'), k = seg.dataset.tk;
+    if (!box) return;
+    box.querySelectorAll('.tseg').forEach(function (b) { var on = b.dataset.tk === k; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+    box.querySelectorAll('.tcol').forEach(function (c) { c.classList.toggle('is-on', c.dataset.tk === k); });
+  });
+
+  // One-click list BibTeX + entry action bar copy (U-03 / U-05)
+  function synthBibFromCard(cardEl) {
+    var title = (cardEl.querySelector('h3,h1') || {}).textContent || '';
+    title = title.replace(/\s+/g, ' ').trim();
+    var auEl = cardEl.querySelector('.authors');
+    var au = auEl ? auEl.textContent.replace(/,\s*/g, ' and ').replace(/\s+et al\.?$/, ' and others').trim() : 'Anonymous';
+    var aid = cardEl.dataset.aid || (cardEl.id && cardEl.id.indexOf('arxiv-') === 0 ? cardEl.id.slice(6) : '');
+    var yr = cardEl.dataset.y || (cardEl.dataset.pub || '').slice(0, 4) || String(new Date().getFullYear());
+    var firstWord = (title.match(/[A-Za-z]{3,}/) || ['paper'])[0].toLowerCase();
+    var last = (au.split(' and ')[0].split(/\s+/).pop() || 'ref').toLowerCase().replace(/[^a-z]/g, '') || 'ref';
+    var key = last + yr + firstWord;
+    var lines = ['@misc{' + key + ',', '  title = {{' + title + '}},', '  author = {' + au + '},', '  year = {' + yr + '},'];
+    if (aid) {
+      lines.push('  eprint = {' + aid + '},', '  archivePrefix = {arXiv},');
+      if (cardEl.dataset.pc) lines.push('  primaryClass = {' + cardEl.dataset.pc + '},');
+      lines.push('  url = {https://arxiv.org/abs/' + aid + '},');
+    }
+    lines.push('}');
+    return lines.join('\n');
+  }
+  var bibCache = new Map();
+  document.addEventListener('click', function (ev) {
+    var cb = ev.target.closest && ev.target.closest('button.cite-btn');
+    if (cb && !cb.dataset.copy) {
+      var cardEl = cb.closest('.card');
+      if (!cardEl) return;
+      var okMsg = lang() === 'zh' ? '已复制 BibTeX ✓' : 'Copied BibTeX ✓';
+      var perma = cardEl.querySelector('a.perma');
+      if (perma && !cardEl.classList.contains('feed')) {
+        var href = perma.getAttribute('href');
+        if (bibCache.has(href)) { copyText(bibCache.get(href), okMsg); return; }
+        fetch(href).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+          var m = /<details class="bib"[\s\S]*?<pre>([\s\S]*?)<\/pre>/i.exec(html);
+          var txt = '';
+          if (m) {
+            var tmp = document.createElement('textarea');
+            tmp.innerHTML = m[1];
+            txt = tmp.value;
+          } else {
+            txt = synthBibFromCard(cardEl);
+          }
+          bibCache.set(href, txt);
+          copyText(txt, okMsg);
+        }).catch(function () { copyText(synthBibFromCard(cardEl), okMsg); });
+        return;
+      }
+      copyText(synthBibFromCard(cardEl), okMsg);
+      return;
+    }
+    var b = ev.target.closest && ev.target.closest('[data-act="copy-bib"],[data-act="copy-md"],[data-copy]');
+    if (!b) return;
+    if (b.dataset.copy) {
+      copyText(b.dataset.copy, lang() === 'zh' ? '已复制命令 ✓' : 'Copied command ✓');
+      return;
+    }
+    if (b.dataset.act === 'copy-bib') {
+      var pre = document.querySelector('#entry-bib pre, details.bib pre');
+      if (pre) copyText(pre.textContent, lang() === 'zh' ? '已复制 BibTeX ✓' : 'Copied BibTeX ✓');
+      return;
+    }
+    if (b.dataset.act === 'copy-md') {
+      var take = document.querySelector('.take-callout .take [lang="' + lang() + '"]');
+      var summary = take ? take.textContent.trim() : '';
+      var md = '- **[' + b.dataset.title + '](' + b.dataset.url + ')**' + (summary ? ' — ' + summary : '');
+      copyText(md, lang() === 'zh' ? '已复制 Markdown ✓' : 'Copied Markdown ✓');
+    }
+  });
+
+  // Align hash targets under content-visibility: auto (U-03)
+  function alignHashTarget() {
+    if (!location.hash || location.hash.length < 2) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && (el.classList.contains('card') || el.closest('.pg-sess'))) {
+      requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); });
+    }
+  }
+  window.addEventListener('hashchange', alignHashTarget);
+  if (location.hash) window.addEventListener('load', alignHashTarget);
+
   // Code tracker: filter and sort the static list; ?q=&topic=&license=&sort=&active=1 keeps a view shareable.
   var cfl = document.getElementById('cf-list');
   if (cfl) {
@@ -243,16 +428,12 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('button.copy');
     if (!b) return;
-    var pre = b.parentNode.querySelector('pre');
-    if (!pre || !navigator.clipboard) return;
-    navigator.clipboard.writeText(pre.textContent).then(function () {
-      var old = b.innerHTML;
-      b.textContent = lang() === 'zh' ? '已复制 ✓' : 'Copied ✓';
-      setTimeout(function () { b.innerHTML = old; }, 1500);
-    });
+    var pre = b.parentNode && b.parentNode.querySelector('pre');
+    if (!pre) return;
+    copyText(pre.textContent, lang() === 'zh' ? '已复制 BibTeX ✓' : 'Copied BibTeX ✓');
   });
 
-  // Star banner under the header: hidden for good once closed or clicked (per browser).
+  // Star banner compatibility (null-safe when omitted from header, Patch P-4).
   function starbarOff() { root.classList.add('nostar'); try { localStorage.setItem('starbar', 'off'); } catch (e) {} }
   var sbx = document.getElementById('starbar-x'), sbg = document.getElementById('starbar-go');
   if (sbx) sbx.addEventListener('click', starbarOff);
