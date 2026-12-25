@@ -4,7 +4,7 @@
   {
    "id": "2612.37079",
    "title": "Parallelizing Flows for One-Pass Action Generation",
-   "upvotes": 93,
+   "upvotes": 94,
    "hf_date": "2026-12-24",
    "published": "2026-12-23",
    "topics": [
@@ -103,7 +103,7 @@
   {
    "id": "2612.30173",
    "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
-   "upvotes": 45,
+   "upvotes": 46,
    "hf_date": "2026-12-23",
    "published": "2026-12-21",
    "topics": [],
@@ -256,7 +256,7 @@
   {
    "id": "2612.37522",
    "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
-   "upvotes": 28,
+   "upvotes": 29,
    "hf_date": "2026-12-23",
    "published": "2026-12-23",
    "topics": [
@@ -577,36 +577,9 @@
    "ai_summary": null
   },
   {
-   "id": "2612.17324",
-   "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
-   "upvotes": 15,
-   "hf_date": "2026-12-15",
-   "published": "2026-12-11",
-   "topics": [],
-   "authors": [
-    "Jieneng Chen",
-    "Ruihong Shen",
-    "Chengxin Qian",
-    "Evans Han",
-    "Haowen Zhou",
-    "Sean Wu",
-    "Joshua B. Tenenbaum",
-    "Zhanpeng He",
-    "James Zou",
-    "Jiajun Wu"
-   ],
-   "organization": "PhysHow",
-   "github": "https://github.com/PhysHow/PhysHow",
-   "project": "https://physhow.github.io/",
-   "arxiv_code": [],
-   "comment": "physhow.github.io",
-   "abstract": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments. Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited ability to handle the diverse physical tasks. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, while expert demonstrations improve a π_{0.5} policy from 0% to 14.5% without human teleoperation. Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of five for a human-guided baseline, while more than halving mean trial duration. PhysHow paves a way for robots to turn written procedures into physical experience at scale.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.40964",
    "title": "MoRA-World: A World Robots Can Practice In",
-   "upvotes": 14,
+   "upvotes": 15,
    "hf_date": "2026-12-25",
    "published": "2026-12-25",
    "topics": [],
@@ -639,6 +612,33 @@
    "comment": null,
    "abstract": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One rightarrow Many rightarrow Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
    "ai_summary": "A hybrid neural simulator combining video generation with 3D guidance enables scalable robot policy learning and evaluation by rendering action-conditioned views and generating photorealistic training data from limited demonstrations."
+  },
+  {
+   "id": "2612.17324",
+   "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+   "upvotes": 15,
+   "hf_date": "2026-12-15",
+   "published": "2026-12-11",
+   "topics": [],
+   "authors": [
+    "Jieneng Chen",
+    "Ruihong Shen",
+    "Chengxin Qian",
+    "Evans Han",
+    "Haowen Zhou",
+    "Sean Wu",
+    "Joshua B. Tenenbaum",
+    "Zhanpeng He",
+    "James Zou",
+    "Jiajun Wu"
+   ],
+   "organization": "PhysHow",
+   "github": "https://github.com/PhysHow/PhysHow",
+   "project": "https://physhow.github.io/",
+   "arxiv_code": [],
+   "comment": "physhow.github.io",
+   "abstract": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments. Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited ability to handle the diverse physical tasks. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, while expert demonstrations improve a π_{0.5} policy from 0% to 14.5% without human teleoperation. Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of five for a human-guided baseline, while more than halving mean trial duration. PhysHow paves a way for robots to turn written procedures into physical experience at scale.",
+   "ai_summary": null
   },
   {
    "id": "2612.24235",
@@ -689,6 +689,44 @@
    "comment": "25 pages, 8 figures, 7 tables. Technical report. Project page: https://anneal.dex-gem.com",
    "abstract": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
    "ai_summary": null
+  },
+  {
+   "id": "2612.39846",
+   "title": "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
+   "upvotes": 10,
+   "hf_date": "2026-12-25",
+   "published": "2026-12-25",
+   "topics": [
+    "datasets"
+   ],
+   "authors": [
+    "Wanshui Gan",
+    "Jinghao Yan",
+    "Kaixu Chen",
+    "Xinyu Lian",
+    "Qiao Yu",
+    "Junjie Liu",
+    "Jinlong Jiang",
+    "Yingxiang Xu",
+    "Xueyuan Wei",
+    "Yixuan Yang",
+    "Xudong Xu",
+    "Peizhou Cao",
+    "Tao Lu",
+    "Linna Yin",
+    "Zhaoyang Lyu",
+    "Tianfan Xue",
+    "Bin Zhao",
+    "Chunhua Shen",
+    "Weinan Zhang"
+   ],
+   "organization": "Shanghai AI Laboratory",
+   "github": null,
+   "project": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
+   "arxiv_code": [],
+   "comment": "31 pages including supplementary material",
+   "abstract": "We introduce Spatial Coding First Exam, a benchmark for evaluating the native spatial coding capabilities of vision-language models (VLMs) in metric space. The benchmark assesses the ability of VLMs to reconstruct real-world scenes as executable 3D programs across driving, indoor, and tabletop environments, jointly evaluating geometric, semantic, and visual fidelity. Our results show that GPT-6.3 Astra, given a single uncalibrated RGB image, outperforms all five evaluated dedicated depth models in both macro-average AbsRel and δ_1 across six datasets. To establish the practical relevance of spatial coding, we further conduct Sim2Sim2Sim and Real2Sim2Real experiments. Across all three simulated domains, depth-assisted reconstruction reduces mean geometric errors and improves aggregate downstream task success rates compared with RGB-only reconstruction. Real2Sim2Real further demonstrates that trajectories planned in reconstructed scenes can be successfully transferred to physical robotic manipulation tasks. These findings highlight the importance of metric-scale spatial coding for spatial understanding and embodied intelligence.",
+   "ai_summary": "A benchmark evaluates vision-language models' ability to reconstruct real-world scenes as executable 3D programs in metric space, showing that depth-assisted reconstruction improves geometric accuracy and downstream robotic task transfer."
   },
   {
    "id": "2612.38632",
@@ -785,42 +823,35 @@
    "ai_summary": "Sage-DexMan is a physically grounded world action model that jointly predicts video, 3D point flow, hand topology, and actions to improve dexterous manipulation by enforcing physical constraints between hand-object interaction and finger articulation."
   },
   {
-   "id": "2612.39846",
-   "title": "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
+   "id": "2612.39800",
+   "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
    "upvotes": 9,
    "hf_date": "2026-12-25",
    "published": "2026-12-25",
-   "topics": [
-    "datasets"
-   ],
+   "topics": [],
    "authors": [
+    "Xinyu Lian",
+    "Jian Mao",
     "Wanshui Gan",
     "Jinghao Yan",
     "Kaixu Chen",
-    "Xinyu Lian",
+    "Manwen Liao",
+    "Weipeng Zhong",
     "Qiao Yu",
-    "Junjie Liu",
-    "Jinlong Jiang",
-    "Yingxiang Xu",
-    "Xueyuan Wei",
-    "Yixuan Yang",
-    "Xudong Xu",
-    "Peizhou Cao",
-    "Tao Lu",
-    "Linna Yin",
-    "Zhaoyang Lyu",
-    "Tianfan Xue",
-    "Bin Zhao",
+    "Yunsong Zhou",
+    "Jiafei Cao",
     "Chunhua Shen",
-    "Weinan Zhang"
+    "Guang Chen",
+    "Bo Dai",
+    "Zhaoyang Lyu"
    ],
    "organization": "Shanghai AI Laboratory",
    "github": null,
-   "project": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
+   "project": "https://yinoqifu00.github.io/parts-to-sim/",
    "arxiv_code": [],
-   "comment": "31 pages including supplementary material",
-   "abstract": "We introduce Spatial Coding First Exam, a benchmark for evaluating the native spatial coding capabilities of vision-language models (VLMs) in metric space. The benchmark assesses the ability of VLMs to reconstruct real-world scenes as executable 3D programs across driving, indoor, and tabletop environments, jointly evaluating geometric, semantic, and visual fidelity. Our results show that GPT-6.3 Astra, given a single uncalibrated RGB image, outperforms all five evaluated dedicated depth models in both macro-average AbsRel and δ_1 across six datasets. To establish the practical relevance of spatial coding, we further conduct Sim2Sim2Sim and Real2Sim2Real experiments. Across all three simulated domains, depth-assisted reconstruction reduces mean geometric errors and improves aggregate downstream task success rates compared with RGB-only reconstruction. Real2Sim2Real further demonstrates that trajectories planned in reconstructed scenes can be successfully transferred to physical robotic manipulation tasks. These findings highlight the importance of metric-scale spatial coding for spatial understanding and embodied intelligence.",
-   "ai_summary": "A benchmark evaluates vision-language models' ability to reconstruct real-world scenes as executable 3D programs in metric space, showing that depth-assisted reconstruction improves geometric accuracy and downstream robotic task transfer."
+   "comment": "51 pages, 15 figures, ICLR 2027, project page: https://yinoqifu00.github.io/parts-to-sim/",
+   "abstract": "Recent advances in 3D generation have enabled high-quality object synthesis, yet most generated assets remain static, limiting their use in physical simulation and embodied learning. A simulation-ready articulated asset must specify not only its geometry and appearance, but also how its components are organized, how they move, and which physical properties govern their interactions. Existing approaches often recover articulation after geometry generation or represent geometric parts and kinematic links at the same granularity, making it difficult to preserve fine details while maintaining a compact physical structure. We present a bottom-up autoregressive framework that models fine-grained geometric components and rigid kinematic links as distinct but connected levels, enabling the unified generation of geometry, articulation, and simulation-relevant physical attributes, including joint dynamics. To address the scarcity of fully annotated articulated data, we develop a scalable data pipeline and co-train the model using large-scale part-aware geometry and simulation-ready assets. Experiments demonstrate state-of-the-art performance in geometric fidelity, articulation accuracy, and simulation executability. Furthermore, manipulation policies trained on trajectories collected from our generated assets transfer successfully to real-world objects, demonstrating their value for sim-to-real robot learning.",
+   "ai_summary": "A bottom-up autoregressive model jointly generates geometry, articulation, and physical attributes for simulation-ready articulated 3D assets, with co-training on part-aware and simulation data, achieving state-of-the-art fidelity and enabling sim-to-real robot learning."
   },
   {
    "id": "2612.36781",
@@ -1025,37 +1056,6 @@
    "comment": "17 pages, 4 figures, 7 tables",
    "abstract": "General-purpose foundation models can act as robot-use agents that control robots through in-context demonstrations without task-specific training. However, expert demonstrations must be collected for each task and robot, limiting their use when such data are unavailable. We propose self-shot in-context learning, in which a robot-use agent builds its own demonstration from experience during deployment. We introduce Self-Shot, which starts without a demonstration and alternates between execution and review. After each episode, it segments the trajectory into gripper interactions and uses before-and-after images to identify completed steps. It then composes these interactions with their executed actions into a demonstration, which it updates or retires based on subsequent experience. In this way, even failed episodes can provide useful examples for later attempts, without expert data, reward, environment-provided success signals, simulator state, or weight updates. We evaluate Self-Shot in a streaming setting where every episode, including those before a demonstration is available, contributes to the reported score. With GPT-6.2 Astra (medium), on all 42 RoboDojo tasks, Self-Shot raises the mean progress score of zero-shot RoboICL from 40.9 to 53.8 and improves every task category, with the largest gain on Memory tasks (44.4 to 71.8). On the 34 tasks that have expert demonstrations, it reaches 51.0 without expert data, between zero-shot RoboICL (36.0) and one-shot RoboICL (56.4). With GPT-6 Astra (xhigh), it raises zero-shot RoboICL from 73.0 to 85.4 on six tasks without expert demonstrations and approaches one-shot RoboICL on 17 tasks with demonstrations (62.8 versus 63.6). Project page is available at https://ai-nuts.github.io/self-shot/",
    "ai_summary": "Self-Shot enables a robot-use agent to build and refine its own in-context demonstrations from deployment experience, improving task progress without expert data, rewards, success signals, simulator state, or weight updates."
-  },
-  {
-   "id": "2612.39800",
-   "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
-   "upvotes": 7,
-   "hf_date": "2026-12-25",
-   "published": "2026-12-25",
-   "topics": [],
-   "authors": [
-    "Xinyu Lian",
-    "Jian Mao",
-    "Wanshui Gan",
-    "Jinghao Yan",
-    "Kaixu Chen",
-    "Manwen Liao",
-    "Weipeng Zhong",
-    "Qiao Yu",
-    "Yunsong Zhou",
-    "Jiafei Cao",
-    "Chunhua Shen",
-    "Guang Chen",
-    "Bo Dai",
-    "Zhaoyang Lyu"
-   ],
-   "organization": "Shanghai AI Laboratory",
-   "github": null,
-   "project": "https://yinoqifu00.github.io/parts-to-sim/",
-   "arxiv_code": [],
-   "comment": "51 pages, 15 figures, ICLR 2027, project page: https://yinoqifu00.github.io/parts-to-sim/",
-   "abstract": "Recent advances in 3D generation have enabled high-quality object synthesis, yet most generated assets remain static, limiting their use in physical simulation and embodied learning. A simulation-ready articulated asset must specify not only its geometry and appearance, but also how its components are organized, how they move, and which physical properties govern their interactions. Existing approaches often recover articulation after geometry generation or represent geometric parts and kinematic links at the same granularity, making it difficult to preserve fine details while maintaining a compact physical structure. We present a bottom-up autoregressive framework that models fine-grained geometric components and rigid kinematic links as distinct but connected levels, enabling the unified generation of geometry, articulation, and simulation-relevant physical attributes, including joint dynamics. To address the scarcity of fully annotated articulated data, we develop a scalable data pipeline and co-train the model using large-scale part-aware geometry and simulation-ready assets. Experiments demonstrate state-of-the-art performance in geometric fidelity, articulation accuracy, and simulation executability. Furthermore, manipulation policies trained on trajectories collected from our generated assets transfer successfully to real-world objects, demonstrating their value for sim-to-real robot learning.",
-   "ai_summary": "A bottom-up autoregressive model jointly generates geometry, articulation, and physical attributes for simulation-ready articulated 3D assets, with co-training on part-aware and simulation data, achieving state-of-the-art fidelity and enabling sim-to-real robot learning."
   },
   {
    "id": "2612.20083",
