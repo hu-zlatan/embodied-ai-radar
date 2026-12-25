@@ -9,6 +9,7 @@
     document.querySelectorAll('option[data-en]').forEach(function (o) { o.textContent = o.dataset[l]; });
     document.querySelectorAll('input[data-en]').forEach(function (o) { o.placeholder = o.dataset[l]; });
     if (window.__radarRender) window.__radarRender();
+    if (typeof cmdkDlg !== 'undefined' && cmdkDlg && cmdkDlg._render) cmdkDlg._render();
   }
   var btn = document.getElementById('lang');
   if (btn) btn.addEventListener('click', function () { setLang(lang() === 'zh' ? 'en' : 'zh'); });
@@ -83,15 +84,16 @@
       navDlg.setAttribute('aria-label', 'Navigation');
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.top nav a')).map(function (a) { return a.outerHTML; }).join('');
       var ghEl = document.querySelector('.top .hgh');
-      var dyEl = document.querySelector('.dy-foot');
+      var dyEl = document.querySelector('.top .hdy') || document.querySelector('.dy-foot');
+      var dyTxt = (document.querySelector('.dy-foot') || {}).textContent || '抖音 @kian0711';
       navDlg.innerHTML =
         '<div class="dr-head"><strong><span lang="en">Menu</span><span lang="zh">导航</span></strong>' +
         '<button type="button" class="hb" data-dr-close aria-label="Close">✕</button></div>' +
         '<div class="dr-links">' + navLinks + '</div>' +
         '<div class="dr-foot">' +
         '<button type="button" class="hb" data-dr-lang><span lang="en">中文</span><span lang="zh">EN</span></button>' +
-        (ghEl ? '<a class="hb" href="' + ghEl.href + '" rel="noopener">' + ghEl.textContent + '</a>' : '') +
-        (dyEl ? '<a class="hb" href="' + dyEl.href + '" rel="noopener">' + dyEl.textContent + '</a>' : '') +
+        (ghEl ? '<a class="hb" href="' + ghEl.href + '" rel="noopener"><i class="igh"></i> ' + ghEl.textContent.trim() + '</a>' : '') +
+        (dyEl ? '<a class="hb" href="' + dyEl.href + '" rel="noopener"><i class="idy"></i> ' + dyTxt + '</a>' : '') +
         '</div>';
       document.body.appendChild(navDlg);
       navDlg.addEventListener('click', function (ev) {
@@ -110,14 +112,47 @@
   }
   if (navBtn) navBtn.addEventListener('click', openNavDrawer);
 
-  // Home trending segmented Shelf switch (U-04)
+  // Home trending segmented Shelf switch & horizontal stepper controls (U-04 / U-13)
+  function syncTrendScroll(box) {
+    if (!box) return;
+    var list = box.querySelector('.tcol.is-on .poplist');
+    var prevBtn = box.querySelector('.tsbtn[data-ts="-1"]');
+    var nextBtn = box.querySelector('.tsbtn[data-ts="1"]');
+    if (!list) return;
+    var maxScroll = Math.max(0, list.scrollWidth - list.clientWidth);
+    var atStart = list.scrollLeft <= 2;
+    var atEnd = maxScroll <= 2 || list.scrollLeft >= maxScroll - 2;
+    list.classList.toggle('at-end', atEnd);
+    if (prevBtn) prevBtn.disabled = atStart;
+    if (nextBtn) nextBtn.disabled = atEnd;
+  }
+  document.querySelectorAll('.trend-box').forEach(function (box) {
+    box.querySelectorAll('.tcol .poplist').forEach(function (list) {
+      list.addEventListener('scroll', function () { syncTrendScroll(box); }, { passive: true });
+    });
+    syncTrendScroll(box);
+  });
+  window.addEventListener('resize', function () {
+    document.querySelectorAll('.trend-box').forEach(syncTrendScroll);
+  });
   document.addEventListener('click', function (ev) {
     var seg = ev.target.closest && ev.target.closest('.tseg[data-tk]');
-    if (!seg) return;
-    var box = seg.closest('.trend-box'), k = seg.dataset.tk;
-    if (!box) return;
-    box.querySelectorAll('.tseg').forEach(function (b) { var on = b.dataset.tk === k; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
-    box.querySelectorAll('.tcol').forEach(function (c) { c.classList.toggle('is-on', c.dataset.tk === k); });
+    if (seg) {
+      var box = seg.closest('.trend-box'), k = seg.dataset.tk;
+      if (!box) return;
+      box.querySelectorAll('.tseg').forEach(function (b) { var on = b.dataset.tk === k; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+      box.querySelectorAll('.tcol').forEach(function (c) { c.classList.toggle('is-on', c.dataset.tk === k); });
+      requestAnimationFrame(function () { syncTrendScroll(box); });
+      return;
+    }
+    var ts = ev.target.closest && ev.target.closest('.tsbtn[data-ts]');
+    if (!ts) return;
+    var tbox = ts.closest('.trend-box');
+    var activeList = tbox && tbox.querySelector('.tcol.is-on .poplist');
+    if (!activeList) return;
+    var dir = parseInt(ts.dataset.ts, 10) || 1;
+    var step = Math.max(256, Math.round(activeList.clientWidth * 0.72));
+    activeList.scrollBy({ left: dir * step, behavior: 'smooth' });
   });
 
   // One-click list BibTeX + entry action bar copy (U-03 / U-05)
@@ -433,13 +468,12 @@
     copyText(pre.textContent, lang() === 'zh' ? '已复制 BibTeX ✓' : 'Copied BibTeX ✓');
   });
 
-  // Card / Compact view toggle (U-06)
+  // Card / Compact view toggle (U-06 / P1-7)
   function initViewToggle() {
     var lists = document.querySelectorAll('.cards:not(.single)');
     var total = document.querySelectorAll('.cards:not(.single) .card').length;
     if (!lists.length || (total < 4 && !document.getElementById('search'))) return;
-    var anchor = document.querySelector('.sec-head') || document.querySelector('.filters') || lists[0];
-    if (!anchor || document.getElementById('view-toggle')) return;
+    if (document.getElementById('view-toggle')) return;
     var bar = document.createElement('div');
     bar.id = 'view-toggle';
     bar.className = 'view-bar';
@@ -448,7 +482,15 @@
       '<div class="view-seg" role="group" aria-label="View mode">' +
       '<button type="button" data-vm="card" aria-pressed="' + (cur === 'card') + '"><span lang="en">Cards</span><span lang="zh">卡片</span></button>' +
       '<button type="button" data-vm="compact" aria-pressed="' + (cur === 'compact') + '"><span lang="en">Compact</span><span lang="zh">紧凑</span></button></div>';
-    anchor.parentNode.insertBefore(bar, anchor === lists[0] ? lists[0] : anchor.nextSibling);
+    var secHead = document.querySelector('.sec-head');
+    if (secHead) {
+      bar.classList.add('in-head');
+      secHead.appendChild(bar);
+    } else {
+      var anchor = document.querySelector('.filters') || lists[0];
+      if (!anchor) return;
+      anchor.parentNode.insertBefore(bar, anchor === lists[0] ? lists[0] : anchor.nextSibling);
+    }
     bar.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('button[data-vm]');
       if (!b) return;
@@ -648,9 +690,15 @@
     return scoreItem(it, gs, norm(text).trim());
   };
 
-  // Global quick search <dialog id="cmdk"> with combobox A11y (U-07 + Patch W2-3)
+  // Global quick search <dialog id="cmdk"> with combobox A11y (U-07 + Patch W2-3 + P2-10)
   var cmdkDlg = null, cmdkTrigger = null, cmdkSel = 0, cmdkItems = [];
   var cmdkState = { q: '', emb: '', code: false };
+  function normArxivId(it) {
+    var raw = it.a || (it.k === 'f' ? it.id : '');
+    if (!raw && it.id && /^arxiv[-.]/i.test(String(it.id))) raw = String(it.id).replace(/^arxiv[-.]/i, '');
+    if (!raw) return '';
+    return String(raw).trim().toLowerCase().replace(/v\d+$/, '').replace(/-/g, '.');
+  }
   function isEditable(el) {
     if (!el) return false;
     var t = el.tagName;
@@ -664,16 +712,28 @@
     cmdkDlg.setAttribute('aria-label', 'Quick search');
     cmdkDlg.innerHTML =
       '<div class="cmdk-top"><i class="iq" aria-hidden="true"></i>' +
-      '<input id="cmdk-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="cmdk-list" placeholder="Search papers, repos, arXiv IDs… / 搜索论文、代码、中文词…">' +
+      '<input id="cmdk-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="cmdk-list" placeholder="Search papers, repos, arXiv IDs…">' +
       '<button type="button" class="hb" data-cmdk-close aria-label="Close">Esc</button></div>' +
-      '<div class="cmdk-bar"><select id="cmdk-emb" aria-label="Robot type"><option value="">All robots / 全部形态</option></select>' +
-      '<label class="cmdk-chk"><input id="cmdk-code" type="checkbox"> <span>Has code / 有代码</span></label>' +
+      '<div class="cmdk-bar"><select id="cmdk-emb" aria-label="Robot type"><option value="">All robots</option></select>' +
+      '<label class="cmdk-chk"><input id="cmdk-code" type="checkbox"> <span id="cmdk-code-lbl">Has code</span></label>' +
       '<a id="cmdk-full" class="cmdk-full" href="' + rootUrl('search.html') + '">Advanced search →</a></div>' +
       '<div id="cmdk-list" class="cmdk-list" role="listbox"></div>' +
-      '<div class="cmdk-foot"><span>↑↓ Navigate · ↵ Open · Esc Close</span><span id="cmdk-stat"></span></div>';
+      '<div class="cmdk-foot"><span id="cmdk-hint">↑↓ Navigate · ↵ Open · Esc Close</span><span id="cmdk-stat"></span></div>';
     document.body.appendChild(cmdkDlg);
     var inp = cmdkDlg.querySelector('#cmdk-q'), embSel = cmdkDlg.querySelector('#cmdk-emb'), codeChk = cmdkDlg.querySelector('#cmdk-code');
+    var codeLbl = cmdkDlg.querySelector('#cmdk-code-lbl'), hintEl = cmdkDlg.querySelector('#cmdk-hint');
     var listEl = cmdkDlg.querySelector('#cmdk-list'), statEl = cmdkDlg.querySelector('#cmdk-stat'), fullA = cmdkDlg.querySelector('#cmdk-full');
+    function syncCmdkLang(zh) {
+      inp.placeholder = zh ? '搜索论文、代码仓库、arXiv 编号或中文词…' : 'Search papers, repos, arXiv IDs…';
+      if (embSel.options.length) embSel.options[0].textContent = zh ? '全部机器人形态' : 'All robots';
+      for (var oi = 1; oi < embSel.options.length; oi++) {
+        var op = embSel.options[oi];
+        if (op.dataset.en) op.textContent = (zh ? op.dataset.zh : op.dataset.en) + ' (' + op.dataset.n + ')';
+      }
+      if (codeLbl) codeLbl.textContent = zh ? '有代码' : 'Has code';
+      if (hintEl) hintEl.textContent = zh ? '↑↓ 选择 · ↵ 打开 · Esc 关闭' : '↑↓ Navigate · ↵ Open · Esc Close';
+      fullA.textContent = zh ? '前往高级搜索 →' : 'Advanced search →';
+    }
     function updateActive() {
       var rows = listEl.querySelectorAll('.cmdk-item');
       if (!rows.length) {
@@ -692,13 +752,13 @@
     }
     function renderCmdk() {
       var zh = lang() === 'zh';
+      syncCmdkLang(zh);
       var qv = cmdkState.q.trim(), ev = cmdkState.emb, cv = cmdkState.code;
       var sp = new URLSearchParams();
       if (qv) sp.set('q', qv);
       if (ev) sp.set('robot', ev);
       if (cv) sp.set('code', '1');
       fullA.href = rootUrl('search.html') + (sp.toString() ? '?' + sp.toString() : '');
-      fullA.textContent = zh ? '前往高级搜索 →' : 'Advanced search →';
       cmdkSel = 0; cmdkItems = [];
       if (!qv && !ev && !cv) {
         if (!manifestData) {
@@ -720,7 +780,7 @@
           html += '<a id="cmdk-opt-' + (optIdx++) + '" class="cmdk-item" role="option" href="' + href + '"><span class="cmdk-t">' + esc(v.venue) + '</span><span class="cmdk-m">' + v.total + '</span></a>';
         });
         listEl.innerHTML = html;
-        statEl.textContent = (manifestData.counts ? manifestData.counts.curated + ' curated' : '');
+        statEl.textContent = manifestData.counts ? (zh ? (manifestData.counts.curated + ' 篇精选') : (manifestData.counts.curated + ' curated')) : '';
         updateActive();
         return;
       }
@@ -743,13 +803,26 @@
         if (sc < 0) continue;
         scored.push({ it: it, sc: sc });
       }
-      scored.sort(function (a, b) {
+      var byAid = Object.create(null), deduped = [];
+      for (var di = 0; di < scored.length; di++) {
+        var entry = scored[di], aid = normArxivId(entry.it);
+        if (!aid) { deduped.push(entry); continue; }
+        var prev = byAid[aid];
+        if (!prev) {
+          byAid[aid] = entry;
+          deduped.push(entry);
+        } else {
+          if (prev.it.k !== 'c' && entry.it.k === 'c') prev.it = entry.it;
+          if (entry.sc > prev.sc) prev.sc = entry.sc;
+        }
+      }
+      deduped.sort(function (a, b) {
         if (groups.length && a.sc !== b.sc) return b.sc - a.sc;
         if (a.it.k !== b.it.k) return a.it.k === 'c' ? -1 : 1;
         return ((b.it.h || 0) - (a.it.h || 0)) || ((b.it.s || 0) - (a.it.s || 0));
       });
-      statEl.textContent = zh ? ('命中 ' + scored.length + ' 条') : (scored.length + ' matches');
-      if (!scored.length) {
+      statEl.textContent = zh ? ('命中 ' + deduped.length + ' 条') : (deduped.length + ' matches');
+      if (!deduped.length) {
         var relax = '';
         if (ev || cv) relax += '<button type="button" class="hb" data-relax="filters">' + (zh ? '放宽：清除形态/代码筛选' : 'Relax: clear robot/code filters') + '</button>';
         relax += '<button type="button" class="hb" data-relax="reset">' + (zh ? '重置并查看热门主题' : 'Reset & browse topics') + '</button>';
@@ -757,7 +830,7 @@
         updateActive();
         return;
       }
-      var top = scored.slice(0, 12);
+      var top = deduped.slice(0, 12);
       listEl.innerHTML = top.map(function (x, idx) {
         var it = x.it;
         var href = it.k === 'c' ? rootUrl('e/' + String(it.id).replace(/\./g, '-') + '.html') : ('https://arxiv.org/abs/' + encodeURIComponent(it.id));
@@ -796,7 +869,8 @@
       if (m && m.robot_types && embSel.options.length <= 1) {
         m.robot_types.forEach(function (rt) {
           var o = document.createElement('option');
-          o.value = rt.id; o.textContent = (lang() === 'zh' ? rt.zh : rt.en) + ' (' + rt.curated + ')';
+          o.value = rt.id; o.dataset.en = rt.en; o.dataset.zh = rt.zh; o.dataset.n = rt.curated;
+          o.textContent = (lang() === 'zh' ? rt.zh : rt.en) + ' (' + rt.curated + ')';
           embSel.appendChild(o);
         });
       }

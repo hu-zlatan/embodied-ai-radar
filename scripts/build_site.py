@@ -46,16 +46,25 @@ GH_MARK = ('<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><
 DY_URL = "https://v.douyin.com/d3vP8UFIO6U/"
 DY_ICON = ('<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>')
 RADAR_MARK = (
-    '<svg class="bmark" viewBox="0 0 24 24" aria-hidden="true">'
-    '<circle cx="12" cy="12" r="9" opacity=".3"/>'
-    '<path d="M12 6.5A5.5 5.5 0 0 1 17.5 12M12 12l5-5"/>'
-    '<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>'
+    '<svg class="bmark" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true">'
+    '<rect width="32" height="32" fill="#2e1065"/>'
+    '<path d="M0 0H32V32Z" fill="#ff2e5b"/>'
+    '<circle cx="16" cy="16" r="11" fill="none" stroke="#fff" stroke-width="3.2"/>'
+    '<path d="M16 16V5A11 11 0 0 1 23.8 8.2Z" fill="#fff"/>'
+    '<circle cx="16" cy="16" r="3.2" fill="#ff2e5b"/>'
+    '<path d="M13 14.8A3.2 3.2 0 0 1 19 17.2Z" fill="#2e1065"/>'
+    '</svg>'
 )
 FAVICON_URI = (
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' "
-    "stroke='%233867d6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9' "
-    "opacity='.35'/%3E%3Cpath d='M12 6.5A5.5 5.5 0 0 1 17.5 12M12 12l5-5'/%3E"
-    "%3Ccircle cx='12' cy='12' r='2' fill='%233867d6' stroke='none'/%3E%3C/svg%3E"
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+    "%3Crect width='32' height='32' fill='%232e1065'/%3E"
+    "%3Cpath d='M0 0H32V32Z' fill='%23ff2e5b'/%3E"
+    "%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23fff' stroke-width='3.2'/%3E"
+    "%3Cpath d='M16 16V5A11 11 0 0 1 23.8 8.2Z' fill='%23fff'/%3E"
+    "%3Ccircle cx='16' cy='16' r='3.2' fill='%23ff2e5b'/%3E"
+    "%3Cpath d='M13 14.8A3.2 3.2 0 0 1 19 17.2Z' fill='%232e1065'/%3E"
+    "%3C/svg%3E"
 )
 
 
@@ -499,7 +508,7 @@ def code_page(by_repo: dict[str, dict], gains: dict[str, int], span: int, topics
            f'<select id="cf-t" aria-label="Topic">{topt}</select>{lsel}<select id="cf-s" aria-label="Sort">{sort}</select>'
            f'<label><input type="checkbox" id="cf-a">{bi("Updated in the last 6 months", "最近 6 个月有更新")}</label>'
            f'<span class="muted" id="cf-n"></span></div>')
-    return f'<h1 class="sr-only">{bi("Open-source code tracker", "开源代码追踪")}</h1>{box}{note}<ol class="repolist" id="cf-list">{"".join(rows)}</ol>'
+    return f'<h1>{bi("Open-source code tracker", "开源代码追踪")}</h1>{box}{note}<ol class="repolist" id="cf-list">{"".join(rows)}</ol>'
 
 
 SIMILAR_STOP = set("the and for with from that this into than then its their over under via using use used uses based new one two can are was were has have not but more most our we which while when where how what also both each only such".split())
@@ -906,7 +915,7 @@ def collection_ld(name: str, url: str, desc: str, items: list[tuple[str, str]]) 
 def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", md_alt: str = "",
          noindex: bool = False, og_type: str = "website") -> str:
     def _bi_nav(en: str, zh: str) -> str:
-        return f'<span lang="en">{esc(en)}</span><span lang="zh">{esc(zh)}</span>'
+        return f'<span lang=en>{esc(en)}</span><span lang=zh>{esc(zh)}</span>'
 
     home_href = root or "./"
     sections = [("", "Home", "首页", lambda p: p in ("", "index.html")),
@@ -922,17 +931,18 @@ def page(title: str, body: str, root: str, desc: str, path: str, alt: str = "", 
         for href, en, zh, hit in sections
     )
     own = STATS.get(OWN_REPO, {}).get("stars")
-    star_txt = f"★ {fmt_stars(own)}" if isinstance(own, int) and own > 0 else "★ GitHub"
+    star_txt = f"★ {fmt_stars(own)}" if isinstance(own, int) and own > 0 else "★"
     header_html = (
         f'<header class="top"><div class="wrap">'
         f'<a class="brand" href="{home_href}">{RADAR_MARK}{_bi_nav("Embodied AI Radar", "具身智能雷达")}</a>'
         f'<nav aria-label="Primary">{nav}</nav>'
         f'<div class="hact">'
-        f'<a id="cmdk-btn" class="hb hs" href="{root}search.html" aria-label="Search"><i class="iq" aria-hidden="true"></i><kbd>⌘K</kbd></a>'
-        f'<a class="hb hgh" href="{REPO_URL}" rel="noopener" aria-label="GitHub">{star_txt}</a>'
-        f'<button id="theme" class="hb" type="button" aria-label="Theme"><i class="ith" aria-hidden="true"></i></button>'
-        f'<button id="lang" class="hb lang" type="button" aria-label="Language"><span lang="en">中文</span><span lang="zh">EN</span></button>'
-        f'<button id="nav-open" class="hb hmenu" type="button" aria-label="Menu"><i class="im" aria-hidden="true"></i></button>'
+        f'<a id="cmdk-btn" class="hb" href="{root}search.html" aria-label="Search"><kbd>⌘K</kbd></a>'
+        f'<a class="hb hgh" href="{REPO_URL}" rel="noopener" aria-label="GitHub"><i class="igh"></i><b>{star_txt}</b></a>'
+        f'<a class="hb hdy" href="{DY_URL}" rel="noopener" title="抖音 @kian0711"><i class="idy"></i></a>'
+        f'<button id="theme" class="hb" type="button" aria-label="Theme"></button>'
+        f'<button id="lang" class="hb" type="button" aria-label="Language"></button>'
+        f'<button id="nav-open" class="hb" type="button" aria-label="Menu"><i class="im"></i></button>'
         f'</div></div></header>'
     )
     md_tag = f'\n<link rel="alternate" type="text/markdown" title="Markdown" href="{SITE_URL}{esc(md_alt)}">' if md_alt else ""
@@ -1230,8 +1240,9 @@ def build() -> int:
             pack_btn = (f' <a class="pack" href="picks-latest.bib" download="embodied-ai-radar-picks-{last_day}.bib" '
                         f'title="BibTeX for Zotero / EndNote / Mendeley: File → Import">⬇ {bi(f"Picks of {last_day} ({n_pack}), BibTeX", f"下载 {last_day} 精选（{n_pack} 篇）BibTeX")}</a>')
     if recent_picks:
-        picks_html = (f'<div class="sec-head"><h2>{bi("Newly added picks", "最新精选")} <span class="muted">(<a href="picks.xml">{bi("Atom feed", "Atom 订阅")}</a>)</span>{pack_btn}</h2>{quick}</div>'
-                      f'<div class="cards picks-grid">{"".join(curated_card(e, tby, "") for e in recent_picks)}</div>')
+        picks_html = (f'<div class="sec-head"><h2>{bi("Newly added picks", "最新精选")} <span class="muted">(<a href="picks.xml">{bi("Atom feed", "Atom 订阅")}</a>)</span>{pack_btn}</h2></div>'
+                      f'<div class="cards picks-grid">{"".join(curated_card(e, tby, "") for e in recent_picks)}</div>'
+                      f'{quick}')
     by_repo: dict[str, dict] = {}  # one row per repo; prefer the non-paper entry (e.g. "LeRobot" over a paper using it)
     for e in entries:
         k = repo_key(e.get("code"))
@@ -1250,10 +1261,11 @@ def build() -> int:
     popular_html = ""
     if popular:
         rows = "".join(
-            f'<li><a href="{esc(e["code"])}" rel="noopener">{esc(e["code"].split("github.com/")[1].rstrip("/"))}</a>'
-            f' <span class="nw"><span class="gh">★&nbsp;{fmt_stars(st["stars"])}</span>{gain_badge(repo_key(e["code"]) or "")}</span>'
-            f' <span class="muted">· <a href="{esc(entry_href(e["id"]))}">{short(e["title"])}</a></span></li>'
-            for st, e in popular)
+            f'<li><span class="poplist-hd"><span class="poplist-rk">{idx:02d}</span>'
+            f'<span class="nw"><span class="gh">★&nbsp;{fmt_stars(st["stars"])}</span>{gain_badge(repo_key(e["code"]) or "")}</span></span>'
+            f'<a class="poplist-main" href="{esc(e["code"])}" rel="noopener">{esc(e["code"].split("github.com/")[1].rstrip("/"))}</a>'
+            f'<span class="muted"><span class="poplist-sep"> · </span><a href="{esc(entry_href(e["id"]))}">{short(e["title"])}</a></span></li>'
+            for idx, (st, e) in enumerate(popular, 1))
         popular_html = (f'<h2>{bi("Most-starred open-source code", "最受关注的开源代码")}</h2>'
                         f'<p class="muted">{bi("GitHub stars of curated entries, refreshed weekly.", "精选条目的 GitHub 星标数，每周更新。")}</p>'
                         f'<ol class="poplist">{rows}</ol>')
@@ -1271,8 +1283,11 @@ def build() -> int:
         top = sorted(((g, k) for k, g in gains.items() if g > 0 and k in owner_of), reverse=True)[:10]
         if top:
             rows = "".join(
-                f'<li><a href="{esc(owner_of[k][0])}" rel="noopener">{esc(k)}</a> <span class="badge rise">+{fmt_stars(g)}</span>'
-                f' <span class="muted">· <a href="{esc(owner_of[k][2])}">{short(owner_of[k][1])}</a></span></li>' for g, k in top)
+                f'<li><span class="poplist-hd"><span class="poplist-rk">{idx:02d}</span>'
+                f'<span class="badge rise">+{fmt_stars(g)}</span></span>'
+                f'<a class="poplist-main" href="{esc(owner_of[k][0])}" rel="noopener">{esc(k)}</a>'
+                f'<span class="muted"><span class="poplist-sep"> · </span><a href="{esc(owner_of[k][2])}">{short(owner_of[k][1])}</a></span></li>'
+                for idx, (g, k) in enumerate(top, 1))
             rising_html = (f'<h2>{bi("Rising this week", "本周升温")}</h2>'
                            f'<p class="muted">{bi(f"GitHub stars gained in the last {span} days by code from curated entries and recent arXiv papers.", f"精选条目与近期 arXiv 论文的代码在最近 {span} 天新增的 GitHub 星标。")}</p>'
                            f'<ol class="poplist">{rows}</ol>')
@@ -1290,8 +1305,10 @@ def build() -> int:
     hf_top = sorted(hf_rows.items(), key=lambda x: (-x[1][0], x[0]))[:10]
     if hf_top:
         rows = "".join(
-            f'<li><a href="{esc(link)}">{short(t)}</a> <a class="badge rise" href="https://huggingface.co/papers/{esc(a)}" rel="noopener" title="Hugging Face 点赞 · Upvotes on Hugging Face Daily Papers">▲&nbsp;{n}</a></li>'
-            for a, (n, t, link) in hf_top)
+            f'<li><span class="poplist-hd"><span class="poplist-rk">{idx:02d}</span>'
+            f'<a class="badge rise" href="https://huggingface.co/papers/{esc(a)}" rel="noopener" title="Hugging Face 点赞 · Upvotes on Hugging Face Daily Papers">▲&nbsp;{n}</a></span>'
+            f'<a class="poplist-main" href="{esc(link)}">{short(t)}</a></li>'
+            for idx, (a, (n, t, link)) in enumerate(hf_top, 1))
         hf_html = (f'<h2>{bi("Upvoted on Hugging Face", "Hugging Face 热议")}</h2>'
                    f'<p class="muted">{bi("Robotics papers from our feed that made Hugging Face Daily Papers in the last 14 days, by community upvotes.", "最近 14 天登上 Hugging Face Daily Papers 的本站收录论文，按社区点赞数排序。")}</p>'
                    f'<ol class="poplist">{rows}</ol>')
@@ -1329,7 +1346,10 @@ def build() -> int:
         trend = (
             f'<section class="trend-box" aria-label="Trending">'
             f'<div class="trend-bar"><div class="tseg-track" role="tablist">{tab_btns}</div>'
-            f'<a class="tmore" href="code.html">{bi("All repos →", "全部开源榜 →")}</a></div>'
+            f'<div class="trend-act"><div class="tscroll" aria-label="Scroll trending">'
+            f'<button type="button" class="tsbtn" data-ts="-1" aria-label="Scroll left">‹</button>'
+            f'<button type="button" class="tsbtn" data-ts="1" aria-label="Scroll right">›</button>'
+            f'</div><a class="tmore" href="code.html">{bi("All repos →", "全部开源榜 →")}</a></div></div>'
             f'<div class="trend">{trend_cols}</div></section>'
         )
     else:
