@@ -433,33 +433,42 @@
     copyText(pre.textContent, lang() === 'zh' ? '已复制 BibTeX ✓' : 'Copied BibTeX ✓');
   });
 
+  // Card / Compact view toggle (U-06)
+  function initViewToggle() {
+    var lists = document.querySelectorAll('.cards:not(.single)');
+    var total = document.querySelectorAll('.cards:not(.single) .card').length;
+    if (!lists.length || (total < 4 && !document.getElementById('search'))) return;
+    var anchor = document.querySelector('.sec-head') || document.querySelector('.filters') || lists[0];
+    if (!anchor || document.getElementById('view-toggle')) return;
+    var bar = document.createElement('div');
+    bar.id = 'view-toggle';
+    bar.className = 'view-bar';
+    var cur = root.dataset.view === 'compact' ? 'compact' : 'card';
+    bar.innerHTML =
+      '<div class="view-seg" role="group" aria-label="View mode">' +
+      '<button type="button" data-vm="card" aria-pressed="' + (cur === 'card') + '"><span lang="en">Cards</span><span lang="zh">卡片</span></button>' +
+      '<button type="button" data-vm="compact" aria-pressed="' + (cur === 'compact') + '"><span lang="en">Compact</span><span lang="zh">紧凑</span></button></div>';
+    anchor.parentNode.insertBefore(bar, anchor === lists[0] ? lists[0] : anchor.nextSibling);
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-vm]');
+      if (!b) return;
+      var v = b.dataset.vm;
+      if (v === 'compact') root.dataset.view = 'compact'; else delete root.dataset.view;
+      try { localStorage.setItem('view', v); } catch (e) {}
+      bar.querySelectorAll('button[data-vm]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.vm === v)); });
+    });
+  }
+  initViewToggle();
+
   // Star banner compatibility (null-safe when omitted from header, Patch P-4).
   function starbarOff() { root.classList.add('nostar'); try { localStorage.setItem('starbar', 'off'); } catch (e) {} }
   var sbx = document.getElementById('starbar-x'), sbg = document.getElementById('starbar-go');
   if (sbx) sbx.addEventListener('click', starbarOff);
   if (sbg) sbg.addEventListener('click', starbarOff);
-  var q = document.getElementById('q');
-  // Search moved from the home page to search.html: forward old shared links (index.html?q=…&topic=…).
-  if (!q && document.getElementById('home-static')) {
-    var lp = new URLSearchParams(location.search);
-    if (['q', 'topic', 'robot', 'venue', 'src', 'code', 'sort'].some(function (k) { return lp.get(k); })) {
-      location.replace('search.html' + location.search);
-      return;
-    }
-  }
-  if (q) document.querySelectorAll('.hsearch').forEach(function (f) { f.hidden = true; });  // the page has its own box
-  if (!q) return;
-  q.focus();
-  var fTopic = document.getElementById('f-topic'), fKind = document.getElementById('f-kind'),
-      fCode = document.getElementById('f-code'), fSort = document.getElementById('f-sort'), fEmb = document.getElementById('f-emb'), fVen = document.getElementById('f-venue'), out = document.getElementById('results'),
-      count = document.getElementById('count'), home = document.getElementById('home-static');
-  var data = null, loading = false;
-  function venueBadge(v) {  // links to venues/<slug>.html when the build made a page for this venue+year
-    if (!v) return '';
-    var m = /^(.+?) ((?:19|20)\d\d)\b/.exec(String(v).trim()), k = m ? m[1] + ' ' + m[2] : null;
-    var slug = k && data && data.venues ? data.venues[k] : null;
-    return slug ? ' <a class="badge venue" href="venues/' + esc(slug) + '.html">' + esc(v) + '</a>' : ' <span class="badge venue">' + esc(v) + '</span>';
-  }
+
+  // Shared root-safe search engine & data loaders (U-07)
+  var ROOT = root.dataset.root || '';
+  function rootUrl(rel) { return ROOT + rel; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function norm(s) {
     return String(s || '').toLowerCase()
@@ -484,22 +493,43 @@
     var repo = repoText(it.c) || repoText(it.l) || repoText(it.p);
     var proj = urlText(it.p || it.pj);
     it._t = withSpaced([it.t, it.al].filter(Boolean).join(' '));
-    it._id = norm([it.a, it.id, String(it.id || '').replace(/\./g, '-'), repo].filter(Boolean).join(' '));
+    it._id = norm([it.a, String(it.a || '').replace(/\./g, '-'), it.id, String(it.id || '').replace(/\./g, '-'), repo].filter(Boolean).join(' '));
     it._tg = withSpaced((it.tg || []).join(' '));
     it._m = withSpaced([it.o, it.au, it.v, it.pc].filter(Boolean).join(' '));
     it._b = withSpaced([it.en, it.zh, it.ab, proj].filter(Boolean).join(' '));
     it._s = [it._t, it._id, it._tg, it._m, it._b].join(' ');
     it._repo = repo ? repo.split(' ')[0] : '';
   }
-  function load(cb) {
-    if (data) return cb();
-    if (loading) return;
-    loading = true;
-    fetch('data/index.json').then(function (r) { return r.json(); }).then(function (j) {
-      data = j;
-      data.items.forEach(prepItem);
-      cb();
-    }).catch(function () { count.textContent = 'Could not load the search index.'; });
+  var indexData = null, indexPromise = null, manifestData = null, manifestPromise = null;
+  function loadIndex() {
+    if (indexData) return Promise.resolve(indexData);
+    if (!indexPromise) {
+      indexPromise = fetch(rootUrl('data/index.json')).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        j.items.forEach(prepItem);
+        indexData = j;
+        return j;
+      }).catch(function (err) {
+        indexPromise = null;
+        throw err;
+      });
+    }
+    return indexPromise;
+  }
+  function loadManifest() {
+    if (manifestData) return Promise.resolve(manifestData);
+    if (!manifestPromise) {
+      manifestPromise = fetch(rootUrl('api/v1/manifest.json')).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        manifestData = j;
+        return j;
+      }).catch(function () { return null; });
+    }
+    return manifestPromise;
   }
   // Chinese query expansion: feed papers are English-only, so common Chinese terms are
   // mapped to English terms (matched against the lowercased index text). A Chinese
@@ -581,7 +611,7 @@
     var score = 0;
     if (rawNorm) {
       var rawNoDot = rawNorm.replace(/\./g, '-');
-      if ((it.a && (it.a === rawNorm || it.a.replace(/\./g, '-') === rawNoDot)) || it.id === rawNorm) score += 160;
+      if ((it.a && (it.a === rawNorm || String(it.a).replace(/\./g, '-') === rawNoDot)) || it.id === rawNorm || String(it.id || '').replace(/\./g, '-') === rawNoDot) score += 160;
       if (it._repo && (it._repo === rawNorm || it._repo.split('/')[1] === rawNorm)) score += 140;
       if (it._t === rawNorm || it._t.indexOf(rawNorm + ':') === 0 || it._t.indexOf(rawNorm + ' ') === 0) score += 120;
       else if (rawNorm.indexOf(' ') >= 0 && it._t.indexOf(rawNorm) >= 0) score += 45;
@@ -617,8 +647,219 @@
     var gs = queryGroups(text).map(function (g) { return g.map(makeMatcher).filter(Boolean); });
     return scoreItem(it, gs, norm(text).trim());
   };
+
+  // Global quick search <dialog id="cmdk"> with combobox A11y (U-07 + Patch W2-3)
+  var cmdkDlg = null, cmdkTrigger = null, cmdkSel = 0, cmdkItems = [];
+  var cmdkState = { q: '', emb: '', code: false };
+  function isEditable(el) {
+    if (!el) return false;
+    var t = el.tagName;
+    return t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || el.isContentEditable;
+  }
+  function ensureCmdk() {
+    if (cmdkDlg) return cmdkDlg;
+    cmdkDlg = document.createElement('dialog');
+    cmdkDlg.id = 'cmdk';
+    cmdkDlg.className = 'ear-dlg';
+    cmdkDlg.setAttribute('aria-label', 'Quick search');
+    cmdkDlg.innerHTML =
+      '<div class="cmdk-top"><i class="iq" aria-hidden="true"></i>' +
+      '<input id="cmdk-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="cmdk-list" placeholder="Search papers, repos, arXiv IDs… / 搜索论文、代码、中文词…">' +
+      '<button type="button" class="hb" data-cmdk-close aria-label="Close">Esc</button></div>' +
+      '<div class="cmdk-bar"><select id="cmdk-emb" aria-label="Robot type"><option value="">All robots / 全部形态</option></select>' +
+      '<label class="cmdk-chk"><input id="cmdk-code" type="checkbox"> <span>Has code / 有代码</span></label>' +
+      '<a id="cmdk-full" class="cmdk-full" href="' + rootUrl('search.html') + '">Advanced search →</a></div>' +
+      '<div id="cmdk-list" class="cmdk-list" role="listbox"></div>' +
+      '<div class="cmdk-foot"><span>↑↓ Navigate · ↵ Open · Esc Close</span><span id="cmdk-stat"></span></div>';
+    document.body.appendChild(cmdkDlg);
+    var inp = cmdkDlg.querySelector('#cmdk-q'), embSel = cmdkDlg.querySelector('#cmdk-emb'), codeChk = cmdkDlg.querySelector('#cmdk-code');
+    var listEl = cmdkDlg.querySelector('#cmdk-list'), statEl = cmdkDlg.querySelector('#cmdk-stat'), fullA = cmdkDlg.querySelector('#cmdk-full');
+    function updateActive() {
+      var rows = listEl.querySelectorAll('.cmdk-item');
+      if (!rows.length) {
+        inp.removeAttribute('aria-activedescendant');
+        return;
+      }
+      rows.forEach(function (r, idx) {
+        var on = idx === cmdkSel;
+        r.classList.toggle('is-act', on);
+        r.setAttribute('aria-selected', String(on));
+        if (on) {
+          if (r.id) inp.setAttribute('aria-activedescendant', r.id);
+          r.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+    function renderCmdk() {
+      var zh = lang() === 'zh';
+      var qv = cmdkState.q.trim(), ev = cmdkState.emb, cv = cmdkState.code;
+      var sp = new URLSearchParams();
+      if (qv) sp.set('q', qv);
+      if (ev) sp.set('robot', ev);
+      if (cv) sp.set('code', '1');
+      fullA.href = rootUrl('search.html') + (sp.toString() ? '?' + sp.toString() : '');
+      fullA.textContent = zh ? '前往高级搜索 →' : 'Advanced search →';
+      cmdkSel = 0; cmdkItems = [];
+      if (!qv && !ev && !cv) {
+        if (!manifestData) {
+          listEl.innerHTML = '<p class="cmdk-msg">' + (zh ? '加载快捷入口…' : 'Loading shortcuts…') + '</p>';
+          updateActive();
+          return;
+        }
+        var optIdx = 0;
+        var html = '<div class="cmdk-grp">' + (zh ? '热门主题' : 'Topics') + '</div>';
+        (manifestData.topics || []).slice(0, 6).forEach(function (t) {
+          var href = rootUrl('topics/' + t.id + '.html');
+          cmdkItems.push(href);
+          html += '<a id="cmdk-opt-' + (optIdx++) + '" class="cmdk-item" role="option" href="' + href + '"><span class="cmdk-t">' + esc(zh ? t.zh : t.en) + '</span><span class="cmdk-m">' + t.curated + '</span></a>';
+        });
+        html += '<div class="cmdk-grp">' + (zh ? '近期顶会' : 'Venues') + '</div>';
+        (manifestData.venues || []).slice(0, 5).forEach(function (v) {
+          var href = rootUrl('venues/' + v.slug + '.html');
+          cmdkItems.push(href);
+          html += '<a id="cmdk-opt-' + (optIdx++) + '" class="cmdk-item" role="option" href="' + href + '"><span class="cmdk-t">' + esc(v.venue) + '</span><span class="cmdk-m">' + v.total + '</span></a>';
+        });
+        listEl.innerHTML = html;
+        statEl.textContent = (manifestData.counts ? manifestData.counts.curated + ' curated' : '');
+        updateActive();
+        return;
+      }
+      if (!indexData) {
+        listEl.innerHTML = '<p class="cmdk-msg">' + (zh ? '正在加载索引…' : 'Loading search index…') + '</p>';
+        updateActive();
+        loadIndex().then(renderCmdk).catch(function () {
+          listEl.innerHTML = '<p class="cmdk-msg">' + (zh ? '索引加载失败，请使用高级搜索页。' : 'Index unavailable. Open Search page.') + '</p>';
+          updateActive();
+        });
+        return;
+      }
+      var rawNorm = norm(qv), groups = queryGroups(qv).map(function (g) { return g.map(makeMatcher).filter(Boolean); });
+      var scored = [];
+      for (var i = 0; i < indexData.items.length; i++) {
+        var it = indexData.items[i];
+        if (ev && (it.em || []).indexOf(ev) < 0) continue;
+        if (cv && !it.c) continue;
+        var sc = groups.length ? scoreItem(it, groups, rawNorm) : 0;
+        if (sc < 0) continue;
+        scored.push({ it: it, sc: sc });
+      }
+      scored.sort(function (a, b) {
+        if (groups.length && a.sc !== b.sc) return b.sc - a.sc;
+        if (a.it.k !== b.it.k) return a.it.k === 'c' ? -1 : 1;
+        return ((b.it.h || 0) - (a.it.h || 0)) || ((b.it.s || 0) - (a.it.s || 0));
+      });
+      statEl.textContent = zh ? ('命中 ' + scored.length + ' 条') : (scored.length + ' matches');
+      if (!scored.length) {
+        var relax = '';
+        if (ev || cv) relax += '<button type="button" class="hb" data-relax="filters">' + (zh ? '放宽：清除形态/代码筛选' : 'Relax: clear robot/code filters') + '</button>';
+        relax += '<button type="button" class="hb" data-relax="reset">' + (zh ? '重置并查看热门主题' : 'Reset & browse topics') + '</button>';
+        listEl.innerHTML = '<div class="cmdk-empty"><p>' + (zh ? '未找到匹配条目。' : 'No matching entries found.') + '</p><div class="cmdk-acts">' + relax + '</div></div>';
+        updateActive();
+        return;
+      }
+      var top = scored.slice(0, 12);
+      listEl.innerHTML = top.map(function (x, idx) {
+        var it = x.it;
+        var href = it.k === 'c' ? rootUrl('e/' + String(it.id).replace(/\./g, '-') + '.html') : ('https://arxiv.org/abs/' + encodeURIComponent(it.id));
+        cmdkItems.push(href);
+        var meta = (it.k === 'c' ? (it.y + (it.v ? ' · ' + it.v : '') + (it.s != null ? ' · ★' + it.s : '')) : ('arXiv · ' + (it.d || '')));
+        return '<a id="cmdk-opt-' + idx + '" class="cmdk-item" role="option" href="' + esc(href) + '"' + (it.k === 'f' ? ' rel="noopener"' : '') + '>' +
+          '<span class="cmdk-t">' + esc(it.t) + '</span><span class="cmdk-m">' + esc(meta) + '</span></a>';
+      }).join('');
+      updateActive();
+    }
+    var tmr;
+    inp.addEventListener('input', function () { cmdkState.q = inp.value; clearTimeout(tmr); tmr = setTimeout(renderCmdk, 90); });
+    embSel.addEventListener('change', function () { cmdkState.emb = embSel.value; renderCmdk(); });
+    codeChk.addEventListener('change', function () { cmdkState.code = codeChk.checked; renderCmdk(); });
+    cmdkDlg.addEventListener('click', function (ev) {
+      if (ev.target === cmdkDlg || ev.target.closest('[data-cmdk-close]')) { closeDlg(cmdkDlg, cmdkTrigger); return; }
+      var rl = ev.target.closest && ev.target.closest('[data-relax]');
+      if (rl) {
+        if (rl.dataset.relax === 'filters') { cmdkState.emb = ''; cmdkState.code = false; embSel.value = ''; codeChk.checked = false; }
+        else { cmdkState.q = ''; cmdkState.emb = ''; cmdkState.code = false; inp.value = ''; embSel.value = ''; codeChk.checked = false; }
+        renderCmdk(); inp.focus();
+      }
+    });
+    cmdkDlg.addEventListener('keydown', function (ev) {
+      if (!cmdkItems.length) return;
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); cmdkSel = (cmdkSel + 1) % cmdkItems.length; updateActive(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); cmdkSel = (cmdkSel - 1 + cmdkItems.length) % cmdkItems.length; updateActive(); }
+      else if (ev.key === 'Enter' && !ev.isComposing) {
+        var cur = listEl.querySelectorAll('.cmdk-item')[cmdkSel];
+        if (cur) { ev.preventDefault(); cur.click(); }
+      }
+    });
+    cmdkDlg.addEventListener('close', function () { root.classList.remove('dlg-open'); });
+    cmdkDlg._render = renderCmdk;
+    loadManifest().then(function (m) {
+      if (m && m.robot_types && embSel.options.length <= 1) {
+        m.robot_types.forEach(function (rt) {
+          var o = document.createElement('option');
+          o.value = rt.id; o.textContent = (lang() === 'zh' ? rt.zh : rt.en) + ' (' + rt.curated + ')';
+          embSel.appendChild(o);
+        });
+      }
+      if (cmdkDlg.open) renderCmdk();
+    });
+    return cmdkDlg;
+  }
+  function openCmdk(trigger) {
+    var pageQ = document.getElementById('q');
+    if (pageQ) { pageQ.focus(); pageQ.select(); return; }
+    cmdkTrigger = trigger || document.activeElement;
+    var d = ensureCmdk();
+    root.classList.add('dlg-open');
+    if (!d.open) d.showModal();
+    d._render();
+    loadIndex().catch(function () {});
+    var inp = d.querySelector('#cmdk-q');
+    if (inp) { inp.focus(); inp.select(); }
+  }
+  var cmdkBtn = document.getElementById('cmdk-btn');
+  if (cmdkBtn) cmdkBtn.addEventListener('click', function (ev) { ev.preventDefault(); openCmdk(cmdkBtn); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.isComposing || ev.altKey) return;
+    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+      ev.preventDefault();
+      if (cmdkDlg && cmdkDlg.open) closeDlg(cmdkDlg, cmdkTrigger); else openCmdk(document.activeElement);
+    } else if (ev.key === '/' && !ev.metaKey && !ev.ctrlKey && !isEditable(document.activeElement) && !(cmdkDlg && cmdkDlg.open)) {
+      ev.preventDefault();
+      openCmdk(document.activeElement);
+    }
+  });
+
+  var q = document.getElementById('q');
+  // Search moved from the home page to search.html: forward old shared links (index.html?q=…&topic=…).
+  if (!q && document.getElementById('home-static')) {
+    var lp = new URLSearchParams(location.search);
+    if (['q', 'topic', 'robot', 'venue', 'src', 'code', 'sort'].some(function (k) { return lp.get(k); })) {
+      location.replace('search.html' + location.search);
+      return;
+    }
+  }
+  if (q) document.querySelectorAll('.hsearch').forEach(function (f) { f.hidden = true; });  // the page has its own box
+  if (!q) return;
+  q.focus();
+  var fTopic = document.getElementById('f-topic'), fKind = document.getElementById('f-kind'),
+      fCode = document.getElementById('f-code'), fSort = document.getElementById('f-sort'), fEmb = document.getElementById('f-emb'), fVen = document.getElementById('f-venue'), out = document.getElementById('results'),
+      count = document.getElementById('count'), home = document.getElementById('home-static');
+  var data = null;
+  function venueBadge(v) {  // links to venues/<slug>.html when the build made a page for this venue+year
+    if (!v) return '';
+    var m = /^(.+?) ((?:19|20)\d\d)\b/.exec(String(v).trim()), k = m ? m[1] + ' ' + m[2] : null;
+    var slug = k && data && data.venues ? data.venues[k] : null;
+    return slug ? ' <a class="badge venue" href="' + rootUrl('venues/' + esc(slug) + '.html') + '">' + esc(v) + '</a>' : ' <span class="badge venue">' + esc(v) + '</span>';
+  }
+  function load(cb) {
+    if (data) return cb();
+    loadIndex().then(function (j) {
+      data = j;
+      cb();
+    }).catch(function () { count.textContent = 'Could not load the search index.'; });
+  }
   function topicChips(tp) {
-    return (tp || []).map(function (t) { var n = data.topics[t]; return n ? '<a class="chip topic t-' + t + '" href="topics/' + t + '.html">' + esc(n[lang() === 'zh' ? 1 : 0]) + '</a>' : ''; }).join('');
+    return (tp || []).map(function (t) { var n = data.topics[t]; return n ? '<a class="chip topic t-' + t + '" href="' + rootUrl('topics/' + t + '.html') + '">' + esc(n[lang() === 'zh' ? 1 : 0]) + '</a>' : ''; }).join('');
   }
   function embChips(em) {
     return (em || []).map(function (m) { var n = (data.emb || {})[m]; return n ? '<span class="chip emb">' + esc(n[lang() === 'zh' ? 1 : 0]) + '</span>' : ''; }).join('');
@@ -632,9 +873,9 @@
       if (it.a) links.push('<a href="https://arxiv.org/abs/' + esc(it.a) + '">' + (lang() === 'zh' ? '论文' : 'Paper') + '</a>');
       if (it.c) links.push('<a href="' + esc(it.c) + '">' + (lang() === 'zh' ? '代码' : 'Code') + '</a>');
       if (it.p) links.push('<a href="' + esc(it.p) + '">' + (lang() === 'zh' ? '项目页' : 'Project') + '</a>');
-      links.push('<a class="perma" href="e/' + esc(String(it.id).replace(/\./g, '-')) + '.html">' + (lang() === 'zh' ? '详情' : 'Details') + '</a>');
+      links.push('<a class="perma" href="' + rootUrl('e/' + esc(String(it.id).replace(/\./g, '-')) + '.html') + '">' + (lang() === 'zh' ? '详情' : 'Details') + '</a>');
       if (it.u && it.a) links.push(hfLink(it.a, it.u).slice(3));
-      return '<article class="card"><div class="meta"><span class="badge">' + esc(it.ty) + '</span> ' + esc(it.y) + (it.o ? ' · ' + esc(it.o) : '') + venueBadge(it.v) + (it.h ? ' <span class="rate r' + it.h + '" title="' + (lang() === 'zh' ? ['', '推荐', '强烈推荐', '必读'][it.h] : ['', 'Recommended', 'Highly recommended', 'Must-read'][it.h]) + '">' + '★★★'.slice(0, it.h) + '</span>' : '') +
+      return '<article class="card"' + (it.h ? ' data-r="' + it.h + '"' : '') + '><div class="meta"><span class="badge">' + esc(it.ty) + '</span> ' + esc(it.y) + (it.o ? ' · ' + esc(it.o) : '') + venueBadge(it.v) + (it.h ? ' <span class="rate r' + it.h + '" title="' + (lang() === 'zh' ? ['', '推荐', '强烈推荐', '必读'][it.h] : ['', 'Recommended', 'Highly recommended', 'Must-read'][it.h]) + '">' + '★★★'.slice(0, it.h) + '</span>' : '') +
         '</div><h3><a href="' + esc(it.l || 'https://arxiv.org/abs/' + it.a) + '">' + esc(it.t) + '</a></h3><p class="take">' + esc(lang() === 'zh' ? it.zh : it.en) +
         '</p><div class="links">' + links.join(' · ') + (it.s != null ? ' <span class="gh" title="GitHub stars">★ ' + (it.s >= 1000 ? (it.s / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : it.s) + '</span>' : '') + '</div><div class="chips">' + topicChips(it.tp) + embChips(it.em) + '</div></article>';
     }
@@ -686,11 +927,38 @@
       });
       var res = scored.map(function (x) { return x.it; });
       var shown = res.slice(0, 200);
-      count.textContent = (lang() === 'zh' ? '找到 ' + res.length + ' 条结果' : res.length + ' results') + (res.length > 200 ? (lang() === 'zh' ? '（显示前 200 条）' : ' (showing 200)') : '');
-      out.innerHTML = '<div class="cards">' + shown.map(card).join('') + '</div>';
+      var zh = lang() === 'zh';
+      count.textContent = (zh ? '找到 ' + res.length + ' 条结果' : res.length + ' results') + (res.length > 200 ? (zh ? '（显示前 200 条）' : ' (showing 200)') : '');
+      if (!res.length) {
+        var acts = '';
+        if (fTopic.value || (fEmb && fEmb.value) || (fVen && fVen.value) || fCode.checked) {
+          acts += '<button type="button" class="hb" data-srelax="filters">' + (zh ? '清除筛选条件' : 'Clear filters') + '</button>';
+        }
+        if (fKind.value) {
+          acts += '<button type="button" class="hb" data-srelax="src">' + (zh ? '扩大至精选 + 每日论文' : 'Search curated + daily arXiv') + '</button>';
+        }
+        acts += '<button type="button" class="hb" data-srelax="reset">' + (zh ? '重置并浏览热门主题' : 'Reset & browse topics') + '</button>';
+        out.innerHTML = '<div class="cmdk-empty"><p>' + (zh ? '未找到匹配条目。' : 'No matching entries found.') + '</p><div class="cmdk-acts">' + acts + '</div></div>';
+      } else {
+        out.innerHTML = '<div class="cards">' + shown.map(card).join('') + '</div>';
+      }
       if (home) home.hidden = true;
     });
   }
+  out.addEventListener('click', function (ev) {
+    var btnRelax = ev.target.closest && ev.target.closest('[data-srelax]');
+    if (!btnRelax) return;
+    var act = btnRelax.dataset.srelax;
+    if (act === 'filters') {
+      fTopic.value = ''; if (fEmb) fEmb.value = ''; if (fVen) fVen.value = ''; fCode.checked = false;
+    } else if (act === 'src') {
+      fKind.value = '';
+    } else {
+      q.value = ''; fTopic.value = ''; if (fEmb) fEmb.value = ''; if (fVen) fVen.value = ''; fKind.value = ''; fCode.checked = false; if (fSort) fSort.value = '';
+    }
+    render();
+    q.focus();
+  });
   window.__radarRender = function () { if (q) render(); };
   var timer;
   q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 120); });

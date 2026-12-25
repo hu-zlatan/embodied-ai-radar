@@ -423,7 +423,7 @@ def program_page(prog: dict, extra: dict, cur_by_id: dict, rec_by_id: dict, tby:
                    for t, n in sorted(tn.items(), key=lambda v: -v[1]) if t in tby)
     days = "".join(f'<li><a href="#d-{esc(d["id"])}">{esc(d["label"])}</a>: '
                    + " · ".join(f'<a href="#s-{esc(s["id"])}">{esc(s["id"])}</a>' for s in prog["sessions"] if s["day"] == d["id"]) + "</li>" for d in prog["days"])
-    parts = [f'<p class="muted"><a href="index.html">{bi("Venues", "会议/期刊")}</a> › <a href="{PROGRAM}.html">{esc(name)}</a> › {bi("Program", "日程")}</p>',
+    parts = [f'<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">{bi("Venues", "会议/期刊")}</a></li><li><a href="{PROGRAM}.html">{esc(name)}</a></li><li aria-current="page">{bi("Program", "日程")}</li></ol></nav>',
              f'<h1>{esc(name)} · {bi("program guide", "会议指南")}</h1>',
              f'<p class="lead">{bi(f"All {len(papers)} accepted papers by session and poster number. {n_arxiv} are linked to arXiv, {n_code} have code; the rest link to OpenReview. {n_take} have a one-line takeaway, including every oral and spotlight on arXiv.", f"按日程与海报编号列出全部 {len(papers)} 篇录用论文：{n_arxiv} 篇已关联 arXiv，{n_code} 篇附代码，其余链接至 OpenReview。{n_take} 篇附一句话要点，覆盖 arXiv 上的全部 Oral 与 Spotlight。")}</p>',
              f'<p class="muted">{bi("November 9–12, 2026, Austin, Texas. Orals and spotlights are at the Hilton Austin, posters at the JW Marriott.", "2026 年 11 月 9–12 日，美国得克萨斯州奥斯汀。Oral 与 Spotlight 在 Hilton Austin，海报在 JW Marriott。")} '
@@ -1729,7 +1729,7 @@ def build() -> int:
         n_honor = sum(1 for p in fp if paper_honor(p)) + sum(1 for e in cur if e.get("honor"))
         honor_link = (f' <a href="?honor=1">{bi(f"Show the {n_honor} Oral / Spotlight papers →", f"只看 {n_honor} 篇 Oral / Spotlight →")}</a>'
                       if n_honor and len(cur) + len(fp) >= VENUE_FILTER_MIN else "")
-        parts = [f'<p class="muted"><a href="index.html">{bi("Venues", "会议/期刊")}</a> › {esc(k)}</p>',
+        parts = [f'<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">{bi("Venues", "会议/期刊")}</a></li><li aria-current="page">{esc(k)}</li></ol></nav>',
                  f'<h1>{esc(k)} · {bi("papers", "论文")}</h1>',
                  f'<p class="lead">{bi(f"{len(cur) + len(fp)} embodied-AI and robotics papers accepted at {k}, {n_code} with code.", f"{len(cur) + len(fp)} 篇被 {k} 接收的具身智能与机器人论文，其中 {n_code} 篇附代码。")}{honor_link}</p>',
                  f'<p class="muted">{vnote}</p>',
@@ -1794,7 +1794,7 @@ def build() -> int:
         rdesc = f"{m['en']}: curated robot-learning papers, code and datasets plus new arXiv papers every day, with EN/中文 takeaways."
         rld = collection_ld(f"{m['en']} · {m['zh']}", f"{SITE_URL}robots/{m['id']}.html", rdesc,
                             [(e["title"], f"{SITE_URL}e/{entry_slug(e['id'])}.html") for e in cur[:20]])
-        body = (f'<p class="muted"><a href="index.html">{bi("Robot types", "机器人形态")}</a> › {bi(m["en"], m["zh"])}</p>'
+        body = (f'<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">{bi("Robot types", "机器人形态")}</a></li><li aria-current="page">{bi(m["en"], m["zh"])}</li></ol></nav>'
                 f'<h1>{bi(m["en"], m["zh"])}</h1>'
                 f'<p class="lead">{bi(f"{len(cur)} curated papers, code and datasets ({n_code} with code) and {len(fp)} recent arXiv papers tagged “{m["en"]}”.", f"{len(cur)} 个精选论文、代码与数据集（{n_code} 个附代码），以及 {len(fp)} 篇近期 arXiv 论文，均与「{m["zh"]}」相关。")}</p>'
                 f'<p class="muted">{rnote}</p>'
@@ -1829,7 +1829,7 @@ def build() -> int:
         tcount = " · ".join(f'<a href="../topics/{t["id"]}.html">{bi(t["en"], t["zh"])}</a> <span class="muted">({n})</span>'
                             for t in topics if (n := sum(1 for e in cur if t["id"] in e["topics"])))
         newest = sorted((e for e in cur if e.get("added")), key=lambda e: str(e["added"]), reverse=True)[:6]
-        body = (f'<p class="muted"><a href="index.html">{bi("Labs", "机构")}</a> › {bi(lab["en"], lab["zh"])}</p>'
+        body = (f'<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">{bi("Labs", "机构")}</a></li><li aria-current="page">{bi(lab["en"], lab["zh"])}</li></ol></nav>'
                 f'<h1>{bi(lab["en"] + " · embodied AI & robot learning", lab["zh"] + " · 具身智能与机器人学习")}</h1>'
                 f'<p class="lead">{bi(f"{len(cur)} curated papers, code, datasets and hardware from {lab["en"]} ({n_code} with code), with one-line takeaways.", f"{len(cur)} 个来自{lab["zh"]}的精选论文、代码、数据集与硬件（{n_code} 个附代码），均配一句话要点。")}</p>'
                 f'<p class="muted">{lnote}</p>'
