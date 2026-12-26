@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "papers": [
   {
    "id": "2612.37079",
@@ -457,6 +457,43 @@
    "ai_summary": "EE-VLA assigns lightweight visual experts to additional camera views, producing compact tokens for action generation and reducing computation while matching or improving robotic manipulation performance."
   },
   {
+   "id": "2612.40964",
+   "title": "MoRA-World: A World Robots Can Practice In",
+   "upvotes": 17,
+   "hf_date": "2026-12-25",
+   "published": "2026-12-25",
+   "topics": [],
+   "authors": [
+    "Ye Fang",
+    "Shuai Yang",
+    "Xin Ma",
+    "Yixuan Li",
+    "Dongzhou Cheng",
+    "Gengxiong Zhuang",
+    "Weizhi Xue",
+    "Taoran Yi",
+    "Owen Cheng",
+    "Xingwu Zhang",
+    "Maoke Yang",
+    "Weizhi Chen",
+    "Yuxi Wei",
+    "Fan Feng",
+    "Xiruo Wang",
+    "Yikai Kang",
+    "Biyin Feng",
+    "Yao Li",
+    "Chufeng Tang",
+    "Jiaxing Huang"
+   ],
+   "organization": "ShangHai Moqi Intelligent Technology Co., Ltd.",
+   "github": "https://github.com/morphi-ai/MoRA-World",
+   "project": "https://morphi-ai.github.io/world-engine/",
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One rightarrow Many rightarrow Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
+   "ai_summary": "A hybrid neural simulator combining video generation with 3D guidance enables scalable robot policy learning and evaluation by rendering action-conditioned views and generating photorealistic training data from limited demonstrations."
+  },
+  {
    "id": "2612.29142",
    "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
    "upvotes": 17,
@@ -575,43 +612,6 @@
    "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
    "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
    "ai_summary": null
-  },
-  {
-   "id": "2612.40964",
-   "title": "MoRA-World: A World Robots Can Practice In",
-   "upvotes": 15,
-   "hf_date": "2026-12-25",
-   "published": "2026-12-25",
-   "topics": [],
-   "authors": [
-    "Ye Fang",
-    "Shuai Yang",
-    "Xin Ma",
-    "Yixuan Li",
-    "Dongzhou Cheng",
-    "Gengxiong Zhuang",
-    "Weizhi Xue",
-    "Taoran Yi",
-    "Owen Cheng",
-    "Xingwu Zhang",
-    "Maoke Yang",
-    "Weizhi Chen",
-    "Yuxi Wei",
-    "Fan Feng",
-    "Xiruo Wang",
-    "Yikai Kang",
-    "Biyin Feng",
-    "Yao Li",
-    "Chufeng Tang",
-    "Jiaxing Huang"
-   ],
-   "organization": "ShangHai Moqi Intelligent Technology Co., Ltd.",
-   "github": "https://github.com/morphi-ai/MoRA-World",
-   "project": "https://morphi-ai.github.io/world-engine/",
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One rightarrow Many rightarrow Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
-   "ai_summary": "A hybrid neural simulator combining video generation with 3D guidance enables scalable robot policy learning and evaluation by rendering action-conditioned views and generating photorealistic training data from limited demonstrations."
   },
   {
    "id": "2612.17324",
@@ -911,6 +911,29 @@
    "ai_summary": null
   },
   {
+   "id": "2612.20083",
+   "title": "Understanding Active Perception in MLLM-Based Robot Policies",
+   "upvotes": 8,
+   "hf_date": "2026-12-24",
+   "published": "2026-12-15",
+   "topics": [
+    "manipulation",
+    "learning"
+   ],
+   "authors": [
+    "Sohyun An",
+    "Tong Xie",
+    "Cho-Jui Hsieh"
+   ],
+   "organization": null,
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": null,
+   "abstract": "General-purpose multimodal large language models (MLLMs) have emerged as promising robot policies, yet their ability to perform reliable robotic manipulation remains limited. Despite evolving visual information needs during manipulation, existing MLLM-based robot policies predominantly rely on predefined viewpoints. In this work, we explore active perception as part of the MLLM's decision-making process, allowing the model itself to determine whether and from which viewpoints to acquire additional observations, without additional policy training. Assuming access to the complete environment state for view generation, active perception improves task success rates from 22.4\\% to 56.5\\% on 17 RoboLab tasks and from 26.7\\% to 51.7\\% on 6 Ditto-Bench Hard tasks. Without access to the complete environment state, as is typical in real-world settings, RGB-D-based view generation retains much of the improvement (49.4\\% on RoboLab). We find that the policy identifies context-dependent visual information needs and selects viewpoints accordingly, with approximately 80\\% of requested views adequately revealing the intended targets and 15\\% partially revealing them. Beyond target visibility, 88\\% of requested views provide visual information complementary to existing observations. The policy leverages acquired visual evidence in action decisions, with active perception improving action success across manipulation phases and enabling more effective failure recovery. Nevertheless, failure cases reveal persistent limitations in visual interpretation, embodiment-aware planning, and reasoning about manipulation affordances.",
+   "ai_summary": "Multimodal large language models can improve robotic manipulation by actively choosing when and where to gather additional visual observations, increasing success without extra policy training."
+  },
+  {
    "id": "2612.33569",
    "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
    "upvotes": 8,
@@ -1058,29 +1081,6 @@
    "ai_summary": "Self-Shot enables a robot-use agent to build and refine its own in-context demonstrations from deployment experience, improving task progress without expert data, rewards, success signals, simulator state, or weight updates."
   },
   {
-   "id": "2612.20083",
-   "title": "Understanding Active Perception in MLLM-Based Robot Policies",
-   "upvotes": 7,
-   "hf_date": "2026-12-24",
-   "published": "2026-12-15",
-   "topics": [
-    "manipulation",
-    "learning"
-   ],
-   "authors": [
-    "Sohyun An",
-    "Tong Xie",
-    "Cho-Jui Hsieh"
-   ],
-   "organization": null,
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": null,
-   "abstract": "General-purpose multimodal large language models (MLLMs) have emerged as promising robot policies, yet their ability to perform reliable robotic manipulation remains limited. Despite evolving visual information needs during manipulation, existing MLLM-based robot policies predominantly rely on predefined viewpoints. In this work, we explore active perception as part of the MLLM's decision-making process, allowing the model itself to determine whether and from which viewpoints to acquire additional observations, without additional policy training. Assuming access to the complete environment state for view generation, active perception improves task success rates from 22.4\\% to 56.5\\% on 17 RoboLab tasks and from 26.7\\% to 51.7\\% on 6 Ditto-Bench Hard tasks. Without access to the complete environment state, as is typical in real-world settings, RGB-D-based view generation retains much of the improvement (49.4\\% on RoboLab). We find that the policy identifies context-dependent visual information needs and selects viewpoints accordingly, with approximately 80\\% of requested views adequately revealing the intended targets and 15\\% partially revealing them. Beyond target visibility, 88\\% of requested views provide visual information complementary to existing observations. The policy leverages acquired visual evidence in action decisions, with active perception improving action success across manipulation phases and enabling more effective failure recovery. Nevertheless, failure cases reveal persistent limitations in visual interpretation, embodiment-aware planning, and reasoning about manipulation affordances.",
-   "ai_summary": "Multimodal large language models can improve robotic manipulation by actively choosing when and where to gather additional visual observations, increasing success without extra policy training."
-  },
-  {
    "id": "2612.30215",
    "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
    "upvotes": 7,
@@ -1165,11 +1165,6 @@
   }
  ],
  "curated_link_updates": [
-  {
-   "id": "2610.31569",
-   "title": "Echo: Coupled Action and Task Status Signal Denoising for Vision Language Action Models",
-   "project": "https://lyfeng001.github.io/Echo/"
-  },
   {
    "id": "2610.40799",
    "title": "CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic",
