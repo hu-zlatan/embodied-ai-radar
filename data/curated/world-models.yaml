@@ -2537,7 +2537,7 @@
   org: OpenEnvision
   code: https://github.com/OpenEnvision/WorldAtlas
   project: https://openenvision.org/WorldAtlas
-  rating: 1
+  rating: 2
   added: 2026-12-22
   topics: [world-models]
   tags: [world-model, benchmark, video-generation, 4d, memory]
@@ -2586,6 +2586,7 @@
   year: 2026
   org: iPPLab
   code: https://github.com/iPPLab/WAM-vs-VLA
+  project: https://huggingface.co/ipplab/WAM-vs-VLA
   rating: 2
   added: 2026-12-25
   topics: [world-models, vla]
@@ -2605,3 +2606,41 @@
   tags: [world-model, jepa, latent-dynamics, fast-inference, robotwin]
   takeaway_en: 'Compact JEPA world-compression policy (20M params): hits 96.7% on 40 LIBERO tasks in 2h on 1x RTX 5090, 64.3% on DexJoCo, and 86.3%/83.7% on RoboTwin 2.0 while cutting feature rank by 79%.'
   takeaway_zh: '基于 JEPA 紧凑潜空间的世界压缩框架 Roll-JEPA（仅 20M 参数）：单卡 RTX 5090 训练 2 小时在 40 项 LIBERO 达 96.7%，DexJoCo 64.3%，RoboTwin 2.0 达 86.3%/83.7%，特征有效秩降低 79%。'
+
+- title: 'MoRA-World: A World Robots Can Practice In'
+  type: paper
+  arxiv: '2612.40964'
+  year: 2026
+  code: https://github.com/morphi-ai/MoRA-World
+  project: https://morphi-ai.github.io/world-engine/
+  rating: 2
+  added: 2026-12-28
+  topics: [world-models, sim]
+  tags: [world-model, neural-simulator, video-generation, real2sim, teleoperation, real]
+  takeaway_en: 'Hybrid neural simulator fusing 3D guidance and video generation pretrained on 5,000+h (7 robots + hands); 4-step distillation enables 24 fps live VR teleop, and OMP data boosts mean real-robot success 18%->66%.'
+  takeaway_zh: '融合显式 3D 引导与视频生成的混合神经仿真器（预训练超 5,000 小时跨 7 类机器人与人手）：因果蒸馏至 4 步实现 24 fps 实时 VR 遥操作；提出 OMP 管线将单条示教扩增为逼真仿真数据，5 项真机均值成功率由 18% 提至 66%。'
+
+- title: 'ORIGIN-0: Embracing Action-Centric Physical AI Pretraining'
+  type: paper
+  arxiv: '2612.40796'
+  year: 2026
+  org: ZYT AI Team
+  rating: 1
+  added: 2026-12-28
+  topics: [world-models, learning]
+  tags: [jepa, world-model, latent-dynamics, action-centric, cross-embodiment, pretraining]
+  takeaway_en: '1B ViT-free 4D World Transformer pretrained single-stage from scratch via self-supervised latent RAW/JEPA learning on 28,000h driving, robot, and egocentric data: 8.22 RFS on WOD-E2E and 78.1% zero-shot on LIBERO-Plus.'
+  takeaway_zh: '从零单阶段自监督预训练的 1B 物理原生基座 ORIGIN-0：提出无像素重建潜空间 RAW/JEPA 目标与无 ViT 4D 世界变换器 WoT，整合 28,000 小时驾驶/操作/导航/第一视角数据，WOD-E2E 达 8.22 RFS、LIBERO-Plus 零样本 78.1%。'
+
+- title: 'VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB'
+  type: paper
+  arxiv: '2612.40194'
+  year: 2026
+  org: University of Macau, Meituan
+  project: https://yanty123.github.io/voxwam/
+  rating: 1
+  added: 2026-12-28
+  topics: [world-models, manipulation, perception]
+  tags: [wam, 4d-occupancy, multi-view, 3d, fast-inference, robotwin]
+  takeaway_en: '3D-native WAM predicting 2 cm metric 4D semantic occupancy from multi-view RGB alone (0.8B policy + 0.2B 4D DiT): hits 98.65% LIBERO, 82.51% on 10,030 LIBERO-Plus OOD trials, and 92.8%/92.3% on RoboTwin 2.0.'
+  takeaway_zh: '摆脱像素视频重建的 3D 原生世界动作模型（0.8B 策略 + 0.2B 4D DiT）：仅凭标定多视角 RGB 构建 2 cm 4D 语义占据场并单次前向控臂，LIBERO 达 98.65%、LIBERO-Plus 10,030 场景 82.51%，RoboTwin 2.0 清洁/随机 92.8%/92.3%。'
