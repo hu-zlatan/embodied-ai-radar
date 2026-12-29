@@ -1210,6 +1210,241 @@
    "fetched": "2026-12-29"
   },
   {
+   "id": "2612.42300",
+   "title": "DexHarness: Harness Learning for Dexterous Manipulation",
+   "published": "2026-12-29",
+   "topics": [
+    "manipulation"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://krafton.ai/blog/dexharness/"
+   ],
+   "comment": "22 pages, 17 figures, 6 tables. Project page: https://krafton.ai/blog/dexharness/",
+   "authors": [
+    "Dongjae Jeon",
+    "Hyunseung Kim",
+    "Kangwook Lee"
+   ],
+   "abstract": "Recent frontier models have demonstrated the ability to control robots directly without a dedicated action model. However, recent studies have reported limited success on dexterous manipulation tasks that require fine coordination of multiple fingers. In this work, we investigate whether harness learning can improve the dexterous manipulation capabilities of frontier models without updating their weights. Inspired by the training paradigm of foundation models, we introduce DexHarness, an agent harness trained in two stages to support a wide range of dexterous manipulation tasks. During pre-training, a coding agent analyzes execution traces across tasks to develop shared manipulation principles and reusable tools. During post-training, the agent independently develops task-specific strategies in parallel, which are then integrated into a shared skill library. Across all 15 DexBench tasks, DexHarness improves the mean success rate of GPT-6.3 Astra from 44.7% to 76.3%, substantially outperforming previously reported robot action models. These gains also carry over to an earlier version of Astra without further harness optimization. Furthermore, DexHarness transfers to different robot embodiments in both simulation and the real world, despite differences in kinematics, camera configurations, and the number of hands. Our results suggest that the two-stage training paradigm of foundation models extends to harness learning. We further show that, with a suitable harness, agentic direct control is effective even on challenging dexterous manipulation tasks. We publicly release our code on the DexHarness project page.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.42141",
+   "title": "PRISM: A Gait-Preserving Fourier Motion Prior for Quadrupedal Locomotion on Complex Terrain",
+   "published": "2026-12-29",
+   "topics": [
+    "locomotion"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://prism-locomotion.github.io"
+   ],
+   "comment": "25 pages. Includes supplementary material. Project page: https://prism-locomotion.github.io",
+   "authors": [
+    "Haozhe Xu",
+    "Hongrui Sang",
+    "Wenhao Feng",
+    "Chenhui Dong",
+    "Yifei Zhao",
+    "Zhipeng Wang",
+    "Bin He"
+   ],
+   "abstract": "Quadrupedal animals cross varied terrain with natural, efficient gaits such as walk, pace, and trot. Motion capture lets legged robots learn these gaits, yet such data mostly come from flat ground. On complex terrain, controllers that imitate the recorded motion either fall or drift into another gait, losing the benefits of the commanded one. We present PRISM, a Fourier motion prior that carries flat-ground animal gaits onto complex terrain without additional data. In a Fourier description of each limb's motion, the phases represent the relative timing of the limbs, and the amplitudes and offsets represent the motion shape, which has to adapt to the terrain. Applying this description to dog motion capture, we identify the inter-limb phase relations that distinguish the gaits. A skill policy is pretrained on the same data to reproduce each gait from a Fourier latent command. On terrain, PRISM locks the phase relations of the commanded gait in this command and lets a terrain policy adjust only its amplitudes and offsets, together with bounded joint corrections. Across eight simulated terrains, PRISM keeps the commanded gait in 83% of strides at 99% success, over twice the best motion prior. On a real Unitree Go2, PRISM reproduces the gaits of the dogs with mean touchdown phases within 0.09 cycles of theirs and preserves the commanded gait on stairs with 20 cm risers, gravel, sand, and uneven blocks. Videos and code are available at https://prism-locomotion.github.io.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.42122",
+   "title": "Why Did You Do That? The Role of Explanations for Proactive Robots",
+   "published": "2026-12-29",
+   "topics": [],
+   "venue": "HRI 2027",
+   "code": [],
+   "project": [],
+   "comment": "Accepted at the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI '27). DOI: 10.1145/3833868.3874533. 14 pages including appendix",
+   "authors": [
+    "Maithili Patel",
+    "Alexander Karpekov",
+    "Abivishaq Balasubramanian",
+    "Sonia Chernova"
+   ],
+   "abstract": "Proactive robots, which act without explicit commands, are desirable for longitudinal assistive settings, but their actions can be hard to interpret if users do not know the underlying goal. Explanations are well established for reactive systems but remain underexplored for proactive ones. We formalize explanations for proactive robot actions and evaluate them in three between-subjects experiments (N=257, 19 home scenarios, 6 conditions). We first vary explanation content (none, generic, informative), then, under a limited explanation budget, compare whether the user or the robot decides which actions to explain. Informative explanations of every action improve comprehension, trust, and perceived robot competence, while generic explanations do not. Under a limited budget, explanations can improve trust but not comprehension, in part because users request explanations based on confidence rather than understanding. Our results inform design choices around what to explain, when, and who should initiate explanations.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.42096",
+   "title": "Residual Reinforcement Learning for Policy Optimization in Dual-Arm Cooperative Manipulation",
+   "published": "2026-12-29",
+   "topics": [
+    "manipulation",
+    "learning"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://le1a1le.github.io/bimanual-residual-rl/"
+   ],
+   "comment": "16 pages",
+   "authors": [
+    "Yongle Zhong",
+    "Bin Zhang",
+    "Shunshun Bao",
+    "Weiwei Shang"
+   ],
+   "abstract": "In dual-arm cooperative manipulation, offline imitation policies suffer from limited demonstration coverage and open-loop action chunking, causing local errors to couple and amplify across both arms under closed-chain constraints and inducing relative-pose misalignment and coordination degradation. To address this, a novel residual reinforcement learning framework is proposed in this article, where a pretrained diffusion base policy is frozen to preserve coordination priors while per-step closed-loop corrections are learned via residual Twin Delayed Deep Deterministic Policy Gradient (TD3). First, because uniform residual penalties either disrupt cooperation or impede adjustment, a Predictor of Base-policy Completion (PBC) is constructed to estimate completion probability from observations and adaptively modulate residual L2 regularization, preserving priors in reliable states while relaxing constraints for recovery. Second, because critical contact and constraint-violation transitions are scarce in long-horizon trajectories, a prioritized experience replay (PER) scheme, Soft-Stage PER, is designed to modulate temporal-difference error with task-stage indicators and normalized closed-chain constraint diagnostics, prioritizing cooperative-correction samples and improving fine-tuning efficiency. Simulation and real-robot experiments demonstrate that, using multiview images, proprioception, and sparse binary rewards, the proposed framework substantially improves success rates, training stability, coordination consistency, and multistage execution efficiency. Project page and supplementary materials are available at https://le1a1le.github.io/bimanual-residual-rl/.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.42007",
+   "title": "CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation",
+   "published": "2026-12-29",
+   "topics": [
+    "manipulation",
+    "navigation"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://nju3dv-humanoidgroup.github.io/CLARiM"
+   ],
+   "comment": "11 pages, 9 figures, 2 tables. Wenhui Hu and Duoyao Xu contributed equally. Corresponding authors are Xiaoxiao Long and Zihao Zhang. Project page: https://nju3dv-humanoidgroup.github.io/CLARiM",
+   "authors": [
+    "Wenhui Hu",
+    "Duoyao Xu",
+    "Xinhao Jiang",
+    "Chenyue Zhou",
+    "Zhijie Yan",
+    "Xiyu Wang",
+    "Zhiyuan Liu",
+    "Qiu Shen",
+    "Xiaoxiao Long",
+    "Zihao Zhang"
+   ],
+   "abstract": "Real-world environments are often densely cluttered and subject to frequent changes due to human activity. A central challenge in mobile manipulation is instance-level spatial reasoning, which requires identifying the intended target among visually similar objects based on complex spatial relations expressed in natural language instructions. Existing methods often struggle to accurately localize targets due to incomplete visual observations, limited spatial reasoning capabilities, and inadequate verification and error correction mechanisms. We present CLARiM, a mobile manipulation system that integrates spatial reasoning, active perception, and closed-loop feedback. A spatial reasoning agent parses instructions to infer spatial relations among objects. We propose a task-driven next-best-view planner that constructs a joint region of interest (ROI) from the point clouds of candidate targets and reference objects. A geometric heuristic based on point cloud projection selects the optimal view by jointly considering coverage, projected scale, and motion cost. The corresponding end-effector observation pose is derived from the selected viewing frustum without constructing a probabilistic field or estimating information gain along rays. To resolve ambiguity in ROI selection, we introduce a closed-loop feedback mechanism guided by a local scene graph. When spatial relation verification fails, the agent uses the updated graph and failure history to backtrack through its spatial reasoning, reconstruct the ROI, and replan the next view. Real-world experiments show that CLARiM achieves 88.30% grounding accuracy and 69.15% task success, outperforming DovSG by 36.17 and 27.66 percentage points, respectively. The largest improvement in task success occurs under incomplete initial views and ambiguous ROI selection, rising from 28.95% to 63.16%.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.41960",
+   "title": "Don't Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents",
+   "published": "2026-12-29",
+   "topics": [
+    "vla"
+   ],
+   "venue": null,
+   "code": [
+    "https://github.com/liuforge/dont-wait-for-the-brain"
+   ],
+   "project": [],
+   "comment": "8 pages, 5 figures, plus a 2-page appendix. Code: https://github.com/liuforge/dont-wait-for-the-brain",
+   "authors": [
+    "Junyan Liu",
+    "Cheng Peng",
+    "Song Hu",
+    "Kun Zou",
+    "Peijie Huang",
+    "Bowen Zhang",
+    "Xiaojiang Peng",
+    "Ah Chung Tsoi"
+   ],
+   "abstract": "Hierarchical robot agents pair a slow vision-language planner with a fast vision-language-action (VLA) policy. If the robot waits for each plan, planner latency multiplies completion time; if it plans ahead, cached plans carry stale coordinates and lookahead the planner does not yet know. We present a scheduler that needs no retraining of planner or VLA and requests plans before they are needed, chooses how far ahead to plan from the planner's lookahead accuracy, the remaining time and the latency, and re-grounds cached subgoals on the current image at adoption. A strong alternative is to select a fixed rule for each deployment condition on validation. In closed-loop simulation on a manipulation benchmark with injected latency, our scheduler matches such a selector with real planners without the per-condition search (the selector is up to 6 points better with a synthetic planner); when latency or deadline change after selection, the frozen selected rule falls behind in 15 of 18 transfers, by up to 38 points after a latency change and 12 after a deadline change, while the scheduler adapts at run time. With learned planner, grounder and completion detector and measured computation, the gain persists for a 17.6 s reasoning planner (on-time success 2.9% to 9.7%); no statistically significant improvement was observed with the 1.4 s local planner. Absolute success with fully learned components remains low.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.41799",
+   "title": "FieldDrive: Field-Guided One-Step Trajectory Generation and Reward Optimization for Autonomous Driving",
+   "published": "2026-12-29",
+   "topics": [],
+   "venue": "ICLR 2027",
+   "code": [],
+   "project": [],
+   "comment": "This paper has been accepted at ICLR 2027",
+   "authors": [
+    "Yiming Hu",
+    "Xueyi Liu",
+    "Junli Wang",
+    "Yiqing Zhang",
+    "Zichong Gu",
+    "Wei Du",
+    "Xun Yang",
+    "Dong Pan",
+    "Ningyu Che",
+    "Jie Ling",
+    "Qiankun Yu",
+    "Qichao Zhang"
+   ],
+   "abstract": "Generative models have been introduced as trajectory decoders for autonomous driving to model the conditional multimodal distribution of reasonable driving behaviors in complex traffic scenes. However, existing generative decoders typically rely on multiple denoising or flow-integration steps, resulting in high inference overhead. Meanwhile, existing reinforcement learning methods are mainly designed around multi-step generation chains and are structurally mismatched with one-step generators. Combining one-step multimodal trajectory decoding with the optimization capability of reinforcement learning remains a central challenge in generative autonomous driving planning. To address this challenge, we propose FieldDrive, a Drift-based one-step trajectory decoder with a corresponding reinforcement learning method. We cluster a trajectory vocabulary and select high-scoring trajectories to construct a feasible trajectory distribution, which guides the generated trajectory distribution by the Drift Field Vector. We train a critic network to provide a Reward Field Vector that directs the model toward high-reward regions. Theoretically, we show that the Drift Field Vector and Reward Field Vector share a common origin: both arise as optimization directions of distributional energy function. Through a two-stage training paradigm, the model explores different distributions of reasonable trajectories and progressively converges to high-reward regions through reinforcement learning, while enabling efficient decoding with a single forward pass at inference time. Experiments on NAVSIM v1 and v2 demonstrate that FieldDrive enables efficient and high-quality trajectory decoding.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.41753",
+   "title": "EEAfford: A Benchmark for Multi-End-Effector 3D Affordance Grounding",
+   "published": "2026-12-29",
+   "topics": [
+    "manipulation",
+    "datasets"
+   ],
+   "venue": "AAAI 2027",
+   "code": [
+    "https://github.com/N6isy/EEAfford"
+   ],
+   "project": [],
+   "comment": "Accepted to AAAI 2027. 9 pages, 5 figures. Code and dataset: https://github.com/N6isy/EEAfford",
+   "authors": [
+    "Zeqi Liu",
+    "Rongjiang Zhu",
+    "Junyu Chen",
+    "Shuo Yang",
+    "Xinxiao Wu"
+   ],
+   "abstract": "Existing methods for 3D affordance grounding typically assume a fixed end-effector and predict only a single object region relevant to a specific task. However, in real-world robotic manipulation scenarios, different end-effectors may need to interact with different regions of the same object, and for certain end-effectors, there may be no valid manipulation targets for a given task. Existing benchmarks typically provide only a single target region for each object-task pair, failing to support the joint evaluation of multiple candidate end-effectors for practical applications. In this paper, we propose a new task, multi-end-effector 3D affordance grounding, which requires predicting a point-level affordance mask and a feasibility score for each candidate end-effector. To address this task, we construct the End-Effector Affordance Benchmark (EEAfford), containing four common end-effector types, 1,558 objects, five manipulation tasks, and 24,928 aligned object-task-end-effector records. Of these, 6,816 are feasible records with valid target regions, whereas 18,112 are infeasible records with empty target masks. We provide a compact reference model, EECF-Net, built upon PointNeXt, and evaluate the impact of key design choices through controlled variants. Experimental results demonstrate the importance of modeling both \"where each end-effector can act\" and \"whether a valid target exists\" for multi-end-effector robotic manipulation.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.41628",
+   "title": "Khronos-2: Lifelong Spatio-Temporal Metric-Semantic SLAM with Bounded Memory",
+   "published": "2026-12-29",
+   "topics": [
+    "perception"
+   ],
+   "venue": "RSS 2024",
+   "code": [],
+   "project": [],
+   "comment": "29 pages, 22 figures, 6 tables. Journal extension of the RSS 2024 paper Khronos (arXiv:2402.13817)",
+   "authors": [
+    "Marcus Abate",
+    "Nathan Hughes",
+    "Yun Chang",
+    "Lukas Rosenberger Schmid",
+    "Luca Carlone"
+   ],
+   "abstract": "Robots in dynamic environments must maintain an up-to-date belief about the scene and its evolution over time. Keeping such a belief consistent is difficult due to moving entities, such as people, and to changes between visits. Our previous work introduced the Spatio-temporal Metric-semantic SLAM (SMS) problem and Khronos, a real-time system that unifies short-term dynamics and long-term changes. Khronos optimizes a dense history of the scene online from locally consistent fragments, so its map and optimization grow with the duration of operation. We present Khronos-2, a system for SMS whose map is bounded by the spatial extent of the scene rather than the duration of operation. To this end, we propose an approximate marginalization of the robot poses out of the deformation graph. For a translation-only model of the graph, we prove that this marginalization is exact and in closed form. We also prove that the coupling between control points decays exponentially with the time between their observations, so the graph can be built without forming the dense marginal. We develop a lifelong mapping module that registers revisits in the archived map, corrects drift in place without the robot trajectory, and fuses redundant geometry while preserving evidence of change. Our evaluation spans simulation and wheeled, legged, and handheld platforms with RGB-D and lidar sensors, indoors and outdoors. Khronos-2 matches or exceeds Khronos on nearly all metrics of our prior work, and reduces map size by 84.9% at accuracy matching the unfused map over nearly one hour of revisits.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.41525",
+   "title": "Back to State: Explicit Physical State World Models for Continuous Control",
+   "published": "2026-12-29",
+   "topics": [
+    "world-models"
+   ],
+   "venue": "ICLR 2027",
+   "code": [],
+   "project": [
+    "https://longyouyuan.github.io/back-to-state/"
+   ],
+   "comment": "Accepted at ICLR 2027. Project page: https://longyouyuan.github.io/back-to-state/",
+   "authors": [
+    "Youyuan Long",
+    "Gökhan Solak",
+    "Heng Zhang",
+    "Arash Ajoudani"
+   ],
+   "abstract": "Temporal difference learning for model predictive control (TD-MPC) and its recent variants achieve strong continuous control performance by learning task-oriented latent dynamics and performing short-horizon planning entirely in latent space. For state-based control, however, this removes the physical semantics from imagined trajectories and makes physical state predictions unavailable for deployment-time objectives. Prior work has attempted to recover explicit state predictions from latent world models, but reconstruction-based approaches can suffer substantial performance degradation on challenging high-dimensional continuous control tasks. In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation capacity. We further align value learning with MPC through MPC-based Bellman targets and introduce reanalysis via Bellman target bounds to refresh stale planner targets selectively. Beyond the training objective, we study three capabilities enabled by explicit state predictions: zero-shot transfer across tasks with shared dynamics, deployment-time state constraints, and analytic reward evaluation during training. Experiments on challenging continuous control tasks show that S-TD-MPC matches the performance of state-of-the-art methods in the TD-MPC family, achieving an average return 2.2% higher than the strongest baseline, while enabling these constraint-aware and transferable control capabilities.",
+   "fetched": "2026-12-29"
+  },
+  {
    "id": "2612.41448",
    "title": "Motion World Models for Robot Control",
    "published": "2026-12-25",
