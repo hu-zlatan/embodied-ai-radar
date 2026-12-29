@@ -228,7 +228,7 @@
   {
    "id": "2612.37610",
    "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
-   "upvotes": 31,
+   "upvotes": 32,
    "hf_date": "2026-12-28",
    "published": "2026-12-23",
    "topics": [
@@ -354,31 +354,9 @@
    "ai_summary": "Embodied agent harnesses are essential runtime systems that connect foundation-model predictions to reliable robotic action, requiring closed-loop design across grounding, continuity, and experience gaps and evaluation that separates model from harness contributions."
   },
   {
-   "id": "2612.18693",
-   "title": "LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence",
-   "upvotes": 22,
-   "hf_date": "2026-12-15",
-   "published": "2026-12-14",
-   "topics": [
-    "navigation"
-   ],
-   "authors": [
-    "Youngbeom Yoo",
-    "Seoung Wug Oh",
-    "Seon Joo Kim"
-   ],
-   "organization": null,
-   "github": "https://github.com/YoungbeomYoo/LiveSpace",
-   "project": "https://youngbeomyoo.github.io/LiveSpace/",
-   "arxiv_code": [],
-   "comment": "Project page: https://youngbeomyoo.github.io/LiveSpace/",
-   "abstract": "Wearable assistants and embodied robots must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each query is impractical, while uniform frame sampling may miss relevant observations. Moreover, retrieving visual evidence alone may not provide the persistent spatial information needed to reason across time and changing viewpoints. We present LiveSpace, a training-free framework that combines online spatial memory construction with query-aware reasoning. As video arrives, LiveSpace uses monocular geometry and object detection to incrementally build a spatial memory of persistent 3D object instances, their spatial histories, and camera trajectories, alongside a temporal index of scene observations. At query time, a plan-retrieve-answer procedure identifies the evidence required by each question, retrieves relevant temporal windows and spatial memory readouts, and assembles them into a compact context for a frozen MLLM under a bounded answering-input budget. Experiments on UCS-Bench and OVO-S-Bench show that LiveSpace improves accuracy over uniform frame sampling with the same frozen MLLM, while supporting online memory construction at the incoming stream rate and low-latency responses. Further analyses show that temporal evidence retrieval and persistent spatial memory provide complementary benefits for spatial reasoning.",
-   "ai_summary": "LiveSpace is a training-free framework that incrementally builds online spatial memory from continuous video and uses query-aware plan-retrieve-answer with a frozen MLLM to answer spatial questions accurately and with low latency."
-  },
-  {
    "id": "2612.45387",
    "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
-   "upvotes": 21,
+   "upvotes": 26,
    "hf_date": "2026-12-29",
    "published": "2026-12-29",
    "topics": [
@@ -400,6 +378,28 @@
    "comment": "ICLR 2027. Project page: https://look-ahead-together.github.io",
    "abstract": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
    "ai_summary": "A multi-robot manipulation framework separates coordination from control using a shared predictive Brain that aligns with future multi-view 3D features and guides independently adapted single-robot Action Experts, achieving high success while preserving modularity."
+  },
+  {
+   "id": "2612.18693",
+   "title": "LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence",
+   "upvotes": 22,
+   "hf_date": "2026-12-15",
+   "published": "2026-12-14",
+   "topics": [
+    "navigation"
+   ],
+   "authors": [
+    "Youngbeom Yoo",
+    "Seoung Wug Oh",
+    "Seon Joo Kim"
+   ],
+   "organization": null,
+   "github": "https://github.com/YoungbeomYoo/LiveSpace",
+   "project": "https://youngbeomyoo.github.io/LiveSpace/",
+   "arxiv_code": [],
+   "comment": "Project page: https://youngbeomyoo.github.io/LiveSpace/",
+   "abstract": "Wearable assistants and embodied robots must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each query is impractical, while uniform frame sampling may miss relevant observations. Moreover, retrieving visual evidence alone may not provide the persistent spatial information needed to reason across time and changing viewpoints. We present LiveSpace, a training-free framework that combines online spatial memory construction with query-aware reasoning. As video arrives, LiveSpace uses monocular geometry and object detection to incrementally build a spatial memory of persistent 3D object instances, their spatial histories, and camera trajectories, alongside a temporal index of scene observations. At query time, a plan-retrieve-answer procedure identifies the evidence required by each question, retrieves relevant temporal windows and spatial memory readouts, and assembles them into a compact context for a frozen MLLM under a bounded answering-input budget. Experiments on UCS-Bench and OVO-S-Bench show that LiveSpace improves accuracy over uniform frame sampling with the same frozen MLLM, while supporting online memory construction at the incoming stream rate and low-latency responses. Further analyses show that temporal evidence retrieval and persistent spatial memory provide complementary benefits for spatial reasoning.",
+   "ai_summary": "LiveSpace is a training-free framework that incrementally builds online spatial memory from continuous video and uses query-aware plan-retrieve-answer with a frozen MLLM to answer spatial questions accurately and with low latency."
   },
   {
    "id": "2612.23105",
@@ -1109,28 +1109,31 @@
    "ai_summary": null
   },
   {
-   "id": "2612.17766",
-   "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+   "id": "2612.44265",
+   "title": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
    "upvotes": 6,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-14",
+   "hf_date": "2026-12-29",
+   "published": "2026-12-29",
    "topics": [
-    "learning"
+    "manipulation",
+    "locomotion",
+    "world-models"
    ],
    "authors": [
-    "Zeeshan Khan",
-    "Javier Alejandro Lopetegui Gonzalez",
-    "Paul Pacaud",
-    "Shizhe Chen",
-    "Cordelia Schmid"
+    "Jiakun Zheng",
+    "Zehao Yu",
+    "Feng Jian",
+    "Jiyuan Shi",
+    "Chenjia Bai",
+    "Xuelong Li"
    ],
-   "organization": "Institut National de Recherche en Informatique et en Automatique",
-   "github": "https://github.com/zeeshank95/PACE-GRPO",
-   "project": "https://zeeshank95.github.io/pacegrpo/",
+   "organization": "Gamma Robotics",
+   "github": "https://github.com/Gamma-Robot/Gamma-Zero",
+   "project": "https://gamma0-robotics.github.io/",
    "arxiv_code": [],
-   "comment": "19 pages including the appendix. Project page: https://zeeshank95.github.io/pacegrpo/",
-   "abstract": "Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Action perturbations for Concentrated Exploration), a GRPO-based framework that structures exploration along three dimensions. Output-space perturbation injects noise into the final action output while keeping denoising deterministic. Temporally coherent perturbation applies one action offset to all the actions of a chunk and carries it over to the following chunks. Windowed exploration confines perturbations to a short interval within each episode. We evaluate PACE-GRPO with both a world action model and a vision-language-action model. It outperforms state-of-the-art methods across three simulation benchmarks (RoboCasa, LIBERO-Plus, and DexSuite) and on a real robot, with evaluations spanning grippers and dexterous hands. Ablations show contributions from each exploration component. Compared with prior RL methods, PACE-GRPO achieves larger gains over imitation learning baselines.",
-   "ai_summary": null
+   "comment": "Tech report, 21 pages",
+   "abstract": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. γ_0 operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train γ_0 on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ_0 across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ_0 outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.",
+   "ai_summary": "A coarse-to-fine world-action model coordinates humanoid whole-body locomotion and object manipulation by predicting egocentric video and interaction trajectories, generating whole-body motion, and translating it into low-level motor commands."
   }
  ],
  "curated_link_updates": [
