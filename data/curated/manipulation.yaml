@@ -138,7 +138,7 @@
   project: https://hexafuture.ai/home/
   code: https://github.com/HexaFuture/HexaShell
   added: 2026-10-19
-  rating: 1
+  rating: 2
   topics: [vla]
   tags: [real, bimanual, vlm-agent, code-as-policy]
   takeaway_en: A coding agent drives a bimanual robot through one command line; after each failure it reads the logs and writes or fixes small reusable tool programs.
@@ -2910,3 +2910,29 @@
   tags: [robot-use, dexterous-hand, bimanual, benchmark, harness, real]
   takeaway_en: 'Real-world bimanual five-fingered RUA benchmark (33 tasks, 4,305 human-scored trials): top model hits 45.2% (weakest 4.8%), solving 22/33 once but only 5/33 across all 10 runs; high reasoning latency lowers success.'
   takeaway_zh: '面向前沿大模型的真机双五指灵巧手评测基准 WEDex（33 任务、4,305 次人工评分试验）：最佳模型成功率 45.2%（最弱 4.8%），仅 5 项实现 10/10 稳定复现；并量化标定、手势库与过度思考延迟对真机操作的影响。'
+
+- title: 'LeanRetarget: Are We Overcomplicating Physics-Based Dexterous Retargeting?'
+  type: paper
+  arxiv: '2612.40583'
+  year: 2026
+  org: UC Berkeley, Tsinghua, Stanford
+  code: https://github.com/lean-retarget/lean-retarget
+  project: https://lean-retarget.github.io/
+  rating: 2
+  added: 2026-12-29
+  topics: [manipulation, learning]
+  tags: [dexterous-hand, retargeting, reinforcement-learning, human-demos, contact-rich]
+  takeaway_en: 'Replaces complex physics-retargeting curricula and contact rewards with kinematic and actuator-aware action references before RL; hits 100% success across 50 DexRetargetBench sequences at 10x faster training.'
+  takeaway_zh: '摒弃复杂动力学课程与接触奖励设计，仅靠运动学与执行器感知动作参考优化 RL 起点：在 DexRetargetBench 50 段高难人手交互序列上实现 100% 成功率，训练速度提升 10 倍。'
+
+- title: 'DexWAR: Reliable Dexterous Manipulation via World Model-Guided Action Refinement'
+  type: paper
+  arxiv: '2612.41909'
+  year: 2026
+  org: Beihang University, LinkerBot
+  rating: 1
+  added: 2026-12-29
+  topics: [manipulation, world-models]
+  tags: [dexterous-hand, world-model, torque, test-time-optimization, contact-rich]
+  takeaway_en: 'Torque-augmented world model predicts visual features and load torques to refine VLA dexterous actions via frozen-weight inference gradients: 65.42% on DexSuite and 41.5% (+14.5pp) on real industrial assembly.'
+  takeaway_zh: '力矩增强世界模型联合预测视觉特征与接触力矩，并结合失败感知采样评分器在推理期反向传播精炼 VLA 动作：DexSuite 均达 65.42%，真机工业装配成功率 41.5%（较基线 +14.5pp）。'

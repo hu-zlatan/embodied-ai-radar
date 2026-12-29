@@ -2,7 +2,7 @@
 
 _足式运动、人形全身控制与跑酷。_
 
-共 237 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/locomotion.yaml`](../data/curated/locomotion.yaml) 生成，请勿直接编辑。
+共 239 条。⭐⭐⭐ 必读（每个主题仅一篇）· ⭐⭐ 强烈推荐 · ⭐ 推荐。由 [`data/curated/locomotion.yaml`](../data/curated/locomotion.yaml) 生成，请勿直接编辑。
 
 [返回 README](../README.zh-CN.md) · [在网站上查看](https://embodied-ai-radar.com/topics/locomotion.html) · [English](locomotion.md)
 
@@ -10,6 +10,7 @@ _足式运动、人形全身控制与跑酷。_
 
 - ⭐⭐⭐ **[Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning](https://arxiv.org/abs/2109.11978)** (2021) — 数千个 GPU 并行环境几分钟就能训练出四足行走策略；legged_gym 成为标准入门框架。 · [代码](https://github.com/leggedrobotics/legged_gym)
 - ⭐⭐ **[Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots](https://arxiv.org/abs/2612.35514)** (2026) — 智能体从零编写 50 Hz 人形全身运动程序并经物理验证与 HERO-S 世界系跟踪：单会话解 98.4%（1,856 场景，8 并发 100%），编译为零 LLM 的 SIMON-Gen（SIMPLE 89/90），真机 G1 达 88.3%（53/60）。 · [项目页](https://simon-agentic-humanoid.github.io/)
+- ⭐⭐ **[GRAIL: Generating Humanoid Loco-Manipulation from World Models](https://arxiv.org/abs/2606.05160)** (2026) — CoRL 2026 Oral。全虚拟的人形移动操作数据管线：把视频世界模型落到 3D 资产与可仿真场景中，无需遥操作或搭建实体环境。 · [代码](https://github.com/NVlabs/GRAIL) · [项目页](https://research.nvidia.com/labs/dair/grail/)
 - ⭐⭐ **[HomeBody: A Humanoid That Explores, Remembers, and Acts on Its Own](https://arxiv.org/abs/2612.36163)** (2026) — 开源 Unitree G1 人形平台，融合自主室内探索、LiDAR-SLAM 场景重建与通用 VLM 编排，免额外策略训练即可调度 5 类移动操作技能执行开放式任务。 · [代码](https://github.com/Stanford-TML/homebody) · [项目页](https://tml.stanford.edu/homebody/)
 - ⭐⭐ **[Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control](https://arxiv.org/abs/2611.29897)** (2026) — 基于 Mamba 的根-体扩散运动生成：可恢复循环状态与持久内容记忆把压缩运动历史转为局部注意力可访问的内容槽，支持长程可控生成。报告 HiPHI 上最长 39.52 秒 rollout 的精确末端控制，优化后中位延迟 1685→276 ms（6.14 倍）；G1 真机实现文本引导动作组合与键鼠交互移动。 · [代码](https://github.com/AIGeeksGroup/MotionMamba2.0) · [项目页](https://aigeeksgroup.github.io/MotionMamba2.0)
 - ⭐⭐ **[Perceptive Humanoid Motion from Simulation](https://arxiv.org/abs/2611.06908)** (2026) — HALO 在上千个程序化生成的家庭场景中合成视觉-语言-动作数据来训练人形技能，数据量随算力增长。报告零微调迁移：六个未建图真实环境的 360 次试验成功率 91%。 · [代码](https://github.com/apple-aiml-research/ml-halo) · [项目页](https://apple-aiml-research.github.io/ml-halo/)
@@ -18,11 +19,12 @@ _足式运动、人形全身控制与跑酷。_
 - ⭐⭐ **[Real-World Humanoid Locomotion with Reinforcement Learning](https://arxiv.org/abs/2303.03381)** (2023) — 在仿真中训练的因果 Transformer 策略零样本驱动全尺寸人形机器人在户外行走。
 - ⭐⭐ **[DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills](https://arxiv.org/abs/1804.02717)** (2018) — 证明强化学习能模仿包括空翻在内的大量动作片段并保持鲁棒，是后续人形动作模仿工作的基本范式。 · [代码](https://github.com/xbpeng/DeepMimic)
 - ⭐ **[CMP: Robust Whole-Body Tracking for Loco-Manipulation via Competence Manifold Projection](https://arxiv.org/abs/2604.07457)** (2026) — CoRL 2026 Spotlight。提升足式移动操作臂全身末端跟踪对分布外输入（传感器噪声、不可行指令）的鲁棒性：用逐帧安全方案把无限时域安全约束转化为计算高效的单步流形约束。 · [项目页](https://shepherd1226.github.io/CMP)
-- ⭐ **[GRAIL: Generating Humanoid Loco-Manipulation from World Models](https://arxiv.org/abs/2606.05160)** (2026) — CoRL 2026 Oral。全虚拟的人形移动操作数据管线：把视频世界模型落到 3D 资产与可仿真场景中，无需遥操作或搭建实体环境。 · [代码](https://github.com/NVlabs/GRAIL) · [项目页](https://research.nvidia.com/labs/dair/grail/)
 - ⭐ **[LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247)** (2026) — 一个策略、一个训练阶段同时学步态、导航与注视，不用人类动作参考、教师策略或预训练模块：用稠密稳定通道与稀疏导航通道各自带评论家分离时间尺度，导航只给目标奖励、不规定路径，注视作为动作的一部分由事后自监督先验引导（奖励看向机器人随后走到的地方），深度帧重投影为随头部移动保持对齐的机器人中心高度图。仿真中障碍/迷宫地形到达 80.9% 目标（同奖励共享时间尺度至多 20.2%），真机可上楼梯、绕障并到达 20 米外目标。
 - ⭐ **[Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis](https://arxiv.org/abs/2612.31359)** (2026) — CMU 提出无需参考动作模仿的人形移动操作 RL 框架 ResetBot：用编码智能体合成有力中间重置状态并结合冻结 BFM 跟踪器，五项任务训练成功率均超 97%，并完成真机人形 Sim-to-Real 验证。
 - ⭐ **[SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control](https://arxiv.org/abs/2612.09664)** (2026) — 许多移动操作任务只依赖六个语义关键点（双手、骨盆、躯干朝向、双脚）沿可行 3D 曲线运动并保持五指接触。SParseToBody 用一个智能体在领域语言里规划关键点曲线，编译成四类异构人形的 C² 李群轨迹，平衡交给冻结的 50 Hz 稀疏全身控制器，去掉手臂/腿部 IK；MuJoCo 4.0 中 22 个任务、四个机器人 52/52 成功，双人形交接与最多 12 台协同均无摔倒。 · [项目页](https://chongyang-99.github.io/SparseToBody/)
+- ⭐ **[SteerWBC: Precise and Steerable Whole-Body Control for Humanoids](https://arxiv.org/abs/2612.40660)** (2026) — 单一掩码 Transformer 强化学习全身控制器支持按需跟踪 6 关键点任意 8 种组合并抑制全局漂移：在 1,383 段未见运动中腕部误差仅 7.0–7.2 mm（较基线低约 3×/7×），已于 Unitree G1 真机验证。 · [代码](https://github.com/zhangjingze21/SteerWBC) · [项目页](https://steerwbc.github.io/)
 - ⭐ **[SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model](https://arxiv.org/abs/2610.28480)** (2026) — SuperMimic 不再蒸馏逐动作专家或用大算力硬训单一 RL 策略，而是把人形机器人动作跟踪策略与一个从仿真日志拟合的、共享动力学的可微世界模型联合训练（CoRL 2026 口头报告）。 · [项目页](https://supermimic.github.io)
+- ⭐ **[Swinging Like Tarzan: Learning Coordinated Continuous Bar-Skipping Brachiation for Humanoids](https://arxiv.org/abs/2612.41686)** (2026) — 相位选择模仿、本体感受蒸馏与解耦失手检测实现首个连续人形跃杆摆荡与自主重抓：真机 20/20 次完成连续 7 杆（单次跨距 0.7 m）、首次抓杆成功率 92.1%（129/140）、11/11 次失手全部恢复。
 - ⭐ **[WBC-Agent: Scaling Self-Improving Agents for Humanoid Whole-Body Control](https://arxiv.org/abs/2612.32725)** (2026) — 四智能体协作自进化人形全身控制框架：经 1,300 余智能体小时积累约 200 项单项与长程技能，提出 100 任务评测基准 WBC-Bench，并在 Unitree G1 真机验证感知驱动的钻杆递物等多阶段任务。 · [项目页](https://wbc-agent.github.io/)
 - ⭐ **[YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations](https://arxiv.org/abs/2612.41243)** (2026) — 接触中心人形全身技能学习框架 YanLing：以机器人-移动表面接触统一灵巧重定向与物体条件控制，GRAB 47 类物体回放 84.5%（153/181），400 布局自由基座生成效率提升 6.5 倍，偏移 4 cm 达 98.0%（对比 21.6%）并部署 Unitree G1。 · [代码](https://github.com/ForgeAI-Robotics/YanLing) · [项目页](https://forgeai-robotics.github.io/YanLing/)
 - ⭐ **[ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills](https://arxiv.org/abs/2502.01143)** (2025) — 从真实轨迹学习残差"增量动作"模型来修正仿真物理，实现敏捷的人形运动技能。 · [代码](https://github.com/LeCAR-Lab/ASAP)

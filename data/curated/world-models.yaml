@@ -2644,3 +2644,43 @@
   tags: [wam, 4d-occupancy, multi-view, 3d, fast-inference, robotwin]
   takeaway_en: '3D-native WAM predicting 2 cm metric 4D semantic occupancy from multi-view RGB alone (0.8B policy + 0.2B 4D DiT): hits 98.65% LIBERO, 82.51% on 10,030 LIBERO-Plus OOD trials, and 92.8%/92.3% on RoboTwin 2.0.'
   takeaway_zh: '摆脱像素视频重建的 3D 原生世界动作模型（0.8B 策略 + 0.2B 4D DiT）：仅凭标定多视角 RGB 构建 2 cm 4D 语义占据场并单次前向控臂，LIBERO 达 98.65%、LIBERO-Plus 10,030 场景 82.51%，RoboTwin 2.0 清洁/随机 92.8%/92.3%。'
+
+- title: 'DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models'
+  type: paper
+  arxiv: '2612.39173'
+  year: 2026
+  org: SJTU, Ant Group
+  code: https://github.com/robbyant-research/DreamTamer
+  project: https://robbyant-research.github.io/DreamTamer-projpage/
+  rating: 2
+  added: 2026-12-29
+  topics: [world-models, learning]
+  tags: [world-model, post-training, reinforcement-learning, action-conditioned, reliability]
+  takeaway_en: 'RL post-training targeting outcome-determining early denoising steps with motion-aware rewards cuts ACWM seed variance across Ctrl-World/DreamDojo/Genie Envisioner and lifts RoboArena recall from 72.7% to 90.6%.'
+  takeaway_zh: '发现动作条件世界模型随机种子方差源于早期去噪步，结合运动奖励开展定向 RL 后训练，在 Ctrl-World/DreamDojo 等显著降方差，RoboArena 真机成功召回率由 72.7% 升至 90.6%。'
+
+- title: '3DProgramWorld: Learning Programmatic World Models for Dense 3D Dynamics'
+  type: paper
+  arxiv: '2612.41623'
+  year: 2026
+  org: Huawei Noah's Ark Lab, Queen's University
+  rating: 1
+  added: 2026-12-29
+  topics: [world-models, perception]
+  tags: [programmatic-world-model, 3d-dynamics, point-tracking, sample-efficient, cpu]
+  takeaway_en: 'First programmatic world model for dense action-conditioned 3D point dynamics: LLM-synthesized executable programs run on CPU, beating 2M-traj PointWorld on BEHAVIOR-1K and 27k-ep UNITAS on RoboTwin with ~1,900 eps.'
+  takeaway_zh: '首个面向稠密 3D 动作条件点云动力学的可编程世界模型：由大模型编写并迭代可执行程序，纯 CPU 运行即可在 BEHAVIOR-1K 超越 200 万轨迹的 PointWorld，在 RoboTwin 仅用约 1,900 回合击败 UNITAS。'
+
+- title: 'TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models'
+  type: paper
+  arxiv: '2612.35525'
+  year: 2026
+  org: Nanjing University, Zhejiang University, Ant Group
+  code: https://github.com/robbyant-research/TRACER
+  project: https://robbyant-research.github.io/TRACER/
+  rating: 1
+  added: 2026-12-29
+  topics: [world-models, control]
+  tags: [world-model, quantization, kv-cache, inference-efficiency, causal-diffusion]
+  takeaway_en: 'Causal-attention-sensitivity KV-cache low-rank calibration suppresses cross-chunk error drift in quantized causal world models; under W4A8, cuts end-to-end latency up to 30.7% and peak memory by 59.0% vs BF16.'
+  takeaway_zh: '针对量化因果世界模型 KV-cache 跨块误差累积，按未来块注意力敏感度分配低秩校准预算：在 W4A8 量化下端到端延迟最高降低 30.7%、峰值显存较 BF16 缩减 59.0%。'
