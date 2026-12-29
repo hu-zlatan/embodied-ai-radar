@@ -2,6 +2,85 @@
  "updated": "2026-12-29",
  "papers": [
   {
+   "id": "2612.45387",
+   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+   "published": "2026-12-29",
+   "topics": [
+    "manipulation"
+   ],
+   "venue": "ICLR 2027",
+   "code": [],
+   "project": [
+    "https://look-ahead-together.github.io"
+   ],
+   "comment": "ICLR 2027. Project page: https://look-ahead-together.github.io",
+   "authors": [
+    "Yu-Yang Sheng",
+    "Chang-Hsun Wu",
+    "Kuei-Chun Wang",
+    "Hung-Kai Chung",
+    "Sheng-Yu Huang",
+    "Chi-Pin Huang",
+    "Yu-Chiang Frank Wang"
+   ],
+   "abstract": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.45358",
+   "title": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
+   "published": "2026-12-29",
+   "topics": [
+    "locomotion",
+    "learning"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://mimicduo.github.io"
+   ],
+   "comment": "Project website: https://mimicduo.github.io",
+   "authors": [
+    "Yufei Jia",
+    "Zhanxiang Cao",
+    "Simiao Wang",
+    "Zifan Wang",
+    "Meng Li",
+    "Heng Zhang",
+    "Hanqing Cui",
+    "Yue Gao",
+    "Mingrui Yu"
+   ],
+   "abstract": "Training one whole-body humanoid tracking policy on a hundred thousand motions involves two time scales: pose error is local and correctable as it appears, while falls often stem from yaw or gait-phase drift begun seconds earlier. Short-window differentiable simulation gives accurate gradients but cannot see such drift, so existing methods screen the library with a learned world model. Finding drift needs only full-clip forward rollouts, and correcting it only short-window gradients: the state the policy reaches, not the gradient, should cross the long horizon. The simulator must sweep the library repeatedly and backpropagate through short windows in little memory, on the same dynamics, so algorithm and engine must be co-designed. We present MimicDuo, which co-designs policy optimization with MotrixGrad, a differentiable solver for a fixed rigid-body topology, and trains on two horizons in one physics simulation without a world model. On a single RTX 5090, evaluated in independent MuJoCo-Warp with self-collision forces on all 129,514 BONES-SEED motions, MimicDuo at 85 seconds surpasses the fastest world-model baseline at equal time in return, failures, global error, and self-contact. After about 15 minutes, all three seeds reach zero failures, with 30% lower global error and the highest zero-shot return on an unseen library.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.45239",
+   "title": "OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents",
+   "published": "2026-12-29",
+   "topics": [],
+   "venue": null,
+   "code": [
+    "https://github.com/boss-server-ops/OmniRUA"
+   ],
+   "project": [
+    "https://boss-server-ops.github.io/OmniRUA-Page/",
+    "https://huggingface.co/heart666888/OmniRUA-27B"
+   ],
+   "comment": "17 pages (8 pages main text + references and appendix), 4 main figures. Project page: https://boss-server-ops.github.io/OmniRUA-Page/ | Code: https://github.com/boss-server-ops/OmniRUA | Models: https",
+   "authors": [
+    "Yixiang Zhu",
+    "Chenxi Xu",
+    "Jiangtao Xu",
+    "Yonghan Jiang",
+    "Ruilong Wu",
+    "Yusong Hu",
+    "Xinyu Chen"
+   ],
+   "abstract": "Multimodal foundation models still operate in a stop-and-wait, half-duplex cycle, staying blind and deaf between requests. Chaining separate speech, vision, and planning models fragments shared context and compounds noisy transcription errors, whereas running every layer on every frame is too slow and grows key-value (KV) caches linearly. Unifying continuous monitoring, native speech interruption, and bounded memory inside one model causes three failures: unstable speech training from mismatched modality scales, incomplete KV caches when early exit skips upper layers, and falsely claiming unspoken words were said. We introduce OmniRUA, a unified hybrid vision-language model combining a vocabulary-anchored speech bridge with token-gated adapters that preserve non-audio outputs, mid-depth early exit with asynchronous KV backfill, and O(1) tiered memory with interruption rollback. Across 12 unseen bilingual audio tests, OmniRUA-27B beats external ASR pipelines by +13.7 to +27.5 points on noisy 10 dB English commands with 100% Xiangqi recall and zero false stops. Asynchronous backfill speeds up 8K-token foreground prefill by 3.8-5.8x on B200, while single-GPU OmniRUA-9B monitors at 27-35 Hz on one RTX 5090, issues an arm-halt command in 57-85 ms, and reaches 86.7%-100.0% success (167/180 trials) across six live 1.0x tabletop tasks.",
+   "fetched": "2026-12-29"
+  },
+  {
    "id": "2612.45193",
    "title": "ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents",
    "published": "2026-12-29",
@@ -95,6 +174,55 @@
     "Beomjoon Kim"
    ],
    "abstract": "To work in human environments, humanoid robots must traverse scenes that constrain the whole body, such as ladders, hurdle courses, and windows. Since such traversal is hard to learn from a sparse task reward, tracking demonstrations with reinforcement learning has emerged as a promising alternative. However, demonstrations are scene-specific and costly, and policies trained on a few generalize poorly to unseen geometries. To address this, we propose Path and Contact for Traversal (PACT), which generates new reference motions for many training scenes from a few demonstrations. It builds on the intuition that motions in such scenes share which types of scene parts the hands and feet touch, in what order, and how the body moves near them. Given a scene with labeled parts, PACT first composes short demonstrated contact sequences and optimizes the contact locations. It then predicts the hand, foot, and root paths between contacts with a scene-conditioned direction field learned from the demonstrations. Lastly, whole-body inverse kinematics turns the contacts and paths into reference motions. Policies trained on these new references generalize to unseen scenes, including those requiring longer contact sequences than demonstrated. We validate our system by transferring the perceptive policies to a real Unitree G1.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.44926",
+   "title": "Kinvas: Grounding World Action Models with Kinematic Canvases",
+   "published": "2026-12-29",
+   "topics": [
+    "world-models"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://wrchen530.github.io/kinvas/"
+   ],
+   "comment": "Project page: https://wrchen530.github.io/kinvas/",
+   "authors": [
+    "Weirong Chen",
+    "Duncan Frost",
+    "Henry Howard-Jenkins",
+    "Stefan Popov",
+    "Oscar Mañas",
+    "Hauke Strasdat",
+    "Hanzhi Chen",
+    "Lingni Ma",
+    "Daniel Cremers",
+    "Jakob Julian Engel",
+    "Yawar Siddiqui"
+   ],
+   "abstract": "World action models (WAMs) predict future observations alongside the actions that induce them, yet they typically learn joint-to-pixel mappings purely from appearance without explicit 3D spatial grounding. A robot, however, already knows its own kinematics, and its camera parameters can be readily calibrated. We introduce Kinvas-WAM, which exploits this self-knowledge by rendering the robot's geometry and camera viewing rays into image space as a kinematic canvas, predicted jointly with future observations and actions. This canvas bridges action and observation spaces: predicting the wrist-camera canvas visually draws the action in pixels, while decoupling active robot motion from passive scene dynamics. We further introduce agent-centric foveation, dynamically cropping static views around the end-effector to concentrate visual attention on interaction regions. Across different benchmarks, Kinvas-WAM consistently improves over an RGB-only baseline, and is competitive with the state-of-the-art policies.",
+   "fetched": "2026-12-29"
+  },
+  {
+   "id": "2612.44872",
+   "title": "Discrete-Time Energy-Tank Gating for Variable-Stiffness and Variable-Inertia Admittance Control",
+   "published": "2026-12-29",
+   "topics": [
+    "control"
+   ],
+   "venue": null,
+   "code": [],
+   "project": [
+    "https://huggingface.co/spaces/shun1968/cobot-admittance-embodied"
+   ],
+   "comment": "9 pages, 4 figures, 7 tables. Code and interactive MuJoCo demo available at https://huggingface.co/spaces/shun1968/cobot-admittance-embodied",
+   "authors": [
+    "Zhiyi Cheng",
+    "Shun Cheng"
+   ],
+   "abstract": "Variable admittance control adjusts collaborative-robot compliance across free motion, contact, and hand-guiding, yet concurrent modulation of virtual stiffness $K_d(t)$ and inertia $M_d(t)$ with fixed-step execution introduces both parameter-variation power and numerical discretization energy. Building on continuous-time variable-admittance energy tanks and semi-implicit Euler (SIE) implementations, we derive an exact finite-$Δt$ discrete energy ledger for explicit-damping SIE admittance control with diagonal parameters. Stage (i) gates joint $K+M$ updates using only the pre-flow tank budget, paired with a post-projection convex-rescaling guard ($γ_k$) that enforces the realized budget in exact arithmetic, with an explicit float64 tolerance ($10^{-15}$ J) and rejection backstop. Stage (ii) harvests a fraction $β$ of the derived effective-damping matrix $B_{\\mathrm{eff},k+1}$, retaining an explicit nonnegative residual $R_k$ without asymptotic $\\mathcal{O}(Δt^2)$ approximations. The condition $B_{\\mathrm{eff},k+1}\\succ 0$ defines a per-axis passivity-certificate boundary; safety clamps operate outside the guaranteed pre-clamp internal port ($\\mathbf{F}_{\\mathrm{eff},k}\\mapsto\\tilde{\\mathbf{v}}_{k+1}$). In MuJoCo benchmarks evaluated at every tick, a stiffness-only tank ablation violates passivity by $0.0396$ J under joint $K+M$ modulation, whereas our controller reports $0.0000$ J at displayed precision and preserves $51.2$ mm RMS deflection versus $21.8$ mm for a high-damping comparison. Dedicated branch tests verify $γ_k$, pre-flow, clamp, and rejection paths. A sampling-period sweep brackets the $15.38$ ms certificate boundary, and 10-seed delay tests ($0\\text{--}6$ ms) confirm bounded outer-loop behavior. Guarantees apply only to the virtual internal port, not full robot dynamics or human safety.",
    "fetched": "2026-12-29"
   },
   {
