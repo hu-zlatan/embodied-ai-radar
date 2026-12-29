@@ -976,6 +976,32 @@
    "ai_summary": "Self-Shot enables a robot-use agent to build and refine its own in-context demonstrations from deployment experience, improving task progress without expert data, rewards, success signals, simulator state, or weight updates."
   },
   {
+   "id": "2612.45387",
+   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+   "upvotes": 7,
+   "hf_date": "2026-12-29",
+   "published": "2026-12-29",
+   "topics": [
+    "manipulation"
+   ],
+   "authors": [
+    "Yu-Yang Sheng",
+    "Chang-Hsun Wu",
+    "Kuei-Chun Wang",
+    "Hung-Kai Chung",
+    "Sheng-Yu Huang",
+    "Chi-Pin Huang",
+    "Yu-Chiang Frank Wang"
+   ],
+   "organization": "National Taiwan University",
+   "github": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
+   "project": "https://look-ahead-together.github.io/",
+   "arxiv_code": [],
+   "comment": "ICLR 2027. Project page: https://look-ahead-together.github.io",
+   "abstract": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
+   "ai_summary": "A multi-robot manipulation framework separates coordination from control using a shared predictive Brain that aligns with future multi-view 3D features and guides independently adapted single-robot Action Experts, achieving high success while preserving modularity."
+  },
+  {
    "id": "2612.30215",
    "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
    "upvotes": 7,
@@ -1059,6 +1085,30 @@
    "ai_summary": null
   },
   {
+   "id": "2612.27445",
+   "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
+   "upvotes": 6,
+   "hf_date": "2026-12-29",
+   "published": "2026-12-18",
+   "topics": [],
+   "authors": [
+    "Dwip Dalal",
+    "Chahit Jain",
+    "Aditya Potnis",
+    "Paul Pamichev",
+    "Yanlin Chen",
+    "Svetlana Lazebnik",
+    "Unnat Jain"
+   ],
+   "organization": "University of Illinois at Urbana-Champaign",
+   "github": "https://github.com/dwipddalal/ContrastFlow",
+   "project": "https://contrastflow.github.io/",
+   "arxiv_code": [],
+   "comment": "Code: github.com/dwipddalal/ContrastFlow",
+   "abstract": "Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. We make an interesting observation: such a policy already localizes the action-relevant visual regions in its text-to-vision attention, yet the generated actions remain under-conditioned on those regions. To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary models. ContrastFlow masks the attended visual tokens to obtain a negative reference from the policy itself, and amplifies the contrast between the velocity predictions with and without those tokens during flow integration. We show that ContrastFlow substantially improves the vision-language-action model π_{0.5} and the world action model Cosmos3 on the out-of-distribution tests of LIBERO-PRO and the 120 tasks of RoboLab in simulation. In real-world evaluations across four fine-grained manipulation tasks, our method improves the performance of five models (π_{0.5}, MolmoAct2, Anchor-Align, Cosmos3-Edge, and Qwen-GR00T) spanning three architectures while incurring minimal inference overhead. We further show, through a detailed analysis, that ContrastFlow shifts action plans toward the target and reduces their variance by about half. Project Page: contrastflow.github.io",
+   "ai_summary": "ContrastFlow, a training-free test-time method, improves robot action generation by masking attended visual tokens and amplifying contrast in velocity predictions during flow integration, enhancing multiple vision-language-action and world action models on out-of-distribution and real-world manipulation tasks."
+  },
+  {
    "id": "2612.17766",
    "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
    "upvotes": 6,
@@ -1080,65 +1130,6 @@
    "arxiv_code": [],
    "comment": "19 pages including the appendix. Project page: https://zeeshank95.github.io/pacegrpo/",
    "abstract": "Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Action perturbations for Concentrated Exploration), a GRPO-based framework that structures exploration along three dimensions. Output-space perturbation injects noise into the final action output while keeping denoising deterministic. Temporally coherent perturbation applies one action offset to all the actions of a chunk and carries it over to the following chunks. Windowed exploration confines perturbations to a short interval within each episode. We evaluate PACE-GRPO with both a world action model and a vision-language-action model. It outperforms state-of-the-art methods across three simulation benchmarks (RoboCasa, LIBERO-Plus, and DexSuite) and on a real robot, with evaluations spanning grippers and dexterous hands. Ablations show contributions from each exploration component. Compared with prior RL methods, PACE-GRPO achieves larger gains over imitation learning baselines.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.26425",
-   "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
-   "upvotes": 6,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-17",
-   "topics": [
-    "world-models",
-    "learning"
-   ],
-   "authors": [
-    "Qin Zhao",
-    "Haobo Li",
-    "Yanhong Zeng",
-    "Xinyang Wang",
-    "Zeyu Lou",
-    "Yujun Shen",
-    "Bo Dai"
-   ],
-   "organization": "Robbyant",
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": "25 pages, 10 figures, 20 tables. Supplementary material included as appendix",
-   "abstract": "Action-conditioned world models are increasingly used to evaluate robot policies without real rollouts, and recent systems report near-perfect correlation between imagined and real success rates. Yet prior work scores open-loop replay by video fidelity and closed-loop rollouts by aggregate correlation, leaving unclear whether individual verdicts agree with the real robot and which imagined rollouts can be trusted. We introduce TwinTrial, a paired protocol on a Franka DROID setup in which open-loop replay and closed-loop rollouts start from the initial frames of the same 419 real trials of three policies and are scored by one judge calibrated on real video (97.1% agreement with human labels). To study what makes such an evaluator reliable, we design Ego-100k, a world model pretrained on egocentric human video that needs no camera calibration. With its controlled variants and Ctrl-World as an external reference, it separates the effects of human-video pretraining, post-training length, and real policy rollouts. We find that correlation is not agreement: a world model can rank policies in the exact real order (τ=1) while getting 46% of its verdicts wrong and underestimating success rates by 43 points. Even on measured motion, world models reproduce only 39-61% of real verdicts, and almost all errors are real successes rendered as clean failures, contrary to the optimism reported in prior work. In closed loop, agreement is only 48-52%, well below the 71% between repeated real trials. Human-video pretraining and longer post-training reduce these false failures, and real policy rollouts improve agreement in the setting they come from. Finally, single-rollout trust signals catch degraded videos and hesitant verdicts but miss the clean false failures on which the judge is most confident, so they must be validated against real outcomes for each world model.",
-   "ai_summary": null
-  },
-  {
-   "id": "2612.18396",
-   "title": "Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
-   "upvotes": 6,
-   "hf_date": "2026-12-14",
-   "published": "2026-12-14",
-   "topics": [
-    "manipulation",
-    "locomotion"
-   ],
-   "authors": [
-    "Sheng Yin",
-    "Rui Li",
-    "Jiabao Tang",
-    "Yingzhu Wang",
-    "Hanfang Liang",
-    "Qingyao Xu",
-    "Zibo Zhou",
-    "Jiayue Du",
-    "Weixin Li",
-    "Yue Hu",
-    "Yunhong Wang",
-    "Siheng Chen"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://shengyin1224.github.io/sigma0-humanoid/",
-   "arxiv_code": [],
-   "comment": "13 pages, 4 figures, 3 tables. Project page: https://shengyin1224.github.io/sigma0-humanoid/",
-   "abstract": "Humanoid demonstrations now come from diverse sources, including teleoperation through different whole-body controllers, wearable human motion capture, and public online datasets. However, existing interfaces tie each demonstration to how it was collected: hardware-matched geometric interfaces such as UMI transfer across robots only when the capture gripper and wrist camera are replicated on the robot, while controller-native interfaces such as SONIC's motion tokens are tied to their source robot-controller configuration and require frequent re-adaptation as that configuration changes. This limits direct pooling of demonstrations across systems. To address this limitation, we present Σ-0, which learns from achieved geometry: head, root, and wrist poses and ten fingertip positions, computed from measured states by forward kinematics or from human motion tracking. Each source provides these labels without matching hardware or converting data into a controller's action space. To make such lossy labels sufficient, Σ-0 supervises fingertips where they act in the scene and executes predicted chunks continuously under inference and tracking delays, using one whole-body controller fixed across all tasks and sources. On three local G1 tasks, adding human demonstrations and a second teleoperation source raises mean success from 53.3% to 83.3% in distribution and from 8.3% to 61.7% on objects unseen in the initial teleoperation pool. Policies trained entirely on public demonstrations achieve 65-100% success across five evaluated tasks, including the first stage of a longer sorting sequence. These results show that dexterous whole-body demonstrations can be reused across collection systems without matching hardware or controllers.",
    "ai_summary": null
   }
  ],
