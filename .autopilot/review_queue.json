@@ -226,32 +226,6 @@
    "ai_summary": "A pretrained video-diffusion 3D point tracker is repurposed as a manipulation policy that forecasts dense 3D scene motion and predicts robot actions, enabling zero-shot real-world transfer and adaptation from few demonstrations."
   },
   {
-   "id": "2612.45387",
-   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
-   "upvotes": 35,
-   "hf_date": "2026-12-29",
-   "published": "2026-12-29",
-   "topics": [
-    "manipulation"
-   ],
-   "authors": [
-    "Yu-Yang Sheng",
-    "Chang-Hsun Wu",
-    "Kuei-Chun Wang",
-    "Hung-Kai Chung",
-    "Sheng-Yu Huang",
-    "Chi-Pin Huang",
-    "Yu-Chiang Frank Wang"
-   ],
-   "organization": "National Taiwan University",
-   "github": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
-   "project": "https://look-ahead-together.github.io/",
-   "arxiv_code": [],
-   "comment": "ICLR 2027. Project page: https://look-ahead-together.github.io",
-   "abstract": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
-   "ai_summary": "A multi-robot manipulation framework separates coordination from control using a shared predictive Brain that aligns with future multi-view 3D features and guides independently adapted single-robot Action Experts, achieving high success while preserving modularity."
-  },
-  {
    "id": "2612.37610",
    "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
    "upvotes": 33,
@@ -709,6 +683,32 @@
    "ai_summary": null
   },
   {
+   "id": "2612.32781",
+   "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+   "upvotes": 11,
+   "hf_date": "2026-12-30",
+   "published": "2026-12-22",
+   "topics": [],
+   "authors": [
+    "Liang Yao",
+    "Fan Liu",
+    "Hongbo Lu",
+    "Xiang Gu",
+    "Yijun Shen",
+    "Chuanyi Zhang",
+    "Pai Peng"
+   ],
+   "organization": "Hohai University @ AIMGroup",
+   "github": "https://github.com/1e12Leon/ChangeJEPA",
+   "project": "https://changejepa.github.io/",
+   "arxiv_code": [
+    "https://github.com/1e12Leon/ChangeJEPA"
+   ],
+   "comment": null,
+   "abstract": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for reproducing static scene features that do little to distinguish the outcomes of different actions. We theoretically show that, for a class of geometric planning tasks, predicting task-relevant changes alone is sufficient to recover the same plan rankings and optimal decisions as predicting full future states. Building on this result, we introduce ChangeJEPA, a world model that learns and plans in the same space of geometric changes. During training, ChangeJEPA uses visual observations and action sequences to predict only cumulative changes in position, angle, and apparent scale measured directly from RGB trajectories. At planning time, ChangeJEPA measures the desired change between the current and goal images and ranks candidate action sequences by how closely their predicted effects match that change. With only two to six predicted scalars per horizon, ChangeJEPA achieves 97.81% mean planning success across TwoRoom, PushT, Reacher, and Cube. Training on just 10% of the data yields 95.69% mean success. Code is publicly available at https://github.com/1e12Leon/ChangeJEPA",
+   "ai_summary": null
+  },
+  {
    "id": "2612.44265",
    "title": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
    "upvotes": 11,
@@ -761,32 +761,6 @@
    "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
    "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
    "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
-  },
-  {
-   "id": "2612.32781",
-   "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
-   "upvotes": 10,
-   "hf_date": "2026-12-30",
-   "published": "2026-12-22",
-   "topics": [],
-   "authors": [
-    "Liang Yao",
-    "Fan Liu",
-    "Hongbo Lu",
-    "Xiang Gu",
-    "Yijun Shen",
-    "Chuanyi Zhang",
-    "Pai Peng"
-   ],
-   "organization": "Hohai University @ AIMGroup",
-   "github": "https://github.com/1e12Leon/ChangeJEPA",
-   "project": "https://changejepa.github.io/",
-   "arxiv_code": [
-    "https://github.com/1e12Leon/ChangeJEPA"
-   ],
-   "comment": null,
-   "abstract": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for reproducing static scene features that do little to distinguish the outcomes of different actions. We theoretically show that, for a class of geometric planning tasks, predicting task-relevant changes alone is sufficient to recover the same plan rankings and optimal decisions as predicting full future states. Building on this result, we introduce ChangeJEPA, a world model that learns and plans in the same space of geometric changes. During training, ChangeJEPA uses visual observations and action sequences to predict only cumulative changes in position, angle, and apparent scale measured directly from RGB trajectories. At planning time, ChangeJEPA measures the desired change between the current and goal images and ranks candidate action sequences by how closely their predicted effects match that change. With only two to six predicted scalars per horizon, ChangeJEPA achieves 97.81% mean planning success across TwoRoom, PushT, Reacher, and Cube. Training on just 10% of the data yields 95.69% mean success. Code is publicly available at https://github.com/1e12Leon/ChangeJEPA",
-   "ai_summary": null
   },
   {
    "id": "2612.27445",
@@ -1137,6 +1111,31 @@
    "comment": null,
    "abstract": "Recent advances in embodied AI demonstrate the navigation capabilities of vision-language models (VLMs). However, many specialized vision-and-language navigation (VLN) systems use fixed, task-specific interaction loops, limiting their ability to adapt to complex, long-horizon navigation and to general-purpose tasks beyond navigation. Even with a harness designed to help them complete navigation tasks, frontier VLMs still exhibit failures such as losing their bearings during extended exploration or stopping prematurely after mistaking a visually similar candidate for the intended target. We introduce WorldWalker, an approach for equipping general-purpose agents with embodied navigation capabilities. We build WorldWalker-Harness (WWH) by extending a general coding agent with navigation capabilities to support interaction with both the physical and digital worlds. We use supervised fine-tuning (SFT) on interleaved image-text navigation trajectories and general-purpose agent data, then apply large-scale closed-loop reinforcement learning (RL) in simulation. Across four navigation benchmarks, WorldWalker-122B achieves an average success rate (SR) of 83.4%, up from 42.7% for its Qwen3.5-122B-A10B base model and surpassing GPT-6 Astra (79.2%). The more efficient WorldWalker-35B achieves 81.7% mean SR after on-policy distillation (OPD) from WorldWalker-122B followed by closed-loop RL.",
    "ai_summary": "Extending a general-purpose coding agent with navigation capabilities and training it through supervised fine-tuning and closed-loop reinforcement learning yields strong embodied navigation performance, with a smaller distilled model retaining most of the gains."
+  },
+  {
+   "id": "2612.19034",
+   "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+   "upvotes": 7,
+   "hf_date": "2026-12-17",
+   "published": "2026-12-14",
+   "topics": [
+    "vla",
+    "manipulation"
+   ],
+   "authors": [
+    "Sara Pieri",
+    "Paul Pacaud",
+    "Josef Sivic",
+    "Shizhe Chen",
+    "Cordelia Schmid"
+   ],
+   "organization": null,
+   "github": "https://github.com/sarapieri/plami",
+   "project": "https://www.di.ens.fr/willow/research/plami/",
+   "arxiv_code": [],
+   "comment": "Project page: https://www.di.ens.fr/willow/research/plami/",
+   "abstract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention.",
+   "ai_summary": "PLAMI is an agentic framework that plans, monitors, and intervenes with a frozen vision-language-action policy to improve long-horizon robot task success while reducing inference cost."
   }
  ],
  "curated_link_updates": [
@@ -1144,6 +1143,11 @@
    "id": "2610.40799",
    "title": "CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic",
    "project": "https://waltstephen.github.io/captain/"
+  },
+  {
+   "id": "2612.45377",
+   "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
+   "project": "https://chongyu-fan.netlify.app/posts/poderua/"
   },
   {
    "id": "2611.38268",
