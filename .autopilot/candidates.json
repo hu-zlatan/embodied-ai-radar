@@ -640,31 +640,6 @@
    "fetched": "2026-12-30"
   },
   {
-   "id": "2612.45387",
-   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
-   "published": "2026-12-29",
-   "topics": [
-    "manipulation"
-   ],
-   "venue": "ICLR 2027",
-   "code": [],
-   "project": [
-    "https://look-ahead-together.github.io"
-   ],
-   "comment": "ICLR 2027. Project page: https://look-ahead-together.github.io",
-   "authors": [
-    "Yu-Yang Sheng",
-    "Chang-Hsun Wu",
-    "Kuei-Chun Wang",
-    "Hung-Kai Chung",
-    "Sheng-Yu Huang",
-    "Chi-Pin Huang",
-    "Yu-Chiang Frank Wang"
-   ],
-   "abstract": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
-   "fetched": "2026-12-29"
-  },
-  {
    "id": "2612.45358",
    "title": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
    "published": "2026-12-29",
@@ -812,35 +787,6 @@
     "Beomjoon Kim"
    ],
    "abstract": "To work in human environments, humanoid robots must traverse scenes that constrain the whole body, such as ladders, hurdle courses, and windows. Since such traversal is hard to learn from a sparse task reward, tracking demonstrations with reinforcement learning has emerged as a promising alternative. However, demonstrations are scene-specific and costly, and policies trained on a few generalize poorly to unseen geometries. To address this, we propose Path and Contact for Traversal (PACT), which generates new reference motions for many training scenes from a few demonstrations. It builds on the intuition that motions in such scenes share which types of scene parts the hands and feet touch, in what order, and how the body moves near them. Given a scene with labeled parts, PACT first composes short demonstrated contact sequences and optimizes the contact locations. It then predicts the hand, foot, and root paths between contacts with a scene-conditioned direction field learned from the demonstrations. Lastly, whole-body inverse kinematics turns the contacts and paths into reference motions. Policies trained on these new references generalize to unseen scenes, including those requiring longer contact sequences than demonstrated. We validate our system by transferring the perceptive policies to a real Unitree G1.",
-   "fetched": "2026-12-29"
-  },
-  {
-   "id": "2612.44926",
-   "title": "Kinvas: Grounding World Action Models with Kinematic Canvases",
-   "published": "2026-12-29",
-   "topics": [
-    "world-models"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://wrchen530.github.io/kinvas/"
-   ],
-   "comment": "Project page: https://wrchen530.github.io/kinvas/",
-   "authors": [
-    "Weirong Chen",
-    "Duncan Frost",
-    "Henry Howard-Jenkins",
-    "Stefan Popov",
-    "Oscar Mañas",
-    "Hauke Strasdat",
-    "Hanzhi Chen",
-    "Lingni Ma",
-    "Daniel Cremers",
-    "Jakob Julian Engel",
-    "Yawar Siddiqui"
-   ],
-   "abstract": "World action models (WAMs) predict future observations alongside the actions that induce them, yet they typically learn joint-to-pixel mappings purely from appearance without explicit 3D spatial grounding. A robot, however, already knows its own kinematics, and its camera parameters can be readily calibrated. We introduce Kinvas-WAM, which exploits this self-knowledge by rendering the robot's geometry and camera viewing rays into image space as a kinematic canvas, predicted jointly with future observations and actions. This canvas bridges action and observation spaces: predicting the wrist-camera canvas visually draws the action in pixels, while decoupling active robot motion from passive scene dynamics. We further introduce agent-centric foveation, dynamically cropping static views around the end-effector to concentrate visual attention on interaction regions. Across different benchmarks, Kinvas-WAM consistently improves over an RGB-only baseline, and is competitive with the state-of-the-art policies.",
    "fetched": "2026-12-29"
   },
   {
@@ -1151,39 +1097,6 @@
     "Daqing Zhang"
    ],
    "abstract": "Relative-action representations offer an appealing action space for robot learning, as they reduce dependence on a specific robot configuration and facilitate scalable robot-free data collection. In such policies, each action chunk is expressed relative to its initial end-effector pose, referred to as the anchor pose. Deploying these policies on robots requires real-time execution for fast and continuous operation. Existing real-time execution methods achieve this by aligning the overlapping actions of consecutive chunks. However, for relative-action policies, such alignment does not ensure consistent absolute target poses because consecutive chunks use different anchor poses. Controller tracking error can further shift these anchors during execution, introducing additional cross-chunk inconsistency. Robot-free demonstrations make this problem more challenging, as they provide no direct supervision for deployment-time tracking errors. In this work, we introduce RRTC, a tracking-error-aware Relative-action Real-Time Chunking framework. RRTC re-expresses the overlapping trajectory of the preceding chunk relative to the robot's realized pose, thereby preserving cross-chunk absolute-target consistency. It further conditions action generation on the tracking error, allowing the policy to adapt accordingly. To enable such training with robot-free demonstration data, RRTC synthesizes pseudo tracking errors from temporal offsets along demonstration trajectories. Experiments across diverse simulated and real-world manipulation tasks show that RRTC enables smoother and more efficient real-time execution while maintaining robust task performance.",
-   "fetched": "2026-12-29"
-  },
-  {
-   "id": "2612.44088",
-   "title": "BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence",
-   "published": "2026-12-29",
-   "topics": [
-    "manipulation",
-    "locomotion",
-    "datasets"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "http://behavior-humanoid.stanford.edu/"
-   ],
-   "comment": "60 pages, 17 figures, 15 tables. Project website: http://behavior-humanoid.stanford.edu/",
-   "authors": [
-    "Pengyu Mo",
-    "Po-Yun Cheng",
-    "Chao-Chin Cheng",
-    "Yu-Wei Lin",
-    "Junying Wang",
-    "Evans Han",
-    "Peter Xu",
-    "Shaofeng Yin",
-    "Yue Wang",
-    "Ruohan Zhang",
-    "C. Karen Liu",
-    "Yanjie Ze",
-    "Jiajun Wu"
-   ],
-   "abstract": "Many everyday tasks in human environments require coordinated whole-body motion of legs and hands. Humanoid robots are well suited to these tasks because their embodiment fits spaces and objects designed for humans. Humanoid policies are evolving rapidly, but progress on whole-body tasks is challenging to measure without a common benchmark. Simulation has become a standard tool for benchmarking robot policies at scale, yet existing large-scale benchmarks mainly target tabletop arms and wheeled mobile manipulators. The few humanoid benchmarks cover only a handful of simple tasks with limited locomotion diversity, decouple upper- and lower-body control, or lack human whole-body demonstrations. We introduce BEHAVIOR Humanoid, a large-scale simulation benchmark for humanoid loco-manipulation and whole-body intelligence. It contains 50 multi-stage daily tasks across five scenes, each defined in the BEHAVIOR Humanoid Domain Definition Language (BHDDL) with configurable domain randomization. To support training and fine-tuning whole-body policies, we also provide 200 demonstrations per task, about 160.5 hours, collected by teleoperation using the SONIC whole-body controller. Evaluating state-of-the-art visuomotor policies, we find that training on demonstrations from many tasks raises mean success for every model over single-task training, yet the best policy completes only about a third of its trials. Tasks that combine whole-body coordination with long-horizon execution thus remain largely unsolved for current visuomotor policies, and these policies are especially fragile under unseen objects, textures, and lighting and in sim-to-real transfer. Agentic policies built on GPT-6.3 Astra with SONIC also rarely succeed. The datasets and source code are available on the project website: http://behavior-humanoid.stanford.edu/",
    "fetched": "2026-12-29"
   },
   {
@@ -1710,44 +1623,6 @@
     "Chief Hsieh"
    ],
    "abstract": "Hands change the world; cameras only look at it. An egocentric world model must therefore remember not only where things are but what happened to them, such as which drawer was opened or what went into a cup, long after those objects leave the view. Most long-horizon video world models build a retrieval rule such as camera overlap or a sliding window into training, which discards the intervening actions that explain these changes. We present PhyStory, an open-source 5B egocentric world model that instead keeps the full chronological history in context. Each 30 fps chunk attends to up to 2,048 past frames, about 17 minutes, tagged with camera pose, hand skeletons and timestamps, so the model learns end to end how actions alter the scene. A hybrid backbone without dense attention makes this affordable: FlowDelta linear-attention layers carry the evolving state, block-sparse layers retrieve fine detail, and history is encoded once per chunk. We train on WMData, over 110M egocentric clips under a unified camera and hand interface, and distill a 3-step real-time model with CausalStream. On LotusTea-Bench, PhyStory recalls post-interaction state 19 points better than Seedance 2.0, and it ranks first on WorldOracle Human Hand at both 30 s and 2 min and on WorldMemBench object geometry. The 3-step model keeps this quality and runs faster than real time at 480p on NVIDIA B300 and Moore Threads S5000 GPUs. We release weights, data tools and kernels.",
-   "fetched": "2026-12-29"
-  },
-  {
-   "id": "2612.42774",
-   "title": "POINSOT: A Five-Point View of Simulation-Only Training for Humanoid Loco-Manipulation",
-   "published": "2026-12-29",
-   "topics": [
-    "vla",
-    "manipulation",
-    "locomotion"
-   ],
-   "venue": null,
-   "code": [],
-   "project": [
-    "https://xiaodao-chen.github.io/poinsot/"
-   ],
-   "comment": "9 pages, 6 figures, 4 tables. Project page: https://xiaodao-chen.github.io/poinsot/",
-   "authors": [
-    "Hongming Chen",
-    "Yudong Fan",
-    "Qize Yu",
-    "Xinhang Liu",
-    "Hongxi Wang",
-    "Ziliang Li",
-    "Teli Ma",
-    "Jiangpeng Hu",
-    "Zewei Zhang",
-    "Peize Liu",
-    "Zhuoran Li",
-    "Zehui Zhao",
-    "Liang Pan",
-    "Heming Wang",
-    "Yuntao Ma",
-    "Qiming Zhang",
-    "Ping Luo",
-    "Tingxiang Fan"
-   ],
-   "abstract": "Climbing stairs to retrieve an object requires a humanoid to coordinate foot placement with a precise reach. Such demonstrations are difficult to collect through whole-body teleoperation, particularly when the terrain or object placement changes. We present POINSOT, a Five-POINt Simulation-Only Training framework for fine-tuning humanoid vision-language-action (VLA) models entirely in simulation. A five-point target specifies the position and heading of the pelvis, the pose of each palm, and the position of each ankle. We use this representation both to generate demonstrations and to command the robot. We train a whole-body tracker on flat ground and stairs using a terrain-conditioned world model and a multiscale tracking reward. The tracker achieves centimeter-level hand accuracy on flat ground and traverses stairs without direct terrain observations. To generate demonstrations, we freeze the tracker and execute each programmatically generated motion at multiple object placements. A closed-form feedback law adjusts the palm targets during execution. We pair rendered onboard views of successful rollouts with the corrected targets to fine-tune $π_{0.5}$. In a controlled comparison on simulated stair trajectories, a VLA predicting five-point targets succeeds in 98.9% of episodes, compared with 40.9% for a VLA predicting tracker latents. The five-point interface lets the tracker update position errors between VLA predictions. On a Unitree G1, a single VLA fine-tuned in simulation climbs stairs and grasps an object at the top, picks up objects from the floor, and presses a button to open a door. We will release the code.",
    "fetched": "2026-12-29"
   },
   {
