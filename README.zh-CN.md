@@ -80,17 +80,17 @@ _视觉-语言-动作模型与通用机器人策略。_ [在网站上查看与�
 - ⭐⭐⭐ **[π0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164)** (2024) — VLM 主干加流匹配动作专家，跨多种机器人训练，能完成叠衣服等长时程灵巧任务。 · [代码](https://github.com/Physical-Intelligence/openpi)
 - ⭐⭐ **[$η_0$: On the Emergence of Robot Use Capabilities in Agentic Models](https://arxiv.org/abs/2612.40976)** (2026) — 基于统一接口 OpenETA 的 27B 具身代理模型 η0：仅用 2,083 条 LIBERO 仿真轨迹微调即令 RoboCasa 由 25.0% 升至 50.4%；完整模型在 LIBERO 达 88.5%、改任务 LIBERO-Pro 达 81.0%（VLA 仅 0–0.8%），Franka 真机 29/30 并零样本控双臂 Piper。 · [代码](https://github.com/OpenMOSS/OpenETA) · [项目页](https://openmoss.ai/OpenETA/index.html)
 - ⭐⭐ **[A Pragmatic VLA Foundation Model](https://arxiv.org/abs/2601.18692)** (2026) — LingBot-VLA：Apache-2.0 开源的基础模型，用九种双臂构型约 2 万小时真实数据训练，并在四个平台各 100 项任务上评测；代码、基座模型和评测数据一并开放。 · [代码](https://github.com/Robbyant/lingbot-vla) · [项目页](https://technology.robbyant.com/lingbot-vla)
+- ⭐⭐ **[Bringing π₀.₅ to 60 Hz: Real-Time Inference for Dynamic Dexterous Manipulation](https://arxiv.org/abs/2612.42549)** (2026) — 通过单时钟同步感知-推理-控制与低延迟控制器，在单卡 RTX 5090 上将 π₀.₅ 实时重规划推至 60 Hz（推理 9.64 ms、端到端 25.2 ms），仅凭 SFT 在 23,414 次双灵巧手抛接测试中达 99.7%。
 - ⭐⭐ **[DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037)** (2026) — 让 VLA/WAM 动作专家直接从零嵌入一步预测动作块，省去多步去噪迭代；动作专家提速 7.7–9.5 倍，在 LIBERO、RoboTwin 及四项真机 Franka 任务上与十步 Flow Matching 持平。 · [代码](https://github.com/iPPLab/DirectAct)
 - ⭐⭐ **[Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](https://arxiv.org/abs/2611.31201)** (2026) — 系统研究前沿模型直接作策略的闭环框架四要素（提示、规划、执行、工具），提炼出优先利用模型原生视觉推理与工具能力的实用配方。报告 RoboLab-120 成功率 83.3%（比最强基线高 26.2 个百分点），四个真实操作任务零样本 15/20 成功。 · [代码](https://github.com/DravenALG/Embo-Harness) · [项目页](https://dravenalg.github.io/projects/Embo-Harness/)
 - ⭐⭐ **[From Pixels to Actions - Towards Native Vision-Language-Action Policies](https://arxiv.org/abs/2611.06918)** (2026) — NEO-VLA 去掉独立视觉编码器：图像与语言在同一主干中共同演化，流匹配动作专家从多个深度读取特征。逐层探测显示，对动作关键的信号往往在最终视觉层之前达到峰值。 · [代码](https://github.com/EvolvingLMMs-Lab/NEO) · [项目页](https://weichenfan.github.io/NEO-VLA-Page/)
 - ⭐⭐ **[Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models](https://arxiv.org/abs/2611.06817)** (2026) — 开源 5 万小时带标注的第一视角视频语料及流程和权重。报告预训练时长与机器人成功率之间的对数线性规律，后训练后在 RoboTwin 2.0 Clean2Random 上达到 84.6%。 · [代码](https://github.com/DAGroup-PKU/HumanNet) · [项目页](https://dagroup-pku.github.io/open-humanscale/)
+- ⭐⭐ **[PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents](https://arxiv.org/abs/2612.45377)** (2026) — 无需外部检测器与超大模型的 2B 视觉语言机器人操作模型，每轮生成 Python 调用 9 个原语：LIBERO 90.2%、LIBERO-PRO 58.7%、双臂 RoboDojo 30.1%（π₀.₅ 仅 6.9%）、真机 Franka 84.4%，单轮 0.22 s。
 - ⭐⭐ **[PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172)** (2026) — 把代码当动作，显式推理就变得多余：PyRUA-Coder 用行级语义注释保留代码表达不了的上下文（残差上下文推理），把直接末端控制与高层函数调用统一到同一表示，并在仿真中蒸馏 + 强化学习训练 27B 智能体；五个仿真基准上比同尺寸推理智能体少消耗 18–45 倍 token、每轮推理约 1 秒，RoboTwin 2.0 成功率 57.1%，并在未见过的真机双臂上实时零样本运行。 · [项目页](https://dagroup-pku.github.io/PyRUA-Lean/coder/)
 - ⭐⭐ **[RoLT: Robot Learning with Text](https://arxiv.org/abs/2612.30082)** (2026) — Meta 提出纯文本 VLM 机器人学习方法 RoLT：用稀疏 RDP 动作表示与两帧视觉输入替代专用 VLA 动作头，LIBERO 达 99.1%、RoboTwin 2.0 达 88.9%、RoboCasa-GR1 达 61.0%，边规划边执行实现 15–20 Hz 零空闲控制。 · [代码](https://github.com/facebookresearch/RoLT)
 - ⭐⭐ **[RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild](https://arxiv.org/abs/2611.02497)** (2026) — 在 124 个站点做盲测两两对比，横跨四种机器人评测 VLA 与前沿智能体。不同机器人的排名几乎不一致（Kendall W = 0.24），开箱排名也难以预测微调后的表现；G1 人形上没有策略完成任何任务。 · [代码](https://github.com/RoboColosseum/robocolosseum-client) · [项目页](https://robocolosseum.ai/)
-- ⭐⭐ **[WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model](https://arxiv.org/abs/2612.38306)** (2026) — 内置世界模型的零样本 Robot-Use Agent：无需机器人训练数据，执行前在内部世界模型中预演动作；真实双臂多阶段任务 8/12 成功（优于前最佳 RUA 的 5/12），熟悉场景记忆提速 1.7 倍。 · [代码](https://github.com/WURO-AI/WorldRUA) · [项目页](https://wuro-ai.github.io/WorldRUA/)
-- ⭐⭐ **[π\*0.6: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759)** (2025) — RECAP 通过优势条件化，用演示、机器人自主运行数据和遥操作纠正对 VLA 做强化学习；论文报告在叠衣服、做意式咖啡等难任务上吞吐量提升一倍以上、失败率约减半。 · [项目页](https://pi.website/blog/pistar06)
 
-**[查看全部 414 条 →](lists/vla.zh-CN.md)**
+**[查看全部 416 条 →](lists/vla.zh-CN.md)**
 
 <a id="manipulation"></a>
 ### 操作与灵巧手
@@ -101,6 +101,7 @@ _模仿学习、扩散策略、抓取、双臂与灵巧操作。_ [在网站上�
 - ⭐⭐ **[AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data](https://arxiv.org/abs/2611.03815)** (2026) — 从 16,151 小时手持夹爪演示中学习，全程不采机器人数据；报告十项任务平均成功率 78%，其他 VLA 最好为 27%，并开放数据集、权重和后训练方案。 · [代码](https://github.com/airoa-org/AIRoA-0) · [项目页](https://a-0.airoa.io)
 - ⭐⭐ **[HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World](https://arxiv.org/abs/2610.23479)** (2026) — 编程智能体通过一条命令行驱动双臂机器人；每次失败后读取日志，编写或修复可复用的小工具程序。 · [代码](https://github.com/HexaFuture/HexaShell) · [项目页](https://hexafuture.ai/home/)
 - ⭐⭐ **[LeanRetarget: Are We Overcomplicating Physics-Based Dexterous Retargeting?](https://arxiv.org/abs/2612.40583)** (2026) — 摒弃复杂动力学课程与接触奖励设计，仅靠运动学与执行器感知动作参考优化 RL 起点：在 DexRetargetBench 50 段高难人手交互序列上实现 100% 成功率，训练速度提升 10 倍。 · [代码](https://github.com/lean-retarget/lean-retarget) · [项目页](https://lean-retarget.github.io/)
+- ⭐⭐ **[Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation](https://arxiv.org/abs/2612.45387)** (2026) — 共享预测 Brain（多深度未来 3D 特征对齐）指导可独立替换（含 GR00T）的局部 Expert：6 项 RoboFactory 均值由 62.0% 提至 86.8%（三机叠块 84%、四机拍照 72%），4 项 RoboTwin 2.0 由 55.0% 提至 73.5%。 · [代码](https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally) · [项目页](https://look-ahead-together.github.io)
 - ⭐⭐ **[MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction](https://arxiv.org/abs/2612.18207)** (2026) — 免裁剪 MoT 多模态第一视角手部 3D 重建模型：融合全帧 RGB、相机射线与可选深度，原生支持针孔/鱼眼相机，在 6 个基准刷新绝对尺度 SOTA 并完成真机灵巧手重定向验证。 · [代码](https://github.com/miro-dynamics/mirohand) · [项目页](https://mirod.ai/en/blog/mirohand-1-0)
 - ⭐⭐ **[Generalizable Humanoid Manipulation with 3D Diffusion Policies](https://arxiv.org/abs/2410.10803)** (2024) — iDP3：上半身全身遥操作、带三维激光雷达的 25 自由度人形，加上改进的三维扩散策略，使技能不再局限于单一场景。 · [代码](https://github.com/YanjieZe/Improved-3D-Diffusion-Policy) · [项目页](https://humanoid-manipulation.github.io/)
 - ⭐⭐ **[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots](https://arxiv.org/abs/2402.10329)** (2024) — 手持夹爪加 GoPro 可随处采集演示，训练出的策略可直接迁移到机械臂。 · [代码](https://github.com/real-stanford/universal_manipulation_interface)
@@ -108,9 +109,8 @@ _模仿学习、扩散策略、抓取、双臂与灵巧操作。_ [在网站上�
 - ⭐ **[AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills](https://arxiv.org/abs/2612.37328)** (2026) — 由 Coding Agent 自主合成 URDF 标定的几何条件灵巧抓取代码策略，支持跨机械手与构型零样本迁移，10 任务均值 87.1% 并完成真机验证。
 - ⭐ **[Constraint-Decomposed Impedance Control from Generative Policy for Articulated Object Manipulation](https://arxiv.org/abs/2610.16316)** (2026) — CoRL 2026 Spotlight。针对开门、拧螺栓、拉抽屉等铰接任务解决阻抗增益选择问题，这类任务中神经策略可能违反运动学约束。 · [代码](https://github.com/erickun0125/constraint-decomposed-impedance-control) · [项目页](https://erickun0125.github.io/constraint-decomposed-impedance/)
 - ⭐ **[DexWAR: Reliable Dexterous Manipulation via World Model-Guided Action Refinement](https://arxiv.org/abs/2612.41909)** (2026) — 力矩增强世界模型联合预测视觉特征与接触力矩，并结合失败感知采样评分器在推理期反向传播精炼 VLA 动作：DexSuite 均达 65.42%，真机工业装配成功率 41.5%（较基线 +14.5pp）。
-- ⭐ **[HIVE: History-Initialized Visuomotor Evolution with a Compact Visual Bottleneck for Robotic Manipulation](https://arxiv.org/abs/2612.38369)** (2026) — 提出历史初始化因果流匹配策略与动作中心视觉瓶颈（压缩冻结 DINOv3 特征）：18 项 RoboTwin 任务均分 57.06%（超 A2A 21.72 点），全链路推理降至 32.16 ms/块，完成 5 项真机验证。
 
-**[查看全部 279 条 →](lists/manipulation.zh-CN.md)**
+**[查看全部 281 条 →](lists/manipulation.zh-CN.md)**
 
 <a id="tactile"></a>
 ### 触觉与视触觉感知
@@ -150,7 +150,7 @@ _足式运动、人形全身控制与跑酷。_ [在网站上查看与最新论�
 - ⭐ **[CMP: Robust Whole-Body Tracking for Loco-Manipulation via Competence Manifold Projection](https://arxiv.org/abs/2604.07457)** (2026) — CoRL 2026 Spotlight。提升足式移动操作臂全身末端跟踪对分布外输入（传感器噪声、不可行指令）的鲁棒性：用逐帧安全方案把无限时域安全约束转化为计算高效的单步流形约束。 · [项目页](https://shepherd1226.github.io/CMP)
 - ⭐ **[LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247)** (2026) — 一个策略、一个训练阶段同时学步态、导航与注视，不用人类动作参考、教师策略或预训练模块：用稠密稳定通道与稀疏导航通道各自带评论家分离时间尺度，导航只给目标奖励、不规定路径，注视作为动作的一部分由事后自监督先验引导（奖励看向机器人随后走到的地方），深度帧重投影为随头部移动保持对齐的机器人中心高度图。仿真中障碍/迷宫地形到达 80.9% 目标（同奖励共享时间尺度至多 20.2%），真机可上楼梯、绕障并到达 20 米外目标。
 
-**[查看全部 239 条 →](lists/locomotion.zh-CN.md)**
+**[查看全部 240 条 →](lists/locomotion.zh-CN.md)**
 
 <a id="world-models"></a>
 ### 世界模型
@@ -170,7 +170,7 @@ _学习的动力学模型、视频世界模型、世界动作模型（WAM）与�
 - ⭐⭐ **[World Action Models: A Survey](https://arxiv.org/abs/2606.20781)** (2026) — 厘清 WAM 与世界模型、视频生成模型、VLA 的区别，并按生成内容（渲染、潜空间或不生成）和架构分类；结论是领域正走向少生成未来，只保留控制所需。 · [项目页](https://world-action-models.github.io/)
 - ⭐⭐ **[WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence](https://arxiv.org/abs/2612.29238)** (2026) — 面向世界智能的统一世界生成基准（10,000 实例）：跨视频、3D、4D 与交互式世界模型评测渲染质量、时空状态一致性、物理演化、动作可控性与 30s/60s 闭环记忆能力。 · [代码](https://github.com/OpenEnvision/WorldAtlas) · [项目页](https://openenvision.org/WorldAtlas)
 
-**[查看全部 245 条 →](lists/world-models.zh-CN.md)**
+**[查看全部 247 条 →](lists/world-models.zh-CN.md)**
 
 <a id="navigation"></a>
 ### 导航与具身智能体
@@ -278,6 +278,7 @@ _物理仿真器、GPU 并行训练与向真实机器人迁移。_ [在网站上
 _大规模机器人数据集、第一视角数据与评测基准。_ [在网站上查看与最新论文 →](https://embodied-ai-radar.com/topics/datasets.html)
 
 - ⭐⭐⭐ **[Open X-Embodiment: Robotic Learning Datasets and RT-X Models](https://arxiv.org/abs/2310.08864)** (2023) — 30 多个实验室汇集 22 种机器人的 100 多万条轨迹；在其上训练的 RT-X 优于单机器人基线。 · [代码](https://github.com/google-deepmind/open_x_embodiment)
+- ⭐⭐ **[BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence](https://arxiv.org/abs/2612.44088)** (2026) — 人形全身 loco-manipulation 仿真基准，含 5 场景 50 项 BHDDL 多阶段日常任务及约 160.5 小时 SONIC 全身遥操作演示（每任务 200 条）；最优多任务视觉运动策略仅完成约 1/3 试验。 · [代码](https://github.com/BEHAVIOR-Humanoid/BEHAVIOR-Humanoid) · [项目页](https://behavior-humanoid.stanford.edu/)
 - ⭐⭐ **[COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks](https://arxiv.org/abs/2612.27404)** (2026) — 面向长程人机协作厨房任务的基准 COOK-E（含自适应 VLM 人类伙伴）：评测前沿具身智能体与 VLA，发现在仿真与真机中因操作误差、规划不足与推理延迟叠加，人机协作整体仍弱于人类单人完成。 · [代码](https://github.com/worv-ai/COOK-E) · [项目页](https://worv-ai.github.io/COOK-E/)
 - ⭐⭐ **[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](https://arxiv.org/abs/2612.21936)** (2026) — 智源研究院推出的以人为中心具身安全基准（ESW-Vista 与 ESW-Arena），含 9 类风险 2.16 万对危险/安全任务与自演化红队模块，评测 4 大类 23 个模型并揭示普遍安全短板。 · [项目页](https://safeai-lab-x.github.io/embodied-safeworld)
 - ⭐⭐ **[LeRobot](https://github.com/huggingface/lerobot)** (2024) — PyTorch 机器人学习库，提供数据集、预训练策略（ACT、Diffusion、SmolVLA）与低成本机械臂驱动。
@@ -288,9 +289,8 @@ _大规模机器人数据集、第一视角数据与评测基准。_ [在网站�
 - ⭐ **[Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners](https://arxiv.org/abs/2612.17541)** (2026) — CollaParte 基准评测非受控搭档停顿/变速下的策略鲁棒性，定位 π0.5 成功率暴跌源于 action chunking 动作泄漏；提出 Fermata 三种修复方案将真机 8s 停顿成功率从 22% 提至 50%。 · [代码](https://github.com/worv-ai/collaparte) · [项目页](https://worv-ai.github.io/collaparte/)
 - ⭐ **[Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation](https://arxiv.org/abs/2611.26444)** (2026) — 30 个仿真操作任务、三档难度、Clean/Random 两种场景（180 配置），分为 Mind（决策）、Act（执行）与 Mind2Act（闭环组合）三个视角，并带失败归因诊断。最强 agent 的 Mind 52.7%、Act 39.0%，但 Mind2Act 仅 12.0%——推理与执行的组合是核心开放问题。 · [代码](https://github.com/Mind2Act/Mind2Act_World) · [项目页](https://mind2act-world.com/)
 - ⭐ **[PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities](https://arxiv.org/abs/2611.39720)** (2026) — 来自 40 名志愿者、8 类日常活动场景的五模态同步数据集：全身动捕（含手指关节）、表面肌电、双目眼动、可穿戴 IMU 与指端压力阵列，统一以 100 Hz 对齐，含 7,300 余个标注动作片段，并提供跨模态基准任务。 · [项目页](https://scut-hai.github.io/PULSE/)
-- ⭐ **[PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://arxiv.org/abs/2612.00725)** (2026) — 面向多模态大模型的 3D 密室逃脱交互基准（94 关、六类能力、四档难度）：线索集中时前沿模型逃脱率可达 81.8%，一旦需要大规模探索并在复杂谜题间切换就跌到 9.1%，而人类全部通关。轨迹诊断显示模型常看不出动作在物理上失败、难以维持多阶段计划；作者提出的 CoordMem 只重新呈现任务相关证据，使逃脱率提升 4.2%，而全量记忆无增益。 · [代码](https://github.com/r1234chen/PuzzleMixEscape) · [项目页](https://r1234chen.github.io/PuzzleMixEscape/)
 
-**[查看全部 186 条 →](lists/datasets.zh-CN.md)**
+**[查看全部 187 条 →](lists/datasets.zh-CN.md)**
 
 <a id="hardware"></a>
 ### 硬件与开源机器人
