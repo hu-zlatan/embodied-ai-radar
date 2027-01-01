@@ -388,7 +388,7 @@
   {
    "id": "2612.51192",
    "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
-   "upvotes": 24,
+   "upvotes": 25,
    "hf_date": "2027-01-01",
    "published": "2027-01-01",
    "topics": [
@@ -800,6 +800,39 @@
    "ai_summary": null
   },
   {
+   "id": "2612.47935",
+   "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+   "upvotes": 12,
+   "hf_date": "2027-01-01",
+   "published": "2026-12-31",
+   "topics": [],
+   "authors": [
+    "Weifeng Lin",
+    "Xuecheng Wu",
+    "Ruiqi Yan",
+    "Chaojun Ni",
+    "Haotian Hou",
+    "Ganlong Zhao",
+    "Yuning Zhang",
+    "Yufei Liu",
+    "Hao Li",
+    "Huangxuan Lin",
+    "Xuanyao Tian",
+    "Yitao Huang",
+    "Siyuan Huang",
+    "Jianbo Liu",
+    "Xiaogang Wang",
+    "Hongsheng Li"
+   ],
+   "organization": null,
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": "14 pages, 5 figures, 3 tables",
+   "abstract": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor failure recovery in novel scenes. To address these issues, we present Reflex-RUA, an efficient hierarchical RUA built on three core designs. First, a fast-slow mixture-of-policies routes routine manipulation to ReflexWAM, a world-action model trained on 1.56M fine-grained subtasks, and switches to a slow VLM-driven 3D-grounded branch for error recovery, stalls, and precision-critical steps. Second, a learnable wrapper of two lightweight VLMs reduces VLM overhead during execution: an advisor supplies in-distribution subtask phrasing to prevent costly retries, while a fast judge monitors execution on the fly and wakes System 2 only when needed. Third, offline recursive co-evolution improves the system iteratively: an external agent diagnoses failures to refine harness strategies and its own diagnosis process, while data flywheels retrain both wrapper models from closed-loop rollouts. Our framework offers two modes: in Reflex-RUA-Turbo, System 2 decides when to use each branch for peak accuracy, whereas Reflex-RUA-Flash defaults to the fast branch and turns to the slow branch only upon execution errors, failures, or stalls. On RoboDojo, Reflex-RUA-Turbo achieves 80.1% success and an 83.5 progress score across all five dimensions, cutting API cost by 86.9% over RoboProbe and by 31.9% over HexaShell. Reflex-RUA-Flash reaches 71.5% success and a 77.6 progress score while cutting API cost by 69.7% and runtime by 31.6% compared to HexaShell.",
+   "ai_summary": null
+  },
+  {
    "id": "2612.48085",
    "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
    "upvotes": 12,
@@ -839,37 +872,31 @@
    "ai_summary": null
   },
   {
-   "id": "2612.47935",
-   "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
-   "upvotes": 11,
-   "hf_date": "2027-01-01",
-   "published": "2026-12-31",
-   "topics": [],
+   "id": "2612.28528",
+   "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+   "upvotes": 12,
+   "hf_date": "2026-12-18",
+   "published": "2026-12-18",
+   "topics": [
+    "world-models"
+   ],
    "authors": [
-    "Weifeng Lin",
-    "Xuecheng Wu",
-    "Ruiqi Yan",
-    "Chaojun Ni",
-    "Haotian Hou",
-    "Ganlong Zhao",
-    "Yuning Zhang",
-    "Yufei Liu",
-    "Hao Li",
-    "Huangxuan Lin",
-    "Xuanyao Tian",
-    "Yitao Huang",
-    "Siyuan Huang",
-    "Jianbo Liu",
-    "Xiaogang Wang",
-    "Hongsheng Li"
+    "Jin Li",
+    "Yijun Shen",
+    "Mingxi Huang",
+    "Boyao Yang",
+    "Jingheng Ma",
+    "Zhiwei Yu",
+    "Sen Cui",
+    "Changshui Zhang"
    ],
    "organization": null,
-   "github": null,
-   "project": null,
+   "github": "https://github.com/lijin686686/a2-jepa",
+   "project": "https://jinnnn.dev/a2-jepa/",
    "arxiv_code": [],
-   "comment": "14 pages, 5 figures, 3 tables",
-   "abstract": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor failure recovery in novel scenes. To address these issues, we present Reflex-RUA, an efficient hierarchical RUA built on three core designs. First, a fast-slow mixture-of-policies routes routine manipulation to ReflexWAM, a world-action model trained on 1.56M fine-grained subtasks, and switches to a slow VLM-driven 3D-grounded branch for error recovery, stalls, and precision-critical steps. Second, a learnable wrapper of two lightweight VLMs reduces VLM overhead during execution: an advisor supplies in-distribution subtask phrasing to prevent costly retries, while a fast judge monitors execution on the fly and wakes System 2 only when needed. Third, offline recursive co-evolution improves the system iteratively: an external agent diagnoses failures to refine harness strategies and its own diagnosis process, while data flywheels retrain both wrapper models from closed-loop rollouts. Our framework offers two modes: in Reflex-RUA-Turbo, System 2 decides when to use each branch for peak accuracy, whereas Reflex-RUA-Flash defaults to the fast branch and turns to the slow branch only upon execution errors, failures, or stalls. On RoboDojo, Reflex-RUA-Turbo achieves 80.1% success and an 83.5 progress score across all five dimensions, cutting API cost by 86.9% over RoboProbe and by 31.9% over HexaShell. Reflex-RUA-Flash reaches 71.5% success and a 77.6 progress score while cutting API cost by 69.7% and runtime by 31.6% compared to HexaShell.",
-   "ai_summary": null
+   "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
+   "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
+   "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
   },
   {
    "id": "2612.44628",
@@ -943,33 +970,6 @@
    "comment": "Code: github.com/dwipddalal/ContrastFlow",
    "abstract": "Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. We make an interesting observation: such a policy already localizes the action-relevant visual regions in its text-to-vision attention, yet the generated actions remain under-conditioned on those regions. To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary models. ContrastFlow masks the attended visual tokens to obtain a negative reference from the policy itself, and amplifies the contrast between the velocity predictions with and without those tokens during flow integration. We show that ContrastFlow substantially improves the vision-language-action model π_{0.5} and the world action model Cosmos3 on the out-of-distribution tests of LIBERO-PRO and the 120 tasks of RoboLab in simulation. In real-world evaluations across four fine-grained manipulation tasks, our method improves the performance of five models (π_{0.5}, MolmoAct2, Anchor-Align, Cosmos3-Edge, and Qwen-GR00T) spanning three architectures while incurring minimal inference overhead. We further show, through a detailed analysis, that ContrastFlow shifts action plans toward the target and reduces their variance by about half. Project Page: contrastflow.github.io",
    "ai_summary": "ContrastFlow, a training-free test-time method, improves robot action generation by masking attended visual tokens and amplifying contrast in velocity predictions during flow integration, enhancing multiple vision-language-action and world action models on out-of-distribution and real-world manipulation tasks."
-  },
-  {
-   "id": "2612.28528",
-   "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
-   "upvotes": 11,
-   "hf_date": "2026-12-18",
-   "published": "2026-12-18",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Jin Li",
-    "Yijun Shen",
-    "Mingxi Huang",
-    "Boyao Yang",
-    "Jingheng Ma",
-    "Zhiwei Yu",
-    "Sen Cui",
-    "Changshui Zhang"
-   ],
-   "organization": null,
-   "github": "https://github.com/lijin686686/a2-jepa",
-   "project": "https://jinnnn.dev/a2-jepa/",
-   "arxiv_code": [],
-   "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
-   "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
-   "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
   },
   {
    "id": "2612.39846",
