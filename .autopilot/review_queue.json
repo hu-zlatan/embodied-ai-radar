@@ -4,7 +4,7 @@
   {
    "id": "2612.47164",
    "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-   "upvotes": 108,
+   "upvotes": 109,
    "hf_date": "2026-12-31",
    "published": "2026-12-30",
    "topics": [],
@@ -839,6 +839,28 @@
    "ai_summary": null
   },
   {
+   "id": "2612.44628",
+   "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
+   "upvotes": 11,
+   "hf_date": "2026-12-31",
+   "published": "2026-12-29",
+   "topics": [
+    "learning"
+   ],
+   "authors": [
+    "Jianlei Chang",
+    "Weiyu Guo",
+    "Xiangyu Xu"
+   ],
+   "organization": "Xi'an Jiaotong University",
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": "9 pages, 3 figures, 4 tables",
+   "abstract": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
+   "ai_summary": "GoodRUA enhances robot-use agent post-training by allocating rollout budgets to informative groups, applying corrective on-policy distillation for exploration, and using group-consistent visual augmentation, achieving faster online training and higher manipulation success rates."
+  },
+  {
    "id": "2612.44265",
    "title": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
    "upvotes": 11,
@@ -948,28 +970,6 @@
    "comment": "14 pages, 5 figures, 3 tables",
    "abstract": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor failure recovery in novel scenes. To address these issues, we present Reflex-RUA, an efficient hierarchical RUA built on three core designs. First, a fast-slow mixture-of-policies routes routine manipulation to ReflexWAM, a world-action model trained on 1.56M fine-grained subtasks, and switches to a slow VLM-driven 3D-grounded branch for error recovery, stalls, and precision-critical steps. Second, a learnable wrapper of two lightweight VLMs reduces VLM overhead during execution: an advisor supplies in-distribution subtask phrasing to prevent costly retries, while a fast judge monitors execution on the fly and wakes System 2 only when needed. Third, offline recursive co-evolution improves the system iteratively: an external agent diagnoses failures to refine harness strategies and its own diagnosis process, while data flywheels retrain both wrapper models from closed-loop rollouts. Our framework offers two modes: in Reflex-RUA-Turbo, System 2 decides when to use each branch for peak accuracy, whereas Reflex-RUA-Flash defaults to the fast branch and turns to the slow branch only upon execution errors, failures, or stalls. On RoboDojo, Reflex-RUA-Turbo achieves 80.1% success and an 83.5 progress score across all five dimensions, cutting API cost by 86.9% over RoboProbe and by 31.9% over HexaShell. Reflex-RUA-Flash reaches 71.5% success and a 77.6 progress score while cutting API cost by 69.7% and runtime by 31.6% compared to HexaShell.",
    "ai_summary": null
-  },
-  {
-   "id": "2612.44628",
-   "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
-   "upvotes": 10,
-   "hf_date": "2026-12-31",
-   "published": "2026-12-29",
-   "topics": [
-    "learning"
-   ],
-   "authors": [
-    "Jianlei Chang",
-    "Weiyu Guo",
-    "Xiangyu Xu"
-   ],
-   "organization": "Xi'an Jiaotong University",
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": "9 pages, 3 figures, 4 tables",
-   "abstract": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
-   "ai_summary": "GoodRUA enhances robot-use agent post-training by allocating rollout budgets to informative groups, applying corrective on-policy distillation for exploration, and using group-consistent visual augmentation, achieving faster online training and higher manipulation success rates."
   },
   {
    "id": "2612.39846",
