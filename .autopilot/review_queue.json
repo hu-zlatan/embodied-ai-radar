@@ -4,7 +4,7 @@
   {
    "id": "2612.47164",
    "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-   "upvotes": 120,
+   "upvotes": 121,
    "hf_date": "2026-12-31",
    "published": "2026-12-30",
    "topics": [],
@@ -128,6 +128,36 @@
    "ai_summary": null
   },
   {
+   "id": "2612.51192",
+   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+   "upvotes": 41,
+   "hf_date": "2027-01-01",
+   "published": "2027-01-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Junyu Zhang",
+    "Mingtong Zhang",
+    "Runpei Dong",
+    "Xialin He",
+    "Edison Zhu",
+    "Yuchen Zhou",
+    "Saurabh Gupta",
+    "C. Karen Liu",
+    "Dhruv Shah",
+    "Huan Zhang",
+    "Jiayuan Mao"
+   ],
+   "organization": "Amazon Frontier AI & Robotics",
+   "github": "https://github.com/jyzhang1208/DreamOne",
+   "project": "https://projects.thelabone.org/dreamone/",
+   "arxiv_code": [],
+   "comment": "23 pages, 11 figures. Project page: https://projects.thelabone.org/dreamone/",
+   "abstract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
+   "ai_summary": "A test-time self-improvement framework uses video generation and understanding from world-action models to imagine and select successful future videos for finetuning, improving robotic action generalization to unseen tasks without extra action demonstrations."
+  },
+  {
    "id": "2612.34004",
    "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
    "upvotes": 39,
@@ -181,36 +211,6 @@
    "comment": "Project page: https://cyw-3d.github.io/projects/CoSiT/",
    "abstract": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a simulation system that combines physical fidelity with photorealistic rendering. A vision-language agent writes code to construct a 3D scene from a visual observation of the real world. A physics engine simulates robot-object interactions, which we render as physical proxy videos using simplified geometry and materials. To make these proxy videos photorealistic, we curate 3,944 paired real and simulated episodes to train and evaluate an autoregressive video diffusion renderer. On the test set of 191 episodes, CoSiT outperforms all four baselines on all six metrics for autoregressive rollouts. In our ablation, including robot-object interactions in the physical proxy improves video prediction fidelity, reducing LPIPS by 10.4% relative to a proxy that shows only robot motion. To test whether experience gained in CoSiT improves real-robot execution, we deploy the same fixed policy on four tasks with and without its simulation trial record. Using the record reduced the total number of action segments by 62.0% and total active execution time by 39.7%.",
    "ai_summary": "A real-to-sim-to-real framework uses a vision-language agent and an autoregressive video diffusion renderer to generate photorealistic simulated experience, improving real-robot policy execution by reducing action segments and active execution time."
-  },
-  {
-   "id": "2612.51192",
-   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
-   "upvotes": 38,
-   "hf_date": "2027-01-01",
-   "published": "2027-01-01",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Junyu Zhang",
-    "Mingtong Zhang",
-    "Runpei Dong",
-    "Xialin He",
-    "Edison Zhu",
-    "Yuchen Zhou",
-    "Saurabh Gupta",
-    "C. Karen Liu",
-    "Dhruv Shah",
-    "Huan Zhang",
-    "Jiayuan Mao"
-   ],
-   "organization": "Amazon Frontier AI & Robotics",
-   "github": "https://github.com/jyzhang1208/DreamOne",
-   "project": "https://projects.thelabone.org/dreamone/",
-   "arxiv_code": [],
-   "comment": "23 pages, 11 figures. Project page: https://projects.thelabone.org/dreamone/",
-   "abstract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
-   "ai_summary": "A test-time self-improvement framework uses video generation and understanding from world-action models to imagine and select successful future videos for finetuning, improving robotic action generalization to unseen tasks without extra action demonstrations."
   },
   {
    "id": "2612.35234",
@@ -643,34 +643,9 @@
    "ai_summary": null
   },
   {
-   "id": "2612.25719",
-   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
-   "upvotes": 16,
-   "hf_date": "2026-12-17",
-   "published": "2026-12-17",
-   "topics": [
-    "perception"
-   ],
-   "authors": [
-    "Guohao Huo",
-    "Zeyu Zhang",
-    "Jia Li",
-    "Hao Tang"
-   ],
-   "organization": null,
-   "github": null,
-   "project": "https://aigeeksgroup.github.io/SurgKit",
-   "arxiv_code": [
-    "https://github.com/AIGeeksGroup/SurgKit"
-   ],
-   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
-   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
-   "ai_summary": null
-  },
-  {
    "id": "2612.48731",
    "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
-   "upvotes": 15,
+   "upvotes": 16,
    "hf_date": "2026-12-31",
    "published": "2026-12-31",
    "topics": [],
@@ -694,6 +669,31 @@
    "arxiv_code": [],
    "comment": "25 pages, 9 figures, 13 tables",
    "abstract": "Current approaches to reinforcing physical understanding in multimodal large language models (MLLMs) follow two tracks: physical question answering (QA) training and agentic robot training. The former scales easily but lacks physical interaction; the latter enables physical interaction, yet couples supervision to specific embodiments, scenes, and tasks, limiting generalization and scalability. We bridge this gap with Code as Generator, a paradigm in which an MLLM reconstructs an interactive 3D object from video as an executable simulation program. Executing it in a physics engine verifies feasibility, appearance, and dynamics, strengthening the model's understanding of physical space and how real-world objects behave under interaction. This scales with 3D assets alone, without human labels, reference code, or robot trajectories. We build VisionCoder-Sim (6,311 interactive objects across 1,309 categories) and train VisionCoder from Qwen4-35B-A3B via self-bootstrapped supervised fine-tuning (SFT) and agentic reinforcement learning (RL), keeping the vision encoder and projector frozen. Trained solely on single-object reconstruction, VisionCoder transfers zero-shot across three unseen domains: cutting 3DHarnessBench Chamfer distance by 37% and raising SigLIP2 to 0.922; lifting spatial QA on VSI-Bench and MMSI-Bench by 3.4 and 2.5 percentage points; and improving robotic manipulation on RoboTwin 2.0, RoboDojo, and RoboCasa365 by up to 5.2 points, with up to 43% fewer reasoning tokens. Ablations over training stages and rewards confirm that physics-grounded interaction drives scalable physical understanding.",
+   "ai_summary": null
+  },
+  {
+   "id": "2612.25719",
+   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
+   "upvotes": 16,
+   "hf_date": "2026-12-17",
+   "published": "2026-12-17",
+   "topics": [
+    "perception"
+   ],
+   "authors": [
+    "Guohao Huo",
+    "Zeyu Zhang",
+    "Jia Li",
+    "Hao Tang"
+   ],
+   "organization": null,
+   "github": null,
+   "project": "https://aigeeksgroup.github.io/SurgKit",
+   "arxiv_code": [
+    "https://github.com/AIGeeksGroup/SurgKit"
+   ],
+   "comment": "Code: https://github.com/AIGeeksGroup/SurgKit, Website: https://aigeeksgroup.github.io/SurgKit",
+   "abstract": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In online simulation at 12 shared starting poses across three of these anatomies, mean errors were 37.07 mm for SCOUT, 46.30 mm for random scanning and 41.77 mm for atlas guidance. These results support gain supervision for coarse localization and show that its advantage over a spatial prior depends on the evaluation protocol.",
    "ai_summary": null
   },
   {
