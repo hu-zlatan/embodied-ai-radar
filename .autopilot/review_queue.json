@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "papers": [
   {
    "id": "2612.47164",
    "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-   "upvotes": 113,
+   "upvotes": 119,
    "hf_date": "2026-12-31",
    "published": "2026-12-30",
    "topics": [],
@@ -183,6 +183,36 @@
    "ai_summary": "A real-to-sim-to-real framework uses a vision-language agent and an autoregressive video diffusion renderer to generate photorealistic simulated experience, improving real-robot policy execution by reducing action segments and active execution time."
   },
   {
+   "id": "2612.51192",
+   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+   "upvotes": 38,
+   "hf_date": "2027-01-01",
+   "published": "2027-01-01",
+   "topics": [
+    "world-models"
+   ],
+   "authors": [
+    "Junyu Zhang",
+    "Mingtong Zhang",
+    "Runpei Dong",
+    "Xialin He",
+    "Edison Zhu",
+    "Yuchen Zhou",
+    "Saurabh Gupta",
+    "C. Karen Liu",
+    "Dhruv Shah",
+    "Huan Zhang",
+    "Jiayuan Mao"
+   ],
+   "organization": "Amazon Frontier AI & Robotics",
+   "github": "https://github.com/jyzhang1208/DreamOne",
+   "project": "https://projects.thelabone.org/dreamone/",
+   "arxiv_code": [],
+   "comment": "23 pages, 11 figures. Project page: https://projects.thelabone.org/dreamone/",
+   "abstract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
+   "ai_summary": "A test-time self-improvement framework uses video generation and understanding from world-action models to imagine and select successful future videos for finetuning, improving robotic action generalization to unseen tasks without extra action demonstrations."
+  },
+  {
    "id": "2612.35234",
    "title": "Keep Moving, Robot",
    "upvotes": 38,
@@ -284,36 +314,6 @@
    "comment": null,
    "abstract": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising LIBERO-Goal-Switch for non-reset task switching and Audio-Switch for spoken interaction. We define Instruction Success Rate (Instr. SR), measuring whether the revised goal is achieved and all specified execution constraints are satisfied, and Interaction Success Rate (Inter. SR), measuring correct task-management actions or answers to spoken requests. We propose SHINE (Scene-memory Harness for Interaction and Non-reset Execution), an interactive agent harness whose wording, planning, verification, and recovery agents use role-specific prompts and shared time-indexed scene memory to guide a VLA executor. We further develop a recursive self-improvement (RSI) pipeline that refines demonstration collection through failure feedback, providing data to adapt the VLA executor to non-reset task switching. With a fine-tuned π_{0.5} executor, SHINE improves Instr. SR on LIBERO-Goal-Switch by 63.83% (absolute) over the original π_{0.5}. On Audio-Switch, SHINE improves Inter. SR by 41.19% (absolute) over the ASR+Agent baseline for spoken interaction.",
    "ai_summary": "Talk2Switch and SHINE let robots respond to spoken task revisions without resetting the environment, using shared scene memory and self-improvement to raise instruction and interaction success."
-  },
-  {
-   "id": "2612.51192",
-   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
-   "upvotes": 32,
-   "hf_date": "2027-01-01",
-   "published": "2027-01-01",
-   "topics": [
-    "world-models"
-   ],
-   "authors": [
-    "Junyu Zhang",
-    "Mingtong Zhang",
-    "Runpei Dong",
-    "Xialin He",
-    "Edison Zhu",
-    "Yuchen Zhou",
-    "Saurabh Gupta",
-    "C. Karen Liu",
-    "Dhruv Shah",
-    "Huan Zhang",
-    "Jiayuan Mao"
-   ],
-   "organization": "Amazon Frontier AI & Robotics",
-   "github": "https://github.com/jyzhang1208/DreamOne",
-   "project": "https://projects.thelabone.org/dreamone/",
-   "arxiv_code": [],
-   "comment": "23 pages, 11 figures. Project page: https://projects.thelabone.org/dreamone/",
-   "abstract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
-   "ai_summary": "A test-time self-improvement framework uses video generation and understanding from world-action models to imagine and select successful future videos for finetuning, improving robotic action generalization to unseen tasks without extra action demonstrations."
   },
   {
    "id": "2612.37522",
@@ -872,6 +872,28 @@
    "ai_summary": null
   },
   {
+   "id": "2612.44628",
+   "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
+   "upvotes": 12,
+   "hf_date": "2026-12-31",
+   "published": "2026-12-29",
+   "topics": [
+    "learning"
+   ],
+   "authors": [
+    "Jianlei Chang",
+    "Weiyu Guo",
+    "Xiangyu Xu"
+   ],
+   "organization": "Xi'an Jiaotong University",
+   "github": null,
+   "project": null,
+   "arxiv_code": [],
+   "comment": "9 pages, 3 figures, 4 tables",
+   "abstract": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
+   "ai_summary": "GoodRUA enhances robot-use agent post-training by allocating rollout budgets to informative groups, applying corrective on-policy distillation for exploration, and using group-consistent visual augmentation, achieving faster online training and higher manipulation success rates."
+  },
+  {
    "id": "2612.28528",
    "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
    "upvotes": 12,
@@ -897,28 +919,6 @@
    "comment": "17 pages, 8 figures. Project page: https://jinnnn.dev/a2-jepa/",
    "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
    "ai_summary": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations."
-  },
-  {
-   "id": "2612.44628",
-   "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
-   "upvotes": 11,
-   "hf_date": "2026-12-31",
-   "published": "2026-12-29",
-   "topics": [
-    "learning"
-   ],
-   "authors": [
-    "Jianlei Chang",
-    "Weiyu Guo",
-    "Xiangyu Xu"
-   ],
-   "organization": "Xi'an Jiaotong University",
-   "github": null,
-   "project": null,
-   "arxiv_code": [],
-   "comment": "9 pages, 3 figures, 4 tables",
-   "abstract": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
-   "ai_summary": "GoodRUA enhances robot-use agent post-training by allocating rollout budgets to informative groups, applying corrective on-policy distillation for exploration, and using group-consistent visual augmentation, achieving faster online training and higher manipulation success rates."
   },
   {
    "id": "2612.44265",
@@ -1148,11 +1148,6 @@
   }
  ],
  "curated_link_updates": [
-  {
-   "id": "2610.40799",
-   "title": "CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic",
-   "project": "https://waltstephen.github.io/captain/"
-  },
   {
    "id": "2612.45377",
    "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
